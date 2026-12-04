@@ -1,0 +1,1005 @@
+{
+  "genereret": "2026-12-04T08:14:23.617382+00:00",
+  "data_sidst_opdateret": "2026-12-04T08:07:59+00:00",
+  "kilder": {
+    "vinterman_ruter_info": {
+      "tidspunkt": "2026-12-04T08:07:59+00:00",
+      "frisk": true,
+      "ruter": 8704,
+      "nye_saltninger": 0
+    },
+    "skyhost_ruter_info": {
+      "tidspunkt": "2026-12-04T08:14:05.722655+00:00",
+      "frisk": true,
+      "ruter": 1811,
+      "nye_saltninger": 0
+    },
+    "vejvejr_maalinger": {
+      "tidspunkt": "2026-12-04T08:12:29+00:00",
+      "frisk": true,
+      "stationer": 744
+    }
+  },
+  "kommuner": {
+    "Aabenraa Kommune": {
+      "kommune": "Aabenraa Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 26,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 7,
+        "saltet_12t": 19
+      },
+      "seneste_saltning": "2026-12-04T06:00:00+00:00",
+      "timer_siden_saltning": 2.2,
+      "kildedata_opdateret": "2026-12-03T09:09:07.420000+00:00",
+      "advarsel": null
+    },
+    "Aalborg Kommune": {
+      "kommune": "Aalborg Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 219,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 32,
+        "ikke_for_nylig": 105,
+        "ingen_registrering": 82
+      },
+      "seneste_saltning": "2026-12-03T08:52:54+00:00",
+      "timer_siden_saltning": 23.4,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Aarhus Kommune": {
+      "kommune": "Aarhus Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 154,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 35,
+        "saltet_12t": 69,
+        "ikke_for_nylig": 50
+      },
+      "seneste_saltning": "2026-12-04T02:00:00+00:00",
+      "timer_siden_saltning": 6.2,
+      "kildedata_opdateret": "2026-12-04T07:10:41.763000+00:00",
+      "advarsel": null
+    },
+    "Assens Kommune": {
+      "kommune": "Assens Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 49,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 40,
+        "saltet_12t": 9
+      },
+      "seneste_saltning": "2026-12-04T03:00:00+00:00",
+      "timer_siden_saltning": 5.2,
+      "kildedata_opdateret": "2026-12-04T03:56:33.267000+00:00",
+      "advarsel": null
+    },
+    "Billund Kommune": {
+      "kommune": "Billund Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 2259,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 4,
+        "saltet_48t": 22,
+        "ikke_for_nylig": 157,
+        "ingen_registrering": 2076
+      },
+      "seneste_saltning": "2026-12-04T07:39:14+00:00",
+      "timer_siden_saltning": 0.6,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Brønderslev Kommune": {
+      "kommune": "Brønderslev Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 20,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 3,
+        "ikke_for_nylig": 11,
+        "ingen_registrering": 6
+      },
+      "seneste_saltning": "2026-12-03T02:00:00+00:00",
+      "timer_siden_saltning": 30.2,
+      "kildedata_opdateret": "2026-12-03T06:11:45.743000+00:00",
+      "advarsel": null
+    },
+    "Egedal Kommune": {
+      "kommune": "Egedal Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 32,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 16,
+        "ingen_registrering": 16
+      },
+      "seneste_saltning": "2026-11-20T01:40:06.460000+00:00",
+      "timer_siden_saltning": 342.6,
+      "kildedata_opdateret": "2026-10-08T07:44:51.877000+00:00",
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+    },
+    "Esbjerg Kommune": {
+      "kommune": "Esbjerg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 47,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 47
+      },
+      "seneste_saltning": "2026-12-03T19:04:00+00:00",
+      "timer_siden_saltning": 13.2,
+      "kildedata_opdateret": "2026-11-27T07:56:58.433000+00:00",
+      "advarsel": null
+    },
+    "Fredensborg Kommune": {
+      "kommune": "Fredensborg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 72,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 56,
+        "ikke_for_nylig": 16
+      },
+      "seneste_saltning": "2026-12-03T02:13:00+00:00",
+      "timer_siden_saltning": 30.0,
+      "kildedata_opdateret": "2026-11-22T04:16:52.253000+00:00",
+      "advarsel": null
+    },
+    "Fredericia Kommune": {
+      "kommune": "Fredericia Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 24,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 22,
+        "saltet_48t": 2
+      },
+      "seneste_saltning": "2026-12-04T06:03:00+00:00",
+      "timer_siden_saltning": 2.2,
+      "kildedata_opdateret": "2026-11-25T09:17:47.040000+00:00",
+      "advarsel": null
+    },
+    "Frederikshavn Kommune": {
+      "kommune": "Frederikshavn Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 120,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 12,
+        "ikke_for_nylig": 108
+      },
+      "seneste_saltning": "2026-12-03T02:01:00+00:00",
+      "timer_siden_saltning": 30.2,
+      "kildedata_opdateret": "2026-11-30T06:31:29.083000+00:00",
+      "advarsel": null
+    },
+    "Gentofte Kommune": {
+      "kommune": "Gentofte Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 63,
+      "status": "ingen_registrering",
+      "tekst": "Ingen saltning registreret",
+      "fordeling": {
+        "ingen_registrering": 63
+      },
+      "seneste_saltning": null,
+      "timer_siden_saltning": null,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": "Kommunen har ingen registrerede saltninger i data."
+    },
+    "Greve Kommune": {
+      "kommune": "Greve Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 64,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 52,
+        "ingen_registrering": 12
+      },
+      "seneste_saltning": "2026-11-26T05:49:15+00:00",
+      "timer_siden_saltning": 194.4,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Guldborgsund Kommune": {
+      "kommune": "Guldborgsund Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 79,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 15,
+        "ingen_registrering": 64
+      },
+      "seneste_saltning": "2026-03-02T09:17:23+00:00",
+      "timer_siden_saltning": 6647.0,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Haderslev Kommune": {
+      "kommune": "Haderslev Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 27,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 8,
+        "saltet_12t": 19
+      },
+      "seneste_saltning": "2026-12-04T08:11:00+00:00",
+      "timer_siden_saltning": 0.1,
+      "kildedata_opdateret": "2026-11-28T09:21:57.427000+00:00",
+      "advarsel": null
+    },
+    "Hedensted Kommune": {
+      "kommune": "Hedensted Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 24,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 21,
+        "ikke_for_nylig": 3
+      },
+      "seneste_saltning": "2026-12-04T07:02:37+00:00",
+      "timer_siden_saltning": 1.2,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Herning Kommune": {
+      "kommune": "Herning Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 143,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 31,
+        "saltet_48t": 1,
+        "ikke_for_nylig": 72,
+        "ingen_registrering": 39
+      },
+      "seneste_saltning": "2026-12-04T05:25:26+00:00",
+      "timer_siden_saltning": 2.8,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Hillerød Kommune": {
+      "kommune": "Hillerød Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 35,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 35
+      },
+      "seneste_saltning": "2026-11-19T20:00:16.343000+00:00",
+      "timer_siden_saltning": 348.2,
+      "kildedata_opdateret": "2026-11-20T05:29:20.220000+00:00",
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+    },
+    "Hjørring Kommune": {
+      "kommune": "Hjørring Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 4,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 1,
+        "ikke_for_nylig": 2,
+        "ingen_registrering": 1
+      },
+      "seneste_saltning": "2026-12-03T01:52:00+00:00",
+      "timer_siden_saltning": 30.4,
+      "kildedata_opdateret": "2026-12-03T05:20:43.847000+00:00",
+      "advarsel": null
+    },
+    "Holstebro Kommune": {
+      "kommune": "Holstebro Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 89,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 86,
+        "ikke_for_nylig": 3
+      },
+      "seneste_saltning": "2026-12-03T01:06:00+00:00",
+      "timer_siden_saltning": 31.1,
+      "kildedata_opdateret": "2026-11-24T09:33:03.437000+00:00",
+      "advarsel": null
+    },
+    "Høje-Taastrup Kommune": {
+      "kommune": "Høje-Taastrup Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 22,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 22
+      },
+      "seneste_saltning": "2026-11-27T03:03:00+00:00",
+      "timer_siden_saltning": 173.2,
+      "kildedata_opdateret": "2026-11-27T06:42:50.580000+00:00",
+      "advarsel": null
+    },
+    "Hørsholm Kommune": {
+      "kommune": "Hørsholm Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 33,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 10,
+        "ikke_for_nylig": 7,
+        "ingen_registrering": 16
+      },
+      "seneste_saltning": "2026-12-03T07:22:42+00:00",
+      "timer_siden_saltning": 24.9,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Ikast-Brande Kommune": {
+      "kommune": "Ikast-Brande Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 135,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 38,
+        "ikke_for_nylig": 47,
+        "ingen_registrering": 50
+      },
+      "seneste_saltning": "2026-12-04T07:50:18+00:00",
+      "timer_siden_saltning": 0.4,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Ishøj Kommune": {
+      "kommune": "Ishøj Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 15,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 3,
+        "saltet_12t": 5,
+        "ikke_for_nylig": 3,
+        "ingen_registrering": 4
+      },
+      "seneste_saltning": "2026-12-04T00:14:27+00:00",
+      "timer_siden_saltning": 8.0,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Jammerbugt Kommune": {
+      "kommune": "Jammerbugt Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 70,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 10,
+        "ikke_for_nylig": 53,
+        "ingen_registrering": 7
+      },
+      "seneste_saltning": "2026-12-03T07:30:41+00:00",
+      "timer_siden_saltning": 24.7,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Kolding Kommune": {
+      "kommune": "Kolding Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 41,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 35,
+        "saltet_48t": 6
+      },
+      "seneste_saltning": "2026-12-04T04:34:00+00:00",
+      "timer_siden_saltning": 3.7,
+      "kildedata_opdateret": "2026-12-03T01:08:24.877000+00:00",
+      "advarsel": null
+    },
+    "København Kommune": {
+      "kommune": "København Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 241,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 6,
+        "ikke_for_nylig": 135,
+        "ingen_registrering": 100
+      },
+      "seneste_saltning": "2026-12-03T15:55:31+00:00",
+      "timer_siden_saltning": 16.3,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Køge Kommune": {
+      "kommune": "Køge Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 60,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 21,
+        "ikke_for_nylig": 9,
+        "ingen_registrering": 30
+      },
+      "seneste_saltning": "2026-12-03T06:55:45+00:00",
+      "timer_siden_saltning": 25.3,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Lejre Kommune": {
+      "kommune": "Lejre Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 59,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 11,
+        "ingen_registrering": 48
+      },
+      "seneste_saltning": "2025-09-23T09:08:50+00:00",
+      "timer_siden_saltning": 10487.1,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Lolland Kommune": {
+      "kommune": "Lolland Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 154,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 2,
+        "saltet_12t": 31,
+        "ikke_for_nylig": 45,
+        "ingen_registrering": 76
+      },
+      "seneste_saltning": "2026-12-04T07:58:17+00:00",
+      "timer_siden_saltning": 0.3,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Mariagerfjord Kommune": {
+      "kommune": "Mariagerfjord Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 14,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 14
+      },
+      "seneste_saltning": "2026-12-03T01:45:00+00:00",
+      "timer_siden_saltning": 30.5,
+      "kildedata_opdateret": "2026-11-25T08:15:18.237000+00:00",
+      "advarsel": null
+    },
+    "Morsø Kommune": {
+      "kommune": "Morsø Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 76,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 1,
+        "saltet_12t": 6,
+        "ikke_for_nylig": 19,
+        "ingen_registrering": 50
+      },
+      "seneste_saltning": "2026-12-04T06:20:55+00:00",
+      "timer_siden_saltning": 1.9,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Nordfyns Kommune": {
+      "kommune": "Nordfyns Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 59,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 59
+      },
+      "seneste_saltning": "2026-12-04T03:16:00+00:00",
+      "timer_siden_saltning": 5.0,
+      "kildedata_opdateret": "2026-12-04T03:17:08.043000+00:00",
+      "advarsel": null
+    },
+    "Odder Kommune": {
+      "kommune": "Odder Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 14,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 14
+      },
+      "seneste_saltning": "2026-12-04T03:25:00+00:00",
+      "timer_siden_saltning": 4.8,
+      "kildedata_opdateret": "2026-12-01T12:22:51.380000+00:00",
+      "advarsel": null
+    },
+    "Odense Kommune": {
+      "kommune": "Odense Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 246,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 31,
+        "saltet_12t": 36,
+        "ikke_for_nylig": 68,
+        "ingen_registrering": 111
+      },
+      "seneste_saltning": "2026-12-04T08:02:37+00:00",
+      "timer_siden_saltning": 0.2,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Randers Kommune": {
+      "kommune": "Randers Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 88,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 4,
+        "saltet_48t": 35,
+        "ikke_for_nylig": 49
+      },
+      "seneste_saltning": "2026-12-04T00:29:00+00:00",
+      "timer_siden_saltning": 7.8,
+      "kildedata_opdateret": "2026-11-30T05:25:07.687000+00:00",
+      "advarsel": null
+    },
+    "Rebild Kommune": {
+      "kommune": "Rebild Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 1,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 1
+      },
+      "seneste_saltning": "2026-12-04T02:41:00+00:00",
+      "timer_siden_saltning": 5.6,
+      "kildedata_opdateret": "2026-11-23T06:30:45.853000+00:00",
+      "advarsel": null
+    },
+    "Ringkøbing-Skjern Kommune": {
+      "kommune": "Ringkøbing-Skjern Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 63,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 42,
+        "saltet_48t": 4,
+        "ikke_for_nylig": 17
+      },
+      "seneste_saltning": "2026-12-04T02:18:00+00:00",
+      "timer_siden_saltning": 5.9,
+      "kildedata_opdateret": "2026-11-27T07:18:14.570000+00:00",
+      "advarsel": null
+    },
+    "Roskilde Kommune": {
+      "kommune": "Roskilde Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 243,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 31,
+        "ikke_for_nylig": 31,
+        "ingen_registrering": 181
+      },
+      "seneste_saltning": "2026-12-03T07:48:04+00:00",
+      "timer_siden_saltning": 24.4,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Rudersdal Kommune": {
+      "kommune": "Rudersdal Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 13,
+      "status": "saltet_48t",
+      "tekst": "Saltet inden for 48 timer",
+      "fordeling": {
+        "saltet_48t": 13
+      },
+      "seneste_saltning": "2026-12-03T00:01:00+00:00",
+      "timer_siden_saltning": 32.2,
+      "kildedata_opdateret": "2026-11-20T06:29:55.913000+00:00",
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+    },
+    "Rødovre Kommune": {
+      "kommune": "Rødovre Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 52,
+      "status": "ingen_registrering",
+      "tekst": "Ingen saltning registreret",
+      "fordeling": {
+        "ingen_registrering": 52
+      },
+      "seneste_saltning": null,
+      "timer_siden_saltning": null,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": "Kommunen har ingen registrerede saltninger i data."
+    },
+    "Silkeborg Kommune": {
+      "kommune": "Silkeborg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 86,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 4,
+        "saltet_48t": 32,
+        "ikke_for_nylig": 50
+      },
+      "seneste_saltning": "2026-12-03T20:26:00+00:00",
+      "timer_siden_saltning": 11.8,
+      "kildedata_opdateret": "2026-12-04T01:59:25.677000+00:00",
+      "advarsel": null
+    },
+    "Skanderborg Kommune": {
+      "kommune": "Skanderborg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 145,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 131,
+        "ikke_for_nylig": 14
+      },
+      "seneste_saltning": "2026-12-04T02:37:00+00:00",
+      "timer_siden_saltning": 5.6,
+      "kildedata_opdateret": "2026-12-04T07:43:57.987000+00:00",
+      "advarsel": null
+    },
+    "Skive Kommune": {
+      "kommune": "Skive Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 72,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 2,
+        "saltet_12t": 19,
+        "saltet_48t": 10,
+        "ikke_for_nylig": 7,
+        "ingen_registrering": 34
+      },
+      "seneste_saltning": "2026-12-04T07:35:47+00:00",
+      "timer_siden_saltning": 0.6,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Slagelse Kommune": {
+      "kommune": "Slagelse Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 73,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 17,
+        "saltet_12t": 56
+      },
+      "seneste_saltning": "2026-12-04T03:26:00+00:00",
+      "timer_siden_saltning": 4.8,
+      "kildedata_opdateret": "2026-12-04T04:09:50.220000+00:00",
+      "advarsel": null
+    },
+    "Statsveje": {
+      "kommune": "Statsveje",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 2529,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 11,
+        "saltet_12t": 78,
+        "saltet_48t": 138,
+        "ikke_for_nylig": 606,
+        "ingen_registrering": 1696
+      },
+      "seneste_saltning": "2026-12-04T08:06:22+00:00",
+      "timer_siden_saltning": 0.1,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Svendborg Kommune": {
+      "kommune": "Svendborg Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 1542,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 1,
+        "saltet_12t": 20,
+        "ikke_for_nylig": 22,
+        "ingen_registrering": 1499
+      },
+      "seneste_saltning": "2026-12-04T08:07:19+00:00",
+      "timer_siden_saltning": 0.1,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Syddjurs Kommune": {
+      "kommune": "Syddjurs Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 101,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 8,
+        "saltet_48t": 39,
+        "ikke_for_nylig": 54
+      },
+      "seneste_saltning": "2026-12-04T00:30:00+00:00",
+      "timer_siden_saltning": 7.7,
+      "kildedata_opdateret": "2026-12-04T07:03:34.620000+00:00",
+      "advarsel": null
+    },
+    "Sønderborg Kommune": {
+      "kommune": "Sønderborg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 39,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 8,
+        "saltet_48t": 13,
+        "ikke_for_nylig": 18
+      },
+      "seneste_saltning": "2026-12-04T05:22:00+00:00",
+      "timer_siden_saltning": 2.9,
+      "kildedata_opdateret": "2026-12-02T15:46:57.343000+00:00",
+      "advarsel": null
+    },
+    "Thisted Kommune": {
+      "kommune": "Thisted Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 92,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 59,
+        "ingen_registrering": 33
+      },
+      "seneste_saltning": "2026-11-29T18:39:46+00:00",
+      "timer_siden_saltning": 109.6,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Tønder Kommune": {
+      "kommune": "Tønder Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 42,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 13,
+        "saltet_48t": 12,
+        "ikke_for_nylig": 17
+      },
+      "seneste_saltning": "2026-12-04T03:14:00+00:00",
+      "timer_siden_saltning": 5.0,
+      "kildedata_opdateret": "2026-11-29T15:30:34.857000+00:00",
+      "advarsel": null
+    },
+    "Vejen Kommune": {
+      "kommune": "Vejen Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 49,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 49
+      },
+      "seneste_saltning": "2026-12-04T07:10:00+00:00",
+      "timer_siden_saltning": 1.1,
+      "kildedata_opdateret": "2026-11-28T09:22:54.943000+00:00",
+      "advarsel": null
+    },
+    "Vejle Kommune": {
+      "kommune": "Vejle Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 141,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 116,
+        "saltet_48t": 25
+      },
+      "seneste_saltning": "2026-12-04T07:15:00+00:00",
+      "timer_siden_saltning": 1.0,
+      "kildedata_opdateret": "2026-12-04T01:47:40.237000+00:00",
+      "advarsel": null
+    },
+    "Vesthimmerland Kommune": {
+      "kommune": "Vesthimmerland Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 35,
+      "status": "salter_nu",
+      "tekst": "Der saltes nu",
+      "fordeling": {
+        "salter_nu": 7,
+        "saltet_48t": 19,
+        "ikke_for_nylig": 9
+      },
+      "seneste_saltning": "2026-12-04T02:37:00+00:00",
+      "timer_siden_saltning": 5.6,
+      "kildedata_opdateret": "2026-11-29T21:03:24.713000+00:00",
+      "advarsel": null
+    },
+    "Viborg Kommune": {
+      "kommune": "Viborg Kommune",
+      "kilder": [
+        "vinterman"
+      ],
+      "ruter": 234,
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
+      "fordeling": {
+        "saltet_12t": 26,
+        "saltet_48t": 40,
+        "ikke_for_nylig": 132,
+        "ingen_registrering": 36
+      },
+      "seneste_saltning": "2026-12-04T07:25:38+00:00",
+      "timer_siden_saltning": 0.8,
+      "kildedata_opdateret": "2026-12-04T08:07:59+00:00",
+      "advarsel": null
+    },
+    "Vordingborg Kommune": {
+      "kommune": "Vordingborg Kommune",
+      "kilder": [
+        "skyhost"
+      ],
+      "ruter": 86,
+      "status": "ikke_for_nylig",
+      "tekst": "Ingen saltning registreret de seneste 48 timer",
+      "fordeling": {
+        "ikke_for_nylig": 86
+      },
+      "seneste_saltning": "2026-11-23T00:39:30.113000+00:00",
+      "timer_siden_saltning": 271.6,
+      "kildedata_opdateret": "2026-11-23T06:29:45.963000+00:00",
+      "advarsel": null
+    }
+  },
+  "kreditering": "Data: Vejdirektoratet (Dataudveksleren), CC BY 4.0"
+}
