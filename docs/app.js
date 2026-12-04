@@ -137,7 +137,10 @@
     if (!K) { el.innerHTML = loadError ? '<span class="dot"></span>Kunne ikke hente data' : ""; el.classList.toggle("stale", !!loadError); return; }
     const stale = dataIsStale() || Object.values(K.kilder || {}).some((f) => f && f.frisk === false);
     el.classList.toggle("stale", stale);
-    el.innerHTML = '<span class="dot"></span>' + (stale ? "Data ikke opdateret · " : "Data opdateret ") + esc(when(K.data_sidst_opdateret));
+    // "Tjekket" = vores seneste kørsel (hvert 10. min. i sæsonen). Vejdirektoratets eget tidspunkt står i værktøjstip og på kommunesiderne.
+    el.title = "Vejdirektoratets data fra " + when(K.data_sidst_opdateret);
+    el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>" : "<b>App opdateret " + esc(when(K.genereret)) + "</b>")
+      + "<small>Vejdirektoratet: " + esc(when(K.data_sidst_opdateret)) + "</small></span>";
   }
 
   // ---------- annoncer ----------
@@ -463,7 +466,8 @@
         ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
         <dt>Ruter</dt><dd>${total}</dd>
         <dt>Kilde</dt><dd>Vejdirektoratet</dd>
-        <dt>Data opdateret</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
+        <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
+        <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
       </dl>
       <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
       <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få en mail, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
@@ -584,7 +588,7 @@
     items.sort((p, q) => order[p.code] - order[q.code]);
     items.forEach(({ id, lines, code, t }) => {
       const latlngs = lines.map((f) => { const out = []; for (let i = 0; i < f.length; i += 2) out.push([f[i + 1], f[i]]); return out; });
-      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: code === "u" || code === "d" ? 3 : 5, opacity: code === "u" ? 0.6 : 0.9 });
+      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: (code === "u" || code === "d" ? 2 : 3) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
       const when = t ? new Date(t * 60000).toISOString() : null;
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
@@ -625,7 +629,8 @@
       <h2>Kreditering</h2>
       <p>Data: Vejdirektoratet, CC BY 4.0. Kort og kommuneopslag: © OpenStreetMap.</p>
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
-      <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
+      <h2>Hvem står bag?</h2>
+      <p>FindSalt drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
       <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis i testperioden til ${BETA_END}.</p>
       <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;

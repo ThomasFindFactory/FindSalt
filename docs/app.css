@@ -219,3 +219,10 @@ dl.facts dd { margin: 0; }
 /* vejkort */
 .legend b { font-weight: 600; margin-right: 2px; }
 .legend span.ln i { width: 18px; height: 5px; border-radius: 3px; border: 0; box-shadow: none; }
+
+/* firmaoplysninger */
+.legal { max-width: 640px; margin: 8px auto 24px; padding: 0 16px; font-size: 12px; color: var(--muted); text-align: center; }
+.legal a { color: inherit; }
+.fresh .fr { display: flex; flex-direction: column; line-height: 1.2; }
+.fresh .fr b { font-weight: 500; color: var(--ink); }
+.fresh .fr small { font-size: 11px; }
