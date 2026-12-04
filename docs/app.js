@@ -1,4 +1,4 @@
-/* FindSalt webapp v0.4 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+/* FindSalt webapp v0.5 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
 (function () {
   "use strict";
 
@@ -70,7 +70,7 @@
   // ---------- hjælpere ----------
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").trim();
+  const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").replace(/^Bornholms$/, "Bornholm").trim();
   const slug = (n) => encodeURIComponent(n);
 
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
@@ -157,6 +157,88 @@
       <a href="${esc(h.link)}"><b>${esc(h.titel)}</b><span>${esc(h.tekst)}</span></a></aside>`;
   }
 
+  // ---------- her er du (telefonens placering) ----------
+  // Kommunen findes via OpenStreetMap (Nominatim) ud fra en afrundet position (~1 km). Svaret gemmes lokalt.
+  let HERE = null, hereBusy = false;
+  function km(a, b, c, d) {
+    const R = 6371, t = Math.PI / 180, x = (c - a) * t, y = (d - b) * t;
+    const h = Math.sin(x / 2) ** 2 + Math.cos(a * t) * Math.cos(c * t) * Math.sin(y / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function getPos() {
+    return new Promise((res, rej) => {
+      if (!navigator.geolocation) return rej(new Error("ingen"));
+      navigator.geolocation.getCurrentPosition((p) => res({ lat: p.coords.latitude, lon: p.coords.longitude }), rej,
+        { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    });
+  }
+  async function kommuneAt(lat, lon) {
+    const key = lat.toFixed(2) + "," + lon.toFixed(2);
+    const cache = store("fs.geo") || {};
+    if (cache[key]) return cache[key];
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=da&lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
+    const j = await r.json();
+    const a = j.address || {};
+    const name = a.country_code === "dk" && a.municipality ? norm(a.municipality) : null;
+    const keys = Object.keys(cache); if (keys.length > 30) delete cache[keys[0]];
+    cache[key] = name; store("fs.geo", cache);
+    return name;
+  }
+  async function locateHere(fromClick) {
+    if (hereBusy) return; hereBusy = true;
+    if (fromClick) { HERE = { pending: true }; render(); }
+    try {
+      const p = await getPos();
+      store("fs.loc", true); store("fs.pos", p);
+      let k = null; try { k = await kommuneAt(p.lat, p.lon); } catch (e) {}
+      HERE = { lat: p.lat, lon: p.lon, kommune: k };
+      track("Placering", fromClick ? "slået til" : "auto", k || "ukendt");
+    } catch (e) {
+      HERE = fromClick ? { denied: true } : null;
+      if (fromClick) store("fs.loc", false);
+    }
+    hereBusy = false;
+    if (route().name === "home") render();
+  }
+  async function autoLocate() {
+    if (!store("fs.loc") || !navigator.geolocation) return;
+    try { const s = await navigator.permissions.query({ name: "geolocation" }); if (s.state !== "granted") return; } catch (e) { /* Safari: prøv alligevel */ }
+    locateHere(false);
+  }
+  function nearStations(lat, lon, n) {
+    const list = (S && S.stationer) || [];
+    return list.filter((s) => s.lat && s.lon && s.status !== "maaler_ikke_salt")
+      .map((s) => ({ s, d: km(lat, lon, s.lat, s.lon), st: stationState(s) }))
+      .filter((x) => x.d <= 25).sort((a, b) => a.d - b.d).slice(0, n);
+  }
+  function hereSection() {
+    if (!HERE) {
+      if (store("fs.loc")) return "";
+      return `<button class="here-cta" id="useLoc"><span class="pin">📍</span><span><b>Brug min placering</b><small>Se saltstatus der, hvor du er – med målestationer tæt på dig.</small></span></button>`;
+    }
+    if (HERE.pending) return `<h2>Her er du</h2><div class="skel"></div>`;
+    if (HERE.denied) return `<div class="notice">Vi fik ikke adgang til din placering. Du kan slå det til i telefonens indstillinger – eller vælge dine områder herunder.</div>`;
+    let out = `<h2>Her er du${HERE.kommune ? " · " + esc(HERE.kommune) : ""}</h2>`;
+    if (HERE.kommune) {
+      const a = areaInfo(HERE.kommune);
+      if (a) out += `<div class="cards">${card(a)}</div>`;
+      if (!myAreas().includes(HERE.kommune)) out += `<button class="btn link-btn" id="addHere">+ Tilføj ${esc(HERE.kommune)} til mine områder</button>`;
+    } else {
+      out += `<p class="small">Vi kunne ikke finde kommunen for din placering.</p>`;
+    }
+    const near = nearStations(HERE.lat, HERE.lon, 3);
+    if (near.length) {
+      out += `<div class="near">${near.map(({ s, d, st }) => `<a class="near-row" href="#/kort"><i style="--c:${ST_COLOR[st]}"></i>
+        <span><b>${esc(s.navn || "Station")}</b><small>${esc(ST_LABEL[st])}${s.salt_g_m2 != null && st !== "ukendt" ? " · " + String(s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${s.vejtemperatur_c != null ? " · vej " + s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}</small></span>
+        <span class="dist">${d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)} km</span></a>`).join("")}</div>`;
+    }
+    return out + `<div class="row"><a class="btn" href="#/kort">Se kortet omkring mig</a></div>`;
+  }
+  function bindHome() {
+    const b = $("#useLoc"); if (b) b.addEventListener("click", () => locateHere(true));
+    const a = $("#addHere"); if (a) a.addEventListener("click", () => { setAreas(myAreas().concat([HERE.kommune])); track("Område", "valgt", HERE.kommune + " (placering)"); render(); });
+  }
+
   // ---------- visninger ----------
   function card(a) {
     const d = a.data;
@@ -177,15 +259,17 @@
     if (loadError && !K) return `<div class="notice bad">Vi kunne ikke hente saltdata lige nu. Prøv igen om lidt.</div><button class="btn" onclick="location.reload()">Prøv igen</button>`;
     if (!areas.length) {
       return `<h1>Er der saltet på vejen?</h1>
-        <p class="lead">Vælg de kommuner, du kører i. Så viser FindSalt, hvornår der sidst er saltet – og om der saltes lige nu.</p>
-        <a class="btn primary block" href="#/vaelg">Vælg dine områder</a>
-        <div class="row"><a class="btn" href="#/kort">Se målestationer nær mig</a></div>
+        <p class="lead">Se hvornår der sidst er saltet der, hvor du er – og om der saltes lige nu.</p>
+        ${hereSection()}
+        <h2>Dine områder</h2>
+        <a class="btn ${HERE && HERE.kommune ? "" : "primary "}block" href="#/vaelg">Vælg de kommuner, du kører i</a>
         <p class="small" style="margin-top:20px">Data fra Vejdirektoratet. Dækker statsvejene og ${Object.keys(K.kommuner).length - 1} af 98 kommuner.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
     if (dataIsStale()) warn = `<div class="notice bad">Saltdata er ikke blevet opdateret i over ${FEED_STALE_H} timer. Statusserne nedenfor kan være forældede, og vi viser dem derfor som ukendte.</div>`;
-    return `<h1>Mine områder</h1>${warn}
+    return `${warn}${hereSection()}
+      <h2>Mine områder</h2>
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
       ${proTeaser()}
@@ -323,7 +407,7 @@
         const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>`;
         const surf = (s.vejbane || []).map((v) => SURFACE[v] || v).join(", ");
         m.bindPopup(`<b>${esc(s.navn || "Station " + s.station_id)}</b><br>${esc(ST_LABEL[st])}<br>${saltTxt}` +
-          (s.vejtemperatur_c != null ? `<br>Vejtemperatur: ${String(s.vejtemperatur_c).replace(".", ",")} °C` : "") +
+          (s.vejtemperatur_c != null ? `<br>Vejtemperatur: ${s.vejtemperatur_c.toFixed(1).replace(".", ",")} °C` : "") +
           (surf ? `<br>Vejbane: ${esc(surf)}` : "") + `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
         m.addTo(mapLayer);
       });
@@ -338,7 +422,7 @@
       store("fs.pos", { lat: ll[0], lon: ll[1] });
       track("Kort", "position", auto ? "auto" : "knap");
       if (!map) return;
-      map.setView(ll, 11);
+      map.setView(ll, 12);
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
       drawStations();
@@ -359,7 +443,8 @@
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
       <li>FindSalt er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
       <h2>Kreditering</h2>
-      <p>Data: Vejdirektoratet, CC BY 4.0. Kort: © OpenStreetMap.</p>
+      <p>Data: Vejdirektoratet, CC BY 4.0. Kort og kommuneopslag: © OpenStreetMap.</p>
+      <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
       <p>Skriver du dig op til FindSalt Pro, gemmer vi din e-mail og dine valgte områder på vores egen server, kun for at give besked om Pro. Svar på vores mail, så sletter vi dig.</p>
       <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
@@ -438,7 +523,7 @@
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(); bind = bindPro; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
-    else { html = viewHome(); }
+    else { html = viewHome(); bind = bindHome; }
     if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }
     v.innerHTML = html;
     if (bind) bind();
@@ -456,7 +541,7 @@
 
   render();
   initTracking();
-  load().then(render);
+  load().then(() => { render(); autoLocate(); });
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {
