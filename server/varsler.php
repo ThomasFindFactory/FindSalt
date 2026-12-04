@@ -39,7 +39,7 @@ function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt') {
     echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>$t · FindSalt</title>
 <style>body{font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f3ef;color:#16181b;margin:0;padding:40px 20px}main{max-width:520px;margin:auto}
 a.b{display:inline-block;margin-top:16px;background:#16181b;color:#f4f3ef;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}</style>
-<main><p><b>Find</b>Salt</p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a></main></html>";
+<main><p><b>Find</b>Salt</p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a><p style='margin-top:32px;font-size:13px;color:#5d636b'>FindSalt drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</p></main></html>";
     exit;
 }
 function minside($tok) { return APP_URL . '#/min-side/' . $tok; }
@@ -152,7 +152,7 @@ if ($method === 'GET' && $a === 'tjek') {
             $body = "Hej\n\n" . implode("\n", $linjer) . "\n\nSe status: " . APP_URL . "\n\n" .
                 "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.\n" .
                 "Data: Vejdirektoratet. Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
-                "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt (FindFactory)\n";
+                "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
             if (send($s['email'], $subj, $body) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
         }
         unset($s);
@@ -206,7 +206,7 @@ if ($handling === 'link') {
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
     foreach (jload($SUBS) as $t => $s) if ($s['email'] === $email) {
-        send($email, 'Dit link til FindSalt – Min side', "Hej\n\nHer er dit link til at se og ændre dine varsler:\n\n" . minside($t) . "\n\nLinket er personligt – del det ikke.\n\nFindSalt (FindFactory)\n");
+        send($email, 'Dit link til FindSalt – Min side', "Hej\n\nHer er dit link til at se og ændre dine varsler:\n\n" . minside($t) . "\n\nLinket er personligt – del det ikke.\n\nFindSalt drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n");
         break;
     }
     svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
@@ -241,5 +241,5 @@ $valg = []; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når
 send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt-varsler' : 'Bekræft dine FindSalt-varsler',
     "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
     SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .
-    "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt (FindFactory)\n");
+    "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n");
 svar(200, ['ok' => true, 'bekraeft' => true]);
