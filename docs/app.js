@@ -586,7 +586,7 @@
     const dage = v ? v.dage : 7;
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få en mail, når der saltes</h1>
       <p class="lead">Vi holder øje for dig og sender en mail, når der sker noget i dine områder.</p></div>
-      ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til (tjek evt. spam).</div>` : ""}
+      ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
       ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
         <label>Områder</label>
@@ -632,8 +632,9 @@
           body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, dage, website: $("#proHp").value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
-        store("fs.varsel", { email, omr, saltes, dage, ok: !!j.opdateret });
-        track("Varsel", j.opdateret ? "ændret" : "tilmeldt", omr.join(", "));
+        const was = store("fs.varsel");
+        store("fs.varsel", { email, omr, saltes, dage, ok: false });
+        track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
         btn.disabled = false;
