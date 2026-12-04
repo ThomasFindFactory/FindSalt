@@ -11,6 +11,7 @@ import csv
 import json
 import os
 import sys
+import time
 
 from . import config, eventlog, fetch, parse, status
 from .timeutil import now_utc, parse_ts
@@ -56,12 +57,20 @@ def main(argv=None):
                 errors.append(f"{key}: fil mangler ({p})")
     else:
         for key in ["vinterman_ruter_info", "skyhost_ruter_info", "vejvejr_maalinger", "vejvejr_placering"]:
-            try:
-                rec = fetch.fetch(key, raw_dir)
+            rec, err = None, None
+            for attempt in range(2):  # ét nyt forsøg ved fejl (fx afbrudt fil)
+                try:
+                    rec = fetch.fetch(key, raw_dir)
+                    break
+                except fetch.FetchError as e:
+                    err = e
+                    if attempt == 0:
+                        time.sleep(10)
+            if rec:
                 files[key] = rec["fil"]
                 fetch_log.append(rec)
-            except fetch.FetchError as e:
-                errors.append(f"{key}: {e}")
+            else:
+                errors.append(f"{key}: {err}")
                 cached = os.path.join(raw_dir, f"{key}.xml")
                 if os.path.exists(cached):
                     files[key] = cached  # brug seneste fil; friskhedstjekket markerer den som ukendt, hvis den er for gammel
@@ -72,7 +81,12 @@ def main(argv=None):
         if key not in files:
             feeds[key] = {"tidspunkt": None, "frisk": False}
             continue
-        pub, rs = parse.parse_route_info(files[key], source)
+        try:
+            pub, rs = parse.parse_route_info(files[key], source)
+        except Exception as e:  # en ødelagt fil må ikke stoppe resten
+            errors.append(f"{key}: kunne ikke læses ({e})")
+            feeds[key] = {"tidspunkt": None, "frisk": False}
+            continue
         fresh = status.feed_is_fresh(key, pub, now)
         feeds[key] = {"tidspunkt": pub.isoformat() if pub else None, "frisk": fresh, "ruter": len(rs)}
         for r in rs:
@@ -90,8 +104,16 @@ def main(argv=None):
     # Målestationer
     stations = []
     if "vejvejr_maalinger" in files:
-        pub_m, meas = parse.parse_station_measurements(files["vejvejr_maalinger"])
-        places = parse.parse_station_placements(files["vejvejr_placering"]) if "vejvejr_placering" in files else {}
+        try:
+            pub_m, meas = parse.parse_station_measurements(files["vejvejr_maalinger"])
+        except Exception as e:
+            errors.append(f"vejvejr_maalinger: kunne ikke læses ({e})")
+            pub_m, meas = None, {}
+        try:
+            places = parse.parse_station_placements(files["vejvejr_placering"]) if "vejvejr_placering" in files else {}
+        except Exception as e:
+            errors.append(f"vejvejr_placering: kunne ikke læses ({e})")
+            places = {}
         feeds["vejvejr_maalinger"] = {"tidspunkt": pub_m.isoformat() if pub_m else None,
                                       "frisk": status.feed_is_fresh("vejvejr_maalinger", pub_m, now),
                                       "stationer": len(meas)}
@@ -109,8 +131,13 @@ def main(argv=None):
     os.makedirs(os.path.join(out, "app"), exist_ok=True)
     # Overskriv aldrig appens data med tomme filer, hvis hentningen fejlede helt.
     # Den gamle fil bliver liggende, og appen viser den som "ukendt", når tidspunktet er for gammelt.
-    if routes:
+    # Mangler én af rutekilderne, ville dens kommuner forsvinde fra appen og ligne "ingen data".
+    # Så hellere beholde sidste hele fil – appen markerer den som ukendt, når den bliver for gammel.
+    all_route_feeds = all(feeds.get(k, {}).get("tidspunkt") for k in ("vinterman_ruter_info", "skyhost_ruter_info"))
+    if routes and all_route_feeds:
         write_json(os.path.join(out, "app", "kommuner.json"), app)
+    elif routes:
+        errors.append("kommuner.json ikke opdateret: en rutekilde mangler")
     if stations:
         write_json(os.path.join(out, "app", "stationer.json"), {"genereret": now.isoformat(), "stationer": stations})
 
