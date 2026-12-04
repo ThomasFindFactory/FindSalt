@@ -33,15 +33,16 @@ function send($to, $subj, $body) {
     $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n";
     return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h);
 }
-function side($titel, $tekst) {
+function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt') {
     header('Content-Type: text/html; charset=utf-8');
-    $t = htmlspecialchars($titel); $x = $tekst;
+    $t = htmlspecialchars($titel); $x = $tekst; $l = htmlspecialchars($link); $lt = htmlspecialchars($linktekst);
     echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>$t · FindSalt</title>
 <style>body{font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f3ef;color:#16181b;margin:0;padding:40px 20px}main{max-width:520px;margin:auto}
 a.b{display:inline-block;margin-top:16px;background:#16181b;color:#f4f3ef;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}</style>
-<main><p><b>Find</b>Salt</p><h1>$t</h1><p>$x</p><a class=b href='" . APP_URL . "'>Til FindSalt</a></main></html>";
+<main><p><b>Find</b>Salt</p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a></main></html>";
     exit;
 }
+function minside($tok) { return APP_URL . '#/min-side/' . $tok; }
 function laes_med_laas($f, $fn) {   // læs-ret-skriv under én fillås
     $fp = fopen($f, 'c+'); flock($fp, LOCK_EX);
     $d = json_decode(stream_get_contents($fp), true) ?: [];
@@ -53,6 +54,26 @@ function laes_med_laas($f, $fn) {   // læs-ret-skriv under én fillås
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $a = $_GET['a'] ?? '';
+
+$allowed = ['https://findsalt.dk', 'https://www.findsalt.dk', 'https://thomasfindfactory.github.io'];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($origin, $allowed, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header('Vary: Origin');
+    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+}
+if ($method === 'OPTIONS') { http_response_code(204); exit; }
+function svar($code, $data) { header('Content-Type: application/json; charset=utf-8'); http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
+function tok($v) { $t = preg_replace('/[^a-f0-9]/', '', (string)$v); return strlen($t) === 32 ? $t : null; }
+function rate_ok($DIR, $max = 5) {
+    $rlFile = "$DIR/rl.json"; $hour = date('YmdH');
+    $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $hour);
+    $rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
+    $cnt = ($rl[$ipKey]['n'] ?? 0) + 1;
+    $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; jsave($rlFile, $rl);
+    return $cnt <= $max;
+}
 
 // ---------- bekræft / afmeld ----------
 if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
@@ -69,7 +90,7 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     if ($r === null) side($a === 'stop' ? 'Du er afmeldt' : 'Linket er udløbet', $a === 'stop' ? 'Vi har ikke din e-mail længere.' : 'Tilmeld dig igen i FindSalt.');
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
     if ($r[2]) send(ADMIN, 'FindSalt varsler: ny bekræftet tilmelding', $r[1]['email'] . "\nOmråder: " . implode(', ', $r[1]['omr']) . "\nDer saltes nu: " . ($r[1]['saltes'] ? 'ja' : 'nej') . "\nDage uden saltning: " . ($r[1]['dage'] ?: 'fra') . "\n");
-    side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.');
+    side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler');
 }
 
 // ---------- tjek og send ----------
@@ -131,7 +152,7 @@ if ($method === 'GET' && $a === 'tjek') {
             $body = "Hej\n\n" . implode("\n", $linjer) . "\n\nSe status: " . APP_URL . "\n\n" .
                 "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.\n" .
                 "Data: Vejdirektoratet. Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
-                "Afmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt (FindFactory)\n";
+                "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt (FindFactory)\n";
             if (send($s['email'], $subj, $body) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
         }
         unset($s);
@@ -142,23 +163,56 @@ if ($method === 'GET' && $a === 'tjek') {
     exit;
 }
 
-// ---------- tilmeld (POST fra appen) ----------
-$allowed = ['https://findsalt.dk', 'https://www.findsalt.dk', 'https://thomasfindfactory.github.io'];
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, $allowed, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-    header('Vary: Origin');
-    header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type');
+// ---------- admin ----------
+if ($a === 'admin') { define('FS_VARSLER', 1); require __DIR__ . '/varsler-admin.inc.php'; exit; }
+
+// ---------- Min side: hent ----------
+if ($method === 'GET' && $a === 'hent') {
+    $t = tok($_GET['t'] ?? '');
+    $d = jload($SUBS);
+    if (!$t || !isset($d[$t])) svar(404, ['ok' => false, 'fejl' => 'ukendt']);
+    $s = $d[$t];
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'dage' => (int)($s['dage'] ?? 0), 'bekraeftet' => !empty($s['bekraeftet'])]);
 }
-if ($method === 'OPTIONS') { http_response_code(204); exit; }
-header('Content-Type: application/json; charset=utf-8');
-function svar($code, $data) { http_response_code($code); echo json_encode($data); exit; }
 if ($method !== 'POST') svar(405, ['ok' => false]);
-if (date('Y-m-d') >= BETA_SLUT) svar(410, ['ok' => false, 'fejl' => 'beta slut']);
 
 $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) $in = $_POST;
+$handling = $in['handling'] ?? 'tilmeld';
+
+// ---------- Min side: gem / slet (nøglen fra mailen er beviset) ----------
+if ($handling === 'gem' || $handling === 'slet') {
+    $t = tok($in['t'] ?? '');
+    if (!$t) svar(400, ['ok' => false, 'fejl' => 'noegle']);
+    $omr = [];
+    foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
+    $saltes = !empty($in['saltes']);
+    $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
+    if ($handling === 'gem' && (!$omr || (!$saltes && !$dage))) svar(400, ['ok' => false, 'fejl' => 'valg']);
+    $r = laes_med_laas($SUBS, function (&$d) use ($t, $handling, $omr, $saltes, $dage) {
+        if (!isset($d[$t])) return false;
+        if ($handling === 'slet') { unset($d[$t]); return true; }
+        $d[$t]['omr'] = $omr; $d[$t]['saltes'] = $saltes; $d[$t]['dage'] = $dage; $d[$t]['opdateret'] = date('c');
+        $d[$t]['bekraeftet'] = $d[$t]['bekraeftet'] ?? date('c');   // klik på link i mail = bekræftet
+        unset($d[$t]['ny']);
+        return true;
+    });
+    svar($r ? 200 : 404, ['ok' => $r]);
+}
+
+// ---------- Min side: send login-link ----------
+if ($handling === 'link') {
+    if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    $email = strtolower(trim((string)($in['email'] ?? '')));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
+    foreach (jload($SUBS) as $t => $s) if ($s['email'] === $email) {
+        send($email, 'Dit link til FindSalt – Min side', "Hej\n\nHer er dit link til at se og ændre dine varsler:\n\n" . minside($t) . "\n\nLinket er personligt – del det ikke.\n\nFindSalt (FindFactory)\n");
+        break;
+    }
+    svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
+}
+if (date('Y-m-d') >= BETA_SLUT) svar(410, ['ok' => false, 'fejl' => 'beta slut']);
+
 if (!empty($in['website'])) svar(200, ['ok' => true]);              // honeypot
 $email = strtolower(trim((string)($in['email'] ?? '')));
 if (strlen($email) > 200 || !filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
@@ -167,16 +221,10 @@ $omr = [];
 foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
 if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
 $saltes = !empty($in['saltes']);
-$dage = in_array((int)($in['dage'] ?? 0), [0, 3, 7, 14], true) ? (int)$in['dage'] : 0;
+$dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
 if (!$saltes && !$dage) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
-// højst 5 tilmeldinger pr. IP pr. time (deler tæller med tilmeld.php)
-$rlFile = "$DIR/rl.json"; $hour = date('YmdH');
-$ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $hour);
-$rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
-$cnt = ($rl[$ipKey]['n'] ?? 0) + 1;
-if ($cnt > 5) svar(429, ['ok' => false, 'fejl' => 'for mange']);
-$rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; jsave($rlFile, $rl);
+if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 5 pr. IP pr. time
 
 [$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $dage) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail
