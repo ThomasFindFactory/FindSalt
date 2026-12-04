@@ -9,7 +9,7 @@ Lavet af FindFactory (CVR 46911741). Testversion – åbner på **https://findsa
 Vejdirektoratet (Dataudveksleren)
    │  servicekonto "FindSaltServer" (OAuth), datasæt 859, 1002, 1104, 1105
    ▼
-GitHub Actions (.github/workflows/findsalt.yml) – kører ca. hver time (forsøger hvert 10. min.)
+GitHub Actions (.github/workflows/findsalt.yml) – startes hvert 10. min. af cron-job.org (+ GitHubs egen cron som reserve)
    │  python -m findsalt.run  → data/app/*.json + logs
    ▼
 docs/  (GitHub Pages → findsalt.dk)
@@ -54,6 +54,15 @@ OAuth2 client credentials (vejledningen "Tilgå datasæt via HTTP/URL"):
 Servicekonto: **FindSaltServer**, id `a00587b6-8df6-4d8e-8faf-f69f2399f397` (i `findsalt/config.py`).
 Adgangskoden ligger kun som GitHub secret `FINDSALT_CLIENT_SECRET` og hos Thomas. Den kan ikke hentes igen –
 mistes den, oprettes en ny servicekonto, tilknyttes de fire datasæt, og id'et rettes i `config.py`.
+
+## Vækkeur (cron-job.org)
+
+GitHubs egen tidsplan springer ofte kørsler over. Derfor starter cron-job.org (Thomas' konto) workflowet hvert 10. minut:
+
+- Job "FindSalt datahentning": `POST https://api.github.com/repos/ThomasFindFactory/FindSalt/actions/workflows/findsalt.yml/dispatches`, body `{"ref":"main"}`.
+- Headers: `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`, `Authorization: Bearer <token>`.
+- Token: fine-grained "findsalt-vaekkeur", kun dette repo, Actions = Read and write, udløber 30. nov. 2027. Fornyes på GitHub > Settings > Developer settings og indsættes i jobbet.
+- Svar 204 = OK. 401 = token mangler/udløbet.
 
 ## Robusthed
 
