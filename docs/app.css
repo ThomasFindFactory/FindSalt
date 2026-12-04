@@ -139,3 +139,11 @@ dl.facts dd { margin: 0; }
 .prose p, .prose li { color: var(--ink); }
 .prose ul { padding-left: 20px; }
 .skel { height: 84px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); opacity: .6; }
+
+/* annoncer */
+.ad { position: relative; margin: 22px 0 6px; }
+.adlabel { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ad img { display: block; width: 100%; height: auto; aspect-ratio: 32 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.ad.house a { display: flex; flex-direction: column; gap: 2px; justify-content: center; text-decoration: none; aspect-ratio: 32 / 10; padding: 14px 18px; border-radius: 12px; border: 1px dashed var(--line); background: var(--surface); }
+.ad.house b { font-size: 17px; }
+.ad.house span { font-size: 14px; color: var(--muted); }
