@@ -47,6 +47,8 @@
     try { CFG = await fetch("config.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})); } catch (e) { CFG = {}; }
     const m = CFG && CFG.matomo;
     if (!m || !m.url || !m.siteId) return;
+    if (/ikke-mig/.test(location.hash)) store("fs.notrack", true);   // findsalt.dk/#/ikke-mig: tæl ikke denne enhed
+    if (store("fs.notrack")) return;
     const u = m.url.replace(/\/?$/, "/");
     _paq.push(["disableCookies"]);           // ingen cookies -> intet cookie-banner
     _paq.push(["setTrackerUrl", u + "matomo.php"]);
@@ -435,6 +437,7 @@
     else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(); bind = bindPro; }
+    else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); }
     if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }
     v.innerHTML = html;
