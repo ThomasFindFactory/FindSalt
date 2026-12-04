@@ -1,7 +1,9 @@
-# Henter rutenettet (vejenes forløb, 881 + 1001). Kun manuelt indtil videre.
+# Henter rutenettet (vejenes forløb, 881 + 1001) og laver kortfliser i docs/data/ruter. Ugentligt + manuelt.
 name: FindSalt rutenet
 
 on:
+  schedule:
+    - cron: "17 3 * * 1"   # mandag nat
   workflow_dispatch: {}
 
 permissions:
@@ -20,15 +22,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Hent rutenet og lav prøve
+      - name: Hent rutenet og lav kortfliser
         env:
           FINDSALT_CLIENT_SECRET: ${{ secrets.FINDSALT_CLIENT_SECRET }}
-        run: python -m findsalt.rutenet --probe --out data || true
+        run: python -m findsalt.rutenet --build docs/data/ruter --out data
       - name: Gem prøver
         run: |
           git config user.name "findsalt-bot"
           git config user.email "findsalt-bot@users.noreply.github.com"
           git pull --rebase || true
-          git add data/rutenet || true
-          git diff --cached --quiet || git commit -m "Rutenet: prøve $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add docs/data/ruter || true
+          git diff --cached --quiet || git commit -m "Rutenet: kortfliser $(date -u +%Y-%m-%dT%H:%MZ)"
           git push || true
