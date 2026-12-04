@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 from . import config
 from .timeutil import now_utc
@@ -89,6 +90,11 @@ def fetch(key, dest_dir, timeout=120):
             if size == 0:
                 os.remove(tmp)
                 raise FetchError("tom fil")
+            try:  # en afbrudt download må aldrig erstatte den sidste gode fil
+                ET.parse(tmp)
+            except ET.ParseError as pe:
+                os.remove(tmp)
+                raise FetchError(f"ufuldstændig XML ({pe})")
             os.replace(tmp, final)
             status = resp.status
     except urllib.error.HTTPError as e:
