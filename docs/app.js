@@ -140,21 +140,54 @@
   }
 
   // ---------- annoncer ----------
-  // Annoncer styres i ads.json: { "annoncer": [ { "id", "billede", "alt", "link", "placering": ["home","omraade","kort"], "fra", "til" } ], "egen": {...} }
+  // Annoncer styres i ads.json: { "annoncer": [ { "id", "billede", "alt", "link", "placering": ["home","omraade","kort"],
+  //   "omraader": ["Hørsholm","Rudersdal"] (valgfri – kun vist for brugere i/med de kommuner), "fra", "til" } ], "egen": {...} }
   // Altid tydeligt mærket "Annonce" (markedsføringsloven). Ingen sporing eller cookies.
-  function adSlot(placement) {
+  function adAreas(area) {
+    const s = new Set(myAreas());
+    if (area) s.add(area);
+    if (HERE && HERE.kommune) s.add(HERE.kommune);
+    return s;
+  }
+  function adSlot(placement, area) {
     if (!ADS) return "";
     const today = new Date().toISOString().slice(0, 10);
-    const live = (ADS.annoncer || []).filter((a) => (!a.placering || a.placering.includes(placement)) && (!a.fra || a.fra <= today) && (!a.til || a.til >= today));
-    if (live.length) {
-      const a = live[Math.floor(Math.random() * live.length)];
+    const mine = adAreas(area);
+    const live = (ADS.annoncer || []).filter((a) => (!a.placering || a.placering.includes(placement)) && (!a.fra || a.fra <= today) && (!a.til || a.til >= today)
+      && (!a.omraader || !a.omraader.length || a.omraader.some((o) => mine.has(norm(o)))));
+    // målrettede annoncer går forud for landsdækkende
+    const targeted = live.filter((a) => a.omraader && a.omraader.length);
+    const pool = targeted.length ? targeted : live;
+    if (pool.length) {
+      const a = pool[Math.floor(Math.random() * pool.length)];
       return `<aside class="ad" aria-label="Annonce"><span class="adlabel">Annonce</span>
         <a href="${esc(a.link)}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.id || a.alt || "annonce")}"><img src="${esc(a.billede)}" alt="${esc(a.alt || "Annonce")}" loading="lazy"></a></aside>`;
     }
     const h = ADS.egen;
     if (!h || !h.vis) return "";
     return `<aside class="ad house" aria-label="Annonceplads"><span class="adlabel">Annonceplads</span>
-      <a href="${esc(h.link)}"><b>${esc(h.titel)}</b><span>${esc(h.tekst)}</span></a></aside>`;
+      <a href="#/annoncer" data-ad="egen"><b>${esc(h.titel)}</b><span>${esc(h.tekst)}</span></a></aside>`;
+  }
+
+  function viewAdvertise() {
+    const n = K ? Object.keys(K.kommuner).length - 1 : 55;
+    track("Annoncør", "vist", "side");
+    return `<div class="prose"><h1>Annoncér på FindSalt</h1>
+      <p class="lead">Mød motorcyklister præcis når de tænker på at få cyklen ud – og præcis der, hvor de kører.</p>
+      <h2>Hvem ser din annonce?</h2>
+      <ul><li>Motorcyklister, der tjekker, om saltet er væk, før sæsonen starter.</li>
+      <li>Brugere, der har valgt deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland.</li>
+      <li>Statsvejene og ${n} kommuner, hele landet.</li></ul>
+      <h2>Annonceformer</h2>
+      <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, køreskoler og MC-caféer.</li>
+      <li><b>Landsdækkende annonce</b> – vises for alle. Til dæk, udstyr, forsikring og mærker.</li>
+      <li><b>Sæsonstart-pakke</b> – fremhævet plads i ugerne, hvor saltningen slutter.</li></ul>
+      <p>Annoncer er altid tydeligt mærket "Annonce". Vi sporer ikke brugerne og bruger ingen cookies.</p>
+      <h2>Pris</h2>
+      <p>Vi er i opstart og laver aftaler direkte. Skriv, hvad du har i tankerne, så finder vi en pris, der passer.</p>
+      </div>
+      <a class="btn primary block" href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt" data-ad="kontakt">Skriv til thomas@findfactory.dk</a>
+      <div class="row"><a class="btn" href="#/">Til forsiden</a></div>`;
   }
 
   // ---------- her er du (telefonens placering) ----------
@@ -279,6 +312,7 @@
       <h2>Mine områder</h2>
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
+      ${seasonSection(items)}
       ${proTeaser()}
       ${shareInstall()}
       ${adSlot("home")}
@@ -326,6 +360,35 @@
       <a class="btn" href="#/">Tilbage</a>`;
   }
 
+  // ---------- sæson-tæller: dage uden saltning ----------
+  // Bygger kun på registrerede saltninger. Vi lover aldrig saltfri vej.
+  const SEASON_GOAL = 14; // dage – bjælken er fuld efter 14 dage uden saltning
+  function daysWithout(a) {
+    if (!a || !a.data || a.status === "ukendt" || a.status === "nodata") return null;
+    if (a.status === "salter_nu") return 0;
+    if (!a.data.seneste_saltning) return null;
+    return Math.max(0, Math.floor(hoursSince(a.data.seneste_saltning) / 24));
+  }
+  function seasonSection(items) {
+    const rows = items.map((a) => ({ a, d: daysWithout(a) })).filter((x) => x.d != null);
+    if (!rows.length) return "";
+    const best = Math.max(...rows.map((x) => x.d));
+    const head = best === 0 ? "Der saltes stadig – sæsonen er ikke startet endnu."
+      : best < 3 ? "Der er saltet inden for de sidste par dage."
+      : best < 7 ? "Saltbilerne har holdt pause i nogle dage. Hold øje med vejret."
+      : "Over en uge uden saltning. Salt kan stadig ligge på vejen – især hvis det ikke har regnet.";
+    return `<h2>Dage uden saltning</h2>
+      <p class="small" style="margin-top:-4px">${esc(head)}</p>
+      <div class="season">${rows.map(({ a, d }) => {
+        const pct = Math.min(100, Math.round((d / SEASON_GOAL) * 100));
+        const label = a.name === STATSVEJE ? "Statsveje" : a.name;
+        return `<a class="season-row" href="#/omraade/${slug(a.name)}"><span class="nm">${esc(label)}</span>
+          <span class="num"><b>${d}</b> ${d === 1 ? "dag" : "dage"}</span>
+          <span class="track"><span class="fill" style="width:${pct}%"></span></span></a>`;
+      }).join("")}</div>
+      <p class="small">Tælleren starter forfra, hver gang der saltes. Fuld bjælke = ${SEASON_GOAL} dage. "Ingen saltning" betyder ikke, at vejen er fri for salt.</p>`;
+  }
+
   function legendStatus() {
     return `<h2>Sådan læser du farverne</h2>
       <div class="legend">${["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering"].map((s) => `<span class="pill st-${s}">${esc(LABEL[s])}</span>`).join("")}</div>
@@ -344,12 +407,15 @@
     return `<h1>Vælg områder</h1>
       <p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
+      ${sel.size ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
       <ul class="list" id="pick">${li}</ul>
       <div class="sticky-foot"><a class="btn primary block" href="#/">Gem og vis status</a></div>`;
   }
   function bindPick() {
     const q = $("#q"), list = $("#pick");
     if (!list) return;
+    const rs = $("#resetAreas");
+    if (rs) rs.addEventListener("click", () => { setAreas([]); track("Område", "nulstillet", String(list.querySelectorAll("input:checked").length)); render(); });
     q.addEventListener("input", () => {
       const v = q.value.trim().toLowerCase();
       list.querySelectorAll("li").forEach((li) => { li.style.display = !v || li.dataset.n.includes(v) ? "" : "none"; });
@@ -393,14 +459,15 @@
       <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
       <div class="dist">${dist}</div>
       <dl class="facts">
+        ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
         <dt>Ruter</dt><dd>${total}</dd>
         <dt>Kilde</dt><dd>Vejdirektoratet</dd>
         <dt>Data opdateret</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
       </dl>
       <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
-      <a class="btn pro-btn" href="#/pro" data-pro="${esc(name)}">🔔 Få besked, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Pro</span></a>
+      <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få en mail, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
       <div class="row">${toggle}<a class="btn" href="#/kort">Målestationer</a></div>
-      ${adSlot("omraade")}`;
+      ${adSlot("omraade", name)}`;
   }
   function bindArea(name) {
     const b = $("#toggleArea");
@@ -495,63 +562,82 @@
       <p>Data: Vejdirektoratet, CC BY 4.0. Kort og kommuneopslag: © OpenStreetMap.</p>
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
-      <p>Skriver du dig op til FindSalt Pro, gemmer vi din e-mail og dine valgte områder på vores egen server, kun for at give besked om Pro. Svar på vores mail, så sletter vi dig.</p>
+      <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig. Varslerne er gratis i testperioden til ${BETA_END}.</p>
       <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;
   }
 
-  // ---------- Pro (kommer snart) ----------
+  // ---------- varsler (gratis e-mail-beta) + Pro (kommer senere) ----------
   const SIGNUP_URL_DEFAULT = "https://findstel.dk/findsalt/tilmeld.php";
+  const ALERT_URL_DEFAULT = "https://findstel.dk/findsalt/varsler.php";
+  const BETA_END = "1. april 2027";
   function proTeaser() {
-    if (store("fs.pro")) return `<a class="pro-card" href="#/pro"><b>🔔 Du er skrevet op til FindSalt Pro</b><span>Vi giver besked, når du kan få besked om saltning.</span></a>`;
-    return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Pro · kommer snart</span>
-      <b>🔔 Få besked, når der saltes</b><span>Slip for at tjekke appen. Få en besked, når der saltes i dine områder – eller når der ikke er saltet i 48 timer.</span></a>`;
+    const v = store("fs.varsel");
+    if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
+    return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
+      <b>🔔 Få en mail, når der saltes</b><span>Slip for at tjekke appen. Få besked, når der saltes i dine områder – eller når der ikke er saltet i et stykke tid.</span></a>`;
   }
-  function viewPro() {
-    const areas = myAreas();
-    const done = store("fs.pro");
-    return `<div class="prose"><span class="pro-tag">Pro · kommer snart</span><h1>FindSalt Pro</h1>
-      <p class="lead">Vi bygger en betalt udgave med besked direkte til dig. Skriv dig op, så hører du fra os, når den er klar.</p>
-      <ul class="pro-list">
-        <li><b>Besked, når der saltes</b> i dine områder – push, e-mail eller sms</li>
-        <li><b>Besked efter 48 timer uden saltning</b> – er det MC-vejr?</li>
-        <li><b>Flere områder og din egen rute</b>, fx hjem → arbejde</li>
-        <li><b>Uden annoncer</b></li>
-      </ul></div>
-      ${done ? `<div class="notice">Tak – du er skrevet op med ${esc(done)}. Vi giver besked, når Pro er klar.</div>` : `
+  function viewPro(pre) {
+    const v = store("fs.varsel");
+    const chosen = new Set(v ? v.omr : myAreas());
+    if (pre) chosen.add(pre);
+    const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
+    const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
+    const dage = v ? v.dage : 7;
+    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få en mail, når der saltes</h1>
+      <p class="lead">Vi holder øje for dig og sender en mail, når der sker noget i dine områder.</p></div>
+      ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til (tjek evt. spam).</div>` : ""}
+      ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
+        <label>Områder</label>
+        ${list.length ? `<div class="chks">${opts}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
+        <a class="small" href="#/vaelg">+ Vælg flere områder</a>
+        <label>Hvornår vil du have en mail?</label>
+        <label class="chk"><input type="checkbox" id="alSalt"${!v || v.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b> (højst én mail pr. område pr. 12 timer)</span></label>
+        <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
+          <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, t]) => `<option value="${d}"${d === dage ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <label for="proEmail">Din e-mail</label>
-        <input class="search" id="proEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk">
+        <input class="search" id="proEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${v ? esc(v.email) : ""}">
         <input type="text" name="website" id="proHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <label class="chk"><input type="checkbox" id="proOk"> <span>Ja, I må sende mig en e-mail, når FindSalt Pro er klar. Jeg kan altid afmelde mig.</span></label>
-        ${areas.length ? `<p class="small">Vi gemmer også dine valgte områder (${esc(areas.join(", "))}), så vi ved, hvor Pro skal virke først.</p>` : ""}
-        <button class="btn primary block" type="submit">Skriv mig op</button>
+        <label class="chk"><input type="checkbox" id="proOk"${v ? " checked" : ""}> <span>Ja, send mig varsler fra FindSalt. Hver mail har et link til at afmelde.</span></label>
+        <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "Send mig varsler"}</button>
         <p class="small" id="proMsg" role="status"></p>
-        <p class="small">Vi bruger kun din e-mail til at give besked om FindSalt Pro og deler den ikke med andre.</p>
-      </form>`}`;
+        <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
+      </form>
+      <h2>Kommer senere: FindSalt Pro</h2>
+      <ul class="pro-list">
+        <li><b>Push-besked</b> direkte på telefonen i FindSalt-appen</li>
+        <li><b>Flere områder</b> og status langs din faste tur</li>
+        <li><b>Uden annoncer</b></li>
+      </ul>`;
   }
   function bindPro() {
-    track("Pro", "vist", (location.hash.split("?")[1] || "side"));
+    track("Pro", "vist", route().arg || "side");
     const f = $("#proForm");
     if (!f) return;
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = $("#proEmail").value.trim(), ok = $("#proOk").checked, msg = $("#proMsg");
+      const msg = $("#proMsg");
+      const email = $("#proEmail").value.trim(), ok = $("#proOk").checked;
+      const omr = [...f.querySelectorAll('input[name="omr"]:checked')].map((i) => i.value);
+      const saltes = $("#alSalt").checked, dage = parseInt($("#alDage").value, 10) || 0;
+      if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
+      if (!saltes && !dage) { msg.textContent = "Vælg mindst én slags varsel."; return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv en gyldig e-mailadresse."; return; }
       if (!ok) { msg.textContent = "Sæt hak, så vi må skrive til dig."; return; }
-      const btn = f.querySelector("button"); btn.disabled = true; msg.textContent = "Sender …";
+      const btn = f.querySelector("button[type=submit]"); btn.disabled = true; msg.textContent = "Sender …";
       try {
-        const url = (CFG && CFG.tilmelding && CFG.tilmelding.url) || SIGNUP_URL_DEFAULT;
+        const url = (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT;
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, samtykke: true, omraader: myAreas(), website: $("#proHp").value }) });
+          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, dage, website: $("#proHp").value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
-        store("fs.pro", email);
-        track("Pro", "tilmeldt", myAreas().join(", ") || "ingen områder");
-        render();
+        store("fs.varsel", { email, omr, saltes, dage, ok: !!j.opdateret });
+        track("Varsel", j.opdateret ? "ændret" : "tilmeldt", omr.join(", "));
+        render(); window.scrollTo(0, 0);
       } catch (err) {
         btn.disabled = false;
-        msg.textContent = "Det lykkedes ikke at sende. Prøv igen om lidt.";
+        msg.textContent = err && err.message === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke at sende. Prøv igen om lidt.";
       }
     });
   }
@@ -570,8 +656,9 @@
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
     else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
-    else if (r.name === "pro") { html = viewPro(); bind = bindPro; }
+    else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
+    else if (r.name === "annoncer") { html = viewAdvertise(); }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }

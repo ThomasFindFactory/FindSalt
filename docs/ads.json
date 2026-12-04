@@ -1,10 +1,10 @@
 {
-  "_vejledning": "Tilføj annoncer i 'annoncer'. billede: 960x300 px (3,2:1), placering: home, omraade, kort. fra/til: ÅÅÅÅ-MM-DD. Annoncer mærkes altid 'Annonce'.",
+  "_vejledning": "Tilføj annoncer i 'annoncer'. billede: 960x300 px (3,2:1), placering: home, omraade, kort. omraader: liste af kommunenavne (fx [\"Hørsholm\",\"Rudersdal\"]) = kun vist for brugere med/i de kommuner; udelad = hele landet. fra/til: ÅÅÅÅ-MM-DD. Annoncer mærkes altid 'Annonce'.",
   "annoncer": [],
   "egen": {
     "vis": true,
     "titel": "Din annonce her?",
-    "tekst": "Nå motorcyklister, når saltet er væk. Skriv til thomas@findfactory.dk",
-    "link": "mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt"
+    "tekst": "Nå motorcyklister lokalt, når saltet er væk. Se hvordan →",
+    "link": "#/annoncer"
   }
 }

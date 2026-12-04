@@ -171,6 +171,32 @@ dl.facts dd { margin: 0; }
 .steps { padding-left: 22px; }
 .steps li { margin: 8px 0; }
 
+/* dage uden saltning */
+.season { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 8px 0; }
+.season-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 14px; text-decoration: none; align-items: baseline; }
+.season-row + .season-row { border-top: 1px solid var(--line); }
+.season-row .nm { font-weight: 600; }
+.season-row .num { color: var(--muted); font-size: 14px; }
+.season-row .num b { color: var(--ink); font-size: 20px; }
+.season-row .track { grid-column: 1 / -1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.season-row .fill { display: block; height: 100%; background: var(--s-old); border-radius: 4px; }
+
+/* pc: menuen ligger øverst i stedet for nederst */
+@media (min-width: 960px) {
+  body { padding-bottom: 24px; }
+  .top { min-height: 60px; }
+  .tabs {
+    top: 0; bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
+    height: 60px; padding: 0; background: none; border: 0; z-index: 1001;
+    grid-template-columns: repeat(3, auto); gap: 6px; align-items: center;
+  }
+  .tabs a { flex-direction: row; gap: 8px; font-size: 15px; padding: 8px 16px; border-radius: 999px; height: 42px; }
+  .tabs a:hover { background: var(--surface); color: var(--ink); }
+  .tabs a.on { background: var(--ink); color: var(--bg); }
+  .tabs svg { width: 20px; height: 20px; }
+  .sticky-foot { bottom: 12px; }
+}
+
 /* her er du */
 .here-cta { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; margin: 6px 0 4px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .here-cta .pin { font-size: 26px; }
@@ -184,3 +210,8 @@ dl.facts dd { margin: 0; }
 .near-row b { display: block; font-size: 15px; }
 .near-row small { display: block; color: var(--muted); font-size: 13px; }
 .near-row .dist { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* varsler */
+.chks { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sel { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; padding: 0 10px; }
+.pro-form .chk { align-items: center; }
