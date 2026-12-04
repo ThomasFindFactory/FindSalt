@@ -1,0 +1,117 @@
+"""Gør rå data til enkle, ærlige statusser.
+
+Rutestatus:
+  salter_nu        – "salter nu" og seneste saltning højst 48 t gammel (VD's egen grænse)
+  saltet_12t       – saltet inden for 12 timer
+  saltet_48t       – saltet inden for 48 timer
+  ikke_for_nylig   – seneste saltning er ældre end 48 timer
+  ingen_registrering – ruten findes, men der er aldrig registreret en saltning
+  ukendt           – data er for gamle til at stole på
+
+Vi siger aldrig "saltfri". Fravær af data er ikke det samme som en saltfri vej.
+"""
+from . import config
+from .timeutil import hours_between
+
+ORDER = ["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering", "ukendt"]
+
+LABELS = {
+    "salter_nu": "Der saltes nu",
+    "saltet_12t": "Saltet inden for 12 timer",
+    "saltet_48t": "Saltet inden for 48 timer",
+    "ikke_for_nylig": "Ingen saltning registreret de seneste 48 timer",
+    "ingen_registrering": "Ingen saltning registreret",
+    "ukendt": "Ukendt – data ikke opdateret",
+}
+
+
+def route_status(route, now, feed_fresh):
+    if not feed_fresh:
+        return "ukendt"
+    st = route["salting_time"]
+    if st is None:
+        return "ingen_registrering"
+    age = hours_between(now, st)
+    if age < 0:  # tidsstempel i fremtiden: behandl som lige nu
+        age = 0.0
+    if route["salting_now"] and age <= config.SALTING_NOW_MAX_H:
+        return "salter_nu"
+    if age <= config.RECENT_H:
+        return "saltet_12t"
+    if age <= config.WITHIN_H:
+        return "saltet_48t"
+    return "ikke_for_nylig"
+
+
+def feed_is_fresh(feed_key, pub, now):
+    if pub is None:
+        return False
+    return hours_between(now, pub) <= config.FEED_STALE_H.get(feed_key, 3)
+
+
+def summarize_municipalities(routes, now):
+    """Én opsummering pr. kommune til appen."""
+    by_mun = {}
+    for r in routes:
+        by_mun.setdefault(r["municipality"], []).append(r)
+    out = {}
+    for mun, rs in sorted(by_mun.items()):
+        counts = {k: 0 for k in ORDER}
+        for r in rs:
+            counts[r["status"]] += 1
+        salted = [r["salting_time"] for r in rs if r["salting_time"] is not None]
+        newest = max(salted) if salted else None
+        # Skyhost har tidspunkt pr. rute; brug det til at se, om kommunens data er gået i stå.
+        meas = [r["measured_at"] for r in rs if r["measured_at"] is not None]
+        last_update = max(meas) if meas else None
+        n = len(rs)
+        if counts["ukendt"] == n:
+            overall = "ukendt"
+        else:
+            overall = next(k for k in ORDER if counts[k] > 0)
+        out[mun] = {
+            "kommune": mun,
+            "kilder": sorted({r["source"] for r in rs}),
+            "ruter": n,
+            "status": overall,
+            "tekst": LABELS[overall],
+            "fordeling": {k: v for k, v in counts.items() if v},
+            "seneste_saltning": newest.isoformat() if newest else None,
+            "timer_siden_saltning": round(hours_between(now, newest), 1) if newest else None,
+            "kildedata_opdateret": last_update.isoformat() if last_update else None,
+            "advarsel": _warning(rs, last_update, newest, now),
+        }
+    return out
+
+
+def _warning(rs, last_update, newest, now):
+    if all(r["salting_time"] is None for r in rs):
+        return "Kommunen har ingen registrerede saltninger i data."
+    src = {r["source"] for r in rs}
+    if "skyhost" in src and last_update is not None and hours_between(now, last_update) > 24 * 14:
+        return "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+    return None
+
+
+def station_status(meas, place, now):
+    fresh = meas["measured_at"] is not None and hours_between(now, meas["measured_at"]) * 60 <= config.STATION_STALE_MIN
+    salt = max(meas["salt_g_m2"]) if meas["salt_g_m2"] else None
+    if not fresh:
+        state = "ukendt"
+    elif salt is None:
+        state = "maaler_ikke_salt"
+    elif salt >= config.SALT_PRESENT_G_M2:
+        state = "salt_paa_vejen"
+    else:
+        state = "intet_salt_maalt"
+    return {
+        "station_id": meas["station_id"],
+        "navn": (place or {}).get("name"),
+        "lat": (place or {}).get("lat"),
+        "lon": (place or {}).get("lon"),
+        "status": state,
+        "salt_g_m2": salt,
+        "vejtemperatur_c": min(meas["road_temp_c"]) if meas["road_temp_c"] else None,
+        "vejbane": sorted(set(meas["surface"])) or None,
+        "maalt": meas["measured_at"].isoformat() if meas["measured_at"] else None,
+    }
