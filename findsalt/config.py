@@ -31,6 +31,10 @@ BEARER_TOKEN = os.environ.get("FINDSALT_TOKEN", "")
 
 DATA_DIR = os.environ.get("FINDSALT_DATA_DIR", os.path.join(os.path.dirname(__file__), "..", "data"))
 
+# Sæsonplan: uden for vintersæsonen hentes højst én gang i timen (cron-job.org kalder stadig hvert 10. min.)
+SUMMER_MONTHS = (5, 6, 7, 8, 9)
+SUMMER_MIN_INTERVAL_MIN = 55
+
 # Regler for status (timer)
 SALTING_NOW_MAX_H = 48      # Vejdirektoratet afslutter "aktiviteter" på Trafikkortet efter 48 timer
 RECENT_H = 12               # "saltet inden for 12 timer"

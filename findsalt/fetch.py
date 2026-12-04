@@ -69,18 +69,30 @@ def _auth_header():
     return "Basic " + base64.b64encode(raw).decode()
 
 
-def fetch(key, dest_dir, timeout=120):
-    """Henter ét datasæt til dest_dir/<key>.xml. Returnerer en logpost (dict). Skriver atomisk."""
+def fetch(key, dest_dir, timeout=120, validators=None):
+    """Henter ét datasæt til dest_dir/<key>.xml. Returnerer en logpost (dict). Skriver atomisk.
+
+    validators = {"etag": ..., "last_modified": ...} fra sidste hentning. Findes den gamle fil, spørger vi
+    serveren "er den ændret?" – svarer den 304, genbruges den gamle fil, og der hentes ingen data.
+    """
     ds = config.DATASETS[key]
     url = config.URL_TEMPLATE.format(id=ds["id"], fmt=ds["fmt"])
     started = now_utc()
-    req = urllib.request.Request(url, headers={
-        "Authorization": _auth_header(),
-        "User-Agent": "FindSalt-datapipeline/0.1",
-        "Accept": "application/xml, */*",
-    })
     os.makedirs(dest_dir, exist_ok=True)
     final = os.path.join(dest_dir, f"{key}.xml")
+    headers = {
+        "Authorization": _auth_header(),
+        "User-Agent": "FindSalt-datapipeline/0.2",
+        "Accept": "application/xml, */*",
+    }
+    v = validators or {}
+    if os.path.exists(final):
+        if v.get("etag"):
+            headers["If-None-Match"] = v["etag"]
+        if v.get("last_modified"):
+            headers["If-Modified-Since"] = v["last_modified"]
+    req = urllib.request.Request(url, headers=headers)
+    etag = lm = None
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".part")
@@ -97,7 +109,12 @@ def fetch(key, dest_dir, timeout=120):
                 raise FetchError(f"ufuldstændig XML ({pe})")
             os.replace(tmp, final)
             status = resp.status
+            etag, lm = resp.headers.get("ETag"), resp.headers.get("Last-Modified")
     except urllib.error.HTTPError as e:
+        if e.code == 304 and os.path.exists(final):   # uændret siden sidst – brug den gemte fil
+            return {"datasaet": ds["id"], "key": key, "url": url, "http": 304, "bytes": 0,
+                    "hentet": started.isoformat(), "fil": final, "uaendret": True,
+                    "etag": v.get("etag"), "last_modified": v.get("last_modified")}
         raise FetchError(f"HTTP {e.code} for datasæt {ds['id']}") from e
     except urllib.error.URLError as e:
         raise FetchError(f"Netværksfejl for datasæt {ds['id']}: {e.reason}") from e
@@ -106,4 +123,5 @@ def fetch(key, dest_dir, timeout=120):
     return {
         "datasaet": ds["id"], "key": key, "url": url, "http": status,
         "bytes": size, "hentet": started.isoformat(), "fil": final,
+        "etag": etag, "last_modified": lm,
     }

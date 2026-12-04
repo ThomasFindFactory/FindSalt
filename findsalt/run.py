@@ -50,6 +50,21 @@ def main(argv=None):
     now = parse_ts(a.now) if a.now else now_utc()
     files, errors, fetch_log = {}, [], []
 
+    # Hentningslog: hvornår hvert datasæt sidst blev hentet + serverens ETag/Last-Modified (til "er den ændret?")
+    hstate_path = os.path.join(out, "state", "hentning.json")
+    try:
+        with open(hstate_path, encoding="utf-8") as f:
+            hstate = json.load(f)
+    except (OSError, ValueError):
+        hstate = {}
+
+    # Sæsonplan: uden for vintersæsonen (maj–september) højst én kørsel i timen
+    if not a.offline and not a.now and now.month in config.SUMMER_MONTHS:
+        last = parse_ts(hstate.get("_sidste_koersel")) if hstate.get("_sidste_koersel") else None
+        if last and (now - last).total_seconds() < config.SUMMER_MIN_INTERVAL_MIN * 60:
+            print(f"Sommerpause: sidste kørsel {last.isoformat()} – springer over")
+            return 0
+
     if a.offline:
         mapping = dict(m.split("=", 1) for m in a.map)
         for key in config.DATASETS:
@@ -61,9 +76,19 @@ def main(argv=None):
     else:
         for key in ["vinterman_ruter_info", "skyhost_ruter_info", "vejvejr_maalinger", "vejvejr_placering"]:
             rec, err = None, None
+            cached = os.path.join(raw_dir, f"{key}.xml")
+            hs = hstate.get(key, {})
+            # Datasæt, der sjældent ændres (fx stationernes placering): genbrug den gemte fil inden for every_min
+            every = config.DATASETS[key].get("every_min", 0)
+            last_ok = parse_ts(hs["hentet"]) if hs.get("hentet") else None
+            if every >= 60 and os.path.exists(cached) and last_ok and (now - last_ok).total_seconds() < every * 60:
+                files[key] = cached
+                continue
             for attempt in range(2):  # ét nyt forsøg ved fejl (fx afbrudt fil)
                 try:
-                    rec = fetch.fetch(key, raw_dir)
+                    rec = fetch.fetch(key, raw_dir, validators=hs)
+                    hstate[key] = {"hentet": now.isoformat(), "etag": rec.get("etag"),
+                                   "last_modified": rec.get("last_modified"), "http": rec.get("http")}
                     break
                 except fetch.FetchError as e:
                     err = e
@@ -169,6 +194,13 @@ def main(argv=None):
         "fejl": " | ".join(errors),
     })
 
+    if not a.offline:
+        hstate["_sidste_koersel"] = now.isoformat()
+        os.makedirs(os.path.dirname(hstate_path), exist_ok=True)
+        write_json(hstate_path, hstate)
+    uaendret = [r["key"] for r in fetch_log if r.get("uaendret")]
+    if uaendret:
+        print("Uændret siden sidst (ikke hentet igen):", ", ".join(uaendret))
     print(f"Ruter: {len(routes)}  Kommuner: {len(municipalities)}  Stationer: {len(stations)}")
     for e in errors:
         print("FEJL:", e, file=sys.stderr)
