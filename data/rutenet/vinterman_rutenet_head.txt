@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" xmlns="http://datex2.eu/schema/2/2_0">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="PredefinedLocationsPublication" lang="dk">
+    <publicationTime>2026-12-04T15:17:31Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <predefinedLocationContainer xsi:type="PredefinedLocation" version="1" id="363">
+      <location xsi:type="Linear">
+        <groupOfLocationsExtension />
+      </location>
+      <predefinedLocationExtension>
+        <extendedPredefinedLocation>
+          <zoomlevel>40</zoomlevel>
+          <DRDRoadType>bicyclePaths</DRDRoadType>
+        </extendedPredefinedLocation>
+      </predefinedLocationExtension>
+    </predefinedLocationContainer>
+    <predefinedLocationContainer xsi:type="PredefinedLocation" version="1" id="367">
+      <location xsi:type="Linear">
+        <groupOfLocationsExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.37986296,55.45499703 9.37991595,55.45501699</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.328868,55.44067003 9.32888301,55.44067305</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30012209,55.41465499 9.30020603,55.41469602</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43732394,55.46599004 9.43755801,55.46601004</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43730801,55.46598803 9.43732394,55.46599004</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.44002392,55.46622302 9.44024298,55.466242 9.44106798,55.46631898</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43999298,55.46621999 9.43999402,55.46621998 9.44002392,55.46622302</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38654404,55.45726497 9.386594,55.45727999 9.386733,55.45731998 9.38688794,55.45736396 9.38702706,55.45740296 9.38716906,55.45744303 9.38742102,55.45751303 9.38758302,55.45755797 9.38777902,55.45761296 9.38801503,55.45767897 9.38815205,55.45771698 9.3882849,55.45775403 9.38841797,55.45778801 9.38958983,55.45809199 9.39128997,55.45850504 9.39136695,55.45852303 9.39241294,55.45876701 9.39354508,55.45903101 9.39468296,55.45929498 9.39623115,55.459655 9.39733797,55.45991204 9.39823594,55.46012096 9.39856598,55.46019805</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38573298,55.45702298 9.38606582,55.45712399 9.38633809,55.45720497 9.38654404,55.45726497</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38298004,55.45612397 9.38311402,55.45617099</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38211996,55.455823 9.38233282,55.45589798 9.38298004,55.45612397</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38133398,55.45553904 9.38179901,55.45570901 9.38211996,55.455823</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38057805,55.45526101 9.38102203,55.45542502 9.38122197,55.45549798 9.38133398,55.45553904</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.37991595,55.45501699 9.38003503,55.455061 9.38056497,55.45525602 9.38057805,55.45526101</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.36937302,55.45033096 9.36942399,55.45035902 9.36953405,55.45041699 9.36972218,55.45051596 9.36997101,55.45064997 9.37008998,55.45071304 9.37025981,55.45080605 9.37038193,55.45087198 9.370527,55.45095096 9.37085696,55.45113099 9.37101881,55.45121998 9.37121301,55.45132504 9.37130514,55.45137597 9.37137589,55.45141394 9.37184096,55.45166596 9.37215702,55.45183597 9.37234299,55.451938 9.37269011,55.45212498 9.37305297,55.45232098 9.37323695,55.45241898 9.37341995,55.45251104 9.37359795,55.45259702 9.37377905,55.452681 9.37397795,55.45277104 9.37416097,55.45285098 9.37435406,55.45293304 9.37454699,55.45301304 9.37474697,55.45309301 9.37495295,55.45317288 9.37515395,55.45325096 9.37536017,55.45332903 9.37596505,55.45355402 9.37734505,55.454065 9.37760099,55.45415998 9.37802283,55.45431599 9.37946713,55.45485002 9.37982501,55.45498304 9.37986296,55.45499703</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.36859001,55.44995303 9.36875499,55.45002898 9.36899108,55.45014003 9.36910502,55.45019602 9.36935298,55.45032105 9.36937302,55.45033096</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.36772001,55.44961102 9.36778998,55.44963498 9.36799603,55.44971198 9.36817317,55.449779 9.36843097,55.44988397 9.36858701,55.44995205 9.36859001,55.44995303</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35815498,55.44703789 9.35859497,55.447156 9.35974698,55.44746005 9.36000402,55.44752802 9.36059205,55.44768198 9.36149005,55.44791804 9.362151,55.448091 9.36281106,55.44826504 9.36356704,55.44846404 9.364084,55.44859897 9.36499303,55.44883901 9.36518003,55.44888805 9.36544297,55.44895796 9.36563299,55.44900798 9.36595002,55.44909103 9.36596702,55.44909601</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35659799,55.44662099 9.35698505,55.44672498 9.35738804,55.44683197 9.35792695,55.44697701 9.35815498,55.44703789</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35571498,55.44637803 9.355842,55.44641297 9.35641296,55.44657104 9.35659799,55.44662099</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35537404,55.44628496 9.35544304,55.44630399 9.35571498,55.44637803</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35485998,55.44614702 9.355134,55.44621998 9.35537404,55.44628496</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35352797,55.44579304 9.35365301,55.44582601 9.35406096,55.44593498 9.35458296,55.44607299 9.35485998,55.44614702</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.352719,55.44559 9.35297296,55.44565198 9.353393,55.44575804 9.35352797,55.44579304</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.352357,55.44550103 9.352719,55.44559</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.35179196,55.44535999 9.35190093,55.44538896 9.352357,55.44550103</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.34730603,55.44417802 9.34730904,55.444179 9.34744112,55.44421303 9.34769995,55.44428201 9.34816403,55.44440503 9.34940094,55.44473104 9.35065994,55.445062 9.35115906,55.44519398 9.35179196,55.44535999</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.34498503,55.44356603 9.34528604,55.44364496 9.34598396,55.44382797 9.34701702,55.44410103 9.34730603,55.44417802</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31428894,55.43663599 9.31437799,55.43668904 9.31460301,55.43683005 9.31477898,55.436933 9.31515002,55.43714604 9.31559106,55.43737696 9.31576301,55.43746501 9.31599905,55.43758101 9.31600402,55.43758298</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32968804,55.440806 9.33037406,55.44092004 9.33123704,55.44106199 9.33163304,55.44112704 9.331987,55.44118502 9.33216295,55.44121401 9.33241497,55.44125402 9.33265905,55.44129504 9.33288694,55.44133297 9.33312017,55.44136989 9.33368416,55.44146304 9.33405405,55.44152303 9.33438702,55.44157899 9.33450501,55.44159798 9.33519705,55.44171297 9.33558105,55.44177598 9.33590095,55.44182703 9.33604492,55.44185098 9.33702596,55.44201403 9.33886403,55.44231702 9.33998512,55.44249997 9.341121,55.44268799 9.3416049,55.442771 9.34184902,55.44281398 9.34209109,55.44286101 9.34229804,55.44290202 9.34251494,55.44294804 9.34274203,55.442997 9.3429621,55.44304696 9.34341,55.44315603 9.34384397,55.44326603 9.34468401,55.44348603 9.34498503,55.44356603</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32888301,55.44067305 9.32934086,55.440748 9.32968804,55.440806</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32871608,55.44064502 9.328868,55.44067003</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32844199,55.44060002 9.32847306,55.44060497 9.32871608,55.44064502</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32813894,55.44054999 9.32844199,55.44060002</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32774399,55.44048403 9.32813894,55.44054999</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32748596,55.44044204 9.32764402,55.44046803 9.32774399,55.44048403</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32689303,55.44034399 9.32748596,55.44044204</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43907197,55.466141 9.43961805,55.466188</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32596703,55.44019104 9.326271,55.44024099</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43755801,55.46601004 9.43777602,55.46602903</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43709,55.46597003 9.43709417,55.46597001 9.43730801,55.46598803</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43514903,55.46581299 9.43554703,55.465844 9.43586082,55.46586804 9.43669903,55.465938 9.43689105,55.46595304 9.43709,55.46597003</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43481982,55.46578702 9.43513598,55.46581204 9.43514903,55.46581299</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43317696,55.46564901 9.43346898,55.46567403 9.43413398,55.46573196 9.43446894,55.46575898 9.43467414,55.46577487 9.43481982,55.46578702</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43200402,55.46554805 9.43317696,55.46564901</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.36596702,55.44909601 9.36603681,55.44911503 9.36628302,55.44917996 9.36647096,55.44923097 9.36671002,55.44929799 9.36708101,55.44940702 9.36732102,55.449478 9.36746405,55.44952105 9.36761014,55.449572 9.36772001,55.44961102</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38499706,55.45679603 9.38502204,55.45680403 9.3857169,55.457018 9.38571899,55.45701898</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38428404,55.45656396 9.38429699,55.45656797 9.38499706,55.45679603</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38326303,55.456222 9.38353199,55.45631297 9.38428404,55.45656396</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38311402,55.45617099 9.38316805,55.45619005 9.38326303,55.456222</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.38571899,55.45701898 9.38573298,55.45702298</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43971204,55.46619602 9.43999298,55.46621999</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.43961805,55.466188 9.43971204,55.46619602</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.326271,55.44024099 9.32682203,55.44033197 9.32689303,55.44034399</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32560303,55.44013101 9.32596703,55.44019104</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32558697,55.440128 9.32560303,55.44013101</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32543597,55.44010297 9.32546495,55.44010802 9.32558697,55.440128</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.32457399,55.439952 9.32462908,55.439962 9.3247801,55.439989 9.32492799,55.44001601 9.32505694,55.44003804 9.32521618,55.44006601 9.32543597,55.44010297</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31868696,55.43860397 9.31869206,55.43860602 9.31881382,55.43864299 9.31895387,55.43868404 9.31903094,55.43870603 9.31918991,55.43875 9.31930799,55.43878203 9.31945101,55.43882002 9.31956098,55.43884803 9.319681,55.43887898 9.31977098,55.43890103 9.31993198,55.43893897 9.32019003,55.43900199 9.32026694,55.43902003 9.32042899,55.43905796 9.32065201,55.43910904 9.32087503,55.43915903 9.32114897,55.43922102 9.32203201,55.43941797 9.32220906,55.43945703 9.32266501,55.43955798 9.32311103,55.43965499 9.32336014,55.43970797 9.32349397,55.43973699 9.32367701,55.43977496 9.32391319,55.43982501 9.32410602,55.43986403 9.32423696,55.43989 9.32436501,55.43991401 9.32447701,55.43993402 9.32457399,55.439952</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31752287,55.43821799 9.31756104,55.43823199 9.31773502,55.43829497 9.31794086,55.43836702 9.31805599,55.438405 9.31821894,55.43845803 9.31837496,55.43850802 9.31852783,55.43855605 9.31868696,55.43860397</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31749699,55.43820799 9.31752287,55.43821799</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31665001,55.43787104 9.31688095,55.43796801 9.317027,55.43802702 9.31721097,55.43810102 9.31739895,55.43817204 9.31749699,55.43820799</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31660005,55.43784898 9.31665001,55.43787104</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31600402,55.43758298 9.31605398,55.43760504</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.31352799,55.43611103 9.31362002,55.43617997 9.31373198,55.43626297 9.31390405,55.43638399 9.31409102,55.43651 9.31423499,55.43660298 9.31428894,55.43663599</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30825497,55.42316096 9.30825498,55.42316303 9.30828399,55.42327498 9.30832196,55.42343202 9.30835407,55.423557 9.30838594,55.42368503 9.30840902,55.42377104 9.308436,55.42387303 9.30849696,55.42410502 9.30853407,55.42425298 9.30855306,55.42433298 9.308595,55.424498 9.30866306,55.42477202 9.30869509,55.42490302 9.30873196,55.42503697 9.30876298,55.42517102 9.30882901,55.42543597 9.30896108,55.42596399 9.30916305,55.426768 9.30928998,55.42727105 9.30938601,55.42765496 9.30943194,55.42782905 9.30946294,55.42796202 9.30952098,55.42818504 9.30955305,55.42832097 9.30958704,55.42845196 9.30963,55.42862992 9.30966413,55.42876199 9.30971903,55.42898402 9.30989499,55.42969098 9.309929,55.42982304 9.31006186,55.43034899 9.31018906,55.43085096 9.31025194,55.43110999 9.31032106,55.43138302 9.31039494,55.43168101 9.31046397,55.43194299 9.31049904,55.43207802 9.31053094,55.43219105 9.31056996,55.43231403 9.31062594,55.43247398 9.31067505,55.43260395 9.31073504,55.43275904 9.31076199,55.43282303 9.31083903,55.432992 9.31092516,55.43317299 9.31100702,55.43332605 9.31108805,55.43347102 9.31113794,55.43355202 9.31124305,55.43372703 9.31132694,55.43385502 9.31142304,55.43399501 9.31152002,55.43413096 9.31161395,55.43425902 9.31171005,55.43438302 9.31181282,55.43450898 9.31189201,55.43460204 9.31199602,55.43472 9.31210397,55.43484101 9.31223419,55.43497804 9.31232196,55.43506802 9.31243794,55.43518299 9.31256005,55.43529902 9.31266206,55.43539399 9.31277797,55.43549997 9.31290395,55.43560997 9.31301194,55.43570304 9.313122,55.43579404 9.31319598,55.43585404 9.31329001,55.43592899 9.31340095,55.43601505 9.31352196,55.436107 9.31352799,55.43611103</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30811002,55.42258302 9.30815099,55.42274104 9.30819892,55.42292401 9.30823098,55.42305896 9.30825497,55.42316096</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30810696,55.42257405 9.30810897,55.42258096 9.30811002,55.42258302</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30785101,55.42154198 9.30800618,55.42217901 9.30807697,55.42245392 9.30810696,55.42257405</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30784403,55.42151505 9.30785101,55.42154198</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30773904,55.42111498 9.30774603,55.42114201</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30725904,55.41996399 9.30731803,55.42007902 9.30739102,55.42021799 9.30744706,55.42033905 9.30754895,55.42057597 9.30760595,55.42071903 9.30770102,55.42099999 9.30773904,55.42111498</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30688513,55.41935401 9.30693994,55.419435 9.30698187,55.41950003 9.30703398,55.41958399 9.30714099,55.41975999 9.30720199,55.41986396 9.307256,55.41995798 9.30725904,55.41996399</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30672602,55.419129 9.30678501,55.41920998 9.30684889,55.41930101 9.30688513,55.41935401</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30197006,55.41555397 9.30204302,55.41558999 9.30222396,55.41567804 9.30250795,55.41581803 9.30261216,55.41586996 9.30276999,55.41594998 9.30294197,55.41604002 9.30315202,55.41615297 9.30331098,55.41624305 9.30348394,55.41634198 9.30365103,55.41644102 9.30376699,55.41651296 9.30393296,55.41661704 9.30407683,55.41671002 9.30427296,55.41683998 9.30441597,55.41693998 9.30456894,55.41704803 9.30470898,55.41715001 9.30481496,55.41722899 9.30495493,55.41733896 9.30509203,55.41744904 9.30522601,55.41755903 9.30535699,55.41767001 9.30548696,55.41778396 9.30561815,55.41790402 9.30573794,55.41801503 9.30587797,55.41814998 9.30596804,55.41824202 9.30608295,55.41836203 9.30619002,55.41847802 9.30628302,55.41857805 9.30630104,55.418601 9.30640396,55.41871996 9.30648495,55.41881696 9.30656401,55.41891604 9.30662704,55.41899701 9.30667415,55.41905897 9.30669995,55.41909403 9.30672602,55.419129</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30144201,55.41529698 9.30197006,55.41555397</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30142985,55.41529099 9.30144201,55.41529698</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.301251,55.41520401 9.30142985,55.41529099</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30101096,55.415087 9.30115098,55.41515503 9.301251,55.41520401</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30056594,55.41487104 9.30101096,55.415087</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.30020603,55.41469602 9.30024787,55.41471703 9.30056594,55.41487104</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.29945104,55.414328 9.29958504,55.41439397 9.29995305,55.41457203 9.30012209,55.41465499</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.28213,55.40851401 9.282328,55.40855704 9.28254999,55.40860504 9.28272908,55.40864398 9.28364801,55.40884498 9.28401897,55.40892596 9.28430501,55.40898702 9.28533612,55.40921102 9.28577896,55.40930701 9.28621594,55.409404 9.28650603,55.40946603 9.28688003,55.40955104 9.28709501,55.40960004 9.28732199,55.40965099 9.28754494,55.40970293 9.28796504,55.40980499 9.28818097,55.40985802 9.28840005,55.40991402 9.28860804,55.40996797 9.28882503,55.41002505 9.28903501,55.41008304 9.28924994,55.41014191 9.289459,55.41019999 9.289672,55.41026103 9.289915,55.41032999 9.29002412,55.41036198 9.29030291,55.41044496 9.29050981,55.41050898 9.29077806,55.41059198 9.29098301,55.41065699 9.291162,55.41071505 9.29136097,55.41078097 9.29158591,55.410855 9.29175605,55.41091398 9.29199799,55.41099596 9.292197,55.411067 9.29238804,55.41113401 9.2925851,55.41120604 9.2927601,55.41127103 9.29294701,55.41134299 9.29313104,55.41141299 9.29334695,55.41149701 9.29351598,55.41156398 9.29371597,55.41164301 9.293908,55.41172098 9.29409102,55.41179502 9.29428398,55.41187496 9.29447004,55.41195501 9.29465794,55.41203604 9.2948431,55.41211798 9.29502985,55.41220198 9.29521502,55.412285 9.29539394,55.41236803 9.29557914,55.41245302 9.29576695,55.41254097 9.29594184,55.412624 9.29630719,55.41279903 9.29650994,55.41289799 9.29668994,55.41298497 9.29702198,55.41314596 9.29719806,55.41323196 9.29833199,55.41378397 9.29863606,55.413932 9.29922997,55.414221 9.29945104,55.414328</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.20469767,55.3634735 9.20490774,55.3636098 9.20499164,55.36365979 9.20510906,55.36373386</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.13831305,55.30488498 9.13831307,55.30489091 9.13831195,55.30494302 9.13831394,55.30499198 9.138319,55.30502899</coordinates>
+            </gmlLineString>
+          </linearLineStringExtension>
+          <linearLineStringExtension>
+            <gmlLineString>
+              <coordinates>9.13831305,55.30488498 9.13831703,55.30483601 9.13832307,55.30477904 9.13833197,55.30472297 9.13834101,55.30467301
