@@ -1,4 +1,4 @@
-/* FindSalt webapp v0.2 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+/* FindSalt webapp v0.3 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
 (function () {
   "use strict";
 
@@ -37,7 +37,33 @@
   const ST_LABEL = { salt_paa_vejen: "Salt målt på vejen", intet_salt_maalt: "Intet salt målt", maaler_ikke_salt: "Måler ikke salt", ukendt: "Ingen ny måling" };
   const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug" };
 
-  let K = null, S = null, ADS = null, loadError = null, map = null, mapLayer = null, meMarker = null;
+  let K = null, S = null, ADS = null, CFG = null, loadError = null, map = null, mapLayer = null, meMarker = null;
+
+  // ---------- trafikmåling (Matomo, cookiefri) ----------
+  // Slås til i config.json: { "matomo": { "url": "https://.../", "siteId": "1" } }. Tomt = ingen måling.
+  window._paq = window._paq || [];
+  let trackingOn = false;
+  async function initTracking() {
+    try { CFG = await fetch("config.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})); } catch (e) { CFG = {}; }
+    const m = CFG && CFG.matomo;
+    if (!m || !m.url || !m.siteId) return;
+    const u = m.url.replace(/\/?$/, "/");
+    _paq.push(["disableCookies"]);           // ingen cookies -> intet cookie-banner
+    _paq.push(["setTrackerUrl", u + "matomo.php"]);
+    _paq.push(["setSiteId", String(m.siteId)]);
+    _paq.push(["enableLinkTracking"]);
+    const s = document.createElement("script"); s.async = true; s.src = u + "matomo.js"; document.head.appendChild(s);
+    trackingOn = true;
+    trackPage();
+  }
+  function trackPage() {
+    if (!trackingOn) return;
+    const r = location.hash.replace(/^#/, "") || "/";
+    _paq.push(["setCustomUrl", location.pathname + "#" + r]);
+    _paq.push(["setDocumentTitle", "FindSalt " + r]);
+    _paq.push(["trackPageView"]);
+  }
+  function track(cat, action, name) { if (trackingOn) _paq.push(["trackEvent", cat, action, name]); }
 
   // ---------- hjælpere ----------
   const $ = (sel) => document.querySelector(sel);
@@ -121,7 +147,7 @@
     if (live.length) {
       const a = live[Math.floor(Math.random() * live.length)];
       return `<aside class="ad" aria-label="Annonce"><span class="adlabel">Annonce</span>
-        <a href="${esc(a.link)}" target="_blank" rel="sponsored noopener"><img src="${esc(a.billede)}" alt="${esc(a.alt || "Annonce")}" loading="lazy"></a></aside>`;
+        <a href="${esc(a.link)}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.id || a.alt || "annonce")}"><img src="${esc(a.billede)}" alt="${esc(a.alt || "Annonce")}" loading="lazy"></a></aside>`;
     }
     const h = ADS.egen;
     if (!h || !h.vis) return "";
@@ -196,7 +222,9 @@
       const vals = [...list.querySelectorAll("input:checked")].map((i) => i.value);
       // behold brugerens rækkefølge: eksisterende først, nye bagerst
       const old = myAreas().filter((n) => vals.includes(n));
-      setAreas(old.concat(vals.filter((n) => !old.includes(n))));
+      const added = vals.filter((n) => !old.includes(n));
+      added.forEach((n) => track("Område", "valgt", n));
+      setAreas(old.concat(added));
     });
   }
 
@@ -304,6 +332,7 @@
     navigator.geolocation.getCurrentPosition((p) => {
       const ll = [p.coords.latitude, p.coords.longitude];
       store("fs.pos", { lat: ll[0], lon: ll[1] });
+      track("Kort", "position", auto ? "auto" : "knap");
       if (!map) return;
       map.setView(ll, 11);
       if (meMarker) meMarker.remove();
@@ -353,11 +382,13 @@
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
   }
 
-  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); trackPage(); });
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-ad]"); if (a) track("Annonce", "klik", a.dataset.ad); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
   function refreshView() { const r = route(); if (r.name === "kort") drawStations(); else if (r.name !== "vaelg") render(); }
 
   render();
+  initTracking();
   load().then(render);
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
