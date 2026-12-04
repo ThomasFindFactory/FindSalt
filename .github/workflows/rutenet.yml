@@ -1,0 +1,34 @@
+# Henter rutenettet (vejenes forløb, 881 + 1001). Kun manuelt indtil videre.
+name: FindSalt rutenet
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: findsalt
+  cancel-in-progress: false
+
+jobs:
+  rutenet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent rutenet og lav prøve
+        env:
+          FINDSALT_CLIENT_SECRET: ${{ secrets.FINDSALT_CLIENT_SECRET }}
+        run: python -m findsalt.rutenet --probe --out data || true
+      - name: Gem prøver
+        run: |
+          git config user.name "findsalt-bot"
+          git config user.email "findsalt-bot@users.noreply.github.com"
+          git pull --rebase || true
+          git add data/rutenet || true
+          git diff --cached --quiet || git commit -m "Rutenet: prøve $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push || true
