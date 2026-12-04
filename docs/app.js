@@ -622,6 +622,11 @@
       <p>Data kommer fra Vejdirektoratet og opdateres løbende. Det dækker:</p>
       <ul><li>Statsvejene (motorveje og større landeveje)</li><li>${n} af 98 kommuner</li><li>${st} målestationer på vejene</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
+      <h2>Hvornår er data opdateret?</h2>
+      <p>Øverst i appen står to tidspunkter:</p>
+      <ul><li><b>App opdateret</b> – sidste gang FindSalt har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
+      <li><b>Vejdirektoratet</b> – sidste gang Vejdirektoratet selv har opdateret sine saltdata. Kommunerne og Vejdirektoratet melder saltninger ind løbende, så der kan gå lidt tid, før en saltning dukker op.</li></ul>
+      <p>Er "App opdateret" frisk, men Vejdirektoratets tidspunkt lidt ældre, betyder det bare, at vi har tjekket – og at der ikke er kommet noget nyt siden. Er data mere end ${FEED_STALE_H} timer gamle, viser vi status som "ukendt" i stedet for at gætte.</p>
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
