@@ -1,0 +1,341 @@
+/* FindSalt webapp v0.1 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+(function () {
+  "use strict";
+
+  const DATA = "data/";
+  const FEED_STALE_H = 3;        // hele datafilen er for gammel
+  const STATION_STALE_MIN = 60;  // en stations måling er for gammel
+  const REFRESH_MS = 5 * 60 * 1000;
+  const TZ = "Europe/Copenhagen";
+
+  const ALL_KOMMUNER = [
+    "Albertslund","Allerød","Assens","Ballerup","Billund","Bornholm","Brøndby","Brønderslev","Dragør","Egedal",
+    "Esbjerg","Fanø","Favrskov","Faxe","Fredensborg","Fredericia","Frederiksberg","Frederikshavn","Frederikssund","Furesø",
+    "Faaborg-Midtfyn","Gentofte","Gladsaxe","Glostrup","Greve","Gribskov","Guldborgsund","Haderslev","Halsnæs","Hedensted",
+    "Helsingør","Herlev","Herning","Hillerød","Hjørring","Holbæk","Holstebro","Horsens","Hvidovre","Høje-Taastrup",
+    "Hørsholm","Ikast-Brande","Ishøj","Jammerbugt","Kalundborg","Kerteminde","Kolding","København","Køge","Langeland",
+    "Lejre","Lemvig","Lolland","Lyngby-Taarbæk","Læsø","Mariagerfjord","Middelfart","Morsø","Norddjurs","Nordfyns",
+    "Nyborg","Næstved","Odder","Odense","Odsherred","Randers","Rebild","Ringkøbing-Skjern","Ringsted","Roskilde",
+    "Rudersdal","Rødovre","Samsø","Silkeborg","Skanderborg","Skive","Slagelse","Solrød","Sorø","Stevns",
+    "Struer","Svendborg","Syddjurs","Sønderborg","Thisted","Tønder","Tårnby","Vallensbæk","Varde","Vejen",
+    "Vejle","Vesthimmerland","Viborg","Vordingborg","Ærø","Aabenraa","Aalborg","Aarhus"
+  ];
+  const STATSVEJE = "Statsveje";
+
+  const LABEL = {
+    salter_nu: "Der saltes nu",
+    saltet_12t: "Saltet inden for 12 timer",
+    saltet_48t: "Saltet inden for 48 timer",
+    ikke_for_nylig: "Ingen saltning de seneste 48 timer",
+    ingen_registrering: "Ingen saltning registreret",
+    ukendt: "Ukendt – data er ikke opdateret",
+    nodata: "Ingen saltdata fra kommunen",
+  };
+  const ORDER = ["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering", "ukendt"];
+
+  const ST_COLOR = { salt_paa_vejen: "#d6452f", intet_salt_maalt: "#3f8f5f", maaler_ikke_salt: "#8a9098", ukendt: "#c4c8cd" };
+  const ST_LABEL = { salt_paa_vejen: "Salt målt på vejen", intet_salt_maalt: "Intet salt målt", maaler_ikke_salt: "Måler ikke salt", ukendt: "Ingen ny måling" };
+  const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug" };
+
+  let K = null, S = null, loadError = null, map = null, mapLayer = null, meMarker = null;
+
+  // ---------- hjælpere ----------
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").trim();
+  const slug = (n) => encodeURIComponent(n);
+
+  function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
+  function myAreas() { const a = store("fs.areas"); return Array.isArray(a) ? a : []; }
+  function setAreas(a) { store("fs.areas", a); }
+
+  const fmtTime = new Intl.DateTimeFormat("da-DK", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const fmtDay = new Intl.DateTimeFormat("da-DK", { timeZone: TZ, day: "numeric", month: "short" });
+  const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+
+  function when(iso) {
+    if (!iso) return "";
+    const d = new Date(iso), now = new Date();
+    const t = fmtTime.format(d);
+    const today = dayKey.format(now), yest = dayKey.format(new Date(now - 864e5));
+    const k = dayKey.format(d);
+    if (k === today) return "i dag kl. " + t;
+    if (k === yest) return "i går kl. " + t;
+    return fmtDay.format(d) + " kl. " + t;
+  }
+  function ago(iso) {
+    if (!iso) return "";
+    const min = (Date.now() - new Date(iso)) / 6e4;
+    if (min < 1) return "lige nu";
+    if (min < 60) return "for " + Math.round(min) + " min. siden";
+    const h = min / 60;
+    if (h < 48) return "for " + Math.round(h) + " t siden";
+    return "for " + Math.round(h / 24) + " dage siden";
+  }
+  const hoursSince = (iso) => (Date.now() - new Date(iso)) / 36e5;
+
+  // Gælder datafilen stadig? Hvis pipelinen er gået i stå, må vi ikke vise gamle statusser som aktuelle.
+  function dataIsStale() {
+    if (!K || !K.genereret) return true;
+    return hoursSince(K.genereret) > FEED_STALE_H;
+  }
+
+  function areaInfo(name) {
+    if (!K) return null;
+    const hit = Object.values(K.kommuner).find((m) => norm(m.kommune) === name);
+    if (!hit) return { name, status: "nodata", data: null };
+    const status = dataIsStale() ? "ukendt" : hit.status;
+    return { name, status, data: hit };
+  }
+
+  // ---------- data ----------
+  async function load() {
+    try {
+      const [k, s] = await Promise.all([
+        fetch(DATA + "kommuner.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+        fetch(DATA + "stationer.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ]);
+      K = k; S = s; loadError = null;
+    } catch (e) {
+      loadError = e;
+    }
+    renderFresh();
+  }
+
+  function renderFresh() {
+    const el = $("#fresh");
+    if (!K) { el.innerHTML = loadError ? '<span class="dot"></span>Kunne ikke hente data' : ""; el.classList.toggle("stale", !!loadError); return; }
+    const stale = dataIsStale() || Object.values(K.kilder || {}).some((f) => f && f.frisk === false);
+    el.classList.toggle("stale", stale);
+    el.innerHTML = '<span class="dot"></span>' + (stale ? "Data ikke opdateret · " : "Data opdateret ") + esc(when(K.data_sidst_opdateret));
+  }
+
+  // ---------- visninger ----------
+  function card(a) {
+    const d = a.data;
+    let sub = "";
+    if (a.status === "nodata") sub = a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
+    else if (d && d.seneste_saltning) sub = "Seneste saltning " + when(d.seneste_saltning) + " · " + ago(d.seneste_saltning);
+    else if (a.status === "ingen_registrering") sub = "Kommunen registrerer ikke saltninger i data";
+    const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
+    return `<a class="card st-${a.status}${a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
+      <span class="bar"></span>
+      <span><div class="name">${esc(label)}</div><div class="status">${esc(LABEL[a.status])}</div>${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
+      <span class="chev" aria-hidden="true">›</span></a>`;
+  }
+
+  function viewHome() {
+    const areas = myAreas();
+    if (!K && !loadError) return `<div class="cards"><div class="skel"></div><div class="skel"></div></div>`;
+    if (loadError && !K) return `<div class="notice bad">Vi kunne ikke hente saltdata lige nu. Prøv igen om lidt.</div><button class="btn" onclick="location.reload()">Prøv igen</button>`;
+    if (!areas.length) {
+      return `<h1>Er der saltet på vejen?</h1>
+        <p class="lead">Vælg de kommuner, du kører i. Så viser FindSalt, hvornår der sidst er saltet – og om der saltes lige nu.</p>
+        <a class="btn primary block" href="#/vaelg">Vælg dine områder</a>
+        <div class="row"><a class="btn" href="#/kort">Se målestationer nær mig</a></div>
+        <p class="small" style="margin-top:20px">Data fra Vejdirektoratet. Dækker statsvejene og ${Object.keys(K.kommuner).length - 1} af 98 kommuner.</p>`;
+    }
+    const items = areas.map(areaInfo).filter(Boolean);
+    let warn = "";
+    if (dataIsStale()) warn = `<div class="notice bad">Saltdata er ikke blevet opdateret i over ${FEED_STALE_H} timer. Statusserne nedenfor kan være forældede, og vi viser dem derfor som ukendte.</div>`;
+    return `<h1>Mine områder</h1>${warn}
+      <div class="cards">${items.map(card).join("")}</div>
+      <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
+      ${legendStatus()}`;
+  }
+
+  function legendStatus() {
+    return `<h2>Sådan læser du farverne</h2>
+      <div class="legend">${["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering"].map((s) => `<span class="pill st-${s}">${esc(LABEL[s])}</span>`).join("")}</div>
+      <p class="small">"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i flere dage.</p>`;
+  }
+
+  function viewPick() {
+    if (!K) return `<div class="skel"></div>`;
+    const sel = new Set(myAreas());
+    const have = new Set(Object.values(K.kommuner).map((m) => norm(m.kommune)));
+    const names = [STATSVEJE].concat(ALL_KOMMUNER.slice().sort((a, b) => a.localeCompare(b, "da")));
+    const li = names.map((n) => {
+      const tag = n === STATSVEJE ? "motorveje m.m." : have.has(n) ? "" : "ingen saltdata";
+      return `<li data-n="${esc(n.toLowerCase())}"><label><input type="checkbox" value="${esc(n)}"${sel.has(n) ? " checked" : ""}><span class="nm">${esc(n)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</label></li>`;
+    }).join("");
+    return `<h1>Vælg områder</h1>
+      <p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>
+      <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
+      <ul class="list" id="pick">${li}</ul>
+      <div class="sticky-foot"><a class="btn primary block" href="#/">Gem og vis status</a></div>`;
+  }
+  function bindPick() {
+    const q = $("#q"), list = $("#pick");
+    if (!list) return;
+    q.addEventListener("input", () => {
+      const v = q.value.trim().toLowerCase();
+      list.querySelectorAll("li").forEach((li) => { li.style.display = !v || li.dataset.n.includes(v) ? "" : "none"; });
+    });
+    list.addEventListener("change", () => {
+      const vals = [...list.querySelectorAll("input:checked")].map((i) => i.value);
+      // behold brugerens rækkefølge: eksisterende først, nye bagerst
+      const old = myAreas().filter((n) => vals.includes(n));
+      setAreas(old.concat(vals.filter((n) => !old.includes(n))));
+    });
+  }
+
+  function viewArea(name) {
+    if (!K) return `<div class="skel"></div>`;
+    const a = areaInfo(name);
+    const mine = myAreas().includes(name);
+    const toggle = `<button class="btn" id="toggleArea">${mine ? "Fjern fra mine områder" : "Tilføj til mine områder"}</button>`;
+    const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
+    if (a.status === "nodata") {
+      return `<h1>${esc(title)}</h1>
+        <div class="big st-nodata"><span class="sq"></span><div><div class="status">${esc(LABEL.nodata)}</div>
+        <p class="small">Kommunen deler ikke sine saltninger via Vejdirektoratet. Den bruger et andet system. Statsvejene i kommunen (motorveje og større landeveje) er dækket.</p></div></div>
+        <div class="row"><a class="btn" href="#/omraade/${slug(STATSVEJE)}">Se statsveje</a>${toggle}</div>`;
+    }
+    const d = a.data;
+    const total = d.ruter || 0;
+    const dist = ORDER.filter((s) => d.fordeling && d.fordeling[s]).map((s) => {
+      const n = d.fordeling[s], pct = total ? Math.round((n / total) * 100) : 0;
+      return `<div class="r st-${s}"><span>${esc(LABEL[s])}</span><span>${n} af ${total}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
+    }).join("");
+    const stale = a.status === "ukendt";
+    return `<h1>${esc(title)}</h1>
+      <div class="big st-${a.status}"><span class="sq"></span><div>
+        <div class="status">${esc(LABEL[a.status])}</div>
+        ${d.seneste_saltning ? `<div class="when">Seneste saltning ${esc(when(d.seneste_saltning))} · ${esc(ago(d.seneste_saltning))}</div>` : ""}
+      </div></div>
+      ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
+      ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
+      <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
+      <div class="dist">${dist}</div>
+      <dl class="facts">
+        <dt>Ruter</dt><dd>${total}</dd>
+        <dt>Kilde</dt><dd>${esc((d.kilder || []).map((k) => (k === "vinterman" ? "Vinterman" : k === "skyhost" ? "Skyhost" : k)).join(", "))} via Vejdirektoratet</dd>
+        <dt>Data opdateret</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
+      </dl>
+      <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
+      <div class="row">${toggle}<a class="btn" href="#/kort">Målestationer</a></div>`;
+  }
+  function bindArea(name) {
+    const b = $("#toggleArea");
+    if (!b) return;
+    b.addEventListener("click", () => {
+      const a = myAreas();
+      setAreas(a.includes(name) ? a.filter((n) => n !== name) : a.concat([name]));
+      render();
+    });
+  }
+
+  function stationState(s) {
+    if (!s.maalt || (Date.now() - new Date(s.maalt)) / 6e4 > STATION_STALE_MIN) return "ukendt";
+    return s.status;
+  }
+
+  function viewMap() {
+    return `<h1>Målestationer</h1>
+      <p class="lead">Vejdirektoratets vejrstationer. Mange måler, hvor meget salt der ligger på vejen lige nu.</p>
+      <div class="legend">${["salt_paa_vejen", "intet_salt_maalt", "maaler_ikke_salt", "ukendt"].map((k) => `<span style="--c:${ST_COLOR[k]}"><i></i>${esc(ST_LABEL[k])}</span>`).join("")}</div>
+      <div class="mapwrap"><div id="map" role="region" aria-label="Kort over målestationer"></div></div>
+      <div class="row"><button class="btn primary" id="locate">Find mig</button></div>
+      <p class="small" id="mapnote"></p>`;
+  }
+  function bindMap() {
+    if (typeof L === "undefined") { $("#mapnote").textContent = "Kortet kunne ikke indlæses."; return; }
+    if (map) { map.remove(); map = null; meMarker = null; }
+    map = L.map("map", { zoomControl: true, attributionControl: true }).setView([56.1, 10.4], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+    drawStations();
+    $("#locate").addEventListener("click", locate);
+    const last = store("fs.pos");
+    if (last && last.lat) map.setView([last.lat, last.lon], 11);
+  }
+  function drawStations() {
+    if (!map) return;
+    if (mapLayer) mapLayer.remove();
+    mapLayer = L.layerGroup().addTo(map);
+    const list = (S && S.stationer) || [];
+    let n = 0, salt = 0;
+    // tegn ukendte først, så de vigtige ligger øverst
+    const rank = { ukendt: 0, maaler_ikke_salt: 1, intet_salt_maalt: 2, salt_paa_vejen: 3 };
+    list.filter((s) => s.lat && s.lon).map((s) => ({ s, st: stationState(s) }))
+      .sort((a, b) => rank[a.st] - rank[b.st])
+      .forEach(({ s, st }) => {
+        n++; if (st === "salt_paa_vejen") salt++;
+        const m = L.circleMarker([s.lat, s.lon], {
+          radius: st === "salt_paa_vejen" ? 8 : 6, weight: 2, color: "#fff",
+          fillColor: ST_COLOR[st], fillOpacity: st === "maaler_ikke_salt" || st === "ukendt" ? 0.55 : 0.95,
+        });
+        const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>`;
+        const surf = (s.vejbane || []).map((v) => SURFACE[v] || v).join(", ");
+        m.bindPopup(`<b>${esc(s.navn || "Station " + s.station_id)}</b><br>${esc(ST_LABEL[st])}<br>${saltTxt}` +
+          (s.vejtemperatur_c != null ? `<br>Vejtemperatur: ${String(s.vejtemperatur_c).replace(".", ",")} °C` : "") +
+          (surf ? `<br>Vejbane: ${esc(surf)}` : "") + `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
+        m.addTo(mapLayer);
+      });
+    const note = $("#mapnote");
+    if (note) note.textContent = n ? `${n} stationer · ${salt} måler salt på vejen lige nu. Grænse: 0,5 g/m² (foreløbig).` : "Ingen stationsdata lige nu.";
+  }
+  function locate() {
+    if (!navigator.geolocation) return;
+    $("#mapnote").textContent = "Finder din position …";
+    navigator.geolocation.getCurrentPosition((p) => {
+      const ll = [p.coords.latitude, p.coords.longitude];
+      store("fs.pos", { lat: ll[0], lon: ll[1] });
+      map.setView(ll, 11);
+      if (meMarker) meMarker.remove();
+      meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
+      drawStations();
+    }, () => { $("#mapnote").textContent = "Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."; }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  }
+
+  function viewAbout() {
+    const n = K ? Object.keys(K.kommuner).length - 1 : 55;
+    return `<div class="prose"><h1>Om FindSalt</h1>
+      <p>FindSalt viser, hvornår vejene sidst er saltet, og hvor der måles salt på vejen. Den er lavet til motorcyklister, men kan bruges af alle.</p>
+      <h2>Hvor kommer data fra?</h2>
+      <p>Fra Vejdirektoratets Dataudveksler. Saltningerne registreres automatisk af saltbilerne. Vi henter nye data hver halve time.</p>
+      <ul><li>Statsvejene (motorveje og større landeveje)</li><li>${n} af 98 kommuner, som bruger Vinterman eller Skyhost</li><li>Ca. 740 vejrstationer, hvoraf over halvdelen måler salt på vejen</li></ul>
+      <p>De øvrige kommuner bruger andre systemer, som ikke deler data. Der kan de være saltet, uden at vi kan se det.</p>
+      <h2>Vigtigt</h2>
+      <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
+      <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
+      <li>FindSalt er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
+      <h2>Kreditering</h2>
+      <p>Data: Vejdirektoratet (Dataudveksleren), CC BY 4.0. Kort: © OpenStreetMap.</p>
+      <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
+      ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;
+  }
+
+  // ---------- router ----------
+  function route() {
+    const h = location.hash.replace(/^#/, "") || "/";
+    const parts = h.split("/").filter(Boolean);
+    return { name: parts[0] || "home", arg: parts[1] ? decodeURIComponent(parts[1]) : null };
+  }
+  function render() {
+    const r = route();
+    const v = $("#view");
+    let html = "", bind = null, tab = "home";
+    if (r.name === "vaelg") { html = viewPick(); bind = bindPick; }
+    else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
+    else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
+    else if (r.name === "om") { html = viewAbout(); tab = "om"; }
+    else { html = viewHome(); }
+    if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }
+    v.innerHTML = html;
+    if (bind) bind();
+    document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+  }
+
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
+  function refreshView() { const r = route(); if (r.name === "kort") drawStations(); else if (r.name !== "vaelg") render(); }
+
+  render();
+  load().then(render);
+  setInterval(() => load().then(refreshView), REFRESH_MS);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+})();
