@@ -17,10 +17,13 @@ from . import config, eventlog, fetch, parse, status
 from .timeutil import now_utc, parse_ts
 
 
-def write_json(path, obj):
+def write_json(path, obj, compact=False):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
+        if compact:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)
 
 
@@ -136,6 +139,14 @@ def main(argv=None):
     all_route_feeds = all(feeds.get(k, {}).get("tidspunkt") for k in ("vinterman_ruter_info", "skyhost_ruter_info"))
     if routes and all_route_feeds:
         write_json(os.path.join(out, "app", "kommuner.json"), app)
+        # Status pr. rute til kortet (vejene farves efter seneste saltning). Kompakt: id -> [kode, minutter siden 1970]
+        kode = {"salter_nu": "n", "saltet_12t": "a", "saltet_48t": "b", "ikke_for_nylig": "c", "ingen_registrering": "d"}
+        rs_out = {}
+        for r in routes:
+            rid = r["route_id"].split(":", 1)[1]
+            t = r.get("salting_time")
+            rs_out[rid] = [kode.get(r["status"], "u"), int(t.timestamp() // 60) if t else None]
+        write_json(os.path.join(out, "app", "rutestatus.json"), {"g": now.isoformat(), "r": rs_out}, compact=True)
     elif routes:
         errors.append("kommuner.json ikke opdateret: en rutekilde mangler")
     if stations:
