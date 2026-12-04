@@ -1,4 +1,4 @@
-/* FindSalt webapp v0.5 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+/* FindSalt webapp v1.1 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
 (function () {
   "use strict";
 
@@ -278,12 +278,15 @@
   }
 
   // ---------- visninger ----------
-  function card(a) {
+  function subText(a) {
     const d = a.data;
-    let sub = "";
-    if (a.status === "nodata") sub = a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
-    else if (d && d.seneste_saltning) sub = "Seneste saltning " + when(d.seneste_saltning) + " · " + ago(d.seneste_saltning);
-    else if (a.status === "ingen_registrering") sub = "Kommunen registrerer ikke saltninger i data";
+    if (a.status === "nodata") return a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
+    if (d && d.seneste_saltning) return "Seneste saltning " + when(d.seneste_saltning) + " · " + ago(d.seneste_saltning);
+    if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
+    return "";
+  }
+  function card(a) {
+    const sub = subText(a);
     const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
     return `<a class="card st-${a.status}${a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
       <span class="bar"></span>
@@ -471,7 +474,7 @@
       </dl>
       <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
       <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få en mail, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
-      <div class="row">${toggle}<a class="btn" href="#/kort">Kort</a></div>
+      <div class="row">${toggle}<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a></div>
       ${adSlot("omraade", name)}`;
   }
   function bindArea(name) {
@@ -489,41 +492,128 @@
     return s.status;
   }
 
-  function viewMap() {
-    return `<h1>Kort</h1>
-      <p class="lead">Zoom ind for at se, hvornår vejene sidst er saltet.</p>
-      <div class="mapwrap"><div id="map" role="region" aria-label="Kort over målestationer"></div></div>
-      <p class="small" id="roadnote"></p>
-      <div class="legend"><b>Veje:</b>${Object.keys(ROAD_LABEL).map((k) => `<span class="ln" style="--c:${ROAD_COLOR[k]}"><i></i>${esc(ROAD_LABEL[k])}</span>`).join("")}</div>
-      <div class="legend"><b>Stationer:</b>${["salt_paa_vejen", "intet_salt_maalt", "maaler_ikke_salt", "ukendt"].map((k) => `<span style="--c:${ST_COLOR[k]}"><i></i>${esc(ST_LABEL[k])}</span>`).join("")}</div>
-      <div class="row"><button class="btn primary" id="locate">Find mig</button></div>
-      <p class="small" id="mapnote"></p>
-      ${adSlot("kort")}`;
-  }
   // Pc (bred skærm): kortet ligger fast til højre, og sidepanelet til venstre viser forside, kommuner osv.
   const DESK_MQ = window.matchMedia ? matchMedia("(min-width: 1100px)") : null;
   const DESK = !!(DESK_MQ && DESK_MQ.matches);
   if (DESK_MQ && DESK_MQ.addEventListener) DESK_MQ.addEventListener("change", () => location.reload());
-  function mapNote(txt) { const n = $(DESK ? "#droadnote" : "#mapnote"); if (n) n.textContent = txt; }
+  function mapNote(txt) { const n = $(DESK ? "#droadnote" : "#mnote"); if (n) n.textContent = txt; }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
-    map = L.map(el, { zoomControl: true, attributionControl: true }).setView([56.1, 10.4], 7);
+    map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
     if (DESK) map.zoomControl.setPosition("topright");
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
     map.createPane("roads").style.zIndex = 350;   // vejene under målestationerne
     roadCanvas = null;
     roadLayer = L.layerGroup().addTo(map);
     map.on("moveend", () => drawRoads());
+    if (!DESK) map.on("zoomend", () => { const st = $("#mstatus"); if (st) st.classList.toggle("mini", map.getZoom() >= 13); });
     drawStations();
     drawRoads();
     const last = store("fs.pos");
     if (last && last.lat) map.setView([last.lat, last.lon], 12);
     locate(true); // find brugeren automatisk; første gang spørger telefonen om lov
   }
-  function bindMap() {
-    if (typeof L === "undefined") { $("#mapnote").textContent = "Kortet kunne ikke indlæses."; return; }
-    initMap("map");
-    $("#locate").addEventListener("click", () => locate());
+  // ---------- mobil/app: kortet først ----------
+  // Forsiden er et kort i fuld skærm: statuskort øverst for der, hvor man er (kun kommunen), og "Mine områder" i et ark nederst.
+  let FOCUS = null, LOCATING = false;   // FOCUS = { name, manual } – et område brugeren har trykket på
+  const isMapRoute = (r) => !DESK && (r.name === "home" || r.name === "kort");
+  function clock(iso) { return iso ? fmtTime.format(new Date(iso)) : ""; }
+  function focusName() {
+    if (FOCUS && FOCUS.manual) return FOCUS.name;
+    if (HERE && HERE.kommune) return HERE.kommune;
+    return FOCUS ? FOCUS.name : null;
+  }
+  async function flyToArea(name) {
+    if (!map) return;
+    if (name === STATSVEJE) { map.setView([56.1, 10.4], 7); return; }
+    const c = store("fs.kpos") || {};
+    let ll = c[name];
+    if (!ll) {
+      try {
+        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
+        if (j && j[0]) { ll = [+j[0].lat, +j[0].lon]; c[name] = ll; store("fs.kpos", c); }
+      } catch (e) { /* offline */ }
+    }
+    if (ll && map) map.setView(ll, 12);
+  }
+  async function hereFrom(lat, lon) {
+    let k = null; try { k = await kommuneAt(lat, lon); } catch (e) { /* offline */ }
+    HERE = { lat, lon, kommune: k }; store("fs.loc", true);
+    if (FOCUS && !FOCUS.manual) FOCUS = null;
+    renderMapUI();
+  }
+  function noPos() {
+    LOCATING = false;
+    if (!(HERE && HERE.kommune) && !FOCUS) {
+      const a = myAreas().filter((n) => n !== STATSVEJE)[0] || myAreas()[0];
+      if (a) { FOCUS = { name: a, manual: false }; flyToArea(a); }
+    }
+    renderMapUI();
+  }
+  function mapStatusHTML() {
+    if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
+      : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
+    const stale = dataIsStale();
+    const times = `<div class="m-times">${stale ? "<b>Data ikke opdateret</b>" : "App opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
+    const name = focusName();
+    if (!name) {
+      if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
+      const outside = HERE && !HERE.kommune;
+      return `<div class="m-big"><b>Er der saltet på vejen?</b></div>
+        <div class="m-sub">${outside ? "Vi kunne ikke finde en dansk kommune for din placering." : "Se saltstatus der, hvor du er – eller vælg de kommuner, du kører i."}</div>
+        <div class="m-acts">${outside ? "" : `<button class="btn primary" data-act="loc">Brug min placering</button>`}<a class="btn" href="#/vaelg">Vælg områder</a></div>${times}`;
+    }
+    const a = areaInfo(name);
+    const here = HERE && HERE.kommune === name && !(FOCUS && FOCUS.manual);
+    const label = name === STATSVEJE ? "Statsveje (motorveje m.m.)" : name;
+    const sub = subText(a);
+    return `<a class="m-card" href="#/omraade/${slug(name)}">
+      <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
+      <div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(LABEL[a.status])}</b></div>
+      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>`;
+  }
+  function mapSheetHTML() {
+    const areas = myAreas();
+    let out = `<div class="m-handle" data-act="sheet" aria-hidden="true"></div>
+      <div class="m-sh-head"><button class="m-sh-title" data-act="sheet" aria-expanded="${$("#msheet").classList.contains("open")}">Mine områder</button>${areas.length ? `<a href="#/vaelg">Rediger</a>` : ""}</div>`;
+    if (!areas.length) return out + `<a class="btn primary block" href="#/vaelg">Vælg de kommuner, du kører i</a>`;
+    const items = areas.map(areaInfo).filter(Boolean);
+    out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}</button>`).join("")}</div>`;
+    return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
+      <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
+      <p class="small">FindSalt drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
+  }
+  function renderMapUI() {
+    if (DESK || !isMapRoute(route())) return;
+    const st = $("#mstatus"), sh = $("#msheet");
+    if (st) st.innerHTML = mapStatusHTML();
+    if (sh) sh.innerHTML = mapSheetHTML();
+  }
+  function ensureMobileMap() {
+    if (typeof L === "undefined") { mapNote("Kortet kunne ikke indlæses."); return; }
+    if (!map) initMap("dmap"); else setTimeout(() => map && map.invalidateSize(), 0);
+  }
+  function initMobile() {
+    if (DESK) return;
+    const sh = $("#msheet"), st = $("#mstatus");
+    const setOpen = (on) => { sh.classList.toggle("open", on); const t = sh.querySelector(".m-sh-title"); if (t) t.setAttribute("aria-expanded", String(on)); if (!on) sh.scrollTop = 0; };
+    $("#mLocate").addEventListener("click", () => { FOCUS = null; locate(); track("Kort", "find mig", "knap"); });
+    $("#mZin").addEventListener("click", () => map && map.zoomIn());
+    $("#mZout").addEventListener("click", () => map && map.zoomOut());
+    sh.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-area]");
+      if (chip) { FOCUS = { name: chip.dataset.area, manual: true }; flyToArea(FOCUS.name); setOpen(false); renderMapUI(); track("Kort", "område", FOCUS.name); return; }
+      if (e.target.closest("[data-act=sheet]")) setOpen(!sh.classList.contains("open"));
+    });
+    let y0 = null;
+    sh.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    sh.addEventListener("touchend", (e) => {
+      if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (dy < -30 && !sh.classList.contains("open")) setOpen(true);
+      else if (dy > 30 && sh.classList.contains("open") && sh.scrollTop <= 0) setOpen(false);
+    }, { passive: true });
+    st.addEventListener("click", (e) => { if (e.target.closest("[data-act=loc]")) { e.preventDefault(); FOCUS = null; locate(); } });
+    window.addEventListener("hashchange", () => setOpen(false));
   }
   function initDesk() {
     if (!DESK || typeof L === "undefined") return;
@@ -564,7 +654,7 @@
           (surf ? `<br>Vejbane: ${esc(surf)}` : "") + `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
         m.addTo(mapLayer);
       });
-    const note = DESK ? null : $("#mapnote");
+    const note = null;
     if (note) note.textContent = n ? `${n} stationer · ${salt} måler salt på vejen lige nu. Grænse: 0,5 g/m² (foreløbig).` : "Ingen stationsdata lige nu.";
   }
 
@@ -589,7 +679,7 @@
   }
   async function drawRoads() {
     if (!map || !roadLayer) return;
-    const note = $(DESK ? "#droadnote" : "#roadnote");
+    const note = $(DESK ? "#droadnote" : "#mnote");
     if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); if (note) note.textContent = "Zoom ind for at se de saltede veje."; return; }
     await roadData();
     if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
@@ -620,14 +710,15 @@
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
-    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : "Tryk på en vej for at se, hvornår den sidst blev saltet.";
+    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : (DESK ? "Tryk på en vej for at se, hvornår den sidst blev saltet." : "");
     if (meMarker) meMarker.bringToFront();
   }
   function whenTxt(iso) { return when(iso) + " · " + ago(iso); }
 
   function locate(auto) {
-    if (!navigator.geolocation) return;
+    if (!navigator.geolocation) { if (!DESK) noPos(); return; }
     if (!auto) mapNote("Finder din position …");
+    if (!DESK && !(HERE && HERE.kommune)) { LOCATING = true; renderMapUI(); }
     navigator.geolocation.getCurrentPosition((p) => {
       const ll = [p.coords.latitude, p.coords.longitude];
       store("fs.pos", { lat: ll[0], lon: ll[1] });
@@ -638,7 +729,8 @@
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
       drawStations();
       if (!auto) mapNote("");
-    }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+      if (!DESK) { LOCATING = false; hereFrom(ll[0], ll[1]); }
+    }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
   function viewAbout() {
@@ -853,10 +945,18 @@
     const r = route();
     const v = $("#view");
     let html = "", bind = null, tab = "home";
+    document.body.classList.toggle("mapmode", isMapRoute(r));
+    if (isMapRoute(r)) {
+      if (r.name === "kort" && r.arg) FOCUS = { name: r.arg, manual: true };
+      ensureMobileMap(); renderMapUI();
+      if (r.name === "kort" && r.arg) flyToArea(r.arg);
+      document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === "home"));
+      return;
+    }
     if (r.name === "vaelg") { html = viewPick(); bind = bindPick; }
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
-    else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); locate(); }; }
-    else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
+    else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
+    else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
@@ -864,7 +964,6 @@
     else if (r.name === "min-side") { html = viewMine(r.arg); bind = bindMine; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
-    if (!DESK && r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; roadLayer = null; roadCanvas = null; }
     v.innerHTML = html;
     if (bind) bind();
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
@@ -879,12 +978,14 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
   function refreshView() {
     const r = route();
-    if (map && (DESK || r.name === "kort")) { drawStations(); RSTAT_AT = 0; drawRoads(); }
-    if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer"].includes(r.name)) render();
+    if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
+    if (isMapRoute(r)) renderMapUI();
+    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer"].includes(r.name)) render();
   }
 
   render();
   initDesk();
+  initMobile();
   initTracking();
   load().then(() => { render(); autoLocate(); if (DESK && map) { drawStations(); drawRoads(); } });
   setInterval(() => load().then(refreshView), REFRESH_MS);

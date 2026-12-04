@@ -52,11 +52,20 @@
     <span class="dm-grey"><i></i>Grå: kommunen registrerer ikke tidspunkt</span>
     <span id="droadnote" class="dm-note"></span>
   </div>
+  <div id="mstatus" class="m-status" aria-live="polite"></div>
+  <div class="m-ctl">
+    <button type="button" id="mLocate" aria-label="Find mig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button type="button" id="mZin" aria-label="Zoom ind">+</button>
+    <button type="button" id="mZout" aria-label="Zoom ud">−</button>
+  </div>
+  <div id="mnote" class="m-note" aria-live="polite"></div>
+  <div class="m-legend" aria-label="Farver på vejene"><span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span></div>
+  <div id="msheet" class="m-sheet"></div>
 </section>
 
 <nav class="tabs" aria-label="Hovedmenu">
-  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Mine områder</a>
-  <a href="#/kort" data-tab="kort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kort</a>
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kort</a>
+  <a href="#/omraader" data-tab="omraader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Mine områder</a>
   <a href="#/om" data-tab="om"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Om data</a>
 </nav>
 
