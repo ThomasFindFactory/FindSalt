@@ -1,0 +1,44 @@
+"""Opsætning. Hemmeligheder (servicekonto) læses kun fra miljøvariabler, aldrig fra koden."""
+import os
+
+# Datasæt på Dataudveksleren (id, format, kort navn)
+DATASETS = {
+    "vinterman_ruter_info": {"id": 859, "fmt": "Xml", "every_min": 30},   # saltning pr. rute (Vinterman)
+    "skyhost_ruter_info":   {"id": 1002, "fmt": "Xml", "every_min": 30},  # saltning pr. rute (Skyhost)
+    "vejvejr_maalinger":    {"id": 1104, "fmt": "Xml", "every_min": 10},  # målestationer, inkl. saltmængde
+    "vejvejr_placering":    {"id": 1105, "fmt": "Xml", "every_min": 1440},# stationernes navn og position
+}
+
+# Download url fra popuppen "Service" på datasættets side (bekræftet 4. dec. 2026 for 859).
+URL_TEMPLATE = os.environ.get(
+    "FINDSALT_URL_TEMPLATE",
+    "https://distribution.dataudveksler.app.vd.dk/api/dataset/{id}/latest/{fmt}",
+)
+
+# Login. Vejdirektoratets vejledning: systemer skal bruge OAuth 2.0 (client credentials mod Microsoft).
+# Basic-login må kun bruges til lokale GIS-programmer.
+AUTH_MODE = os.environ.get("FINDSALT_AUTH_MODE", "oauth")   # "oauth", "basic" eller "bearer"
+# Ikke hemmelige (vises i popuppen "Service" på datasættets side):
+TENANT_ID = os.environ.get("FINDSALT_TENANT_ID", "f1044067-8c60-4022-98d8-69306c5f7238")
+CLIENT_ID = os.environ.get("FINDSALT_CLIENT_ID", "9db7c6a2-487c-451e-8056-acc1b4203a2f")  # servicekonto "FindFactory"
+TOKEN_URL = os.environ.get("FINDSALT_TOKEN_URL", f"https://login.microsoftonline.com/{TENANT_ID}/oauth2/v2.0/token")
+# Hemmelig: servicekontoens adgangskode. Kun som miljøvariabel / GitHub secret.
+CLIENT_SECRET = os.environ.get("FINDSALT_CLIENT_SECRET", "")
+# Til basic/bearer (bruges normalt ikke):
+SERVICE_USER = os.environ.get("FINDSALT_USER", "")
+SERVICE_PASSWORD = os.environ.get("FINDSALT_PASSWORD", "")
+BEARER_TOKEN = os.environ.get("FINDSALT_TOKEN", "")
+
+DATA_DIR = os.environ.get("FINDSALT_DATA_DIR", os.path.join(os.path.dirname(__file__), "..", "data"))
+
+# Regler for status (timer)
+SALTING_NOW_MAX_H = 48      # Vejdirektoratet afslutter "aktiviteter" på Trafikkortet efter 48 timer
+RECENT_H = 12               # "saltet inden for 12 timer"
+WITHIN_H = 48               # "saltet inden for 48 timer"
+FEED_STALE_H = {            # hvor gammel en hel fil må være, før alt bliver "ukendt"
+    "vinterman_ruter_info": 3,
+    "skyhost_ruter_info": 3,
+    "vejvejr_maalinger": 1,
+}
+STATION_STALE_MIN = 60      # en enkelt stations måling er for gammel efter 60 min
+SALT_PRESENT_G_M2 = 0.5     # målt salt over dette (g/m²) tæller som "salt på vejen" – justeres efter test
