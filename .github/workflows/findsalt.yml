@@ -5,7 +5,7 @@ name: FindSalt datahentning
 
 on:
   schedule:
-    - cron: "7,37 * * * *"      # hver halve time (GitHub kan forsinke kørsler lidt)
+    - cron: "3-59/10 * * * *"   # hvert 10. min. GitHub springer ofte planlagte kørsler over, så vi prøver tit
   workflow_dispatch: {}          # knap til at køre manuelt
 
 permissions:
