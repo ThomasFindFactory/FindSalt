@@ -1,4 +1,4 @@
-/* FindSalt webapp v0.3 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+/* FindSalt webapp v0.4 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
 (function () {
   "use strict";
 
@@ -186,6 +186,7 @@
     return `<h1>Mine områder</h1>${warn}
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
+      ${proTeaser()}
       ${adSlot("home")}
       ${legendStatus()}`;
   }
@@ -262,6 +263,7 @@
         <dt>Data opdateret</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
       </dl>
       <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
+      <a class="btn pro-btn" href="#/pro" data-pro="${esc(name)}">🔔 Få besked, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Pro</span></a>
       <div class="row">${toggle}<a class="btn" href="#/kort">Målestationer</a></div>
       ${adSlot("omraade")}`;
   }
@@ -357,8 +359,65 @@
       <h2>Kreditering</h2>
       <p>Data: Vejdirektoratet, CC BY 4.0. Kort: © OpenStreetMap.</p>
       <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
+      <p>Skriver du dig op til FindSalt Pro, gemmer vi din e-mail og dine valgte områder på vores egen server, kun for at give besked om Pro. Svar på vores mail, så sletter vi dig.</p>
       <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;
+  }
+
+  // ---------- Pro (kommer snart) ----------
+  const SIGNUP_URL_DEFAULT = "https://findstel.dk/findsalt/tilmeld.php";
+  function proTeaser() {
+    if (store("fs.pro")) return `<a class="pro-card" href="#/pro"><b>🔔 Du er skrevet op til FindSalt Pro</b><span>Vi giver besked, når du kan få besked om saltning.</span></a>`;
+    return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Pro · kommer snart</span>
+      <b>🔔 Få besked, når der saltes</b><span>Slip for at tjekke appen. Få en besked, når der saltes i dine områder – eller når der ikke er saltet i 48 timer.</span></a>`;
+  }
+  function viewPro() {
+    const areas = myAreas();
+    const done = store("fs.pro");
+    return `<div class="prose"><span class="pro-tag">Pro · kommer snart</span><h1>FindSalt Pro</h1>
+      <p class="lead">Vi bygger en betalt udgave med besked direkte til dig. Skriv dig op, så hører du fra os, når den er klar.</p>
+      <ul class="pro-list">
+        <li><b>Besked, når der saltes</b> i dine områder – push, e-mail eller sms</li>
+        <li><b>Besked efter 48 timer uden saltning</b> – er det MC-vejr?</li>
+        <li><b>Flere områder og din egen rute</b>, fx hjem → arbejde</li>
+        <li><b>Uden annoncer</b></li>
+      </ul></div>
+      ${done ? `<div class="notice">Tak – du er skrevet op med ${esc(done)}. Vi giver besked, når Pro er klar.</div>` : `
+      <form class="pro-form" id="proForm" novalidate>
+        <label for="proEmail">Din e-mail</label>
+        <input class="search" id="proEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk">
+        <input type="text" name="website" id="proHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <label class="chk"><input type="checkbox" id="proOk"> <span>Ja, I må sende mig en e-mail, når FindSalt Pro er klar. Jeg kan altid afmelde mig.</span></label>
+        ${areas.length ? `<p class="small">Vi gemmer også dine valgte områder (${esc(areas.join(", "))}), så vi ved, hvor Pro skal virke først.</p>` : ""}
+        <button class="btn primary block" type="submit">Skriv mig op</button>
+        <p class="small" id="proMsg" role="status"></p>
+        <p class="small">Vi bruger kun din e-mail til at give besked om FindSalt Pro og deler den ikke med andre.</p>
+      </form>`}`;
+  }
+  function bindPro() {
+    track("Pro", "vist", (location.hash.split("?")[1] || "side"));
+    const f = $("#proForm");
+    if (!f) return;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("#proEmail").value.trim(), ok = $("#proOk").checked, msg = $("#proMsg");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv en gyldig e-mailadresse."; return; }
+      if (!ok) { msg.textContent = "Sæt hak, så vi må skrive til dig."; return; }
+      const btn = f.querySelector("button"); btn.disabled = true; msg.textContent = "Sender …";
+      try {
+        const url = (CFG && CFG.tilmelding && CFG.tilmelding.url) || SIGNUP_URL_DEFAULT;
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, samtykke: true, omraader: myAreas(), website: $("#proHp").value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
+        store("fs.pro", email);
+        track("Pro", "tilmeldt", myAreas().join(", ") || "ingen områder");
+        render();
+      } catch (err) {
+        btn.disabled = false;
+        msg.textContent = "Det lykkedes ikke at sende. Prøv igen om lidt.";
+      }
+    });
   }
 
   // ---------- router ----------
@@ -375,6 +434,7 @@
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
     else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
+    else if (r.name === "pro") { html = viewPro(); bind = bindPro; }
     else { html = viewHome(); }
     if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }
     v.innerHTML = html;
@@ -383,7 +443,11 @@
   }
 
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); trackPage(); });
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-ad]"); if (a) track("Annonce", "klik", a.dataset.ad); });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest ? e.target : null; if (!t) return;
+    const a = t.closest("[data-ad]"); if (a) track("Annonce", "klik", a.dataset.ad);
+    const p = t.closest("[data-pro]"); if (p) track("Pro", "klik", p.dataset.pro);
+  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
   function refreshView() { const r = route(); if (r.name === "kort") drawStations(); else if (r.name !== "vaelg") render(); }
 
