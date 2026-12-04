@@ -161,3 +161,17 @@ dl.facts dd { margin: 0; }
 .pro-form .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
 .pro-form .chk input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--accent); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* her er du */
+.here-cta { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; margin: 6px 0 4px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.here-cta .pin { font-size: 26px; }
+.here-cta b { display: block; font-size: 17px; }
+.here-cta small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.link-btn { margin-top: 10px; min-height: 40px; font-size: 14px; }
+.near { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.near-row { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; text-decoration: none; }
+.near-row + .near-row { border-top: 1px solid var(--line); }
+.near-row i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.near-row b { display: block; font-size: 15px; }
+.near-row small { display: block; color: var(--muted); font-size: 13px; }
+.near-row .dist { color: var(--muted); font-size: 13px; white-space: nowrap; }
