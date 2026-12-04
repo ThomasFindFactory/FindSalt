@@ -162,6 +162,15 @@ dl.facts dd { margin: 0; }
 .pro-form .chk input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--accent); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
+/* velkomst, del, installer */
+.why { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.why li { position: relative; padding-left: 26px; font-size: 15px; color: var(--muted); }
+.why li::before { content: "✓"; position: absolute; left: 4px; color: var(--s-old); font-weight: 700; }
+.why b { color: var(--ink); }
+.share-row .btn { flex: 1 1 180px; }
+.steps { padding-left: 22px; }
+.steps li { margin: 8px 0; }
+
 /* her er du */
 .here-cta { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; margin: 6px 0 4px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .here-cta .pin { font-size: 26px; }

@@ -237,6 +237,7 @@
   function bindHome() {
     const b = $("#useLoc"); if (b) b.addEventListener("click", () => locateHere(true));
     const a = $("#addHere"); if (a) a.addEventListener("click", () => { setAreas(myAreas().concat([HERE.kommune])); track("Område", "valgt", HERE.kommune + " (placering)"); render(); });
+    bindShare();
   }
 
   // ---------- visninger ----------
@@ -259,10 +260,16 @@
     if (loadError && !K) return `<div class="notice bad">Vi kunne ikke hente saltdata lige nu. Prøv igen om lidt.</div><button class="btn" onclick="location.reload()">Prøv igen</button>`;
     if (!areas.length) {
       return `<h1>Er der saltet på vejen?</h1>
-        <p class="lead">Se hvornår der sidst er saltet der, hvor du er – og om der saltes lige nu.</p>
+        <p class="lead">Se hvornår der sidst er saltet der, hvor du er – og om der saltes lige nu. Lavet til motorcyklister, der venter på sæsonen.</p>
         ${hereSection()}
         <h2>Dine områder</h2>
         <a class="btn ${HERE && HERE.kommune ? "" : "primary "}block" href="#/vaelg">Vælg de kommuner, du kører i</a>
+        <ul class="why">
+          <li><b>Seneste saltning</b> for din kommune og statsvejene</li>
+          <li><b>Målt salt på vejen</b> fra Vejdirektoratets målestationer</li>
+          <li><b>Gratis</b> – ingen login, ingen app-butik</li>
+        </ul>
+        ${shareInstall()}
         <p class="small" style="margin-top:20px">Data fra Vejdirektoratet. Dækker statsvejene og ${Object.keys(K.kommuner).length - 1} af 98 kommuner.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
@@ -273,8 +280,50 @@
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
       ${proTeaser()}
+      ${shareInstall()}
       ${adSlot("home")}
       ${legendStatus()}`;
+  }
+
+  // ---------- del + hjemmeskærm ----------
+  const SHARE_URL = "https://findsalt.dk/";
+  const SHARE_TEXT = "FindSalt viser, hvornår der sidst er saltet i din kommune – og hvor der er målt salt på vejen. Gratis.";
+  function isStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+  function shareInstall() {
+    return `<div class="row share-row">
+      <button class="btn" id="shareBtn" type="button">↗ Del med en makker</button>
+      ${isStandalone() ? "" : `<a class="btn" href="#/installer">＋ Læg på hjemmeskærmen</a>`}
+    </div><p class="small" id="shareMsg" aria-live="polite"></p>`;
+  }
+  function bindShare() {
+    const b = $("#shareBtn"); if (!b) return;
+    b.addEventListener("click", async () => {
+      const msg = $("#shareMsg");
+      try {
+        if (navigator.share) { await navigator.share({ title: "FindSalt", text: SHARE_TEXT, url: SHARE_URL }); track("Del", "delt", "native"); return; }
+        await navigator.clipboard.writeText(SHARE_TEXT + " " + SHARE_URL);
+        if (msg) msg.textContent = "Linket er kopieret – sæt det ind i en besked eller et opslag.";
+        track("Del", "delt", "kopieret");
+      } catch (e) { /* brugeren lukkede delingen */ }
+    });
+  }
+  function viewInstall() {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const iosSteps = `<h2>iPhone og iPad (Safari)</h2><ol class="steps">
+        <li>Åbn <b>findsalt.dk</b> i Safari.</li>
+        <li>Tryk på <b>Del-knappen</b> (firkanten med pilen op) nederst.</li>
+        <li>Rul ned og vælg <b>Føj til hjemmeskærm</b>.</li>
+        <li>Tryk <b>Tilføj</b>. FindSalt ligger nu som en app.</li></ol>`;
+    const andSteps = `<h2>Android (Chrome)</h2><ol class="steps">
+        <li>Åbn <b>findsalt.dk</b> i Chrome.</li>
+        <li>Tryk på <b>de tre prikker</b> øverst til højre.</li>
+        <li>Vælg <b>Føj til startskærm</b> eller <b>Installer app</b>.</li>
+        <li>Tryk <b>Installer</b>.</li></ol>`;
+    track("Installer", "vist", ios ? "ios" : "andet");
+    return `<h1>Læg FindSalt på hjemmeskærmen</h1>
+      <p class="lead">Så åbner FindSalt som en app med ét tryk – uden App Store og uden login.</p>
+      ${ios ? iosSteps + andSteps : andSteps + iosSteps}
+      <a class="btn" href="#/">Tilbage</a>`;
   }
 
   function legendStatus() {
@@ -522,6 +571,7 @@
     else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(); bind = bindPro; }
+    else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; }
