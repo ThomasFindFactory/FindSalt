@@ -147,3 +147,17 @@ dl.facts dd { margin: 0; }
 .ad.house a { display: flex; flex-direction: column; gap: 2px; justify-content: center; text-decoration: none; aspect-ratio: 32 / 10; padding: 14px 18px; border-radius: 12px; border: 1px dashed var(--line); background: var(--surface); }
 .ad.house b { font-size: 17px; }
 .ad.house span { font-size: 14px; color: var(--muted); }
+
+/* Pro (kommer snart) */
+.pro-card { display: grid; gap: 4px; margin-top: 18px; padding: 16px 18px; border-radius: var(--radius); text-decoration: none; background: var(--ink); color: var(--bg); }
+.pro-card b { font-size: 18px; }
+.pro-card span:not(.pro-tag) { font-size: 14px; opacity: .85; }
+.pro-tag { display: inline-block; justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #e0b84a; color: #16181b; }
+.pro-btn { width: 100%; margin-top: 16px; justify-content: space-between; text-align: left; }
+.pro-list { padding-left: 20px; }
+.pro-list li { margin: 6px 0; }
+.pro-form { display: grid; gap: 10px; margin-top: 8px; }
+.pro-form label { font-weight: 600; font-size: 14px; }
+.pro-form .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.pro-form .chk input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
