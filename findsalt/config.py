@@ -20,7 +20,7 @@ URL_TEMPLATE = os.environ.get(
 AUTH_MODE = os.environ.get("FINDSALT_AUTH_MODE", "oauth")   # "oauth", "basic" eller "bearer"
 # Ikke hemmelige (vises i popuppen "Service" på datasættets side):
 TENANT_ID = os.environ.get("FINDSALT_TENANT_ID", "f1044067-8c60-4022-98d8-69306c5f7238")
-CLIENT_ID = os.environ.get("FINDSALT_CLIENT_ID", "9db7c6a2-487c-451e-8056-acc1b4203a2f")  # servicekonto "FindFactory"
+CLIENT_ID = os.environ.get("FINDSALT_CLIENT_ID", "a00587b6-8df6-4d8e-8faf-f69f2399f397")  # servicekonto "FindSaltServer"
 TOKEN_URL = os.environ.get("FINDSALT_TOKEN_URL", f"https://login.microsoftonline.com/{TENANT_ID}/oauth2/v2.0/token")
 # Hemmelig: servicekontoens adgangskode. Kun som miljøvariabel / GitHub secret.
 CLIENT_SECRET = os.environ.get("FINDSALT_CLIENT_SECRET", "")
