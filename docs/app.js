@@ -1,4 +1,4 @@
-/* FindSalt webapp v0.1 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
+/* FindSalt webapp v0.2 – læser data/kommuner.json og data/stationer.json (genereres hver halve time). */
 (function () {
   "use strict";
 
@@ -37,7 +37,7 @@
   const ST_LABEL = { salt_paa_vejen: "Salt målt på vejen", intet_salt_maalt: "Intet salt målt", maaler_ikke_salt: "Måler ikke salt", ukendt: "Ingen ny måling" };
   const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug" };
 
-  let K = null, S = null, loadError = null, map = null, mapLayer = null, meMarker = null;
+  let K = null, S = null, ADS = null, loadError = null, map = null, mapLayer = null, meMarker = null;
 
   // ---------- hjælpere ----------
   const $ = (sel) => document.querySelector(sel);
@@ -96,6 +96,7 @@
         fetch(DATA + "stationer.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       K = k; S = s; loadError = null;
+      if (!ADS) ADS = await fetch("ads.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     } catch (e) {
       loadError = e;
     }
@@ -108,6 +109,24 @@
     const stale = dataIsStale() || Object.values(K.kilder || {}).some((f) => f && f.frisk === false);
     el.classList.toggle("stale", stale);
     el.innerHTML = '<span class="dot"></span>' + (stale ? "Data ikke opdateret · " : "Data opdateret ") + esc(when(K.data_sidst_opdateret));
+  }
+
+  // ---------- annoncer ----------
+  // Annoncer styres i ads.json: { "annoncer": [ { "id", "billede", "alt", "link", "placering": ["home","omraade","kort"], "fra", "til" } ], "egen": {...} }
+  // Altid tydeligt mærket "Annonce" (markedsføringsloven). Ingen sporing eller cookies.
+  function adSlot(placement) {
+    if (!ADS) return "";
+    const today = new Date().toISOString().slice(0, 10);
+    const live = (ADS.annoncer || []).filter((a) => (!a.placering || a.placering.includes(placement)) && (!a.fra || a.fra <= today) && (!a.til || a.til >= today));
+    if (live.length) {
+      const a = live[Math.floor(Math.random() * live.length)];
+      return `<aside class="ad" aria-label="Annonce"><span class="adlabel">Annonce</span>
+        <a href="${esc(a.link)}" target="_blank" rel="sponsored noopener"><img src="${esc(a.billede)}" alt="${esc(a.alt || "Annonce")}" loading="lazy"></a></aside>`;
+    }
+    const h = ADS.egen;
+    if (!h || !h.vis) return "";
+    return `<aside class="ad house" aria-label="Annonceplads"><span class="adlabel">Annonceplads</span>
+      <a href="${esc(h.link)}"><b>${esc(h.titel)}</b><span>${esc(h.tekst)}</span></a></aside>`;
   }
 
   // ---------- visninger ----------
@@ -141,6 +160,7 @@
     return `<h1>Mine områder</h1>${warn}
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Målestationer</a></div>
+      ${adSlot("home")}
       ${legendStatus()}`;
   }
 
@@ -210,11 +230,12 @@
       <div class="dist">${dist}</div>
       <dl class="facts">
         <dt>Ruter</dt><dd>${total}</dd>
-        <dt>Kilde</dt><dd>${esc((d.kilder || []).map((k) => (k === "vinterman" ? "Vinterman" : k === "skyhost" ? "Skyhost" : k)).join(", "))} via Vejdirektoratet</dd>
+        <dt>Kilde</dt><dd>Vejdirektoratet</dd>
         <dt>Data opdateret</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
       </dl>
       <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
-      <div class="row">${toggle}<a class="btn" href="#/kort">Målestationer</a></div>`;
+      <div class="row">${toggle}<a class="btn" href="#/kort">Målestationer</a></div>
+      ${adSlot("omraade")}`;
   }
   function bindArea(name) {
     const b = $("#toggleArea");
@@ -237,7 +258,8 @@
       <div class="legend">${["salt_paa_vejen", "intet_salt_maalt", "maaler_ikke_salt", "ukendt"].map((k) => `<span style="--c:${ST_COLOR[k]}"><i></i>${esc(ST_LABEL[k])}</span>`).join("")}</div>
       <div class="mapwrap"><div id="map" role="region" aria-label="Kort over målestationer"></div></div>
       <div class="row"><button class="btn primary" id="locate">Find mig</button></div>
-      <p class="small" id="mapnote"></p>`;
+      <p class="small" id="mapnote"></p>
+      ${adSlot("kort")}`;
   }
   function bindMap() {
     if (typeof L === "undefined") { $("#mapnote").textContent = "Kortet kunne ikke indlæses."; return; }
@@ -248,6 +270,7 @@
     $("#locate").addEventListener("click", locate);
     const last = store("fs.pos");
     if (last && last.lat) map.setView([last.lat, last.lon], 11);
+    locate(true); // find brugeren automatisk; første gang spørger telefonen om lov
   }
   function drawStations() {
     if (!map) return;
@@ -275,34 +298,37 @@
     const note = $("#mapnote");
     if (note) note.textContent = n ? `${n} stationer · ${salt} måler salt på vejen lige nu. Grænse: 0,5 g/m² (foreløbig).` : "Ingen stationsdata lige nu.";
   }
-  function locate() {
+  function locate(auto) {
     if (!navigator.geolocation) return;
-    $("#mapnote").textContent = "Finder din position …";
+    if (!auto) $("#mapnote").textContent = "Finder din position …";
     navigator.geolocation.getCurrentPosition((p) => {
       const ll = [p.coords.latitude, p.coords.longitude];
       store("fs.pos", { lat: ll[0], lon: ll[1] });
+      if (!map) return;
       map.setView(ll, 11);
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
       drawStations();
-    }, () => { $("#mapnote").textContent = "Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."; }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+    }, () => { const n = $("#mapnote"); if (n && !auto) n.textContent = "Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."; }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
   function viewAbout() {
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
+    const st = S && S.stationer ? S.stationer.length : "Ca. 740";
     return `<div class="prose"><h1>Om FindSalt</h1>
       <p>FindSalt viser, hvornår vejene sidst er saltet, og hvor der måles salt på vejen. Den er lavet til motorcyklister, men kan bruges af alle.</p>
       <h2>Hvor kommer data fra?</h2>
-      <p>Fra Vejdirektoratets Dataudveksler. Saltningerne registreres automatisk af saltbilerne. Vi henter nye data hver halve time.</p>
-      <ul><li>Statsvejene (motorveje og større landeveje)</li><li>${n} af 98 kommuner, som bruger Vinterman eller Skyhost</li><li>Ca. 740 vejrstationer, hvoraf over halvdelen måler salt på vejen</li></ul>
-      <p>De øvrige kommuner bruger andre systemer, som ikke deler data. Der kan de være saltet, uden at vi kan se det.</p>
+      <p>Data kommer fra Vejdirektoratet og opdateres løbende. Det dækker:</p>
+      <ul><li>Statsvejene (motorveje og større landeveje)</li><li>${n} af 98 kommuner</li><li>${st} målestationer på vejene</li></ul>
+      <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
       <li>FindSalt er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
       <h2>Kreditering</h2>
-      <p>Data: Vejdirektoratet (Dataudveksleren), CC BY 4.0. Kort: © OpenStreetMap.</p>
+      <p>Data: Vejdirektoratet, CC BY 4.0. Kort: © OpenStreetMap.</p>
       <p>FindSalt er lavet af FindFactory. Ris og ros: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
+      <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;
   }
 
