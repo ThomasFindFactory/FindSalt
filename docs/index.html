@@ -31,11 +31,28 @@
   <a href="#/" class="brand" aria-label="FindSalt forside">
     <img src="icon.svg" alt="" width="28" height="28"><span>Find<b>Salt</b></span>
   </a>
+  <nav class="desknav" aria-label="Menu"><a href="#/">Mine områder</a><a href="#/om">Om data</a><a href="#/min-side">Min side</a></nav>
   <div id="fresh" class="fresh" aria-live="polite"></div>
 </header>
 
 <main id="view" tabindex="-1"></main>
 <footer class="legal">FindSalt drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</footer>
+
+<section id="desk" class="desk" aria-label="Kort over saltede veje">
+  <div id="dmap"></div>
+  <div class="dm-layers" role="group" aria-label="Lag på kortet">
+    <button type="button" id="lyrRoads" aria-pressed="true">Saltede veje</button>
+    <button type="button" id="lyrSt" aria-pressed="true">Målestationer</button>
+  </div>
+  <button type="button" id="dmLocate" class="dm-locate" aria-label="Find mig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <div class="dm-legend">
+    <b>Hvornår er vejen sidst saltet?</b>
+    <div class="dm-bar"><i style="background:#d6452f"></i><i style="background:#e07a1f"></i><i style="background:#d9a520"></i><i style="background:#3f8f5f"></i></div>
+    <div class="dm-lbl"><span>Saltes nu</span><span>Under 12 t</span><span>Under 48 t</span><span>Over 48 t</span></div>
+    <span class="dm-grey"><i></i>Grå: kommunen registrerer ikke tidspunkt</span>
+    <span id="droadnote" class="dm-note"></span>
+  </div>
+</section>
 
 <nav class="tabs" aria-label="Hovedmenu">
   <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Mine områder</a>

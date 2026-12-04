@@ -500,24 +500,51 @@
       <p class="small" id="mapnote"></p>
       ${adSlot("kort")}`;
   }
-  function bindMap() {
-    if (typeof L === "undefined") { $("#mapnote").textContent = "Kortet kunne ikke indlæses."; return; }
+  // Pc (bred skærm): kortet ligger fast til højre, og sidepanelet til venstre viser forside, kommuner osv.
+  const DESK_MQ = window.matchMedia ? matchMedia("(min-width: 1100px)") : null;
+  const DESK = !!(DESK_MQ && DESK_MQ.matches);
+  if (DESK_MQ && DESK_MQ.addEventListener) DESK_MQ.addEventListener("change", () => location.reload());
+  function mapNote(txt) { const n = $(DESK ? "#droadnote" : "#mapnote"); if (n) n.textContent = txt; }
+  function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
-    map = L.map("map", { zoomControl: true, attributionControl: true }).setView([56.1, 10.4], 7);
+    map = L.map(el, { zoomControl: true, attributionControl: true }).setView([56.1, 10.4], 7);
+    if (DESK) map.zoomControl.setPosition("topright");
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+    map.createPane("roads").style.zIndex = 350;   // vejene under målestationerne
+    roadCanvas = null;
     roadLayer = L.layerGroup().addTo(map);
     map.on("moveend", () => drawRoads());
     drawStations();
     drawRoads();
-    $("#locate").addEventListener("click", locate);
     const last = store("fs.pos");
     if (last && last.lat) map.setView([last.lat, last.lon], 12);
     locate(true); // find brugeren automatisk; første gang spørger telefonen om lov
   }
+  function bindMap() {
+    if (typeof L === "undefined") { $("#mapnote").textContent = "Kortet kunne ikke indlæses."; return; }
+    initMap("map");
+    $("#locate").addEventListener("click", () => locate());
+  }
+  function initDesk() {
+    if (!DESK || typeof L === "undefined") return;
+    initMap("dmap");
+    $("#dmLocate").addEventListener("click", () => locate());
+    const tog = (btn, get) => btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(on));
+      const layer = get(); if (!layer || !map) return;
+      if (on) layer.addTo(map); else layer.remove();
+      track("Kort", "lag", btn.id + (on ? " til" : " fra"));
+    });
+    tog($("#lyrRoads"), () => roadLayer);
+    tog($("#lyrSt"), () => mapLayer);
+  }
   function drawStations() {
     if (!map) return;
     if (mapLayer) mapLayer.remove();
-    mapLayer = L.layerGroup().addTo(map);
+    mapLayer = L.layerGroup();
+    const stOff = DESK && $("#lyrSt") && $("#lyrSt").getAttribute("aria-pressed") === "false";
+    if (!stOff) mapLayer.addTo(map);
     const list = (S && S.stationer) || [];
     let n = 0, salt = 0;
     // tegn ukendte først, så de vigtige ligger øverst
@@ -537,7 +564,7 @@
           (surf ? `<br>Vejbane: ${esc(surf)}` : "") + `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
         m.addTo(mapLayer);
       });
-    const note = $("#mapnote");
+    const note = DESK ? null : $("#mapnote");
     if (note) note.textContent = n ? `${n} stationer · ${salt} måler salt på vejen lige nu. Grænse: 0,5 g/m² (foreløbig).` : "Ingen stationsdata lige nu.";
   }
 
@@ -562,8 +589,8 @@
   }
   async function drawRoads() {
     if (!map || !roadLayer) return;
-    const note = $("#roadnote");
-    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); if (note) note.textContent = "Zoom ind for at se saltede veje."; return; }
+    const note = $(DESK ? "#droadnote" : "#roadnote");
+    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); if (note) note.textContent = "Zoom ind for at se de saltede veje."; return; }
     await roadData();
     if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
     const stale = !RSTAT || hoursSince(RSTAT.g) > FEED_STALE_H;
@@ -575,7 +602,7 @@
     if (keys.length > 30) { if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
     const data = await Promise.all(keys.map(tile));
     if (!map) return;
-    roadCanvas = roadCanvas || L.canvas({ padding: 0.3 });
+    roadCanvas = roadCanvas || L.canvas({ padding: 0.3, pane: "roads" });
     roadLayer.clearLayers();
     let n = 0;
     const order = { u: 0, d: 1, c: 2, b: 3, a: 4, n: 5 };   // vigtigste øverst
@@ -593,14 +620,14 @@
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
-    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : `${n} ruter i området. Tryk på en vej for detaljer. Veje uden farve er ikke med i data.`;
+    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : "Tryk på en vej for at se, hvornår den sidst blev saltet.";
     if (meMarker) meMarker.bringToFront();
   }
   function whenTxt(iso) { return when(iso) + " · " + ago(iso); }
 
   function locate(auto) {
     if (!navigator.geolocation) return;
-    if (!auto) $("#mapnote").textContent = "Finder din position …";
+    if (!auto) mapNote("Finder din position …");
     navigator.geolocation.getCurrentPosition((p) => {
       const ll = [p.coords.latitude, p.coords.longitude];
       store("fs.pos", { lat: ll[0], lon: ll[1] });
@@ -610,7 +637,8 @@
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
       drawStations();
-    }, () => { const n = $("#mapnote"); if (n && !auto) n.textContent = "Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."; }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+      if (!auto) mapNote("");
+    }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
   function viewAbout() {
@@ -827,6 +855,7 @@
     let html = "", bind = null, tab = "home";
     if (r.name === "vaelg") { html = viewPick(); bind = bindPick; }
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
+    else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); locate(); }; }
     else if (r.name === "kort") { html = viewMap(); bind = bindMap; tab = "kort"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
@@ -835,7 +864,7 @@
     else if (r.name === "min-side") { html = viewMine(r.arg); bind = bindMine; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
-    if (r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; roadLayer = null; roadCanvas = null; }
+    if (!DESK && r.name !== "kort" && map) { map.remove(); map = null; mapLayer = null; meMarker = null; roadLayer = null; roadCanvas = null; }
     v.innerHTML = html;
     if (bind) bind();
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
@@ -848,11 +877,16 @@
     const p = t.closest("[data-pro]"); if (p) track("Pro", "klik", p.dataset.pro);
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
-  function refreshView() { const r = route(); if (r.name === "kort") drawStations(); else if (!["vaelg", "pro", "min-side", "annoncer", "installer"].includes(r.name)) render(); }
+  function refreshView() {
+    const r = route();
+    if (map && (DESK || r.name === "kort")) { drawStations(); RSTAT_AT = 0; drawRoads(); }
+    if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer"].includes(r.name)) render();
+  }
 
   render();
+  initDesk();
   initTracking();
-  load().then(() => { render(); autoLocate(); });
+  load().then(() => { render(); autoLocate(); if (DESK && map) { drawStations(); drawRoads(); } });
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {
