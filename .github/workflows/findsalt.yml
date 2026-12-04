@@ -1,4 +1,5 @@
 # Kører FindSalt-pipelinen hver halve time og gemmer resultat og log i repoet.
+# Appens data kopieres til docs/data, som GitHub Pages udgiver sammen med webappen.
 # Kræver ét "secret" i GitHub: FINDSALT_CLIENT_SECRET (servicekontoens adgangskode).
 name: FindSalt datahentning
 
@@ -34,6 +35,7 @@ jobs:
         run: |
           git config user.name "findsalt-bot"
           git config user.email "findsalt-bot@users.noreply.github.com"
-          git add data/app data/log data/state || true
+          mkdir -p docs/data && cp data/app/*.json docs/data/ 2>/dev/null || true
+          git add data/app data/log data/state docs/data || true
           git diff --cached --quiet || git commit -m "Data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push || true
