@@ -76,6 +76,64 @@
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
   function unstore(key) { try { localStorage.removeItem(key); } catch (e) { /* privat tilstand */ } }
   function myAreas() { const a = store("fs.areas"); return Array.isArray(a) ? a : []; }
+  // Brugertype: motorcyklist (mc), bilist (bil), cyklist (cykel). Ingen valg = alle.
+  const TYPES = [["mc", "Motorcyklist", "Er saltet væk?"], ["bil", "Bilist", "Er der glat?"], ["cykel", "Cyklist", "Er der glat?"]];
+  function userTypes() { const t = store("fs.type"); return Array.isArray(t) && t.length ? t : ["mc", "bil", "cykel"]; }
+  const mcOnly = () => { const t = userTypes(); return t.length === 1 && t[0] === "mc"; };
+  const noMc = () => !userTypes().includes("mc");
+  function alertLabel(name) {
+    const where = name === STATSVEJE ? "statsvejene" : name;
+    return mcOnly() ? "Få besked, når der saltes i " + where : noMc() ? "Få besked om vejen i " + where : "Få besked om saltning og glat i " + where;
+  }
+  function typeChoices(sel) {
+    return TYPES.map(([k, n, q]) => `<button type="button" class="ut-opt" data-ut="${k}" aria-pressed="${sel.includes(k)}"><b>${n}</b><span>${q}</span></button>`).join("");
+  }
+  function saveTypes(list, setLayers) {
+    store("fs.type", list.length ? list : ["mc", "bil", "cykel"]);
+    if (setLayers) {   // første valg sætter startlag – senere klik på lagknapperne bestemmer selv
+      const t = userTypes(), l = { lyrRoads: t.includes("mc") || t.length === 3, lyrIce: !(t.length === 1 && t[0] === "mc"), lyrSt: t.includes("mc") };
+      if (!t.includes("mc")) { l.lyrRoads = false; l.lyrSt = false; }
+      store("fs.layers", l);
+      LAYERS.forEach((id) => { const b = $("#" + id); if (b) b.setAttribute("aria-pressed", String(l[id])); });
+      const get = { lyrRoads: () => roadLayer, lyrIce: () => iceLayer, lyrSt: () => mapLayer };
+      LAYERS.forEach((id) => { const layer = get[id](); if (layer && map) { if (l[id]) layer.addTo(map); else layer.remove(); } });
+      renderLegend();
+    }
+    track("Brugertype", "valgt", userTypes().join("+"));
+  }
+  function bindTypeButtons(root) {
+    root.querySelectorAll(".ut-opt").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"))));
+  }
+  const pickedTypes = (root) => [...root.querySelectorAll('.ut-opt[aria-pressed="true"]')].map((b) => b.dataset.ut);
+  function askTypeFirstVisit() {
+    if (store("fs.type") || store("fs.typeAsked")) return;
+    const d = document.createElement("div");
+    d.className = "ut-back";
+    d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH">
+      <div class="ut-brand"><img src="icon.svg" alt=""><b>Find<span>Salt</span></b></div>
+      <h2 id="utH">Hvordan kommer du rundt?</h2>
+      <p>Så viser vi det, der betyder noget for dig. Vælg gerne flere.</p>
+      <div class="ut-opts">${typeChoices([])}</div>
+      <button type="button" class="btn primary block" id="utGo">Vis kortet</button>
+      <button type="button" class="ut-skip" id="utSkip">Spring over</button>
+      <p class="small">Du kan altid ændre det på Min side.</p></div>`;
+    document.body.appendChild(d);
+    bindTypeButtons(d);
+    const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); };
+    $("#utGo").addEventListener("click", () => close(pickedTypes(d)));
+    $("#utSkip").addEventListener("click", () => close(null));
+    setTimeout(() => $("#utGo").focus(), 50);
+  }
+  function typeBox() {
+    const t = store("fs.type") || [];
+    return `<section class="ut-box"><h2>Hvordan kommer du rundt?</h2><p class="small">Bestemmer, hvad FindSalt viser øverst, og hvilke lag der er tændt.</p>
+      <div class="ut-opts">${typeChoices(t)}</div><button type="button" class="btn" id="utSave">Gem</button> <span class="small" id="utMsg" role="status"></span></section>`;
+  }
+  function bindTypeBox() {
+    const box = $(".ut-box"); if (!box) return;
+    bindTypeButtons(box);
+    $("#utSave").addEventListener("click", () => { saveTypes(pickedTypes(box), true); store("fs.typeAsked", true); $("#utMsg").textContent = "Gemt."; });
+  }
   function setAreas(a) { store("fs.areas", a); }
 
   const fmtTime = new Intl.DateTimeFormat("da-DK", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
@@ -364,7 +422,7 @@
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
         ${shareInstall()}
-        <p class="small" style="margin-top:20px">Saltning og glatføre på statsvejene i hele landet – og på kommunevejene i ${coverage().alle} kommuner.</p>`;
+        <p class="small" style="margin-top:20px">Statsvejene i hele landet – og kommunevejene i ${coverage().alle} kommuner.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
@@ -462,7 +520,7 @@
     const have = new Set(Object.values(K.kommuner).map((m) => norm(m.kommune)));
     const names = [STATSVEJE].concat(ALL_KOMMUNER.slice().sort((a, b) => a.localeCompare(b, "da")));
     const li = names.map((n) => {
-      const tag = n === STATSVEJE ? "motorveje m.m." : have.has(n) ? "" : areaInfo(n).foere ? "kun glatføre" : "kun statsveje";
+      const tag = n === STATSVEJE ? "motorveje m.m." : "";
       return `<li data-n="${esc(n.toLowerCase())}"><label><input type="checkbox" value="${esc(n)}"${sel.has(n) ? " checked" : ""}><span class="nm">${esc(n)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</label></li>`;
     }).join("");
     return `<h1>Vælg områder</h1>
@@ -498,7 +556,7 @@
     const toggle = `<button class="btn" id="toggleArea">${mine ? "Fjern fra mine områder" : "Tilføj til mine områder"}</button>`;
     const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
     const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
-    const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}</dd>` : ""; };
+    const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv && sv.status === "glat" ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}</dd>` : ""; };
     if (a.status === "nodata") {
       const fo = a.foere;
       if (fo) {
@@ -548,7 +606,7 @@
         ${maalt ? `<dt>Målt salt</dt><dd>${maalt}</dd>` : ""}
       </dl>
       <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}</div>
-      <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få besked, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
+      <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 ${esc(alertLabel(name))} <span class="pro-tag">Gratis</span></a>
       <details class="more">
         <summary>Detaljer</summary>
         ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
@@ -660,7 +718,7 @@
     const a = areaInfo(name);
     const here = HERE && HERE.kommune === name && !(FOCUS && FOCUS.manual);
     const label = name === STATSVEJE ? "Statsveje (motorveje m.m.)" : name;
-    const glat = foere(a);
+    const glat = mcOnly() ? null : foere(a);
     // Farver beskriver vejen, teksten svarer på spørgsmålet: melder kommunen glat, er det overskriften – saltningen står under.
     const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
@@ -942,6 +1000,9 @@
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
       ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
+        <label>Hvordan kommer du rundt?</label>
+        <div class="ut-opts">${typeChoices(store("fs.type") || [])}</div>
+        ${noMc() && store("fs.type") ? `<p class="small">Varsler om glatføre kommer snart som push-besked. Indtil da får du mail om saltning.</p>` : ""}
         <label>Områder</label>
         ${list.length ? `<div class="chks">${opts}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
@@ -969,8 +1030,10 @@
     track("Pro", "vist", route().arg || "side");
     const f = $("#proForm");
     if (!f) return;
+    bindTypeButtons(f);
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const pt = pickedTypes(f); if (pt.length) { saveTypes(pt, !store("fs.typeAsked")); store("fs.typeAsked", true); }
       const msg = $("#proMsg");
       const email = $("#proEmail").value.trim(), ok = $("#proOk").checked;
       const omr = [...f.querySelectorAll('input[name="omr"]:checked')].map((i) => i.value);
@@ -1118,7 +1181,7 @@
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg); bind = bindMine; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg) + typeBox(); bind = () => { bindMine(); bindTypeBox(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;
@@ -1146,6 +1209,7 @@
   initMobile();
   initTracking();
   load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
+  askTypeFirstVisit();
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {
