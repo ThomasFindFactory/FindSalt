@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import sys
 import time
 
-from . import config, eventlog, fetch, parse, status
+from . import config, eventlog, fetch, parse, risiko, status
 from .timeutil import now_utc, parse_ts
 
 
@@ -35,6 +35,35 @@ def append_run_log(path, row):
         if not exists:
             w.writeheader()
         w.writerow(row)
+
+
+RISK_FIELDS = ["tid", "station_id", "navn", "lat", "lon", "vejtemp_c", "vejbane", "salt_g_m2", "dugpunkt_c",
+               "frysepunkt_c", "risiko", "grund"]
+
+
+def log_risk(path, now, stations, municipalities, foere_only):
+    """Én opsummeringslinje + én linje pr. station med høj risiko (testperioden)."""
+    exists = os.path.exists(path)
+    cnt = {k: 0 for k in ("hoej", "mulig", "lav", "ukendt")}
+    for st in stations:
+        cnt[st.get("risiko", "ukendt")] = cnt.get(st.get("risiko", "ukendt"), 0) + 1
+    glat = [k for k, m in list(municipalities.items()) + list(foere_only.items())
+            if any(((m.get("foere") if "foere" in m else m) or {}).get(d, {}).get("status") == "glat" for d in ("veje", "cykelstier"))]
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=RISK_FIELDS)
+        if not exists:
+            w.writeheader()
+        w.writerow({"tid": now.isoformat(), "station_id": "ALLE",
+                    "navn": "hoej={hoej} mulig={mulig} lav={lav} ukendt={ukendt}".format(**cnt),
+                    "risiko": "kommuner_glat=%d" % len(glat), "grund": ";".join(sorted(glat))[:500]})
+        for st in stations:
+            if st.get("risiko") != "hoej":
+                continue
+            w.writerow({"tid": now.isoformat(), "station_id": st["station_id"], "navn": st.get("navn"),
+                        "lat": st.get("lat"), "lon": st.get("lon"), "vejtemp_c": st.get("vejtemperatur_c"),
+                        "vejbane": "|".join(st.get("vejbane") or []), "salt_g_m2": st.get("salt_g_m2"),
+                        "dugpunkt_c": st.get("dugpunkt_c"), "frysepunkt_c": st.get("frysepunkt_c"),
+                        "risiko": st["risiko"], "grund": st.get("risiko_grund")})
 
 
 def main(argv=None):
@@ -170,6 +199,12 @@ def main(argv=None):
                                       "frisk": status.feed_is_fresh("vejvejr_maalinger", pub_m, now),
                                       "stationer": len(meas)}
         stations = [status.station_status(m, places.get(sid), now) for sid, m in meas.items()]
+        # Prototype: risiko for glatføre pr. station (gemmes i stationer.json, vises ikke i appen endnu)
+        try:
+            for st in stations:
+                st["risiko"], st["risiko_grund"] = risiko.station_risk(st)
+        except Exception as e:   # prototypen må aldrig stoppe den almindelige datahentning
+            errors.append(f"risiko: {e}")
 
     # Til appen: "Data sidst opdateret" = Vejdirektoratets egne filtidspunkter, ikke vores hentetidspunkt
     pubs = [parse_ts(f["tidspunkt"]) for k, f in feeds.items() if f.get("tidspunkt") and not k.startswith("foere_")]
@@ -202,6 +237,14 @@ def main(argv=None):
         errors.append("kommuner.json ikke opdateret: en rutekilde mangler")
     if stations:
         write_json(os.path.join(out, "app", "stationer.json"), {"genereret": now.isoformat(), "stationer": stations})
+
+    # Testlog for risiko for glatføre: én gang i timen gemmes de stationer, der står til høj risiko,
+    # så vi bagefter kan sammenligne med kommunernes egne glatføre-meldinger og saltninger.
+    if stations and now.minute < 10:
+        try:
+            log_risk(os.path.join(out, "log", "risiko.csv"), now, stations, municipalities, foere_only)
+        except Exception as e:
+            errors.append(f"risiko-log: {e}")
 
     st_counts = {}
     for r in routes:

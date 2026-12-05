@@ -79,6 +79,15 @@ def parse_station_placements(path):
     return out
 
 
+# DATEX II-felter i 1104, som (hvis de findes) gør glatførerisikoen bedre
+EXTRA_TEMPS = {
+    "dewPointTemperature": "dew_c",
+    "airTemperature": "air_c",
+    "protectionTemperature": "freeze_c",
+    "freezingPointTemperature": "freeze_c",
+}
+
+
 def parse_station_measurements(path):
     """Målinger (1104). Saltmængde i feltet kilogramsConcentration er kg/m² (bekræftet af VD) – omregnes til g/m²."""
     root = ET.parse(path).getroot()
@@ -98,8 +107,15 @@ def parse_station_measurements(path):
         salt = []
         road_t = []
         cond = []
+        extra = {}   # dugpunkt, lufttemperatur, frysepunkt for saltopløsningen – bruges til "risiko for glatføre"
         for e in s.iter():
             n = _ln(e)
+            if n in EXTRA_TEMPS:
+                t = _first(e, "temperature")
+                v = _float(t.text) if t is not None and t.text else _float(e.text)
+                if v is not None:
+                    extra.setdefault(EXTRA_TEMPS[n], []).append(v)
+                continue
             if n == "kilogramsConcentration" and e.text:
                 salt.append(round(float(e.text) * 1000.0, 3))  # kg/m² -> g/m²
             elif n == "roadSurfaceTemperature":
@@ -114,6 +130,7 @@ def parse_station_measurements(path):
             "salt_g_m2": salt,
             "road_temp_c": road_t,
             "surface": cond,
+            **{k: v for k, v in extra.items()},
         }
     return pub, out
 

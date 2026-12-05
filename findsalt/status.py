@@ -114,6 +114,8 @@ def station_status(meas, place, now):
         "vejtemperatur_c": min(meas["road_temp_c"]) if meas["road_temp_c"] else None,
         "vejbane": sorted(set(meas["surface"])) or None,
         "maalt": meas["measured_at"].isoformat() if meas["measured_at"] else None,
+        "dugpunkt_c": min(meas["dew_c"]) if meas.get("dew_c") else None,
+        "frysepunkt_c": min(meas["freeze_c"]) if meas.get("freeze_c") else None,
     }
 
 
