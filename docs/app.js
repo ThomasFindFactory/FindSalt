@@ -486,29 +486,43 @@
       return `<div class="r st-${s}"><span>${esc(LABEL[s])}</span><span>${n} af ${total}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
     }).join("");
     const stale = a.status === "ukendt";
+    // Slank side: svaret + 3 linjer. Resten ligger under "Detaljer", som man kan folde ud.
+    const fo = d.foere || null;
+    const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
+    let maalt = "";
+    if (fo && fo.pos) {
+      const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
+      if (n) maalt = `${esc(n.s.navn || "Station")}: ${esc(ST_LABEL[n.st].toLowerCase())}${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
+    }
+    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen aktuel melding" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     return `<h1>${esc(title)}</h1>
       <div class="big st-${a.status}"><span class="sq"></span><div>
         <div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}
         ${shortSub(a) ? `<div class="when">${esc(shortSub(a))}</div>` : ""}
       </div></div>
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
-      ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
-      <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
-      <div class="dist">${dist}</div>
-      <dl class="facts">
-        ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
-        <dt>Ruter</dt><dd>${total}</dd>
-        ${(() => { const fo = a.data && a.data.foere; if (!fo) return "";
-          const row = (lbl, f) => !f || f.status === "ukendt" ? `<dt>${lbl}</dt><dd>Ingen aktuel melding</dd>`
-            : `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.tekst)}${f.klasser ? ` (${f.klasser.map((k) => KLASSE[k] || k).join(", ")})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
-          return row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier); })()}
-        <dt>Kilde</dt><dd>Vejdirektoratet</dd>
-        <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
-        <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
+      <dl class="facts quick">
+        <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
+        <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Ingen aktuel melding")}</dd>
+        ${maalt ? `<dt>Målt salt</dt><dd>${maalt}</dd>` : ""}
       </dl>
-      <p class="small">"Der saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
-      <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få en mail, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
-      <div class="row">${toggle}<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a></div>
+      <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}</div>
+      <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 Få besked, når der saltes i ${esc(name === STATSVEJE ? "statsvejene" : name)} <span class="pro-tag">Gratis</span></a>
+      <details class="more">
+        <summary>Detaljer</summary>
+        ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
+        <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
+        <div class="dist">${dist}</div>
+        <dl class="facts">
+          ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
+          <dt>Ruter</dt><dd>${total}</dd>
+          ${fo ? row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier) : ""}
+          <dt>Kilde</dt><dd>Vejdirektoratet</dd>
+          <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
+          <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
+        </dl>
+        <p class="small">"Saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
+      </details>
       ${adSlot("omraade", name)}`;
   }
   function bindArea(name) {

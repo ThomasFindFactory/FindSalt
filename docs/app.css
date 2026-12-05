@@ -383,3 +383,11 @@ dl.facts dd { margin: 0; }
   .m-note { bottom: 206px; }
   .m-ctl { bottom: 206px; }
 }
+
+/* slank områdeside */
+.facts.quick { margin: 14px 0 6px; }
+.facts.quick dd { font-weight: 600; }
+details.more { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
+details.more > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 6px 0; list-style: none; }
+details.more > summary::before { content: "▸ "; } details.more[open] > summary::before { content: "▾ "; }
+details.more > summary::-webkit-details-marker { display: none; }
