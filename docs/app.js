@@ -177,15 +177,16 @@
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
     track("Annoncør", "vist", "side");
     return `<div class="prose"><h1>Annoncér på FindSalt</h1>
-      <p class="lead">Mød motorcyklister præcis når de tænker på at få cyklen ud – og præcis der, hvor de kører.</p>
+      <p class="lead">Én annonceplads – tre målgrupper. Fra første frost til sidste saltning tjekker motorcyklister, bilister og cyklister vejen her – lokalt, og lige før de kører.</p>
       <h2>Hvem ser din annonce?</h2>
-      <ul><li>Motorcyklister, der tjekker, om saltet er væk, før sæsonen starter.</li>
-      <li>Brugere, der har valgt deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland.</li>
-      <li>Statsvejene og ${n} kommuner, hele landet.</li></ul>
+      <ul><li><b>Motorcyklister</b> – i sæsonens yderkanter: den sidste tur i efteråret, de milde vinterdage, og når de venter på, at saltet er væk i foråret.</li>
+      <li><b>Bilister</b> – hver gang det fryser, før de kører på arbejde.</li>
+      <li><b>Cyklister</b> – på kolde morgener, når de skal vælge mellem cyklen og bilen.</li>
+      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene og ${n} kommuner, hele landet.</li></ul>
       <h2>Annonceformer</h2>
-      <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, køreskoler og MC-caféer.</li>
+      <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, dækcentre, køreskoler og caféer.</li>
       <li><b>Landsdækkende annonce</b> – vises for alle. Til dæk, udstyr, forsikring og mærker.</li>
-      <li><b>Sæsonstart-pakke</b> – fremhævet plads i ugerne, hvor saltningen slutter.</li></ul>
+      <li><b>Sæsonpakker</b> – fremhævet plads, når det fryser første gang (vinterdæk, udstyr) eller når saltningen slutter (motorcykelsæsonen starter).</li></ul>
       <p>Annoncer er altid tydeligt mærket "Annonce". Vi sporer ikke brugerne og bruger ingen cookies.</p>
       <h2>Pris</h2>
       <p>Vi er i opstart og laver aftaler direkte. Skriv, hvad du har i tankerne, så finder vi en pris, der passer.</p>
