@@ -805,11 +805,14 @@
     const m = $(".m-legend"); if (!m) return;
     let h = "";
     if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#d6452f"></i>nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
-    if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glat</span></span>`;
+    if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glatføre</span></span>`;
     if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#d6452f"></i>Salt målt</span><span><i class="dot" style="background:#3f8f5f"></i>Intet salt</span></span>`;
     m.innerHTML = h; m.hidden = !h;
     // knapper og noter over forklaringen flytter sig efter dens højde (den kan fylde 1-2 linjer)
-    requestAnimationFrame(() => document.documentElement.style.setProperty("--mleg", (m.hidden ? 0 : m.offsetHeight) + "px"));
+    // ResizeObserver måler igen, hver gang forklaringen faktisk skifter højde (fx når kortet først bliver synligt eller skriften er indlæst).
+    const setH = () => document.documentElement.style.setProperty("--mleg", (m.hidden ? 0 : m.offsetHeight) + "px");
+    requestAnimationFrame(setH);
+    if (window.ResizeObserver && !m._ro) { m._ro = new ResizeObserver(setH); m._ro.observe(m); }
   }
   function bindLayers() {
     const get = { lyrRoads: () => roadLayer, lyrIce: () => iceLayer, lyrSt: () => mapLayer };
