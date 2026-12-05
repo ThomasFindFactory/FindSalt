@@ -643,9 +643,30 @@
     });
     tog($("#lyrRoads"), () => roadLayer);
     tog($("#lyrSt"), () => mapLayer);
+    tog($("#lyrIce"), () => iceLayer);
+  }
+  // Laget "Is og sneglat": orange markør for kommuner, der melder glat føre (føre meldes pr. kommune, ikke pr. vej)
+  let iceLayer = null;
+  function drawIce() {
+    if (!map) return;
+    if (iceLayer) iceLayer.remove();
+    iceLayer = L.layerGroup();
+    const off = DESK && $("#lyrIce") && $("#lyrIce").getAttribute("aria-pressed") === "false";
+    if (!off) iceLayer.addTo(map);
+    if (!K || dataIsStale()) return;
+    Object.values(K.kommuner).forEach((m) => {
+      const f = m.foere && m.foere.veje;
+      if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
+      const name = norm(m.kommune);
+      const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Cykelstier: " + esc(m.foere.cykelstier.tekst) : "";
+      L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin", html: "⚠", iconSize: [30, 30], iconAnchor: [15, 15] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
+        .bindPopup(`<b>${esc(name)}</b><br>⚠ ${esc(f.tekst)}${f.klasser ? `<br><span style="color:#777">${esc(f.klasser.map((k) => KLASSE[k] || k).join(", "))}</span>` : ""}${cyc}${f.tidspunkt ? `<br><span style="color:#777">Meldt ${esc(when(f.tidspunkt))}</span>` : ""}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
+        .addTo(iceLayer);
+    });
   }
   function drawStations() {
     if (!map) return;
+    drawIce();
     if (mapLayer) mapLayer.remove();
     mapLayer = L.layerGroup();
     const stOff = DESK && $("#lyrSt") && $("#lyrSt").getAttribute("aria-pressed") === "false";
@@ -1003,7 +1024,7 @@
   initDesk();
   initMobile();
   initTracking();
-  load().then(() => { render(); autoLocate(); if (DESK && map) { drawStations(); drawRoads(); } });
+  load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {

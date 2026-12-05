@@ -42,6 +42,7 @@
   <div id="dmap"></div>
   <div class="dm-layers" role="group" aria-label="Lag på kortet">
     <button type="button" id="lyrRoads" aria-pressed="true">Saltede veje</button>
+    <button type="button" id="lyrIce" aria-pressed="true">Is og sneglat</button>
     <button type="button" id="lyrSt" aria-pressed="true">Målestationer</button>
   </div>
   <button type="button" id="dmLocate" class="dm-locate" aria-label="Find mig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -50,6 +51,7 @@
     <div class="dm-bar"><i style="background:#d6452f"></i><i style="background:#e07a1f"></i><i style="background:#d9a520"></i><i style="background:#3f8f5f"></i></div>
     <div class="dm-lbl"><span>Saltes nu</span><span>Under 12 t</span><span>Under 48 t</span><span>Over 48 t</span></div>
     <span class="dm-grey"><i></i>Grå: kommunen registrerer ikke tidspunkt</span>
+    <span class="dm-ice"><i>⚠</i>Kommunen melder glat føre (is og sne)</span>
     <span id="droadnote" class="dm-note"></span>
   </div>
   <div id="mstatus" class="m-status" aria-live="polite"></div>
@@ -59,7 +61,7 @@
     <button type="button" id="mZout" aria-label="Zoom ud">−</button>
   </div>
   <div id="mnote" class="m-note" aria-live="polite"></div>
-  <div class="m-legend" aria-label="Farver på vejene"><span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span></div>
+  <div class="m-legend" aria-label="Farver på vejene"><span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span><span><b class="ice-mini">⚠</b>Glat</span></div>
   <div id="msheet" class="m-sheet"></div>
 </section>
 
