@@ -413,10 +413,12 @@
     const f = src && src[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
+  // Kommuner, der hverken har føre-data eller anden placering i data (midtpunkt, afrundet)
+  const KPOS = { "Billund": [55.73, 9.11], "Ishøj": [55.62, 12.33] };
   // Værste risiko blandt de (op til) 3 nærmeste målestationer inden for 12 km
   function riskNear(a, src) {
     const kp = store("fs.kpos") || {};
-    const pos = (src && src.pos) || (a && HERE && HERE.kommune === a.name && [HERE.lat, HERE.lon]) || (a && kp[a.name]);
+    const pos = (src && src.pos) || (a && HERE && HERE.kommune === a.name && [HERE.lat, HERE.lon]) || (a && (KPOS[a.name] || kp[a.name]));
     if (!pos || !S || !S.stationer) return null;
     const ord = ["lav", "mulig", "hoej"];
     const near = S.stationer.filter((x) => x.lat && x.lon && ord.includes(x.risiko))
@@ -834,6 +836,7 @@
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
       <p class="m-slogan">Tjek vejen, før du kører</p>
+      <p class="small" style="text-align:center"><a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a></p>
       <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
   }
   function renderMapUI() {
@@ -1074,6 +1077,7 @@
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
     return `<div class="prose"><h1>Om FindSalt.dk</h1>
       <p class="lead">FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
+      <p><a class="btn" href="#/faq">Spørgsmål og svar</a></p>
       <h2>Hvad dækker FindSalt.dk?</h2>
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
@@ -1107,6 +1111,43 @@
       <p>Vil du annoncere på FindSalt.dk? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}
       <p class="small">Kilde: Vejdirektoratet og kommunerne (CC BY 4.0). Kort og kommuneopslag: © OpenStreetMap.</p></div>`;
+  }
+
+
+  // ---------- Spørgsmål og svar (FAQ) ----------
+  const FAQ = [
+    ["Om FindSalt.dk", [
+      ["Hvad er FindSalt.dk?", "FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet. Vejdata fra 85 kommuner og samtlige statsveje i Danmark."],
+      ["Hvorfor spørger appen, om jeg er motorcyklist, bilist eller cyklist?", "Så viser vi det, der betyder noget for dig. Motorcyklister ser saltningen øverst, bilister og cyklister ser glatføre øverst. Du kan vælge flere – og ændre det når som helst på Min side."],
+      ["Koster det noget?", "Nej. Kort og status er altid gratis – uden login. Push-beskeder og mail-varsler er gratis i testperioden til 1. april 2027. Derefter kommer FindSalt.dk Pro til 49 kr. om året."],
+      ["Hvem står bag?", "FindSalt.dk drives af FindFactory (CVR 46911741), en lille dansk virksomhed. Kontakt: thomas@findfactory.dk."],
+    ]],
+    ["Data", [
+      ["Hvor kommer data fra?", "Fra den officielle vintertjeneste: kommunernes og Vejdirektoratets meldinger om saltning og føre og Vejdirektoratets målestationer (salt på vejen, vejtemperatur). FindSalt.dk samler det hele og giver dig ét svar for dit område."],
+      ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Er data mere end 3 timer gamle, viser vi status som ukendt i stedet for at vise noget forkert."],
+      ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. 55 kommuner deler deres saltningstider, de øvrige melder glatføre. Statsvejene i din kommune er med under alle omstændigheder. Deler din kommune ikke saltningstider, skriver vi det – så du ved, at vi ikke ved det."],
+      ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
+    ]],
+    ["Salt og glatføre", [
+      ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
+      ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
+      ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
+      ["Hvad betyder \"Ingen glatføre meldt\" og \"Kommunen melder ikke føre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Kommunen melder ikke føre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is."],
+      ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
+    ]],
+    ["Varsler, privatliv og app", [
+      ["Hvordan får jeg besked på telefonen?", "Gå til \"Få besked\", vælg dine områder og tryk \"Slå push til\". Du kan få besked, når kommunen melder glatføre, når der saltes, og et morgenvarsel kl. 05.30, hvis der er glatføre eller saltet i nat. Virker på både iPhone og Android – på iPhone skal FindSalt.dk først ligge på hjemmeskærmen."],
+      ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
+      ["Hvad får jeg med Pro?", "Efter testperioden: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Pris: 49 kr. om året. Kort og status forbliver gratis for alle."],
+      ["Hvorfor er det ikke en rigtig app?", "FindSalt.dk er en webapp: læg den på hjemmeskærmen, så åbner den som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan."],
+      ["Hvem skal jeg kontakte ved fejl eller idéer?", "Skriv til thomas@findfactory.dk."],
+    ]],
+  ];
+  function viewFaq() {
+    return `<div class="prose"><h1>Spørgsmål og svar</h1>
+      <p class="lead">Tjek vejen, før du kører – her er svarene på det, folk oftest spørger om.</p>
+      ${FAQ.map(([h, qs]) => `<h2>${esc(h)}</h2><div class="faq">${qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`).join("")}
+      <p class="small"><a href="#/om">Om data</a> · <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">Skriv til os</a></p></div>`;
   }
 
   // ---------- varsler (gratis e-mail-beta) + Pro (kommer senere) ----------
@@ -1399,6 +1440,7 @@
     else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
+    else if (r.name === "faq") { html = viewFaq(); tab = "om"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
@@ -1425,7 +1467,7 @@
     const r = route();
     if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
     if (isMapRoute(r)) renderMapUI();
-    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer"].includes(r.name)) render();
+    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq"].includes(r.name)) render();
   }
 
   render();

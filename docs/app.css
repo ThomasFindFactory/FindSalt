@@ -458,3 +458,9 @@ details.more > summary::-webkit-details-marker { display: none; }
 .season-row.nocount .nm { color: var(--muted); }
 .season-row.nocount .why { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
 .season-row.nocount { row-gap: 2px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-right: 28px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: -1px; font-size: 20px; font-weight: 400; color: var(--muted); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 8px 0 0; }
