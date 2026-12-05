@@ -329,8 +329,8 @@
     if (!K && !loadError) return `<div class="cards"><div class="skel"></div><div class="skel"></div></div>`;
     if (loadError && !K) return `<div class="notice bad">Vi kunne ikke hente saltdata lige nu. Prøv igen om lidt.</div><button class="btn" onclick="location.reload()">Prøv igen</button>`;
     if (!areas.length) {
-      return `<h1>Er der saltet på vejen?</h1>
-        <p class="lead">Se hvornår der sidst er saltet der, hvor du er – og om der saltes lige nu. Lavet til motorcyklister, der venter på sæsonen.</p>
+      return `<h1>Tjek vejen, før du kører</h1>
+        <p class="lead">Saltning og glatføre i dit område, samlet ét sted.</p>
         ${hereSection()}
         <h2>Dine områder</h2>
         <a class="btn ${HERE && HERE.kommune ? "" : "primary "}block" href="#/vaelg">Vælg de kommuner, du kører i</a>
@@ -609,8 +609,8 @@
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
       const outside = HERE && !HERE.kommune;
-      return `<div class="m-big"><b>Er der saltet på vejen?</b></div>
-        <div class="m-sub">${outside ? "Vi kunne ikke finde en dansk kommune for din placering." : "Se saltstatus der, hvor du er – eller vælg de kommuner, du kører i."}</div>
+      return `<div class="m-big"><b>Tjek vejen, før du kører</b></div>
+        <div class="m-sub">${outside ? "Vi kunne ikke finde en dansk kommune for din placering." : "Saltning og glatføre der, hvor du er – eller vælg de kommuner, du kører i."}</div>
         <div class="m-acts">${outside ? "" : `<button class="btn primary" data-act="loc">Brug min placering</button>`}<a class="btn" href="#/vaelg">Vælg områder</a></div>${times}`;
     }
     const a = areaInfo(name);
