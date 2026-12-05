@@ -1,5 +1,5 @@
 // FindSalt service worker: appen virker offline, men data hentes altid friskt først.
-const CACHE = "findsalt-v20";
+const CACHE = "findsalt-v21";
 const SHELL = ["./", "index.html", "app.css", "app.js", "icon.svg", "manifest.json", "ads.json", "config.json"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

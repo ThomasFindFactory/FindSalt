@@ -347,18 +347,18 @@ dl.facts dd { margin: 0; }
 
 /* føre (sne og isglat) */
 .card .foere, .big .foere, .m-foere { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 10px; border-radius: 999px;
-  background: #fdeedd; color: #8a3f00; font-size: 14px; font-weight: 600; }
+  background: #e3f2fc; color: #134e7c; font-size: 14px; font-weight: 600; }
 .m-foere { margin-top: 6px; }
 .m-status.mini .m-foere { display: none; }
 
 /* laget "Is og sneglat" */
 .ice-pin { display: flex !important; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
-  background: #e07a1f; color: #fff; font-size: 16px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(22,24,27,.35); }
+  background: #3b9ee6; color: #fff; font-size: 16px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(22,24,27,.35); }
 .dm-ice { display: flex; align-items: center; gap: 6px; }
-.dm-ice i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #e07a1f; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
-.ice-mini { color: #e07a1f; font-size: 12px; }
+.dm-ice i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #3b9ee6; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.ice-mini { color: #3b9ee6; font-size: 12px; }
 
 /* glat som overskrift i statuskortet; ⚠ på områdeknapper */
-.st-glat { --st: #e07a1f; }
-.m-big.st-glat b { color: #8a3f00; }
-.chip-ice { color: #e07a1f; font-weight: 700; }
+.st-glat { --st: #3b9ee6; }
+.m-big.st-glat b { color: #134e7c; }
+.chip-ice { color: #3b9ee6; font-weight: 700; }
