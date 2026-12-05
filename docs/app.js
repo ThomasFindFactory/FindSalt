@@ -531,22 +531,27 @@
     return Math.max(0, Math.floor(hoursSince(a.data.seneste_saltning) / 24));
   }
   function seasonSection(items) {
-    const rows = items.map((a) => ({ a, d: daysWithout(a) })).filter((x) => x.d != null);
-    if (!rows.length) return "";
-    const best = Math.max(...rows.map((x) => x.d));
+    const all = items.map((a) => ({ a, d: daysWithout(a) }));
+    const rows = all.filter((x) => x.d != null);
+    // Områder, vi ikke kan tælle for, vises nederst med grunden – de må ikke bare forsvinde
+    const why = (a) => a.status === "nodata" ? "Kommunen deler ikke saltningstider" : a.status === "ukendt" ? "Ingen friske data lige nu" : "Ingen saltning registreret endnu";
+    const missing = all.filter((x) => x.d == null).map(({ a }) => `<a class="season-row nocount" href="#/omraade/${slug(a.name)}"><span class="nm">${esc(a.name === STATSVEJE ? "Statsveje" : a.name)}</span>
+          <span class="why">${esc(why(a))}</span></a>`).join("");
+    if (!rows.length && !missing) return "";
+    const best = rows.length ? Math.max(...rows.map((x) => x.d)) : 0;
     const head = best === 0 ? "Der saltes stadig – sæsonen er ikke startet endnu."
       : best < 3 ? "Der er saltet inden for de sidste par dage."
       : best < 7 ? "Saltbilerne har holdt pause i nogle dage. Hold øje med vejret."
       : "Over en uge uden saltning. Salt kan stadig ligge på vejen – især hvis det ikke har regnet.";
     return `<h2>Dage uden saltning</h2>
-      <p class="small" style="margin-top:-4px">${esc(head)}</p>
+      ${rows.length ? `<p class="small" style="margin-top:-4px">${esc(head)}</p>` : ""}
       <div class="season">${rows.map(({ a, d }) => {
         const pct = Math.min(100, Math.round((d / SEASON_GOAL) * 100));
         const label = a.name === STATSVEJE ? "Statsveje" : a.name;
         return `<a class="season-row" href="#/omraade/${slug(a.name)}"><span class="nm">${esc(label)}</span>
           <span class="num"><b>${d}</b> ${d === 1 ? "dag" : "dage"}</span>
           <span class="track"><span class="fill" style="width:${pct}%"></span></span></a>`;
-      }).join("")}</div>
+      }).join("")}${missing}</div>
       <p class="small">Tælleren starter forfra, hver gang der saltes. Fuld bjælke = ${SEASON_GOAL} dage. "Ingen saltning" betyder ikke, at vejen er fri for salt.</p>`;
   }
 

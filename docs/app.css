@@ -455,3 +455,6 @@ details.more > summary::-webkit-details-marker { display: none; }
 .m-foere.foere-ok { background: #eef0f1; color: #5d636b; font-weight: 500; }
 .mail-more { margin-top: 24px; }
 .mail-more > summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.season-row.nocount .nm { color: var(--muted); }
+.season-row.nocount .why { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.season-row.nocount { row-gap: 2px; }
