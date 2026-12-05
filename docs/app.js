@@ -801,10 +801,12 @@
     const leg = $(".dm-legend"); if (leg) LAYERS.forEach((id) => leg.classList.toggle("off-" + id, !layerOn(id)));
     const m = $(".m-legend"); if (!m) return;
     let h = "";
-    if (layerOn("lyrRoads")) h += `<span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span>`;
-    if (layerOn("lyrIce")) h += `<span><b class="ice-mini">⚠</b>Glat</span>`;
-    if (layerOn("lyrSt")) h += `<span><i class="dot" style="background:#d6452f"></i>Salt målt</span><span><i class="dot" style="background:#3f8f5f"></i>Intet salt</span>`;
+    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#d6452f"></i>nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
+    if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glat</span></span>`;
+    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#d6452f"></i>Salt målt</span><span><i class="dot" style="background:#3f8f5f"></i>Intet salt</span></span>`;
     m.innerHTML = h; m.hidden = !h;
+    // knapper og noter over forklaringen flytter sig efter dens højde (den kan fylde 1-2 linjer)
+    requestAnimationFrame(() => document.documentElement.style.setProperty("--mleg", (m.hidden ? 0 : m.offsetHeight) + "px"));
   }
   function bindLayers() {
     const get = { lyrRoads: () => roadLayer, lyrIce: () => iceLayer, lyrSt: () => mapLayer };

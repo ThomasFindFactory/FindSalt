@@ -325,10 +325,13 @@ dl.facts dd { margin: 0; }
   .m-ctl button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 2px 10px rgba(22,24,27,.16);
     display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; }
   .m-ctl svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-  .m-legend { display: flex; gap: 10px; position: absolute; z-index: 600; left: 12px; bottom: 124px; padding: 7px 12px; border-radius: 999px;
-    background: rgba(255,255,255,.94); box-shadow: 0 2px 10px rgba(22,24,27,.14); font-size: 11px; color: #3d424a; }
-  .m-legend span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .m-legend i { width: 14px; height: 4px; border-radius: 2px; }
+  .m-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; position: absolute; z-index: 600; left: 12px; right: 12px; bottom: 124px; box-sizing: border-box;
+    padding: 7px 12px; border-radius: 14px; background: rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(22,24,27,.14); font-size: 11.5px; line-height: 16px; color: #3d424a; }
+  .m-legend .g { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .m-legend .g b { font-weight: 600; color: #16181b; }
+  .m-legend span span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .m-legend i { width: 12px; height: 4px; border-radius: 2px; flex: none; }
+  .m-legend i.ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
   .m-note { display: block; position: absolute; z-index: 600; left: 12px; bottom: 160px; max-width: calc(100% - 84px); padding: 7px 12px; border-radius: 999px;
     background: var(--ink); color: var(--bg); font-size: 13px; }
   .m-note:empty { display: none; }
@@ -386,8 +389,9 @@ dl.facts dd { margin: 0; }
     border-radius: 999px; box-shadow: 0 2px 10px rgba(22,24,27,.16); }
   .desk .dm-layers button { border: 0; font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
   .desk .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
-  .m-note { bottom: 206px; }
-  .m-ctl { bottom: 206px; }
+  .desk .dm-layers { bottom: calc(130px + var(--mleg, 30px)); }
+  .m-note { bottom: calc(176px + var(--mleg, 30px)); }
+  .m-ctl { bottom: calc(176px + var(--mleg, 30px)); }
 }
 
 /* slank områdeside */
