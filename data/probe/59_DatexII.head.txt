@@ -1,0 +1,1219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="ElaboratedDataPublication" lang="dk">
+    <publicationTime>2026-12-05T06:56:53Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-101-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-101050-265742</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T04:00:04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>København Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-11-23T16:35:10Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-101060-265742</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T04:00:04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>København Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-101100-265742</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T04:00:04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>København Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-11-23T16:33:34Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-101110-265742</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T04:00:04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>København Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-11-25T15:34:27Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>147-147050-265396</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-26T02:13:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.682</latitude>
+              <longitude>12.523</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Frederiksberg Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-26T02:13:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>147-147060-265396</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-26T02:13:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.682</latitude>
+              <longitude>12.523</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Frederiksberg Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-26T02:13:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>147-147100-265396</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-26T02:13:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.682</latitude>
+              <longitude>12.523</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Frederiksberg Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-26T02:13:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>147-147110-265396</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-26T02:13:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.682</latitude>
+              <longitude>12.523</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Frederiksberg Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-26T02:13:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-151-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-151050-265056</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T20:24:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-20T20:24:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-151060-265056</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T20:24:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-20T20:24:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-151100-265056</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T20:24:44Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-20T20:24:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>155-155050-265458</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T04:07:36Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.593</latitude>
+              <longitude>12.645</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Dragør Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T04:06:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>155-155060-265458</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T04:07:36Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.593</latitude>
+              <longitude>12.645</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Dragør Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T04:07:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>155-155070-265458</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T04:07:36Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.593</latitude>
+              <longitude>12.645</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Dragør Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>155-155100-265458</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T04:07:36Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.593</latitude>
+              <longitude>12.645</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Dragør Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T04:06:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-157-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-157050-265644</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T06:24:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-03T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-157060-265644</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T06:24:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-11-24T06:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-157100-265644</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T06:24:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-03T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-159-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-159050-265659</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T11:35:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-159060-265659</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T11:35:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-159070-265659</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T11:35:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-159100-265659</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T11:35:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-163-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-163050-204559</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2021-03-15T21:29:43Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Herlev Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-163060-204559</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2021-03-15T21:29:43Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Herlev Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-163100-204559</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2021-03-15T21:29:43Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Herlev Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-163110-204559</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2021-03-15T21:29:43Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Herlev Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165050-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165060-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165070-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165100-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165110-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-165120-211733</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2022-01-04T19:04:48Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass3</DRDRoadClass>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>1899-12-30T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-167-265638</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T05:09:38Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>stateRoads</DRDRoadClass>
+            <municipality>Statsveje</municipality>
+            <DRDComment><![CDATA[Normalt føre efter årstiden]]></DRDComment>
+            <DRDSaltingTime>2026-12-02T23:10:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-167050-265466</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:59:20Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Hvidovre Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T07:57:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-167060-265466</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:59:20Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Hvidovre Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T07:57:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-167070-265466</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:59:20Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Hvidovre Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T07:57:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-167100-265466</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:59:20Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Hvidovre Kommune</municipality>
+            <DRDComment><![CDATA[Ingen aktuel melding om vejtilstanden]]></DRDComment>
+            <DRDSaltingTime>2026-11-27T07:59:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadS

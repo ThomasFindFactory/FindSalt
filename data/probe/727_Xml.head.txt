@@ -1,0 +1,1332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" modelBaseVersion="2" xmlns="http://datex2.eu/schema/2/2_0">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Skyhost</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="ElaboratedDataPublication" lang="dk">
+    <publicationTime>2026-12-05T06:58:01.221077Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Skyhost</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-94</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-96</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T06:03:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-91</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-93</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:08:30.317Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.59</latitude>
+              <longitude>9.761</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-104</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T09:11:08.53Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.095</latitude>
+              <longitude>8.248</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T18:58:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.095</latitude>
+              <longitude>8.248</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-106</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T20:35:15.94Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.095</latitude>
+              <longitude>8.248</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-02-06T01:58:51.573Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-107</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T20:35:15.94Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.095</latitude>
+              <longitude>8.248</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass4</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-02-06T01:58:51.573Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-102</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.095</latitude>
+              <longitude>8.248</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-114</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T01:05:18.64Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.051</latitude>
+              <longitude>9.94</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Skanderborg Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T20:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-115</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T07:43:57.987Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.051</latitude>
+              <longitude>9.94</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Skanderborg Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:04:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-116</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T01:49:13.237Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.051</latitude>
+              <longitude>9.94</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Skanderborg Kommune</municipality>
+            <DRDSaltingTime>2026-11-27T02:44:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-113</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T07:43:57.987Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.051</latitude>
+              <longitude>9.94</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Skanderborg Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:04:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-52</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:56:58.433Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.484</latitude>
+              <longitude>8.466</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Esbjerg Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:34:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-53</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T05:45:58.247Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.484</latitude>
+              <longitude>8.466</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Esbjerg Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T06:45:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-51</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T05:45:58.247Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.484</latitude>
+              <longitude>8.466</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Esbjerg Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T06:45:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-78</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-23T06:30:45.853Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.787</latitude>
+              <longitude>9.699</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Rebild Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-79</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:45:56.663Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.787</latitude>
+              <longitude>9.699</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Rebild Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:15:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-80</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-24T02:16:59.877Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.787</latitude>
+              <longitude>9.699</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Rebild Kommune</municipality>
+            <DRDSaltingTime>2026-11-17T01:30:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-118</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-29T18:03:51.653Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.846</latitude>
+              <longitude>9.434</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Vesthimmerland Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:06:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-119</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-29T18:03:51.653Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.846</latitude>
+              <longitude>9.434</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Vesthimmerland Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:06:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-120</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-29T21:03:24.713Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.846</latitude>
+              <longitude>9.434</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Vesthimmerland Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:04:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-117</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-29T21:03:24.713Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.846</latitude>
+              <longitude>9.434</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Vesthimmerland Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:06:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-126</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:54:29.273Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.974</latitude>
+              <longitude>10.15</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Odder Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:53:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-127</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:54:29.273Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.974</latitude>
+              <longitude>10.15</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Odder Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:53:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-128</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T02:54:29.273Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.974</latitude>
+              <longitude>10.15</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Odder Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:53:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-132</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T04:09:50.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.405</latitude>
+              <longitude>11.356</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Slagelse Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T03:26:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-133</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T04:09:50.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.405</latitude>
+              <longitude>11.356</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Slagelse Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T03:26:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-134</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T04:09:50.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.405</latitude>
+              <longitude>11.356</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Slagelse Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T03:26:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-130</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T04:09:50.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.405</latitude>
+              <longitude>11.356</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Slagelse Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T03:26:00Z</DRDSaltingTime>
+            <DRDConditionType>outdated</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-20</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T01:35:32.327Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.379</latitude>
+              <longitude>10.056</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Assens Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T20:17:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-21</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T03:02:03.51Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.379</latitude>
+              <longitude>10.056</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Assens Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T03:01:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-22</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T01:35:32.327Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.379</latitude>
+              <longitude>10.056</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Assens Kommune</municipality>
+            <DRDSaltingTime>2026-11-16T23:30:06.857Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-19</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T03:02:03.51Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.379</latitude>
+              <longitude>10.056</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Assens Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T03:01:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-29</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T20:32:09.337Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.153</latitude>
+              <longitude>10.203</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Aarhus Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T01:00:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-30</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T20:32:09.337Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.153</latitude>
+              <longitude>10.203</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Aarhus Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-31</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-03T03:32:58.49Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.153</latitude>
+              <longitude>10.203</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Aarhus Kommune</municipality>
+            <DRDSaltingTime>2026-11-20T02:00:18.937Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-27</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T20:32:09.337Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.153</latitude>
+              <longitude>10.203</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Aarhus Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-28</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T20:32:09.337Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>56.153</latitude>
+              <longitude>10.203</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass3</DRDRoadClass>
+            <municipality>Aarhus Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-98</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-01T06:06:30.243Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.71</latitude>
+              <longitude>9.529</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Vejle Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T06:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-99</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-01T06:06:30.243Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.71</latitude>
+              <longitude>9.529</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Vejle Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-100</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-04T10:55:51.69Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.71</latitude>
+              <longitude>9.529</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Vejle Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T03:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-97</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-01T06:06:30.243Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.71</latitude>
+              <longitude>9.529</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Vejle Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:00:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-2</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-23T06:29:45.963Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>54.999</latitude>
+              <longitude>11.997</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Vordingborg Kommune</municipality>
+            <DRDSaltingTime>2026-11-23T00:39:30.113Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-3</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-23T06:29:45.963Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>54.999</latitude>
+              <longitude>11.997</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Vordingborg Kommune</municipality>
+            <DRDSaltingTime>2026-11-23T00:39:30.113Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-4</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-23T06:29:45.963Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>54.999</latitude>
+              <longitude>11.997</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Vordingborg Kommune</municipality>
+            <DRDSaltingTime>2026-11-23T00:39:30.113Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-1</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-23T06:29:45.963Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>54.999</latitude>
+              <longitude>11.997</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Vordingborg Kommune</municipality>
+            <DRDSaltingTime>2026-11-23T00:39:30.113Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-88</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T05:29:20.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.921</latitude>
+              <longitude>12.284</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Hillerød Kommune</municipality>
+            <DRDSaltingTime>2026-11-19T20:00:16.343Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-89</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T05:29:20.22Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.921</latitude>
+              <longitude>12.284</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        <
