@@ -70,7 +70,7 @@
   // ---------- hjælpere ----------
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").replace(/^Bornholms$/, "Bornholm").trim();
+  const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").replace(/^Bornholms$/, "Bornholm").replace(/^Nordfyn$/, "Nordfyns").trim();
   const slug = (n) => encodeURIComponent(n);
 
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
@@ -122,7 +122,7 @@
 
   // Dækning: statsvejene i hele landet + kommunevejene i de kommuner, der deler saltning og/eller glatføre.
   function coverage() {
-    if (!K) return { salt: 55, glat: 66, alle: 79 };
+    if (!K) return { salt: 55, glat: 89, alle: 91 };
     const salt = Object.keys(K.kommuner).filter((k) => k !== STATSVEJE).length;
     const fo = Object.keys(K.foere_kommuner || {}).length;
     const glat = Object.values(K.kommuner).filter((m) => m.kommune !== STATSVEJE && m.foere).length + fo;
