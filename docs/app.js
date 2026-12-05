@@ -76,6 +76,8 @@
   function track(cat, action, name) { if (trackingOn) _paq.push(["trackEvent", cat, action, name]); }
 
   // ---------- hjælpere ----------
+  // Logoet: ikon + FindSalt.dk + "Tjek vejen, før du kører" – samme lås overalt (Thomas, 5. dec.)
+  const lockup = (size) => `<span class="lockup lk-${size || "md"}"><img src="icon.svg" alt=""><span class="lk-txt"><span class="lk-name">Find<b>Salt</b><span class="dk">.dk</span></span><small>Tjek vejen, før du kører</small></span></span>`;
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (n) => String(n).replace(/ Regionskommune$/, "").replace(/ Kommune$/, "").replace(/^Københavns$/, "København").replace(/^Bornholms$/, "Bornholm").replace(/^Nordfyn$/, "Nordfyns").trim();
@@ -118,7 +120,7 @@
     const d = document.createElement("div");
     d.className = "ut-back";
     d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH">
-      <div class="ut-brand"><img src="icon.svg" alt=""><b>Find<span>Salt</span><span class="dk">.dk</span></b></div>
+      <div class="ut-brand">${lockup("md")}</div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
       <p>Så viser vi det, der betyder noget for dig. Vælg gerne flere.</p>
       <p class="small">${"Vejdata fra " + KOMMUNER_MED_DATA + " kommuner og samtlige statsveje i Danmark."}</p>
@@ -794,7 +796,7 @@
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    const times = `<div class="m-times"><img src="icon.svg" alt="" class="m-logo"><b class="m-brand">Find<span>Salt</span><span class="dk">.dk</span></b> · ${stale ? "<b>Data ikke opdateret</b>" : "Opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
+    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret " + esc(clock(K.genereret))}<br>Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</span></div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;

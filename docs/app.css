@@ -412,7 +412,6 @@ details.more > summary::-webkit-details-marker { display: none; }
 .ut-sheet p { margin: 0; color: var(--muted); }
 .ut-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; }
 .ut-brand img { width: 28px; height: 28px; border-radius: 7px; }
-.ut-brand span { color: #d6452f; }
 .ut-opts { display: grid; gap: 8px; margin: 4px 0; }
 .ut-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 10px 44px 10px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface, #fff); color: var(--ink); font: inherit; text-align: left; cursor: pointer; position: relative; }
 .ut-opt b { font-size: 16px; }
@@ -449,7 +448,6 @@ details.more > summary::-webkit-details-marker { display: none; }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.05; }
 .brand .slogan { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 3px; }
 @media (min-width: 1100px) { .brand .slogan { font-size: 14px; } }
-@media (max-width: 599px) { .brand .slogan { display: none; } }
 .m-slogan { margin: 18px 0 4px; font-weight: 600; font-style: italic; color: var(--muted); text-align: center; }
 .card .foere.foere-mid, .big .foere.foere-mid, .m-foere.foere-mid { background: #eef6fd; color: #134e7c; font-weight: 500; }
 .m-foere.foere-ok { background: #eef0f1; color: #5d636b; font-weight: 500; }
@@ -464,3 +462,16 @@ details.more > summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 4px; top: -1px; font-size: 20px; font-weight: 400; color: var(--muted); }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 8px 0 0; }
+/* Logo-lås: ikon + navn + slogan */
+.lockup { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.lockup img { border-radius: 22%; flex: none; }
+.lk-txt { display: flex; flex-direction: column; line-height: 1.05; }
+.lk-name { letter-spacing: -.01em; } .lk-name b { font-weight: 800; } .lk-name .dk { font-weight: 500; opacity: .55; }
+.lockup small { color: var(--muted); font-weight: 500; margin-top: 2px; }
+.lk-sm img { width: 24px; height: 24px; } .lk-sm .lk-name { font-size: 15px; } .lk-sm small { font-size: 11px; }
+.lk-md img { width: 34px; height: 34px; } .lk-md .lk-name { font-size: 20px; } .lk-md small { font-size: 13px; }
+.m-lock { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.m-fresh { text-align: right; font-size: 11px; line-height: 1.3; color: var(--muted); }
+.ut-brand .lockup small { color: var(--muted); }
+@media (max-width: 599px) { .brand .slogan { font-size: 12px; } }
+
