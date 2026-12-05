@@ -1011,8 +1011,10 @@
     const v = store("fs.varsel");
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
     if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
+    const ps = store("fs.push");
+    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
-      <b>🔔 Få en mail, når der saltes</b><span>Slip for at tjekke appen. Få besked, når der saltes i dine områder – eller når der ikke er saltet i et stykke tid.</span></a>`;
+      <b>🔔 Få besked på telefonen</b><span>Slip for at tjekke appen. Vi giver besked, når der er glat, når der saltes, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
   function viewPro(pre) {
     if (store("fs.vtok")) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
