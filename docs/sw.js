@@ -1,5 +1,5 @@
 // FindSalt service worker: appen virker offline, men data hentes altid friskt først.
-const CACHE = "findsalt-v34";
+const CACHE = "findsalt-v35";
 const SHELL = ["./", "index.html", "app.css", "app.js", "icon.svg", "manifest.json", "ads.json", "config.json"];
 // Ny version: hent altid friske filer (forbi browserens egen cache) og tag over med det samme.
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
@@ -17,4 +17,25 @@ self.addEventListener("fetch", (e) => {
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
+});
+
+// Push: beskeden kommer uden indhold – hent teksten fra FindSalts server og vis den.
+const PUSH_URL = "https://findstel.dk/findsalt/push.php";
+self.addEventListener("push", (e) => {
+  e.waitUntil(
+    self.registration.pushManager.getSubscription()
+      .then((sub) => fetch(PUSH_URL + "?a=besked&ep=" + encodeURIComponent(sub ? sub.endpoint : ""), { cache: "no-store" }).then((r) => r.json()))
+      .catch(() => ({}))
+      .then((b) => self.registration.showNotification(b.titel || "FindSalt", {
+        body: b.tekst || "Tjek vejen, før du kører.", icon: "icon-192.png", badge: "icon-192.png", tag: "findsalt", renotify: true,
+        data: { url: b.url || self.registration.scope } }))
+  );
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
+    for (const c of cs) if (c.url.startsWith(self.registration.scope) && "focus" in c) return c.focus();
+    return self.clients.openWindow(url);
+  }));
 });

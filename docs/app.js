@@ -1022,8 +1022,10 @@
     const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
     const dage = v ? v.dage : 7;
-    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få en mail, når der saltes</h1>
-      <p class="lead">Vi holder øje for dig og sender en mail, når der sker noget i dine områder.</p></div>
+    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked, når det betyder noget</h1>
+      <p class="lead">Vi holder øje med vejene for dig og giver besked, når der sker noget i dine områder.</p></div>
+      ${pushBox(pre)}
+      <h2 class="mail-h">Eller få en mail</h2>
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
       ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
@@ -1048,13 +1050,96 @@
       </form>
       <h2>Kommer senere: FindSalt Pro</h2>
       <ul class="pro-list">
-        <li><b>Push-besked</b> direkte på telefonen i FindSalt-appen</li>
-        <li><b>Flere områder</b> og status langs din faste tur</li>
+        <li><b>Så mange områder du vil</b> og status langs din faste tur</li>
+        <li><b>Vælg selv tidspunkt</b> for morgenvarslet</li>
         <li><b>Uden annoncer</b></li>
       </ul>`;
   }
+  // ---------- Push på telefonen (egen server, ingen tredjepart) ----------
+  const PUSH_URL_DEFAULT = "https://findstel.dk/findsalt/push.php";
+  const pushUrl = () => (CFG && CFG.push && CFG.push.url) || PUSH_URL_DEFAULT;
+  const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function b64uToBytes(s) { const p = "=".repeat((4 - (s.length % 4)) % 4); const b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, (c) => c.charCodeAt(0)); }
+  function pushBox(pre) {
+    const ps = store("fs.push");
+    const head = `<section class="push-box" id="pushBox"><h2>🔔 Besked direkte på telefonen</h2>`;
+    if (!pushSupported()) {
+      return head + (isIOS() && !isStandalone()
+        ? `<p>På iPhone virker push, når FindSalt ligger på hjemmeskærmen: tryk på <b>Del</b> (firkanten med pilen) → <b>Føj til hjemmeskærm</b>, og åbn FindSalt derfra. <a href="#/installer">Se hvordan</a>.</p>`
+        : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet.</p>`) + `</section>`;
+    }
+    if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
+    const t = userTypes();
+    const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
+    const omr = ps ? ps.omr : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
+    const all = [...new Set([...omr, ...myAreas(), ...(pre ? [pre] : [])])];
+    const chk = (id, on, txt) => `<label class="chk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> <span>${txt}</span></label>`;
+    return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : "Gratis i testperioden. Virker på Android, pc og iPhone (fra hjemmeskærmen)."}</p>
+      <div class="pro-form">
+        <label>Områder</label>
+        ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
+        <label>Hvad vil du have besked om?</label>
+        <div class="chks">${chk("pGlat", o.glat, "<b>Glat</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glat eller saltet i nat")}</div>
+        <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
+        <p class="small" id="pushMsg" role="status"></p>
+      </div></section>`;
+  }
+  async function pushRegister(opts) {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const k = await fetch(pushUrl() + "?a=key").then((r) => r.json());
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(k.key) });
+    }
+    const r = await fetch(pushUrl() + "?a=abonner", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen }) }).then((x) => x.json());
+    if (!r.ok) throw new Error(r.fejl || "fejl");
+    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen }, id: r.id });
+    return sub;
+  }
+  function bindPush() {
+    const box = $("#pushBox"); if (!box) return;
+    const msg = (t) => { const m = $("#pushMsg"); if (m) m.textContent = t; };
+    const read = () => ({ omr: [...box.querySelectorAll('input[name="pomr"]:checked')].map((i) => i.value),
+      glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked });
+    const go = async (btn, first) => {
+      const o = read();
+      if (!o.omr.length) return msg("Vælg mindst ét område.");
+      if (!o.glat && !o.saltes && !o.morgen) return msg("Vælg mindst én slags besked.");
+      btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
+      try {
+        if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen."); }
+        await pushRegister(o);
+        track("Push", first ? "slået til" : "ændret", o.omr.join(", "));
+        const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
+        const m2 = $("#pushMsg"); if (m2) m2.textContent = first ? "Push er slået til. Tryk \"Send en test\" for at se, hvordan det ser ud." : "Gemt.";
+      } catch (e) { btn.disabled = false; msg("Det lykkedes ikke. Prøv igen om lidt."); }
+    };
+    const on = $("#pushOn"); if (on) on.addEventListener("click", () => go(on, true));
+    const sv = $("#pushSave"); if (sv) sv.addEventListener("click", () => go(sv, false));
+    const ts = $("#pushTest"); if (ts) ts.addEventListener("click", async () => {
+      ts.disabled = true; msg("Sender …");
+      try {
+        const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+        if (!sub) { store("fs.push", null); msg("Push er ikke slået til længere. Slå det til igen."); return; }
+        const r = await fetch(pushUrl() + "?a=test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).then((x) => x.json());
+        msg(r.ok ? "Sendt – beskeden kommer om få sekunder." : r.fejl === "for mange" ? "Højst 3 test i timen." : "Det lykkedes ikke at sende.");
+      } catch (e) { msg("Det lykkedes ikke at sende."); }
+      ts.disabled = false;
+    });
+    const off = $("#pushOff"); if (off) off.addEventListener("click", async () => {
+      try {
+        const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+        if (sub) { await fetch(pushUrl() + "?a=stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); }
+      } catch (e) { /* ignorer */ }
+      store("fs.push", null); track("Push", "slået fra", "");
+      const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
+    });
+  }
   function bindPro() {
     track("Pro", "vist", route().arg || "side");
+    bindPush();
     const f = $("#proForm");
     if (!f) return;
     bindTypeButtons(f);
@@ -1208,7 +1293,7 @@
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg) + typeBox(); bind = () => { bindMine(); bindTypeBox(); }; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg) + pushBox() + typeBox(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;
