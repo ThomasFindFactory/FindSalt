@@ -76,7 +76,7 @@ $st = jload($STATE);
 $rows = '';
 uasort($subs, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 foreach ($subs as $t => $s) {
-    $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '')
+    $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['glat']) ? 'glat ' : '') . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '')
         . '</td><td>' . (!empty($s['bekraeftet']) ? 'ja' : '<i>nej</i>') . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
         . "<td><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></td></tr>";
 }
