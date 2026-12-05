@@ -571,7 +571,8 @@
             ${statsvejDd(fo.pos)}
             <dt>Saltning</dt><dd>Kommunen deler ikke saltninger. Statsvejene er dækket.</dd>
           </dl>
-          <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}<a class="btn" href="#/omraade/${slug(STATSVEJE)}">Se statsveje</a></div>`;
+          <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}<a class="btn" href="#/omraade/${slug(STATSVEJE)}">Se statsveje</a></div>
+          <details class="more"><summary>Detaljer</summary>${svcSection(name)}</details>`;
       }
       return `<h1>${esc(title)}</h1>
         <div class="big st-nodata"><span class="sq"></span><div><div class="status">${esc(LABEL.nodata)}</div>
@@ -609,6 +610,7 @@
       <a class="btn pro-btn" href="#/pro/${slug(name)}" data-pro="${esc(name)}">🔔 ${esc(alertLabel(name))} <span class="pro-tag">Gratis</span></a>
       <details class="more">
         <summary>Detaljer</summary>
+        ${svcSection(name)}
         ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
         <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
         <div class="dist">${dist}</div>
@@ -623,6 +625,28 @@
         <p class="small">"Saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
       </details>
       ${adSlot("omraade", name)}`;
+  }
+  // Serviceniveau: hvordan kommunen salter og rydder hver vejklasse (860 + 1003, hentes ugentligt)
+  let SVC = null, SVC_LOADING = false;
+  const SVC_KL = { vej1: "Hovedveje", vej2: "Større veje", vej3: "Villaveje", vej4: "Mindre veje", vej5: "Øvrige veje",
+    sti1: "Vigtigste cykelstier", sti2: "Større cykelstier", sti3: "Lokale cykelstier", sti4: "Mindre stier" };
+  function loadSvc(name) {
+    if (SVC || SVC_LOADING) return;
+    SVC_LOADING = true;
+    fetch(DATA + "ruter/serviceniveau.json").then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((j) => {
+      SVC = j || {}; SVC_LOADING = false;
+      const r = route(); if (r.name === "omraade" && r.arg === name) { const el = $("#svc"); if (el) el.outerHTML = svcSection(name); }
+    });
+  }
+  function svcSection(name) {
+    if (!SVC) { loadSvc(name); return `<div id="svc"></div>`; }
+    const key = Object.keys(SVC).find((k) => (name === STATSVEJE ? k === STATSVEJE : norm(k) === name));
+    const m = key && SVC[key];
+    if (!m || (!Object.keys(m.klasser || {}).length && !m.link)) return `<div id="svc"></div>`;
+    const first = (t) => { const mm = /[.!?]\s+(?=[A-ZÆØÅ])/g; let x, cut = -1; while ((x = mm.exec(t))) { if (x.index >= 30) { cut = x.index; break; } } return cut > 0 && cut < 240 ? t.slice(0, cut + 1) : t.length > 240 ? t.slice(0, 240) + " …" : t; };
+    const rows = Object.keys(m.klasser).sort((x, y) => { const o = Object.keys(SVC_KL); return (o.indexOf(x) + 1 || 99) - (o.indexOf(y) + 1 || 99); }).map((k) => `<dt>${esc(SVC_KL[k] || k)}</dt><dd>${esc(first(m.klasser[k]))}</dd>`).join("");
+    const link = /^https?:\/\//.test(m.link || "") ? `<p class="small"><a href="${esc(m.link)}" target="_blank" rel="noopener">Læs ${name === STATSVEJE ? "Vejdirektoratets" : "kommunens"} regler for vintertjenesten</a></p>` : "";
+    return `<div id="svc"><h2>Sådan salter og rydder ${name === STATSVEJE ? "Vejdirektoratet" : "kommunen"}</h2>${rows ? `<dl class="facts">${rows}</dl>` : ""}${link}</div>`;
   }
   function bindArea(name) {
     const b = $("#toggleArea");
