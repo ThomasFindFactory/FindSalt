@@ -911,6 +911,11 @@
         .addTo(iceLayer);
     });
   }
+  // Skjult testvisning af "risiko for glatføre": åbn appen med ?risiko=1 (slå fra med ?risiko=0). Kun for os.
+  try { const q = location.search.match(/risiko=([01])/); if (q) store("fs.risiko", q[1] === "1"); } catch (e) { /* */ }
+  const RISK_TEST = () => store("fs.risiko") === true;
+  const RISK_COLOR = { hoej: "#1565c0", mulig: "#90caf9", lav: "#cfd5db", ukendt: "#eef0f1" };
+  const RISK_LABEL = { hoej: "Høj", mulig: "Mulig", lav: "Lav", ukendt: "Ukendt" };
   function drawStations() {
     if (!map) return;
     drawIce();
@@ -924,10 +929,14 @@
     // tegn ukendte først, så de vigtige ligger øverst
     const rank = { ukendt: 0, maaler_ikke_salt: 1, intet_salt_maalt: 2, salt_paa_vejen: 3 };
     list.filter((s) => s.lat && s.lon).map((s) => ({ s, st: stationState(s) }))
-      .sort((a, b) => rank[a.st] - rank[b.st])
+      .sort((a, b) => RISK_TEST() ? (["ukendt", "lav", "mulig", "hoej"].indexOf(a.s.risiko) - ["ukendt", "lav", "mulig", "hoej"].indexOf(b.s.risiko)) : rank[a.st] - rank[b.st])
       .forEach(({ s, st }) => {
         n++; if (st === "salt_paa_vejen") salt++;
-        const m = L.circleMarker([s.lat, s.lon], {
+        const rt = RISK_TEST() && s.risiko;
+        const m = rt ? L.circleMarker([s.lat, s.lon], {
+          radius: small ? (s.risiko === "hoej" ? 5 : 3) : (s.risiko === "hoej" ? 9 : 6), weight: small ? 1 : 2, color: "#fff",
+          fillColor: RISK_COLOR[s.risiko] || RISK_COLOR.ukendt, fillOpacity: 0.95,
+        }) : L.circleMarker([s.lat, s.lon], {
           radius: small ? (st === "salt_paa_vejen" ? 4 : 3) : (st === "salt_paa_vejen" ? 8 : 6), weight: small ? 1 : 2, color: "#fff",
           fillColor: ST_COLOR[st], fillOpacity: st === "maaler_ikke_salt" || st === "ukendt" ? 0.55 : 0.95,
         });
@@ -935,7 +944,10 @@
         const surf = (s.vejbane || []).map((v) => SURFACE[v] || v).join(", ");
         m.bindPopup(`<b>${esc(s.navn || "Station " + s.station_id)}</b><br>${esc(ST_LABEL[st])}<br>${saltTxt}` +
           (s.vejtemperatur_c != null ? `<br>Vejtemperatur: ${s.vejtemperatur_c.toFixed(1).replace(".", ",")} °C` : "") +
-          (surf ? `<br>Vejbane: ${esc(surf)}` : "") + `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
+          (surf ? `<br>Vejbane: ${esc(surf)}` : "") +
+          (rt ? `<br><b>Risiko for glatføre (test): ${esc(RISK_LABEL[s.risiko] || s.risiko)}</b>${s.risiko_grund ? " – " + esc(s.risiko_grund) : ""}` +
+            (s.dugpunkt_c != null ? `<br>Dugpunkt: ${s.dugpunkt_c.toFixed(1).replace(".", ",")} °C` : "") : "") +
+          `<br><span style="color:#777">Målt ${esc(when(s.maalt))}</span>`);
         m.addTo(mapLayer);
       });
     const note = null;
