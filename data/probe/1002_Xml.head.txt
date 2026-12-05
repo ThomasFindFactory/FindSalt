@@ -1,0 +1,1155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" modelBaseVersion="2" xmlns="http://datex2.eu/schema/2/2_0">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Skyhost</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="ElaboratedDataPublication" lang="dk">
+    <publicationTime>2026-12-05T14:18:03.1352449Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Skyhost</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-94</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3561" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-94</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3562" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3564" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3567" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3570" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3573" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-95</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-7318" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-96</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3565" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T06:03:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-96</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3568" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T06:03:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-96</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3571" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T06:03:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-96</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3574" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T06:03:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-22170" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3563" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3576" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3577" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3578" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3579" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3580" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3581" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3582" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3583" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3584" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3585" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-92</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T08:25:56.04Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-3587" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Fredericia Kommune</municipality>
+            <DRDSaltingTime>2026-12-05T02:07:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-104</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T09:11:08.53Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6862" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T18:58:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-104</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T09:11:08.53Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6872" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T18:58:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-104</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T09:11:08.53Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6875" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T18:58:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-104</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-20T09:11:08.53Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6885" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass1</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T18:58:00Z</DRDSaltingTime>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6863" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6864" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6865" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6866" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6867" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6868" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6869" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6870" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6871" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6873" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6874" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6888" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6890" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6902" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6904" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6909" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6913" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6917" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-105</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-27T07:18:14.57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6922" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-12-04T02:18:00Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-106</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T20:35:15.94Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6876" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-02-06T01:58:51.573Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-106</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T20:35:15.94Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6877" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass3</DRDRoadClass>
+            <municipality>Ringkøbing-Skjern Kommune</municipality>
+            <DRDSaltingTime>2026-02-06T01:58:51.573Z</DRDSaltingTime>
+            <DRDConditionType>winterCondition</DRDConditionType>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>skyhost-106</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-11-19T20:35:15.94Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="skyhost-6878" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>icyPatches</weatherRelatedRo

@@ -1,0 +1,1236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" xmlns="http://datex2.eu/schema/2/2_0">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="ElaboratedDataPublication" lang="dk">
+    <publicationTime>2026-12-05T13:58:57Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="36376" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>unknown</DRDRoadClass>
+            <municipality>København Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-12-03T07:26:42Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>na</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Saltning og snerydning udføres alle ugens dage mellem kl. 06.00 og 22.00.
+
+Saltning udføres ved konstateret glatføre.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden væsentlige gener.</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="31290" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Billund Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="363" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="366" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="365" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="368" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="369" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="372" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="375" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="18260" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Viborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-21T05:29:44Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Kørebanerne tilstræbes holdt farbare i tidsrummet 06:00 - 22:00</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="377" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="382" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="374" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="385" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="378" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="380" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="390" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="412" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="429" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="422" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="37885" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Svendborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="38702" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass1</DRDRoadClass>
+            <municipality>Aalborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Tilstræbes hold farbare uden gener på alle tider af døgnet.
+Glatførebekæmpelse foretages ved præventiv saltning efter behov.
+Snerydning igangsættes efter behov, således at færdslen i videst muligt omfang kan afvikles uden gener.
+</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="18278" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Viborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-21T04:50:46Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Kørebanerne tilstræbes holdt farbare i tidsrummet 06:00 - 22:00</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="28983" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>cyclepathClass2</DRDRoadClass>
+            <municipality>Odense Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-12-04T09:38:07Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Saltning hhv. snerydning udføres kun mellem kl. 5.00 og 22.00.	Glatførebekæmpelse fo-retages ved konstateret glatføre og kun inden for nævnte tidsrum.
+Snerydning igangsættes efter behov inden for nævnte tidsrum, så færdslen kan afvikles i muligt omfang.</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="13096" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass2</DRDRoadClass>
+            <municipality>Svendborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-12-04T04:17:08Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Saltning hhv. snerydning udføres normalt mellem kl. 5.00 og kl. 22.00. Glatførebekæmpelse foretages ved konstateret glatføre eller overvejen sandsynligt for glatføre. Der kan præventivt saltes.
+Snerydning igangsættes, således at færdslen kan afvikles.</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="13078" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass4</DRDRoadClass>
+            <municipality>Svendborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-17T10:25:37Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>vej4</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Saltes/grusses og sneryddes kun undtagelsesvis.</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="435" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="398" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="34556" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-18T12:48:55Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="518" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="603" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="609" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="656" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="748" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="833" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="979" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="37888" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Svendborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="34557" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-20T23:21:09Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="427" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="35026" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2025-10-16T08:19:19Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="492" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-12-04T22:10:55Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="510" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="531" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="535" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="556" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="584" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="618" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="621" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="638" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="628" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="679" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+            <DRDComment />
+            <DRDSaltingTime />
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel />
+            <DRDWinterServiceLevelText />
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="14170" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass>roadClass4</DRDRoadClass>
+            <municipality>Aalborg Kommune</municipality>
+            <DRDComment />
+            <DRDSaltingTime>2026-02-16T22:24:11Z</DRDSaltingTime>
+            <DRDSaltingNow>false</DRDSaltingNow>
+            <DRDConditionType>normal</DRDConditionType>
+            <DRDWinterServiceLevel>vej4</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText>Saltes og sneryddes kun undtagelsesvis</DRDWinterServiceLevelText>
+            <DRDInfoLink />
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T13:58:57Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="LocationByReference">
+          <predefinedLocationReference version="1" id="754" targetClass="PredefinedLocation" />
+        </pertinentLocation>
+        <weatherRelatedRoadConditionType>other</weatherRelatedRoadConditionType>
+        <roadSurfaceConditionMeasurements />
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <DRDRoadClass />
+            <municipality>Statsveje</municipality>
+    
