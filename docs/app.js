@@ -83,7 +83,7 @@
   const noMc = () => !userTypes().includes("mc");
   function alertLabel(name) {
     const where = name === STATSVEJE ? "statsvejene" : name;
-    return "Få besked om saltning og glat i " + where;
+    return "Få besked om saltning og glatføre i " + where;
   }
   function typeChoices(sel) {
     return TYPES.map(([k, n, q]) => `<button type="button" class="ut-opt" data-ut="${k}" aria-pressed="${sel.includes(k)}"><b>${n}</b><span>${q}</span></button>`).join("");
@@ -1017,7 +1017,7 @@
     const ps = store("fs.push");
     if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
-      <b>🔔 Få besked om saltning og glat</b><span>Slip for at tjekke appen. Vi giver besked på telefonen, når der saltes, når kommunen melder glat, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
+      <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Vi giver besked på telefonen, når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
   function viewPro(pre) {
     if (store("fs.vtok")) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
@@ -1027,8 +1027,8 @@
     const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
     const dage = v ? v.dage : 7;
-    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatte veje</h1>
-      <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glat i dine områder.</p></div>
+    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
+      <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
       ${pushBox(pre)}
       <h2 class="mail-h">Eller få en mail</h2>
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
@@ -1040,7 +1040,7 @@
         ${list.length ? `<div class="chks">${opts}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
-        <label class="chk"><input type="checkbox" id="alGlat"${!v || v.glat ? " checked" : ""}> <span><b>Når kommunen melder glat</b> (is eller sne)</span></label>
+        <label class="chk"><input type="checkbox" id="alGlat"${!v || v.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${!v || v.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b> (højst én mail pr. område pr. 12 timer)</span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, t]) => `<option value="${d}"${d === dage ? " selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -1085,7 +1085,7 @@
         <label>Områder</label>
         ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
-        <div class="chks">${chk("pGlat", o.glat, "<b>Glat</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glat eller saltet i nat")}</div>
+        <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
       </div></section>`;
@@ -1191,7 +1191,7 @@
           <button class="btn primary block" type="submit">Send mig et link</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>
-        <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få besked om saltning og glat</a>.</p>`;
+        <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få besked om saltning og glatføre</a>.</p>`;
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = [...new Set([...MINE.omr, ...myAreas()])];
@@ -1202,7 +1202,7 @@
         <label>Områder</label><div class="chks">${opts}</div>
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
-        <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glat</b> (is eller sne)</span></label>
+        <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, x]) => `<option value="${d}"${d === MINE.dage ? " selected" : ""}>${x}</option>`).join("")}</select></label>
