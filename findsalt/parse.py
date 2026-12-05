@@ -118,6 +118,13 @@ def parse_station_measurements(path):
     return pub, out
 
 
+def _float(s):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_road_conditions(path):
     """Føre pr. kommune og vejklasse (datasæt 59 og 727). Returnerer en liste af meldinger."""
     root = ET.parse(path).getroot()
@@ -135,5 +142,7 @@ def parse_road_conditions(path):
             "weather": _text(ed, "weatherRelatedRoadConditionType"),  # other / icyPatches / ...
             "comment": _text(ed, "DRDComment"),
             "time": parse_ts(_text(ed, "measurementOrCalculationTime")),
+            "lat": _float(_text(ed, "latitude")),
+            "lon": _float(_text(ed, "longitude")),
         })
     return out

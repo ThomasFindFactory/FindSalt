@@ -167,4 +167,7 @@ def summarize_conditions(items, now, max_h):
         roads = [i for i in its if not i["road_class"].startswith("cyclepath")]
         cyc = [i for i in its if i["road_class"].startswith("cyclepath")]
         out[mun] = {"veje": _foere_group(roads, now, max_h), "cykelstier": _foere_group(cyc, now, max_h)}
+        pts = [(i["lat"], i["lon"]) for i in its if i.get("lat") and i.get("lon")]
+        if pts:  # kommunens meldepunkt (bruges til markøren "Is og sneglat" på kortet)
+            out[mun]["pos"] = [round(sum(p[0] for p in pts) / len(pts), 4), round(sum(p[1] for p in pts) / len(pts), 4)]
     return out
