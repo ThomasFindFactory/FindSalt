@@ -89,7 +89,7 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     });
     if ($r === null) side($a === 'stop' ? 'Du er afmeldt' : 'Linket er udløbet', $a === 'stop' ? 'Vi har ikke din e-mail længere.' : 'Tilmeld dig igen i FindSalt.');
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
-    if ($r[2]) send(ADMIN, 'FindSalt varsler: ny bekræftet tilmelding', $r[1]['email'] . "\nOmråder: " . implode(', ', $r[1]['omr']) . "\nDer saltes nu: " . ($r[1]['saltes'] ? 'ja' : 'nej') . "\nGlat: " . (!empty($r[1]['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($r[1]['dage'] ?: 'fra') . "\n");
+    if ($r[2]) send(ADMIN, 'FindSalt varsler: ny bekræftet tilmelding', $r[1]['email'] . "\nOmråder: " . implode(', ', $r[1]['omr']) . "\nDer saltes nu: " . ($r[1]['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($r[1]['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($r[1]['dage'] ?: 'fra') . "\n");
     side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler');
 }
 
@@ -144,8 +144,8 @@ if ($method === 'GET' && $a === 'tjek') {
                         if (($x['status'] ?? '') !== 'glat') continue;
                         $k = "$o|glat|" . ($x['tidspunkt'] ?? '');
                         if (!empty($s['sendt'][$k])) break;
-                        $linjer[] = "• Kommunen melder glat i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
-                        $emne[] = "Glat i $label";
+                        $linjer[] = "• Kommunen melder glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
+                        $emne[] = "Glatføre i $label";
                         $s['sendt'][$k] = time();
                         break;
                     }
@@ -254,7 +254,7 @@ if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // høj
     return [$t, false];
 });
 
-$valg = []; if ($glat) $valg[] = 'når kommunen melder glat'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
+$valg = []; if ($glat) $valg[] = 'når kommunen melder glatføre'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
 send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt-varsler' : 'Bekræft dine FindSalt-varsler',
     "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
     SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .

@@ -133,8 +133,8 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                         $k = "$o|glat|" . ($x['tidspunkt'] ?? '');
                         if (!empty($s['sendt'][$k])) continue;
                         $s['sendt'][$k] = time();
-                        $linjer[] = "Glat i $label: " . ($x['tekst'] ?? 'vinterføre');
-                        $titel = $titel ?? "⚠ Glat i $label"; $haster = true;
+                        $linjer[] = "Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre');
+                        $titel = $titel ?? "⚠ Glatføre i $label"; $haster = true;
                         break;
                     }
                 }
@@ -154,7 +154,7 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                 foreach ($s['omr'] ?? [] as $o) {
                     $label = $o === 'Statsveje' ? 'statsvejene' : $o;
                     $f = $o === 'Statsveje' ? ($nu[$o]['foere'] ?? null) : p_foere($K, $o);
-                    if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { $m_l[] = "Glat i $label"; continue; }
+                    if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { $m_l[] = "Glatføre i $label"; continue; }
                     $t = $nu[$o]['seneste_saltning'] ?? null;
                     if ($t && time() - strtotime($t) < 12 * 3600) $m_l[] = "Saltet i nat i $label";
                 }
