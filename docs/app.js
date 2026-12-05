@@ -675,7 +675,7 @@
 
   // ---------- saltede veje på kortet ----------
   // Vejnet fra Vejdirektoratet (forenklet, delt i fliser) + status pr. rute (rutestatus.json, opdateres hvert 10. min).
-  const ROAD_MIN_ZOOM = 12;
+  const ROAD_MIN_ZOOM = 10;   // fra regionsniveau (fx Nordsjælland); tyndere streger under zoom 12
   const ROAD_COLOR = { n: "#d6452f", a: "#e07a1f", b: "#d9a520", c: "#3f8f5f", d: "#8a9098", u: "#b3b7bd" };
   const ROAD_LABEL = { n: "Der saltes nu", a: "Saltet ≤ 12 t", b: "Saltet ≤ 48 t", c: "Ikke saltet i 48 t", d: "Ingen registrering" };
   let roadLayer = null, ROADIDX = null, RSTAT = null, RSTAT_AT = 0;
@@ -704,7 +704,7 @@
     for (let x = Math.floor(b.getWest() / tl) - 1; x <= Math.floor(b.getEast() / tl); x++)
       for (let y = Math.floor(b.getSouth() / ta) - 1; y <= Math.floor(b.getNorth() / ta); y++)
         if (have.has(x + "_" + y)) keys.push(x + "_" + y);
-    if (keys.length > 30) { if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
+    if (keys.length > 90) { if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
     const data = await Promise.all(keys.map(tile));
     if (!map) return;
     roadCanvas = roadCanvas || L.canvas({ padding: 0.3, pane: "roads" });
@@ -720,7 +720,7 @@
     items.sort((p, q) => order[p.code] - order[q.code]);
     items.forEach(({ id, lines, code, t }) => {
       const latlngs = lines.map((f) => { const out = []; for (let i = 0; i < f.length; i += 2) out.push([f[i + 1], f[i]]); return out; });
-      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: (code === "u" || code === "d" ? 2 : 3) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
+      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: map.getZoom() < 12 ? (code === "u" || code === "d" ? 1 : 2) : (code === "u" || code === "d" ? 2 : 3) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
       const when = t ? new Date(t * 60000).toISOString() : null;
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
