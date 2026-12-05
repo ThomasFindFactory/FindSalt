@@ -175,6 +175,12 @@ def main(argv=None):
     if a.build and ok and got:   # byg kun, hvis begge filer kom hjem – ellers forsvinder halvdelen af vejene
         idx = build_tiles(got, a.build)
         print("fliser:", len(idx["fliser"]), "bytes:", idx["bytes"], idx["stats"])
+    if a.build:   # serviceniveau (860 + 1003) ændrer sig sjældent – hentes sammen med rutenettet
+        try:
+            from . import serviceniveau
+            serviceniveau.main([os.path.join(a.build, "serviceniveau.json")])
+        except Exception as e:  # noqa: BLE001
+            print("serviceniveau FEJL:", e, file=sys.stderr)
     return 0 if ok else 1
 
 
