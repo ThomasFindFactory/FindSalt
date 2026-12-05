@@ -7,7 +7,12 @@ DATASETS = {
     "skyhost_ruter_info":   {"id": 1002, "fmt": "Xml", "every_min": 30},  # saltning pr. rute (Skyhost)
     "vejvejr_maalinger":    {"id": 1104, "fmt": "Xml", "every_min": 10},  # målestationer, inkl. saltmængde
     "vejvejr_placering":    {"id": 1105, "fmt": "Xml", "every_min": 1440},# stationernes navn og position
+    "foere_vd":             {"id": 59, "fmt": "DatexII", "every_min": 10}, # føre (glat/sne) pr. kommune og vejklasse (Vinterman + statsveje)
+    "foere_skyhost":        {"id": 727, "fmt": "Xml", "every_min": 10},    # føre pr. kommune og vejklasse (Skyhost-kommuner)
 }
+
+# Føre: en melding gælder højst så længe (timer); "outdated" fra kilden tæller aldrig
+FOERE_MAX_H = 36
 
 # Download url fra popuppen "Service" på datasættets side (bekræftet 4. dec. 2026 for 859).
 URL_TEMPLATE = os.environ.get(

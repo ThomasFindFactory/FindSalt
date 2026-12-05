@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import os
+import xml.etree.ElementTree as ET
 import sys
 import time
 
@@ -74,7 +75,8 @@ def main(argv=None):
             else:
                 errors.append(f"{key}: fil mangler ({p})")
     else:
-        for key in ["vinterman_ruter_info", "skyhost_ruter_info", "vejvejr_maalinger", "vejvejr_placering"]:
+        for key in ["vinterman_ruter_info", "skyhost_ruter_info", "vejvejr_maalinger", "vejvejr_placering",
+                    "foere_vd", "foere_skyhost"]:
             rec, err = None, None
             cached = os.path.join(raw_dir, f"{key}.xml")
             hs = hstate.get(key, {})
@@ -129,6 +131,23 @@ def main(argv=None):
 
     municipalities = status.summarize_municipalities(routes, now)
 
+    # Føre (sne og isglat) pr. kommune – fejl her må aldrig stoppe saltdata
+    cond_items = []
+    for key in ("foere_vd", "foere_skyhost"):
+        if key not in files:
+            continue
+        try:
+            items = parse.parse_road_conditions(files[key])
+            cond_items.extend(items)
+            pub_c = parse.publication_time(ET.parse(files[key]).getroot())
+            feeds[key] = {"tidspunkt": pub_c.isoformat() if pub_c else None, "meldinger": len(items)}
+        except Exception as e:
+            errors.append(f"{key}: kunne ikke læses ({e})")
+    if cond_items:
+        for mun, f in status.summarize_conditions(cond_items, now, config.FOERE_MAX_H).items():
+            if mun in municipalities:
+                municipalities[mun]["foere"] = f
+
     # Målestationer
     stations = []
     if "vejvejr_maalinger" in files:
@@ -148,7 +167,7 @@ def main(argv=None):
         stations = [status.station_status(m, places.get(sid), now) for sid, m in meas.items()]
 
     # Til appen: "Data sidst opdateret" = Vejdirektoratets egne filtidspunkter, ikke vores hentetidspunkt
-    pubs = [parse_ts(f["tidspunkt"]) for f in feeds.values() if f.get("tidspunkt")]
+    pubs = [parse_ts(f["tidspunkt"]) for k, f in feeds.items() if f.get("tidspunkt") and not k.startswith("foere_")]
     app = {
         "genereret": now.isoformat(),
         "data_sidst_opdateret": min(pubs).isoformat() if pubs else None,

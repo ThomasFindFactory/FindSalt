@@ -116,3 +116,24 @@ def parse_station_measurements(path):
             "surface": cond,
         }
     return pub, out
+
+
+def parse_road_conditions(path):
+    """Føre pr. kommune og vejklasse (datasæt 59 og 727). Returnerer en liste af meldinger."""
+    root = ET.parse(path).getroot()
+    out = []
+    for ed in root.iter():
+        if _ln(ed) != "elaboratedData":
+            continue
+        mun = _text(ed, "municipality")
+        if not mun:
+            continue
+        out.append({
+            "municipality": mun,
+            "road_class": _text(ed, "DRDRoadClass"),
+            "condition": _text(ed, "DRDConditionType"),          # normal / winterCondition / outdated
+            "weather": _text(ed, "weatherRelatedRoadConditionType"),  # other / icyPatches / ...
+            "comment": _text(ed, "DRDComment"),
+            "time": parse_ts(_text(ed, "measurementOrCalculationTime")),
+        })
+    return out

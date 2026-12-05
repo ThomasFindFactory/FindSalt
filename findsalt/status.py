@@ -115,3 +115,56 @@ def station_status(meas, place, now):
         "vejbane": sorted(set(meas["surface"])) or None,
         "maalt": meas["measured_at"].isoformat() if meas["measured_at"] else None,
     }
+
+
+# ---------- føre (sne og isglat), datasæt 59 + 727 ----------
+GLAT_TEXT = {
+    "icyPatches": "Glat på udsatte steder",
+    "icy": "Glat føre",
+    "blackIce": "Isslag",
+    "freezingRain": "Isslag",
+    "snowOnTheRoad": "Sne på vejen",
+    "looseSnow": "Sne på vejen",
+    "packedSnow": "Sammenkørt sne",
+    "slush": "Slud/sjap på vejen",
+    "frost": "Rim – glat",
+    "freezingOfWetRoads": "Våde veje fryser",
+}
+
+
+def _foere_group(items, now, max_h):
+    active = [i for i in items if i["condition"] != "outdated" and i["time"]
+              and hours_between(now, i["time"]) <= max_h]
+    if not active:
+        return {"status": "ukendt"}
+    glat = [i for i in active if i["weather"] not in ("", "other") or i["condition"] == "winterCondition"]
+    newest = max(i["time"] for i in active)
+    if not glat:
+        return {"status": "normal", "tekst": "Normalt føre efter årstiden", "tidspunkt": newest.isoformat()}
+    # tekst: kildens egen kommentar hvis den nævner glat/sne, ellers vores oversættelse
+    txt = None
+    for i in glat:
+        for part in (i["comment"] or "").split("."):
+            p = part.strip()
+            if any(w in p.lower() for w in ("glat", "sne", "is", "rim", "sjap", "slud")):
+                txt = p
+                break
+        if txt:
+            break
+    if not txt:
+        txt = GLAT_TEXT.get(glat[0]["weather"], "Vinterføre – kør forsigtigt")
+    return {"status": "glat", "tekst": txt, "klasser": sorted({i["road_class"] for i in glat}),
+            "tidspunkt": max(i["time"] for i in glat).isoformat()}
+
+
+def summarize_conditions(items, now, max_h):
+    """Føre pr. kommune: veje og cykelstier hver for sig."""
+    by_mun = {}
+    for i in items:
+        by_mun.setdefault(i["municipality"], []).append(i)
+    out = {}
+    for mun, its in by_mun.items():
+        roads = [i for i in its if not i["road_class"].startswith("cyclepath")]
+        cyc = [i for i in its if i["road_class"].startswith("cyclepath")]
+        out[mun] = {"veje": _foere_group(roads, now, max_h), "cykelstier": _foere_group(cyc, now, max_h)}
+    return out
