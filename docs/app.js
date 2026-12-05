@@ -334,7 +334,7 @@
   function hereSection() {
     if (!HERE) {
       if (store("fs.loc")) return "";
-      return `<button class="here-cta" id="useLoc"><span class="pin">📍</span><span><b>Brug min placering</b><small>Se saltstatus der, hvor du er – med målestationer tæt på dig.</small></span></button>`;
+      return `<button class="here-cta" id="useLoc"><span class="pin">📍</span><span><b>Brug min placering</b><small>Se saltning og glatføre der, hvor du er.</small></span></button>`;
     }
     if (HERE.pending) return `<h2>Her er du</h2><div class="skel"></div>`;
     if (HERE.denied) return `<div class="notice">Vi fik ikke adgang til din placering. Du kan slå det til i telefonens indstillinger – eller vælge dine områder herunder.</div>`;
@@ -345,12 +345,6 @@
       if (!myAreas().includes(HERE.kommune)) out += `<button class="btn link-btn" id="addHere">+ Tilføj ${esc(HERE.kommune)} til mine områder</button>`;
     } else {
       out += `<p class="small">Vi kunne ikke finde kommunen for din placering.</p>`;
-    }
-    const near = nearStations(HERE.lat, HERE.lon, 3);
-    if (near.length) {
-      out += `<div class="near">${near.map(({ s, d, st }) => `<a class="near-row" href="#/kort"><i style="--c:${ST_COLOR[st]}"></i>
-        <span><b>${esc(s.navn || "Station")}</b><small>${esc(ST_LABEL[st])}${s.salt_g_m2 != null && st !== "ukendt" ? " · " + String(s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${s.vejtemperatur_c != null ? " · vej " + s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}</small></span>
-        <span class="dist">${d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)} km</span></a>`).join("")}</div>`;
     }
     return out + `<div class="row"><a class="btn" href="#/kort">Se kortet omkring mig</a></div>`;
   }
@@ -594,7 +588,7 @@
     let maalt = "";
     if (fo && fo.pos) {
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
-      if (n) maalt = `${esc(n.s.navn || "Station")}: ${esc(ST_LABEL[n.st].toLowerCase())}${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
+      if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
     const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen aktuel melding" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     return `<h1>${esc(title)}</h1>
