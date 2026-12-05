@@ -110,7 +110,7 @@
     const d = document.createElement("div");
     d.className = "ut-back";
     d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH">
-      <div class="ut-brand"><img src="icon.svg" alt=""><b>Find<span>Salt</span></b></div>
+      <div class="ut-brand"><img src="icon.svg" alt=""><b>Find<span>Salt</span><span class="dk">.dk</span></b></div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
       <p>Så viser vi det, der betyder noget for dig. Vælg gerne flere.</p>
       <p class="small">${"Vejdata fra " + KOMMUNER_MED_DATA + " kommuner og samtlige statsveje i Danmark."}</p>
@@ -127,7 +127,7 @@
   }
   function typeBox() {
     const t = store("fs.type") || [];
-    return `<section class="ut-box"><h2>Hvordan kommer du rundt?</h2><p class="small">Bestemmer, hvad FindSalt viser øverst, og hvilke lag der er tændt.</p>
+    return `<section class="ut-box"><h2>Hvordan kommer du rundt?</h2><p class="small">Bestemmer, hvad FindSalt.dk viser øverst, og hvilke lag der er tændt.</p>
       <div class="ut-opts">${typeChoices(t)}</div><button type="button" class="btn" id="utSave">Gem</button> <span class="small" id="utMsg" role="status"></span></section>`;
   }
   function bindTypeBox() {
@@ -258,7 +258,7 @@
   function viewAdvertise() {
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
     track("Annoncør", "vist", "side");
-    return `<div class="prose"><h1>Annoncér på FindSalt</h1>
+    return `<div class="prose"><h1>Annoncér på FindSalt.dk</h1>
       <p class="lead">Én annonceplads – tre målgrupper. Fra første frost til sidste saltning tjekker motorcyklister, bilister og cyklister vejen her – lokalt, og lige før de kører.</p>
       <h2>Hvem ser din annonce?</h2>
       <ul><li><b>Motorcyklister</b> – i sæsonens yderkanter: den sidste tur i efteråret, de milde vinterdage, og når de venter på, at saltet er væk i foråret.</li>
@@ -437,7 +437,7 @@
 
   // ---------- del + hjemmeskærm ----------
   const SHARE_URL = "https://findsalt.dk/";
-  const SHARE_TEXT = "FindSalt viser, hvornår der sidst er saltet i din kommune – og hvor der er målt salt på vejen. Gratis.";
+  const SHARE_TEXT = "FindSalt.dk viser, hvornår der sidst er saltet i din kommune – og hvor der er målt salt på vejen. Gratis.";
   function isStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
   function shareInstall() {
     return `<div class="row share-row">
@@ -450,7 +450,7 @@
     b.addEventListener("click", async () => {
       const msg = $("#shareMsg");
       try {
-        if (navigator.share) { await navigator.share({ title: "FindSalt", text: SHARE_TEXT, url: SHARE_URL }); track("Del", "delt", "native"); return; }
+        if (navigator.share) { await navigator.share({ title: "FindSalt.dk", text: SHARE_TEXT, url: SHARE_URL }); track("Del", "delt", "native"); return; }
         await navigator.clipboard.writeText(SHARE_TEXT + " " + SHARE_URL);
         if (msg) msg.textContent = "Linket er kopieret – sæt det ind i en besked eller et opslag.";
         track("Del", "delt", "kopieret");
@@ -463,15 +463,15 @@
         <li>Åbn <b>findsalt.dk</b> i Safari.</li>
         <li>Tryk på <b>Del-knappen</b> (firkanten med pilen op) nederst.</li>
         <li>Rul ned og vælg <b>Føj til hjemmeskærm</b>.</li>
-        <li>Tryk <b>Tilføj</b>. FindSalt ligger nu som en app.</li></ol>`;
+        <li>Tryk <b>Tilføj</b>. FindSalt.dk ligger nu som en app.</li></ol>`;
     const andSteps = `<h2>Android (Chrome)</h2><ol class="steps">
         <li>Åbn <b>findsalt.dk</b> i Chrome.</li>
         <li>Tryk på <b>de tre prikker</b> øverst til højre.</li>
         <li>Vælg <b>Føj til startskærm</b> eller <b>Installer app</b>.</li>
         <li>Tryk <b>Installer</b>.</li></ol>`;
     track("Installer", "vist", ios ? "ios" : "andet");
-    return `<h1>Læg FindSalt på hjemmeskærmen</h1>
-      <p class="lead">Så åbner FindSalt som en app med ét tryk – uden App Store og uden login.</p>
+    return `<h1>Læg FindSalt.dk på hjemmeskærmen</h1>
+      <p class="lead">Så åbner FindSalt.dk som en app med ét tryk – uden App Store og uden login.</p>
       ${ios ? iosSteps + andSteps : andSteps + iosSteps}
       <a class="btn" href="#/">Tilbage</a>`;
   }
@@ -727,7 +727,7 @@
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    const times = `<div class="m-times"><img src="icon.svg" alt="" class="m-logo"><b class="m-brand">Find<span>Salt</span></b> · ${stale ? "<b>Data ikke opdateret</b>" : "App opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
+    const times = `<div class="m-times"><img src="icon.svg" alt="" class="m-logo"><b class="m-brand">Find<span>Salt</span><span class="dk">.dk</span></b> · ${stale ? "<b>Data ikke opdateret</b>" : "Opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -758,7 +758,7 @@
     out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}${foere(a) ? ' <b class="chip-ice" title="Glat føre">⚠</b>' : ""}</button>`).join("")}</div>`;
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
-      <p class="small">FindSalt drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
+      <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
   }
   function renderMapUI() {
     if (DESK || !isMapRoute(route())) return;
@@ -981,27 +981,27 @@
   function viewAbout() {
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
-    return `<div class="prose"><h1>Om FindSalt</h1>
-      <p class="lead">FindSalt holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
-      <h2>Hvad dækker FindSalt?</h2>
+    return `<div class="prose"><h1>Om FindSalt.dk</h1>
+      <p class="lead">FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
+      <h2>Hvad dækker FindSalt.dk?</h2>
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
-      <ul><li><b>App opdateret</b> – sidste gang FindSalt har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
+      <ul><li><b>App opdateret</b> – sidste gang FindSalt.dk har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
       <li><b>Vejdirektoratet</b> – sidste gang Vejdirektoratet selv har opdateret sine saltdata. Kommunerne og Vejdirektoratet melder saltninger ind løbende, så der kan gå lidt tid, før en saltning dukker op.</li></ul>
       <p>Er "App opdateret" frisk, men Vejdirektoratets tidspunkt lidt ældre, betyder det bare, at vi har tjekket – og at der ikke er kommet noget nyt siden. Er data mere end ${FEED_STALE_H} timer gamle, viser vi status som "ukendt" i stedet for at gætte.</p>
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
-      <li>FindSalt er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
+      <li>FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
 
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
-      <p>FindSalt drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
+      <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
       <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis i testperioden til ${BETA_END}.</p>
-      <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
+      <p>Vil du annoncere på FindSalt.dk? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}
       <p class="small">Kilde: Vejdirektoratet og kommunerne (CC BY 4.0). Kort og kommuneopslag: © OpenStreetMap.</p></div>`;
   }
@@ -1053,7 +1053,7 @@
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
         <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
       </form>
-      <h2>Kommer senere: FindSalt Pro</h2>
+      <h2>Kommer senere: FindSalt.dk Pro</h2>
       <ul class="pro-list">
         <li><b>Så mange områder du vil</b> og status langs din faste tur</li>
         <li><b>Vælg selv tidspunkt</b> for morgenvarslet</li>
@@ -1071,10 +1071,10 @@
     const head = `<section class="push-box" id="pushBox"><h2>🔔 Besked direkte på telefonen</h2>`;
     if (!pushSupported()) {
       return head + (isIOS() && !isStandalone()
-        ? `<p>På iPhone virker push, når FindSalt ligger på hjemmeskærmen: tryk på <b>Del</b> (firkanten med pilen) → <b>Føj til hjemmeskærm</b>, og åbn FindSalt derfra. <a href="#/installer">Se hvordan</a>.</p>`
+        ? `<p>På iPhone virker push, når FindSalt.dk ligger på hjemmeskærmen: tryk på <b>Del</b> (firkanten med pilen) → <b>Føj til hjemmeskærm</b>, og åbn FindSalt.dk derfra. <a href="#/installer">Se hvordan</a>.</p>`
         : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet.</p>`) + `</section>`;
     }
-    if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
+    if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt.dk i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
     const t = userTypes();
     const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
     const omr = ps ? ps.omr : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
