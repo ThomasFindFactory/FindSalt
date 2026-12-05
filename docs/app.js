@@ -570,7 +570,7 @@
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       <div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(LABEL[a.status])}</b></div>
-      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>`;
+      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
     const areas = myAreas();
@@ -612,7 +612,7 @@
       if (dy < -30 && !sh.classList.contains("open")) setOpen(true);
       else if (dy > 30 && sh.classList.contains("open") && sh.scrollTop <= 0) setOpen(false);
     }, { passive: true });
-    st.addEventListener("click", (e) => { if (e.target.closest("[data-act=loc]")) { e.preventDefault(); FOCUS = null; locate(); } });
+    st.addEventListener("click", (e) => { if (e.target.closest("[data-act=loc],[data-act=me]")) { e.preventDefault(); FOCUS = null; renderMapUI(); locate(); track("Kort", "til min placering", "statuskort"); } });
     window.addEventListener("hashchange", () => setOpen(false));
   }
   function initDesk() {

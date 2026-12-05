@@ -287,7 +287,7 @@ dl.facts dd { margin: 0; }
   .desk .dm-layers, .desk .dm-legend, .desk .dm-locate { display: none; }
   body.mapmode .leaflet-bottom { bottom: 112px; }
 
-  .m-status { display: block; position: absolute; z-index: 600; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 520px;
+  .m-status { display: block; position: absolute; z-index: 1050; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 520px;
     background: var(--surface); border-radius: 20px; box-shadow: 0 4px 18px rgba(22,24,27,.16); padding: 14px 16px; }
   .m-status .skel { height: 28px; margin-top: 8px; }
   .m-card { display: block; text-decoration: none; color: var(--ink); }
@@ -298,6 +298,8 @@ dl.facts dd { margin: 0; }
   .m-big b { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
   .m-sub { font-size: 14px; color: var(--ink); opacity: .82; margin-top: 4px; }
   .m-times { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .m-back { display: inline-flex; margin-top: 10px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .m-status.mini .m-back { display: none; }
   .m-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .m-acts .btn { margin: 0; }
   .m-status.mini { right: 12px; left: 12px; width: max-content; max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 999px; }
@@ -320,7 +322,7 @@ dl.facts dd { margin: 0; }
     background: var(--ink); color: var(--bg); font-size: 13px; }
   .m-note:empty { display: none; }
 
-  .m-sheet { display: block; position: absolute; z-index: 650; left: 0; right: 0; bottom: 0; max-height: 112px; overflow: hidden;
+  .m-sheet { display: block; position: absolute; z-index: 1100; left: 0; right: 0; bottom: 0; max-height: 112px; overflow: hidden;
     background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 18px rgba(22,24,27,.12); padding: 8px 16px 12px; transition: max-height .25s ease; }
   .m-sheet.open { max-height: 75%; overflow-y: auto; overscroll-behavior: contain; }
   .m-handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 8px; cursor: pointer; }
