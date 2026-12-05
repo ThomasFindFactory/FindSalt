@@ -48,6 +48,9 @@ button { font: inherit; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 19px; letter-spacing: -.01em; }
 .brand b { font-weight: 800; }
+.brand img { width: 34px; height: 34px; }
+.brand { font-size: 23px; }
+@media (min-width: 1100px) { .brand img { width: 46px; height: 46px; border-radius: 10px; } .brand { font-size: 30px; gap: 10px; } }
 .fresh { font-size: 13px; color: var(--muted); text-align: right; display: flex; align-items: center; gap: 6px; }
 .fresh .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--s-old); flex: none; }
 .fresh.stale .dot { background: var(--s-now); }
@@ -230,7 +233,7 @@ dl.facts dd { margin: 0; }
 /* ---------- pc (≥ 1100 px): fast kort til højre, sidepanel til venstre ---------- */
 .desknav, .desk { display: none; }
 @media (min-width: 1100px) {
-  :root { --side: 400px; --deskhead: 150px; }
+  :root { --side: 400px; --deskhead: 168px; }
   body { padding: 0; overflow: hidden; }
   .tabs { display: none; }
   .top {
