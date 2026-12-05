@@ -113,6 +113,7 @@
       <div class="ut-brand"><img src="icon.svg" alt=""><b>Find<span>Salt</span></b></div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
       <p>Så viser vi det, der betyder noget for dig. Vælg gerne flere.</p>
+      <p class="small">${"Vejdata fra " + KOMMUNER_MED_DATA + " kommuner og samtlige statsveje i Danmark."}</p>
       <div class="ut-opts">${typeChoices([])}</div>
       <button type="button" class="btn primary block" id="utGo">Vis kortet</button>
       <button type="button" class="ut-skip" id="utSkip">Spring over</button>
@@ -263,7 +264,7 @@
       <ul><li><b>Motorcyklister</b> – i sæsonens yderkanter: den sidste tur i efteråret, de milde vinterdage, og når de venter på, at saltet er væk i foråret.</li>
       <li><b>Bilister</b> – hver gang det fryser, før de kører på arbejde.</li>
       <li><b>Cyklister</b> – på kolde morgener, når de skal vælge mellem cyklen og bilen.</li>
-      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene i hele landet og kommunevejene i ${KOMMUNER_MED_DATA} kommuner.</li></ul>
+      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</li></ul>
       <h2>Annonceformer</h2>
       <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, dækcentre, køreskoler og caféer.</li>
       <li><b>Landsdækkende annonce</b> – vises for alle. Til dæk, udstyr, forsikring og mærker.</li>
@@ -424,7 +425,7 @@
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
         ${shareInstall()}
-        <p class="small" style="margin-top:20px">Statsvejene i hele landet – og kommunevejene i ${KOMMUNER_MED_DATA} kommuner.</p>`;
+        <p class="small" style="margin-top:20px">Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
@@ -981,7 +982,7 @@
       <p class="lead">FindSalt holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
       <h2>Hvad dækker FindSalt?</h2>
       <p>Data opdateres løbende og dækker:</p>
-      <ul><li>Statsvejene (motorveje og større landeveje) i hele landet – saltning og glatføre</li><li>Kommunevejene i de ${KOMMUNER_MED_DATA} kommuner, der sender vinterdata – heraf saltning fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
+      <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
