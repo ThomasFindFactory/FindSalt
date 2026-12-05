@@ -834,10 +834,10 @@
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
     return `<div class="prose"><h1>Om FindSalt</h1>
-      <p>FindSalt viser, hvornår vejene sidst er saltet, og hvor der måles salt på vejen. Den er lavet til motorcyklister, men kan bruges af alle.</p>
-      <h2>Hvor kommer data fra?</h2>
-      <p>Data kommer fra Vejdirektoratet og opdateres løbende. Det dækker:</p>
-      <ul><li>Statsvejene (motorveje og større landeveje)</li><li>${n} af 98 kommuner</li><li>${st} målestationer på vejene</li></ul>
+      <p class="lead">FindSalt holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
+      <h2>Hvad dækker FindSalt?</h2>
+      <p>Data opdateres løbende og dækker:</p>
+      <ul><li>Saltning på statsvejene (motorveje og større landeveje) og i ${n} af 98 kommuner</li><li>Glatføre (is og sne), som kommunerne melder det</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
@@ -848,14 +848,14 @@
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
       <li>FindSalt er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
-      <h2>Kreditering</h2>
-      <p>Data: Vejdirektoratet, CC BY 4.0. Kort og kommuneopslag: © OpenStreetMap.</p>
+
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
       <p>FindSalt drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt">thomas@findfactory.dk</a></p>
       <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis i testperioden til ${BETA_END}.</p>
       <p>Vil du annoncere på FindSalt? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
-      ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}</div>`;
+      ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}
+      <p class="small">Kilde: Vejdirektoratet og kommunerne (CC BY 4.0). Kort og kommuneopslag: © OpenStreetMap.</p></div>`;
   }
 
   // ---------- varsler (gratis e-mail-beta) + Pro (kommer senere) ----------
