@@ -179,6 +179,8 @@
   }
 
   // Dækning: statsvejene i hele landet + kommunevejene i de kommuner, der deler saltning og/eller glatføre.
+  // Vejdirektoratets eget tal for kommuner, der sender vinterdata (trafikinfo.dk, dec. 2026)
+  const KOMMUNER_MED_DATA = 85;
   function coverage() {
     if (!K) return { salt: 55, glat: 89, alle: 91 };
     const salt = Object.keys(K.kommuner).filter((k) => k !== STATSVEJE).length;
@@ -261,7 +263,7 @@
       <ul><li><b>Motorcyklister</b> – i sæsonens yderkanter: den sidste tur i efteråret, de milde vinterdage, og når de venter på, at saltet er væk i foråret.</li>
       <li><b>Bilister</b> – hver gang det fryser, før de kører på arbejde.</li>
       <li><b>Cyklister</b> – på kolde morgener, når de skal vælge mellem cyklen og bilen.</li>
-      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene i hele landet og kommunevejene i ${coverage().alle} kommuner.</li></ul>
+      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene i hele landet og kommunevejene i ${KOMMUNER_MED_DATA} kommuner.</li></ul>
       <h2>Annonceformer</h2>
       <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, dækcentre, køreskoler og caféer.</li>
       <li><b>Landsdækkende annonce</b> – vises for alle. Til dæk, udstyr, forsikring og mærker.</li>
@@ -422,7 +424,7 @@
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
         ${shareInstall()}
-        <p class="small" style="margin-top:20px">Statsvejene i hele landet – og kommunevejene i ${coverage().alle} kommuner.</p>`;
+        <p class="small" style="margin-top:20px">Statsvejene i hele landet – og kommunevejene i ${KOMMUNER_MED_DATA} kommuner.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
@@ -979,7 +981,7 @@
       <p class="lead">FindSalt holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
       <h2>Hvad dækker FindSalt?</h2>
       <p>Data opdateres løbende og dækker:</p>
-      <ul><li>Statsvejene (motorveje og større landeveje) i hele landet – saltning og glatføre</li><li>Saltning på kommunevejene i ${coverage().salt} kommuner</li><li>Glatføre (is og sne) på kommunevejene i ${coverage().glat} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
+      <ul><li>Statsvejene (motorveje og større landeveje) i hele landet – saltning og glatføre</li><li>Kommunevejene i de ${KOMMUNER_MED_DATA} kommuner, der sender vinterdata – heraf saltning fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
