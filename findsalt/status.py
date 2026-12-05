@@ -171,3 +171,17 @@ def summarize_conditions(items, now, max_h):
         if pts:  # kommunens meldepunkt (bruges til markøren "Is og sneglat" på kortet)
             out[mun]["pos"] = [round(sum(p[0] for p in pts) / len(pts), 4), round(sum(p[1] for p in pts) / len(pts), 4)]
     return out
+
+
+def state_road_points(items, now, max_h):
+    """Statsvejenes føre som punkter (statsvejene går gennem det meste af landet).
+    Bruges i appen til 'statsvejene i nærheden' for alle kommuner. Kompakt: [lat, lon, status, tekst, tidspunkt]."""
+    out = []
+    for i in items:
+        if i["road_class"] != "stateRoads" or not i.get("lat") or not i.get("lon"):
+            continue
+        g = _foere_group([i], now, max_h)
+        if g["status"] == "ukendt":
+            continue
+        out.append([round(i["lat"], 4), round(i["lon"], 4), g["status"], g.get("tekst", ""), g.get("tidspunkt")])
+    return out

@@ -143,10 +143,15 @@ def main(argv=None):
             feeds[key] = {"tidspunkt": pub_c.isoformat() if pub_c else None, "meldinger": len(items)}
         except Exception as e:
             errors.append(f"{key}: kunne ikke læses ({e})")
+    foere_only = {}       # kommuner, der melder føre, men ikke deler saltninger
+    state_points = []
     if cond_items:
         for mun, f in status.summarize_conditions(cond_items, now, config.FOERE_MAX_H).items():
             if mun in municipalities:
                 municipalities[mun]["foere"] = f
+            else:
+                foere_only[mun] = f
+        state_points = status.state_road_points(cond_items, now, config.FOERE_MAX_H)
 
     # Målestationer
     stations = []
@@ -173,6 +178,8 @@ def main(argv=None):
         "data_sidst_opdateret": min(pubs).isoformat() if pubs else None,
         "kilder": feeds,
         "kommuner": municipalities,
+        "foere_kommuner": foere_only,
+        "statsvej_foere": state_points,
         "kreditering": "Data: Vejdirektoratet (Dataudveksleren), CC BY 4.0",
     }
     os.makedirs(os.path.join(out, "app"), exist_ok=True)
