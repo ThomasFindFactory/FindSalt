@@ -420,7 +420,7 @@
     if (dataIsStale()) return "";
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     const st = src && src.veje && src.veje.status;
-    const txt = st ? "Ingen glatføre meldt" : "Ingen data om glatføre";
+    const txt = st ? "Ingen glatføre meldt" : "Kommunen melder ikke føre";
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
   function card(a) {
@@ -1055,6 +1055,18 @@
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
+      <h2>Sådan læser du glatføre</h2>
+      <ul><li><b>⚠ Glat …</b> (isblå) – kommunen eller Vejdirektoratet melder is, sne eller glat på udsatte steder.</li>
+      <li><b>Ingen glatføre meldt</b> – kommunen sender meldinger om føret, og der er ikke meldt glat lige nu.</li>
+      <li><b>Kommunen melder ikke føre</b> – kommunen sender ikke meldinger om føret, så vi kan ikke sige, om der er glat. Det betyder ikke, at vejen er fri for is.</li></ul>
+      ${RISK_TEST() ? `<h2>Risiko for glatføre – sådan regner vi (test)</h2>
+      <p>Vejdirektoratets ca. 750 målestationer måler vejen hvert 10. minut. Vi bruger fire målinger fra selve vejbanen:</p>
+      <ul><li><b>Vejtemperatur</b> – er vejen under eller tæt på 0 °C?</li>
+      <li><b>Vejbanens tilstand</b> – er vejen tør, fugtig, våd, eller ligger der is, sne eller sjap?</li>
+      <li><b>Dugpunkt</b> – kan der dannes rim på vejen?</li>
+      <li><b>Salt på vejen</b> – målt salt og frysepunktet for saltvandet. Er vejen varmere end saltvandets frysepunkt, fryser den ikke.</li></ul>
+      <p><b>Høj risiko:</b> is, sne eller sjap på vejen – eller en våd vej under frysepunktet uden nok salt, eller rim på vej. <b>Mulig risiko:</b> vejen er tæt på frysepunktet og fugtig, eller under frysepunktet, men saltet. <b>Lav:</b> ellers.</p>
+      <p>Det er et øjebliksbillede fra den nærmeste målestation – ikke en prognose, og aldrig en garanti. Stationerne står mest ved de større veje. Kør efter forholdene.</p>` : ""}
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
       <ul><li><b>App opdateret</b> – sidste gang FindSalt.dk har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
