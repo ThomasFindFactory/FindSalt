@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-05T05:28:14.860096+00:00",
+  "genereret": "2026-12-05T05:30:39.315292+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -451,20 +451,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "1045",
-      "navn": "Køge Vest Drænasfalt",
-      "lat": 55.47937,
-      "lon": 12.137339,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.3,
-      "vejtemperatur_c": 3.2,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "1046",
       "navn": "Motorring 3 Drænasfalt 1",
       "lat": 55.685287,
@@ -477,20 +463,6 @@
         "wet"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1048",
-      "navn": "Motorring 3 Drænasfalt 3",
-      "lat": 55.66849,
-      "lon": 12.422248,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.2,
-      "vejtemperatur_c": 3.3,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T04:59:00+00:00"
     },
     {
       "station_id": "1049",
@@ -597,17 +569,6 @@
       "maalt": "2026-12-05T05:03:00+00:00"
     },
     {
-      "station_id": "1123",
-      "navn": "Esrumvej, Tikøb",
-      "lat": 56.04064,
-      "lon": 12.4557,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "1124",
       "navn": "Esrumvej, Græsted",
       "lat": 56.03909,
@@ -666,17 +627,6 @@
       "maalt": "2026-12-05T05:02:00+00:00"
     },
     {
-      "station_id": "1163",
-      "navn": "Kongevejen",
-      "lat": 55.952934,
-      "lon": 12.418028,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
       "station_id": "1164",
       "navn": "Grønholtvej",
       "lat": 55.94045,
@@ -686,28 +636,6 @@
       "vejtemperatur_c": 3.5,
       "vejbane": null,
       "maalt": "2026-12-05T05:08:00+00:00"
-    },
-    {
-      "station_id": "1165",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1167",
-      "navn": "Isterødvej",
-      "lat": 55.90591,
-      "lon": 12.40649,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:57:00+00:00"
     },
     {
       "station_id": "1181",
@@ -737,61 +665,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1185",
-      "navn": "Gadevang",
-      "lat": 55.973232,
-      "lon": 12.299172,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1186",
-      "navn": "Møllerisvej",
-      "lat": 55.948223,
-      "lon": 12.193933,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1187",
-      "navn": "Københavnsvej",
-      "lat": 55.919445,
-      "lon": 12.333006,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1188",
-      "navn": "Harløsevej",
-      "lat": 55.92624,
-      "lon": 12.244589,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1189",
-      "navn": "Prinsens Vænge #2",
-      "lat": 55.946198,
-      "lon": 12.342836,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "1221",
@@ -832,20 +705,6 @@
         "wet"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1225",
-      "navn": "Slangerupvej Cast",
-      "lat": 55.835167,
-      "lon": 12.25495,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.3,
-      "vejtemperatur_c": 2.8,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "1240",
@@ -908,21 +767,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1262",
-      "navn": "Ravnsnæsvej",
-      "lat": 55.85317,
-      "lon": 12.449836,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.2,
-      "vejtemperatur_c": 2.9,
-      "vejbane": [
-        "dry",
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "1280",
@@ -1112,130 +956,6 @@
         "moist"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1362",
-      "navn": "Ejbyvej",
-      "lat": 55.70962,
-      "lon": 12.40093,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1363",
-      "navn": "Hold-An Vej",
-      "lat": 55.734604,
-      "lon": 12.363013,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1364",
-      "navn": "Ballerup Byvej",
-      "lat": 55.72948,
-      "lon": 12.38097,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1365",
-      "navn": "Gammelvadvej",
-      "lat": 55.760517,
-      "lon": 12.309803,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1366",
-      "navn": "Skovvej FC Ballerup",
-      "lat": 55.74418,
-      "lon": 12.36733,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1367",
-      "navn": "Skovvej Ådalen",
-      "lat": 55.75436,
-      "lon": 12.37313,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1368",
-      "navn": "Sydbuen",
-      "lat": 55.71214,
-      "lon": 12.357333,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1369",
-      "navn": "Ågerupvej",
-      "lat": 55.72182,
-      "lon": 12.33061,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1370",
-      "navn": "Ballerup Byvej (Lindbjergvej)",
-      "lat": 55.741734,
-      "lon": 12.3368635,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1371",
-      "navn": "Jonstrupvej",
-      "lat": 55.748573,
-      "lon": 12.346499,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "1380",
-      "navn": "Krebsdammen",
-      "lat": 55.748802,
-      "lon": 12.403677,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.2,
-      "vejtemperatur_c": 2.8,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "1381",
@@ -1491,19 +1211,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "1548",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.2,
-      "vejbane": [
-        "dry"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "1549",
       "navn": "Center Boulevard",
       "lat": 55.62912,
@@ -1583,20 +1290,6 @@
       "maalt": "2026-12-05T05:01:00+00:00"
     },
     {
-      "station_id": "1562",
-      "navn": "Orgelbyggervej V",
-      "lat": 55.719013,
-      "lon": 12.527635,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 3.0,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
       "station_id": "1563",
       "navn": "Vestmosevej N",
       "lat": 55.71625,
@@ -1637,20 +1330,6 @@
         "wet"
       ],
       "maalt": "2026-12-05T05:07:00+00:00"
-    },
-    {
-      "station_id": "1566",
-      "navn": "Damhussøen S",
-      "lat": 55.672634,
-      "lon": 12.480271,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.3,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T04:59:00+00:00"
     },
     {
       "station_id": "1580",
@@ -1736,17 +1415,6 @@
       "maalt": "2026-12-05T05:04:00+00:00"
     },
     {
-      "station_id": "1681",
-      "navn": "Torslundevej",
-      "lat": 55.62691,
-      "lon": 12.216003,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
       "station_id": "1682",
       "navn": "Ishøj Strandvej",
       "lat": 55.60291,
@@ -1812,19 +1480,6 @@
         "moist"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "1743",
-      "navn": "Kjullerup",
-      "lat": 55.454163,
-      "lon": 12.002192,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 3.23,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "1744",
@@ -2106,20 +1761,6 @@
         "moist"
       ],
       "maalt": "2026-12-05T05:05:00+00:00"
-    },
-    {
-      "station_id": "1826",
-      "navn": "Standplads D4",
-      "lat": 55.626133,
-      "lon": 12.652891,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 3.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T04:59:00+00:00"
     },
     {
       "station_id": "1830",
@@ -2528,28 +2169,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "2101",
-      "navn": "Gnibenvej",
-      "lat": 55.98165,
-      "lon": 11.311342,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2102",
-      "navn": "Rørvigvej",
-      "lat": 55.940933,
-      "lon": 11.729164,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "2103",
       "navn": "Strandvej",
       "lat": 55.912457,
@@ -2559,17 +2178,6 @@
       "vejtemperatur_c": 3.0,
       "vejbane": null,
       "maalt": "2026-12-05T05:03:00+00:00"
-    },
-    {
-      "station_id": "2104",
-      "navn": "Lyngvej",
-      "lat": 55.903114,
-      "lon": 11.579027,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "2105",
@@ -2583,17 +2191,6 @@
       "maalt": "2026-12-05T05:08:00+00:00"
     },
     {
-      "station_id": "2106",
-      "navn": "Lyngvej",
-      "lat": 55.89257,
-      "lon": 11.566934,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
-    },
-    {
       "station_id": "2107",
       "navn": "Odsherredvej",
       "lat": 55.88397,
@@ -2603,50 +2200,6 @@
       "vejtemperatur_c": 2.8,
       "vejbane": null,
       "maalt": "2026-12-05T05:04:00+00:00"
-    },
-    {
-      "station_id": "2108",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2109",
-      "navn": "Nykøbing-Slagelsevej v. nr. 17",
-      "lat": 55.85366,
-      "lon": 11.533656,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2110",
-      "navn": "Egebjergvej, Abildøre",
-      "lat": 55.829594,
-      "lon": 11.68071,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2111",
-      "navn": "Næbbevej",
-      "lat": 55.81838,
-      "lon": 11.694659,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "2113",
@@ -2660,28 +2213,6 @@
       "maalt": "2026-12-05T05:03:00+00:00"
     },
     {
-      "station_id": "2114",
-      "navn": "Nykøbingvej 97",
-      "lat": 55.811966,
-      "lon": 11.5862875,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2115",
-      "navn": "Egebjergvej, Atterup",
-      "lat": 55.803093,
-      "lon": 11.628555,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "2116",
       "navn": "Vindekilde Strandvej",
       "lat": 55.800934,
@@ -2691,28 +2222,6 @@
       "vejtemperatur_c": 2.9,
       "vejbane": null,
       "maalt": "2026-12-05T05:07:00+00:00"
-    },
-    {
-      "station_id": "2118",
-      "navn": "Adelers Allé",
-      "lat": 55.78374,
-      "lon": 11.471458,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "2119",
-      "navn": "Nykøbingvej 76",
-      "lat": 55.7488,
-      "lon": 11.371842,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "2140",
@@ -2952,17 +2461,6 @@
       "maalt": "2026-12-05T05:01:00+00:00"
     },
     {
-      "station_id": "2285",
-      "navn": "Islinge mønsvej",
-      "lat": 55.02006,
-      "lon": 11.93298,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "2286",
       "navn": "Rasteplads Kalvehave",
       "lat": 55.01358,
@@ -3131,19 +2629,6 @@
         "dry"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "2341",
-      "navn": "Døndalen",
-      "lat": 55.227146,
-      "lon": 14.8848095,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.006,
-      "vejtemperatur_c": 4.47624,
-      "vejbane": [
-        "dry"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "2342",
@@ -3645,20 +3130,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "3034",
-      "navn": "Hylkedalbroen",
-      "lat": 55.48082,
-      "lon": 9.4227915,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 1.5,
-      "vejtemperatur_c": -0.9,
-      "vejbane": [
-        "other",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3035",
       "navn": "Langelandsbroen",
       "lat": 54.947758,
@@ -3968,34 +3439,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "3127",
-      "navn": "Sønder Hygum",
-      "lat": 55.35579,
-      "lon": 8.993456,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.2,
-      "vejtemperatur_c": -0.6,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3128",
-      "navn": "Skudstrup Ø",
-      "lat": 55.43456,
-      "lon": 9.212047,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.4,
-      "vejtemperatur_c": -0.6,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3161",
       "navn": "Erritsø",
       "lat": 55.549454,
@@ -4035,17 +3478,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "3206",
-      "navn": "Billundvej ved SLF.",
-      "lat": 55.25161,
-      "lon": 9.28703,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "3210",
@@ -4090,17 +3522,6 @@
       "vejtemperatur_c": -0.2,
       "vejbane": null,
       "maalt": "2026-12-05T05:02:00+00:00"
-    },
-    {
-      "station_id": "3216",
-      "navn": "Langvej ved Biogas, Bevtoft",
-      "lat": 55.22592,
-      "lon": 9.204821,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
     },
     {
       "station_id": "3217",
@@ -4151,17 +3572,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "3224",
-      "navn": "Juvre 81",
-      "lat": 55.17431,
-      "lon": 8.557036,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "3240",
@@ -4290,20 +3700,6 @@
       "vejtemperatur_c": null,
       "vejbane": null,
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "3263",
-      "navn": "Holm",
-      "lat": 55.0542,
-      "lon": 9.708035,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 1.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "3264",
@@ -4565,50 +3961,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "3356",
-      "navn": "Bavnedamvej",
-      "lat": 55.371586,
-      "lon": 10.316656,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3357",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3358",
-      "navn": "Middelfartvej",
-      "lat": 55.388535,
-      "lon": 10.224585,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3359",
-      "navn": "Fangelvej",
-      "lat": 55.30129,
-      "lon": 10.294646,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3360",
       "navn": "Bellinge",
       "lat": 55.31336,
@@ -4663,17 +4015,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "3364",
-      "navn": "Gelstedvej",
-      "lat": 55.40662,
-      "lon": 10.01091,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3365",
       "navn": "Langesøvej",
       "lat": 55.39728,
@@ -4683,160 +4024,6 @@
       "vejtemperatur_c": 0.4,
       "vejbane": null,
       "maalt": "2026-12-05T05:06:00+00:00"
-    },
-    {
-      "station_id": "3366",
-      "navn": "Årupvej",
-      "lat": 55.38758,
-      "lon": 10.08024,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3368",
-      "navn": "Åløkkevej",
-      "lat": 55.3734,
-      "lon": 10.03379,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3369",
-      "navn": "Hårevej",
-      "lat": 55.36608,
-      "lon": 9.96766,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3370",
-      "navn": "Assensvej",
-      "lat": 55.35758,
-      "lon": 10.04584,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3371",
-      "navn": "Orte Vejsmark",
-      "lat": 55.34596,
-      "lon": 10.09371,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3372",
-      "navn": "Sortebrovej",
-      "lat": 55.33677,
-      "lon": 10.18362,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3373",
-      "navn": "Skovstrupvej",
-      "lat": 55.33088,
-      "lon": 10.14034,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3375",
-      "navn": "Bogensevej",
-      "lat": 55.31434,
-      "lon": 10.04951,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3376",
-      "navn": "Nårupvej",
-      "lat": 55.31242,
-      "lon": 10.09661,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3380",
-      "navn": "Odensevej",
-      "lat": 55.27241,
-      "lon": 10.05006,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3381",
-      "navn": "Odensevej",
-      "lat": 55.26641,
-      "lon": 9.94573,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3383",
-      "navn": "Langgade",
-      "lat": 55.25132,
-      "lon": 10.06681,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3386",
-      "navn": "Nellemosevej",
-      "lat": 55.1933,
-      "lon": 10.08327,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3387",
-      "navn": "Helnæsvej",
-      "lat": 55.18533,
-      "lon": 9.98434,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "3420",
@@ -4904,32 +4091,6 @@
       "maalt": "2026-12-05T05:01:00+00:00"
     },
     {
-      "station_id": "3425",
-      "navn": "Hesselsagergårdsvej / Stenmurevej (Lundeborg)",
-      "lat": 55.142513,
-      "lon": 10.757287,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 1.82,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3426",
-      "navn": "Johannes Jørgensens Vej (Svendborg C)",
-      "lat": 55.060246,
-      "lon": 10.598031,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 2.79,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3440",
       "navn": "Ærø",
       "lat": 54.876106,
@@ -4970,39 +4131,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "3500",
-      "navn": "Skovbryn på Errestedvej",
-      "lat": 55.290405,
-      "lon": 9.486719,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:58:00+00:00"
-    },
-    {
-      "station_id": "3501",
-      "navn": "Farrisvej",
-      "lat": 55.380505,
-      "lon": 9.275438,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:57:00+00:00"
-    },
-    {
-      "station_id": "3502",
-      "navn": "Vejkryds ved Øsby Næsvej og Færgevej",
-      "lat": 55.25475,
-      "lon": 9.68622,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "3504",
       "navn": "Hoptrup",
       "lat": 55.192192,
@@ -5012,39 +4140,6 @@
       "vejtemperatur_c": 0.8,
       "vejbane": null,
       "maalt": "2026-12-05T05:02:00+00:00"
-    },
-    {
-      "station_id": "3640",
-      "navn": "Energivej",
-      "lat": 55.34172,
-      "lon": 10.386492,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3641",
-      "navn": "Stenløsevej",
-      "lat": 55.343822,
-      "lon": 10.365482,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "3642",
-      "navn": "Falen",
-      "lat": 55.38252,
-      "lon": 10.347853,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "3800",
@@ -5322,20 +4417,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "4022",
-      "navn": "Vejlefjordbro",
-      "lat": 55.701904,
-      "lon": 9.573479,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 1.988,
-      "vejtemperatur_c": -0.269034,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
       "station_id": "4023",
       "navn": "Funder-Ådal-Broen",
       "lat": 56.13849,
@@ -5435,20 +4516,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "4033",
-      "navn": "Randers N Drænasfalt",
-      "lat": 56.51151,
-      "lon": 9.968642,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 0.5,
-      "vejtemperatur_c": 1.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "4034",
       "navn": "Vejlefjord N",
       "lat": 55.70822,
@@ -5504,28 +4571,6 @@
       "vejtemperatur_c": 0.62,
       "vejbane": null,
       "maalt": "2026-12-05T05:08:00+00:00"
-    },
-    {
-      "station_id": "4105",
-      "navn": "Råby",
-      "lat": 56.606632,
-      "lon": 10.260607,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.93,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4106",
-      "navn": "Tvede",
-      "lat": 56.54059,
-      "lon": 10.155802,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.31,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "4107",
@@ -5790,17 +4835,6 @@
       "maalt": "2026-12-05T05:06:00+00:00"
     },
     {
-      "station_id": "4164",
-      "navn": "Hovdigevej",
-      "lat": 56.23749,
-      "lon": 10.715405,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "4165",
       "navn": "Lindhøjvej",
       "lat": 56.19093,
@@ -5887,61 +4921,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:10:00+00:00"
-    },
-    {
-      "station_id": "4184",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:57:00+00:00"
-    },
-    {
-      "station_id": "4185",
-      "navn": "Kirkebakken, Kjellerup",
-      "lat": 56.291573,
-      "lon": 9.436982,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4187",
-      "navn": "Tvilum Kirkevej, Silkeborg",
-      "lat": 56.246735,
-      "lon": 9.689631,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4188",
-      "navn": "Bedehøjvej, Engesvang/Kragelund",
-      "lat": 56.200214,
-      "lon": 9.363661,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
-      "station_id": "4189",
-      "navn": "Herredsvej, Gjern",
-      "lat": 56.203304,
-      "lon": 9.75587,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "4190",
@@ -6070,17 +5049,6 @@
       "maalt": "2026-12-05T05:08:00+00:00"
     },
     {
-      "station_id": "4224",
-      "navn": "Fuldbro Mølle",
-      "lat": 56.024513,
-      "lon": 9.835479,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
       "station_id": "4225",
       "navn": "Rodelundvej",
       "lat": 56.09178,
@@ -6101,94 +5069,6 @@
       "vejtemperatur_c": -1.4,
       "vejbane": null,
       "maalt": "2026-12-05T05:01:00+00:00"
-    },
-    {
-      "station_id": "4228",
-      "navn": "Århusvej Hørning",
-      "lat": 56.095337,
-      "lon": 10.050537,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4231",
-      "navn": "Dalvej Jeksen",
-      "lat": 56.096363,
-      "lon": 9.962253,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4232",
-      "navn": "Riisvej Ejer Bjerge",
-      "lat": 55.985085,
-      "lon": 9.810834,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -1.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4233",
-      "navn": "Maskedal Dørup",
-      "lat": 56.02324,
-      "lon": 9.751504,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -1.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4234",
-      "navn": "Silkeborgvej Skovby",
-      "lat": 56.149952,
-      "lon": 9.957202,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4236",
-      "navn": "Stjærvej Søballe",
-      "lat": 56.11789,
-      "lon": 9.918442,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4237",
-      "navn": "Randersvej Jeksen",
-      "lat": 56.102386,
-      "lon": 9.971076,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4238",
-      "navn": "Langelinie Skjørring",
-      "lat": 56.17544,
-      "lon": 9.874531,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "4244",
@@ -6469,61 +5349,6 @@
         "other"
       ],
       "maalt": "2026-12-05T05:04:00+00:00"
-    },
-    {
-      "station_id": "4520",
-      "navn": "Silkeborgvej Ry",
-      "lat": 56.096146,
-      "lon": 9.7431135,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4521",
-      "navn": "Tåstrupvej",
-      "lat": 56.118423,
-      "lon": 9.969158,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4522",
-      "navn": "Capri Dyrehaven",
-      "lat": 56.02566,
-      "lon": 9.924487,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4524",
-      "navn": "Århusvej Låsby",
-      "lat": 56.15078,
-      "lon": 9.765996,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -1.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "4525",
-      "navn": "Borumvej Herskind",
-      "lat": 56.186195,
-      "lon": 9.983822,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "4901",
@@ -7015,19 +5840,6 @@
       "maalt": "2026-12-05T05:04:00+00:00"
     },
     {
-      "station_id": "5107",
-      "navn": "Vejlgårdvej",
-      "lat": 56.54552,
-      "lon": 8.92675,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 1.83,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "5108",
       "navn": "Åbakken",
       "lat": 56.647354,
@@ -7065,50 +5877,6 @@
         "wet"
       ],
       "maalt": "2026-12-05T05:03:00+00:00"
-    },
-    {
-      "station_id": "5143",
-      "navn": "Ærøvej",
-      "lat": 56.690334,
-      "lon": 8.218391,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "5144",
-      "navn": "Lemvigvej",
-      "lat": 56.614838,
-      "lon": 8.176422,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.7,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "5145",
-      "navn": "Møborgåvej",
-      "lat": 56.380936,
-      "lon": 8.358425,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "5146",
-      "navn": "Ballesigvej",
-      "lat": 56.36671,
-      "lon": 8.255941,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "5147",
@@ -7925,20 +6693,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6108",
-      "navn": "Østervrå",
-      "lat": 57.3457,
-      "lon": 10.231862,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 7.0,
-      "vejtemperatur_c": 0.6,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "6109",
       "navn": "Flauenskjoldvej",
       "lat": 57.264004,
@@ -8064,20 +6818,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6141",
-      "navn": "Hallundvej",
-      "lat": 57.24744,
-      "lon": 10.078796,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 0.7,
-      "vejtemperatur_c": -0.5,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "6144",
       "navn": "Ålborgvej, ved Hjallerup",
       "lat": 57.158787,
@@ -8087,72 +6827,6 @@
       "vejtemperatur_c": 0.7,
       "vejbane": null,
       "maalt": "2026-12-05T05:04:00+00:00"
-    },
-    {
-      "station_id": "6146",
-      "navn": "Hellumvej Klokkerholm",
-      "lat": 57.216034,
-      "lon": 10.151687,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
-    },
-    {
-      "station_id": "6147",
-      "navn": "Mylund",
-      "lat": 57.31798,
-      "lon": 10.16498,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:58:00+00:00"
-    },
-    {
-      "station_id": "6148",
-      "navn": "Storskovvej Den forheksede bakke",
-      "lat": 57.20862,
-      "lon": 10.280916,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.1,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6149",
-      "navn": "Flyvbjergvej",
-      "lat": 57.3076,
-      "lon": 10.075786,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
-    },
-    {
-      "station_id": "6150",
-      "navn": "Skarvadvej Ryå",
-      "lat": 57.211735,
-      "lon": 10.027475,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6151",
-      "navn": "Vildmosevej Taffelgårdsvej",
-      "lat": 57.23145,
-      "lon": 9.893232,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.2,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
     },
     {
       "station_id": "6152",
@@ -8166,17 +6840,6 @@
       "maalt": "2026-12-05T05:01:00+00:00"
     },
     {
-      "station_id": "6153",
-      "navn": "Serritslev",
-      "lat": 57.315277,
-      "lon": 9.978055,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "6154",
       "navn": "Tolstrupvej Smalby",
       "lat": 57.28807,
@@ -8188,39 +6851,6 @@
       "maalt": "2026-12-05T05:06:00+00:00"
     },
     {
-      "station_id": "6155",
-      "navn": "Thise",
-      "lat": 57.295914,
-      "lon": 9.799727,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6156",
-      "navn": "Nordre omfartsvej Ådalen Brønderslev",
-      "lat": 57.285534,
-      "lon": 9.957436,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:58:00+00:00"
-    },
-    {
-      "station_id": "6157",
-      "navn": "Asåvej Åkjærvej",
-      "lat": 57.15361,
-      "lon": 10.354303,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": -0.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
-    },
-    {
       "station_id": "6158",
       "navn": "Hjallerupvej Rundkørsel Dronninglund",
       "lat": 57.163067,
@@ -8230,17 +6860,6 @@
       "vejtemperatur_c": 0.4,
       "vejbane": null,
       "maalt": "2026-12-05T05:05:00+00:00"
-    },
-    {
-      "station_id": "6159",
-      "navn": "Tryvej, Try",
-      "lat": 57.1421,
-      "lon": 10.230348,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:58:00+00:00"
     },
     {
       "station_id": "6160",
@@ -8341,17 +6960,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6186",
-      "navn": "Faarupvej",
-      "lat": 57.26771,
-      "lon": 9.65995,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
-    },
-    {
       "station_id": "6187",
       "navn": "Holtebakkevej",
       "lat": 57.16281,
@@ -8372,17 +6980,6 @@
       "vejtemperatur_c": 2.5,
       "vejbane": null,
       "maalt": "2026-12-05T05:08:00+00:00"
-    },
-    {
-      "station_id": "6189",
-      "navn": "Hjortdalvej",
-      "lat": 57.11169,
-      "lon": 9.40842,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "6190",
@@ -8521,34 +7118,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6209",
-      "navn": "Egnsplanvej",
-      "lat": 57.00335,
-      "lon": 9.92149,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.4,
-      "vejtemperatur_c": 1.8,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6210",
-      "navn": "Håndværkervej",
-      "lat": 57.030926,
-      "lon": 9.926267,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 1.9,
-      "vejtemperatur_c": 1.3,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-05T04:58:00+00:00"
-    },
-    {
       "station_id": "6211",
       "navn": "Håndværkervej permeable",
       "lat": 57.030926,
@@ -8656,39 +7225,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6227",
-      "navn": "Hovsørvej",
-      "lat": 56.99295,
-      "lon": 8.81197,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
-    },
-    {
-      "station_id": "6228",
-      "navn": "Kystvejen",
-      "lat": 56.990963,
-      "lon": 8.447002,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6229",
-      "navn": "Skradekær",
-      "lat": 57.04482,
-      "lon": 8.74965,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "6232",
       "navn": "Grurupvej",
       "lat": 56.78291,
@@ -8731,17 +7267,6 @@
       "vejtemperatur_c": 3.0,
       "vejbane": null,
       "maalt": "2026-12-05T05:09:00+00:00"
-    },
-    {
-      "station_id": "6238",
-      "navn": "Tvorupvej",
-      "lat": 56.96907,
-      "lon": 8.4982,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.6,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
     },
     {
       "station_id": "6239",
@@ -9023,28 +7548,6 @@
       "maalt": "2026-12-05T05:10:00+00:00"
     },
     {
-      "station_id": "6440",
-      "navn": "Løkkenvej",
-      "lat": 57.318096,
-      "lon": 9.87755,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 2.0,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6441",
-      "navn": "Jerslevvej-Klæstrupvej",
-      "lat": 57.283337,
-      "lon": 10.03834,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.3,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
       "station_id": "6442",
       "navn": "Melholt",
       "lat": 57.102734,
@@ -9065,28 +7568,6 @@
       "vejtemperatur_c": 1.0,
       "vejbane": null,
       "maalt": "2026-12-05T05:03:00+00:00"
-    },
-    {
-      "station_id": "6444",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.9,
-      "vejbane": null,
-      "maalt": "2026-12-05T05:00:00+00:00"
-    },
-    {
-      "station_id": "6445",
-      "navn": "Blokhusvej",
-      "lat": 57.23084,
-      "lon": 9.763948,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 1.5,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:56:00+00:00"
     },
     {
       "station_id": "6446",
@@ -9164,17 +7645,6 @@
       "vejtemperatur_c": -0.6,
       "vejbane": null,
       "maalt": "2026-12-05T05:06:00+00:00"
-    },
-    {
-      "station_id": "6520",
-      "navn": "Skyumvej",
-      "lat": 56.87028,
-      "lon": 8.62242,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T04:59:00+00:00"
     },
     {
       "station_id": "6800",
