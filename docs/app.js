@@ -112,11 +112,32 @@
   function areaInfo(name) {
     if (!K) return null;
     const hit = Object.values(K.kommuner).find((m) => norm(m.kommune) === name);
-    if (!hit) return { name, status: "nodata", data: null };
+    if (!hit) {   // kommunen deler ikke saltninger – men melder den måske glatføre?
+      const fk = K.foere_kommuner && Object.keys(K.foere_kommuner).find((k) => norm(k) === name);
+      return { name, status: "nodata", data: null, foere: fk ? K.foere_kommuner[fk] : null };
+    }
     const status = dataIsStale() ? "ukendt" : hit.status;
     return { name, status, data: hit };
   }
 
+  // Dækning: statsvejene i hele landet + kommunevejene i de kommuner, der deler saltning og/eller glatføre.
+  function coverage() {
+    if (!K) return { salt: 55, glat: 66, alle: 79 };
+    const salt = Object.keys(K.kommuner).filter((k) => k !== STATSVEJE).length;
+    const fo = Object.keys(K.foere_kommuner || {}).length;
+    const glat = Object.values(K.kommuner).filter((m) => m.kommune !== STATSVEJE && m.foere).length + fo;
+    return { salt, glat, alle: salt + fo };
+  }
+  // Statsvejenes føre nær et punkt (statsvejene går gennem det meste af landet)
+  function stateRoadNear(pos, maxKm) {
+    if (!K || !K.statsvej_foere || !pos || dataIsStale()) return null;
+    let best = null;
+    K.statsvej_foere.forEach((p) => {
+      const d = km(pos[0], pos[1], p[0], p[1]);
+      if (d <= (maxKm || 20) && (!best || (p[2] === "glat" && best.p[2] !== "glat") || (p[2] === best.p[2] && d < best.d))) best = { p, d };
+    });
+    return best ? { status: best.p[2], tekst: best.p[3], tidspunkt: best.p[4] } : null;
+  }
   // ---------- data ----------
   async function load() {
     try {
@@ -182,7 +203,7 @@
       <ul><li><b>Motorcyklister</b> – i sæsonens yderkanter: den sidste tur i efteråret, de milde vinterdage, og når de venter på, at saltet er væk i foråret.</li>
       <li><b>Bilister</b> – hver gang det fryser, før de kører på arbejde.</li>
       <li><b>Cyklister</b> – på kolde morgener, når de skal vælge mellem cyklen og bilen.</li>
-      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene og ${n} kommuner, hele landet.</li></ul>
+      <li>Brugerne vælger selv deres kommuner – så en forhandler i Nordsjælland kun vises for folk i Nordsjælland. Statsvejene i hele landet og kommunevejene i ${coverage().alle} kommuner.</li></ul>
       <h2>Annonceformer</h2>
       <ul><li><b>Lokal annonce</b> – vises for brugere i de kommuner, du vælger. Til forhandlere, værksteder, dækcentre, køreskoler og caféer.</li>
       <li><b>Landsdækkende annonce</b> – vises for alle. Til dæk, udstyr, forsikring og mærker.</li>
@@ -286,6 +307,7 @@
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
+    if (a.status === "nodata" && a.foere) return "Kommunen deler ikke saltninger";
     return LABEL[a.status];
   }
   function shortSub(a) {
@@ -309,7 +331,8 @@
     cyclepathClass1: "vigtigste cykelstier", cyclepathClass2: "større cykelstier", cyclepathClass3: "lokale cykelstier", cyclepathClass4: "mindre stier" };
   const klasser = (f) => f && f.klasser && f.klasser.length ? f.klasser.map((k) => KLASSE[k] || k).join(", ") : "";
   function foere(a, kind) {
-    const f = a && a.data && a.data.foere && a.data.foere[kind || "veje"];
+    const src = (a && a.data && a.data.foere) || (a && a.foere);
+    const f = src && src[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
   function foereLine(a, cls) {
@@ -341,7 +364,7 @@
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
         ${shareInstall()}
-        <p class="small" style="margin-top:20px">Data fra Vejdirektoratet. Dækker statsvejene og ${Object.keys(K.kommuner).length - 1} af 98 kommuner.</p>`;
+        <p class="small" style="margin-top:20px">Saltning og glatføre på statsvejene i hele landet – og på kommunevejene i ${coverage().alle} kommuner.</p>`;
     }
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
@@ -439,7 +462,7 @@
     const have = new Set(Object.values(K.kommuner).map((m) => norm(m.kommune)));
     const names = [STATSVEJE].concat(ALL_KOMMUNER.slice().sort((a, b) => a.localeCompare(b, "da")));
     const li = names.map((n) => {
-      const tag = n === STATSVEJE ? "motorveje m.m." : have.has(n) ? "" : "ingen saltdata";
+      const tag = n === STATSVEJE ? "motorveje m.m." : have.has(n) ? "" : areaInfo(n).foere ? "kun glatføre" : "kun statsveje";
       return `<li data-n="${esc(n.toLowerCase())}"><label><input type="checkbox" value="${esc(n)}"${sel.has(n) ? " checked" : ""}><span class="nm">${esc(n)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</label></li>`;
     }).join("");
     return `<h1>Vælg områder</h1>
@@ -474,10 +497,27 @@
     const mine = myAreas().includes(name);
     const toggle = `<button class="btn" id="toggleArea">${mine ? "Fjern fra mine områder" : "Tilføj til mine områder"}</button>`;
     const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
+    const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
+    const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}</dd>` : ""; };
     if (a.status === "nodata") {
+      const fo = a.foere;
+      if (fo) {
+        const g = foere(a);
+        return `<h1>${esc(title)}</h1>
+          <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : "Ingen glatføre meldt"}</div>
+            <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
+          <dl class="facts quick">
+            <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
+            <dt>Glatføre, cykelstier</dt><dd>${esc(glatTxt(fo.cykelstier))}</dd>
+            ${statsvejDd(fo.pos)}
+            <dt>Saltning</dt><dd>Kommunen deler ikke saltninger. Statsvejene er dækket.</dd>
+          </dl>
+          <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}<a class="btn" href="#/omraade/${slug(STATSVEJE)}">Se statsveje</a></div>`;
+      }
       return `<h1>${esc(title)}</h1>
         <div class="big st-nodata"><span class="sq"></span><div><div class="status">${esc(LABEL.nodata)}</div>
-        <p class="small">Kommunen deler ikke sine saltninger via Vejdirektoratet. Den bruger et andet system. Statsvejene i kommunen (motorveje og større landeveje) er dækket.</p></div></div>
+        <p class="small">Kommunen deler hverken saltninger eller glatføre digitalt. Statsvejene (motorveje og større landeveje) er dækket i hele landet.</p></div></div>
         <div class="row"><a class="btn" href="#/omraade/${slug(STATSVEJE)}">Se statsveje</a>${toggle}</div>`;
     }
     const d = a.data;
@@ -489,7 +529,6 @@
     const stale = a.status === "ukendt";
     // Slank side: svaret + 3 linjer. Resten ligger under "Detaljer", som man kan folde ud.
     const fo = d.foere || null;
-    const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
     let maalt = "";
     if (fo && fo.pos) {
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
@@ -505,6 +544,7 @@
       <dl class="facts quick">
         <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
         <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Ingen aktuel melding")}</dd>
+        ${name !== STATSVEJE && fo ? statsvejDd(fo.pos) : ""}
         ${maalt ? `<dt>Målt salt</dt><dd>${maalt}</dd>` : ""}
       </dl>
       <div class="row">${toggle}${DESK ? "" : `<a class="btn" href="#/kort/${slug(name)}">Se på kortet</a>`}</div>
@@ -580,7 +620,8 @@
     const c = store("fs.kpos") || {};
     // Først vores eget kommunepunkt (fra føre-data), så gemt opslag, til sidst Nominatim
     const own = K && Object.values(K.kommuner).find((m) => norm(m.kommune) === name && m.foere && m.foere.pos);
-    let ll = own ? own.foere.pos : c[name];
+    const fa = !own && areaInfo(name);
+    let ll = own ? own.foere.pos : (fa && fa.foere && fa.foere.pos) || c[name];
     if (!ll) {
       try {
         const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
@@ -713,7 +754,8 @@
     const off = !layerOn("lyrIce");
     if (!off) iceLayer.addTo(map);
     if (!K || dataIsStale()) return;
-    Object.values(K.kommuner).forEach((m) => {
+    const fk = Object.entries(K.foere_kommuner || {}).map(([k, f]) => ({ kommune: k, foere: f }));
+    Object.values(K.kommuner).concat(fk).forEach((m) => {
       const f = m.foere && m.foere.veje;
       if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
       const name = norm(m.kommune);
@@ -855,7 +897,7 @@
       <p class="lead">FindSalt holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
       <h2>Hvad dækker FindSalt?</h2>
       <p>Data opdateres løbende og dækker:</p>
-      <ul><li>Saltning på statsvejene (motorveje og større landeveje) og i ${n} af 98 kommuner</li><li>Glatføre (is og sne), som kommunerne melder det</li><li>${st} målestationer, der måler salt på vejen</li></ul>
+      <ul><li>Statsvejene (motorveje og større landeveje) i hele landet – saltning og glatføre</li><li>Saltning på kommunevejene i ${coverage().salt} kommuner</li><li>Glatføre (is og sne) på kommunevejene i ${coverage().glat} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
