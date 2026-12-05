@@ -969,7 +969,7 @@
       return;
     }
     if (r.name === "vaelg") { html = viewPick(); bind = bindPick; }
-    else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => bindArea(r.arg); }
+    else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => { bindArea(r.arg); if (DESK) flyToArea(r.arg); }; }
     else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
@@ -982,6 +982,7 @@
     v.innerHTML = html;
     if (bind) bind();
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+    document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name)));
   }
 
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); trackPage(); });
