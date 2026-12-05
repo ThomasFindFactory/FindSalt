@@ -1,0 +1,1176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2">
+  <exchange>
+    <supplierIdentification>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="ElaboratedDataPublication" lang="dk">
+    <publicationTime>2026-12-05T14:01:37Z</publicationTime>
+    <publicationCreator>
+      <country>dk</country>
+      <nationalIdentifier>Vinterman</nationalIdentifier>
+    </publicationCreator>
+    <headerInformation>
+      <confidentiality>noRestriction</confidentiality>
+      <informationStatus>real</informationStatus>
+    </headerInformation>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-1</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-2</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>København Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltes og sneryddes på alle tider af døgnet, alle ugens dage.
+
+Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden gener.  ]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-3</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>København Kommune</municipality>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning og snerydning udføres alle ugens dage mellem kl. 06.00 og 22.00.
+
+Saltning udføres ved konstateret glatføre.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden væsentlige gener.
+
+Indsatsen kan]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-4</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>København Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltes og sneryddes på alle tider af døgnet, alle ugens dage.
+
+Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden gener]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>101-5</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.584</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>København Kommune</municipality>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning og snerydning udføres alle ugens dage mellem kl. 06.00 og 22.00.
+
+Saltning udføres ved konstateret glatføre.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden væsentlige gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://www.kk.dk/artikel/her-rydder-kommunen-sne-og-salter]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>147-6</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.682</latitude>
+              <longitude>12.523</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-7</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-8</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-9</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres som minimum mellem kl. 5.00 og kl. 18.00, men helst frem til kl. 22.00. Glatførebekæmpelse foretages ved konstateret glatføre.
+Snerydning igangsættes, således at færdslen kan afvikles i videst muligt omfang uden væsentlig]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-10</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning/grusning hhv. snerydning udføres kun på hverdage inden for normal arbejdstid.
+Indsats igangsættes når opgaverne på klasse I til II veje tillader det.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>151-11</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.733</latitude>
+              <longitude>12.364</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Ballerup Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener. Fodgængerovergange og busstoppesteder ry]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://ballerup.dk/borger/trafik/vej-trafik/snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>153-12</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.646</latitude>
+              <longitude>12.407</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>155-13</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.593</latitude>
+              <longitude>12.645</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-14</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-15</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-16</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-17</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning og snerydning udføres på hverdage mellem kl. 06.00 og 18.00.
+
+Saltning udføres ved konstateret glatføre.
+
+Snerydning igangsættes efter behov, således at trafikken i videst muligt omfang kan afvikles uden væsentlige gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-18</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-19</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>157-20</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.752</latitude>
+              <longitude>12.553</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gentofte Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.gentofte.dk/bolig-og-by/boligejer/renholdelse-snerydning-og-saltning/]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-21</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-22</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-23</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres som minimum mellem kl. 5.00 og kl. 18.00, men helst frem til kl. 22.00. Glatførebekæmpelse foretages ved konstateret glatføre.
+Snerydning igangsættes, således at færdslen kan afvikles i videst muligt omfang uden væsentlig]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-24</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning/grusning hhv. snerydning udføres kun på hverdage inden for normal arbejdstid.
+Indsats igangsættes når opgaverne på klasse I til II veje tillader det.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>159-25</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.748</latitude>
+              <longitude>12.475</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Gladsaxe Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener. Fodgængerovergange og busstoppesteder ry]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://gladsaxe.dk/kommunen/borger/veje-og-trafik/renhold-og-snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-26</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-27</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-28</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>vej2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres som minimum mellem kl. 5.00 og kl. 18.00, men helst frem til kl. 22.00. Glatførebekæmpelse foretages ved konstateret glatføre.
+Snerydning igangsættes, således at færdslen kan afvikles i videst muligt omfang uden væsentlig]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-29</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning/grusning hhv. snerydning udføres kun på hverdage inden for normal arbejdstid.
+Indsats igangsættes når opgaverne på klasse I til II veje tillader det.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-30</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>vej4</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltes/grusses og sneryddes kun undtagelsesvis.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-31</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener. Fodgængerovergange og busstoppesteder ry]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-32</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>sti2</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres kun mellem kl. 5.00 og 18.00. Glatførebekæmpelse foretages ved konstateret glatføre.
+Snerydning igangsættes således at færdslen kan afvikles i muligt omfang. Fodgængerovergange og busstoppesteder ryddes i begrænset omfang]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>163-33</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.732</latitude>
+              <longitude>12.429</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Herlev Kommune</municipality>
+            <DRDWinterServiceLevel>sti4</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltes/grusses og sneryddes kun undtagelsesvis.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-34</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>165-35</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.685</latitude>
+              <longitude>12.352</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Albertslund Kommune</municipality>
+            <DRDWinterServiceLevel>vej4</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltes/grusses og sneryddes kun undtagelsesvis.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[http://albertslund.dk/Borger/ByTrafikOgMiljoe/TrafikOgVeje/DriftOgVedligehold/Snerydning.aspx]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>167-36</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.651</latitude>
+              <longitude>12.459</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>169-37</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.668</latitude>
+              <longitude>12.269</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>169-38</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.668</latitude>
+              <longitude>12.269</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Høje-Taastrup Kommune</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet.
+
+Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning efter behov.
+
+Snerydning igangsættes efter behov, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.htk.dk/Bolig-og-veje/Veje-og-trafik/Snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>169-39</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.668</latitude>
+              <longitude>12.269</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Høje-Taastrup Kommune</municipality>
+            <DRDWinterServiceLevel>vej3</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning/grusning hhv. snerydning udføres kun på hverdage, inden for normal arbejdstid.
+
+Indsats igangsættes når opgaverne på klasse I til II veje tillader det og kun inden for nævnte tidsrum.]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.htk.dk/Bolig-og-veje/Veje-og-trafik/Snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>169-40</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.668</latitude>
+              <longitude>12.269</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Høje-Taastrup Kommune</municipality>
+            <DRDWinterServiceLevel>sti1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet.
+
+Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning efter behov.
+
+Snerydning igangsættes efter behov, således at færdslen i videst muligt omfang kan afvikles uden gener.
+
+Fodgænge]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.htk.dk/Bolig-og-veje/Veje-og-trafik/Snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>169-41</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.668</latitude>
+              <longitude>12.269</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Høje-Taastrup Kommune</municipality>
+            <DRDWinterServiceLevel>sti3</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning og snerydning udføres kun på hverdage inden for normal arbejdstid.
+Indsats igangsættes når opgaverne på klasse I stier tillader det.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://www.htk.dk/Bolig-og-veje/Veje-og-trafik/Snerydning]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>173-42</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.78</latitude>
+              <longitude>12.5</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roadSurfaceConditionMeasurements/>
+        <roadSurfaceConditionInformationExtension>
+          <extendedRoadSurfaceConditionInformation>
+            <municipality>Statsveje</municipality>
+            <DRDWinterServiceLevel>vej1</DRDWinterServiceLevel>
+            <DRDWinterServiceLevelText><![CDATA[Saltning hhv. snerydning udføres på alle tider af døgnet. Glatførebekæmpelse tilstræbes foretaget ved præventiv saltning.
+Snerydning igangsættes, således at færdslen i videst muligt omfang kan afvikles uden gener.
+]]></DRDWinterServiceLevelText>
+            <DRDInfoLink><![CDATA[https://api.vejdirektoratet.dk/sites/default/files/2026-10/VD_vinter_REG_2026.pdf]]></DRDInfoLink>
+          </extendedRoadSurfaceConditionInformation>
+        </roadSurfaceConditionInformationExtension>
+      </basicData>
+    </elaboratedData>
+    <elaboratedData>
+      <source>
+        <sourceIdentification>173-43</sourceIdentification>
+      </source>
+      <basicData xsi:type="RoadSurfaceConditionInformation">
+        <measurementOrCalculationTime>2026-12-05T14:01:37Z</measurementOrCalculationTime>
+        <pertinentLocation xsi:type="Point">
+          <pointByCoordinates>
+            <pointCoordinates>
+              <latitude>55.78</latitude>
+              <longitude>12.5</longitude>
+            </pointCoordinates>
+          </pointByCoordinates>
+        </pertinentLocation>
+        <roa
