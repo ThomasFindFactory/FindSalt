@@ -1,18 +1,26 @@
 {
-  "genereret": "2026-12-05T07:00:50.837245+00:00",
+  "genereret": "2026-12-05T07:03:08.366234+00:00",
   "data_sidst_opdateret": "2026-12-05T06:56:35+00:00",
   "kilder": {
     "vinterman_ruter_info": {
       "tidspunkt": "2026-12-05T06:56:35+00:00",
       "frisk": true,
       "ruter": 8706,
-      "nye_saltninger": 47
+      "nye_saltninger": 0
     },
     "skyhost_ruter_info": {
-      "tidspunkt": "2026-12-05T07:00:05.858688+00:00",
+      "tidspunkt": "2026-12-05T07:03:00.890652+00:00",
       "frisk": true,
       "ruter": 1811,
-      "nye_saltninger": 20
+      "nye_saltninger": 0
+    },
+    "foere_vd": {
+      "tidspunkt": "2026-12-05T07:00:59+00:00",
+      "meldinger": 421
+    },
+    "foere_skyhost": {
+      "tidspunkt": "2026-12-05T07:03:03.242725+00:00",
+      "meldinger": 152
     },
     "vejvejr_maalinger": {
       "tidspunkt": "2026-12-05T07:00:09+00:00",
@@ -36,7 +44,15 @@
       "seneste_saltning": "2026-12-05T02:21:00+00:00",
       "timer_siden_saltning": 4.7,
       "kildedata_opdateret": "2026-12-03T09:09:07.420000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Aalborg Kommune": {
       "kommune": "Aalborg Kommune",
@@ -52,9 +68,21 @@
         "ingen_registrering": 82
       },
       "seneste_saltning": "2026-12-05T01:10:53+00:00",
-      "timer_siden_saltning": 5.8,
+      "timer_siden_saltning": 5.9,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T01:01:57+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T01:01:57+00:00"
+        }
+      }
     },
     "Aarhus Kommune": {
       "kommune": "Aarhus Kommune",
@@ -70,9 +98,29 @@
         "ikke_for_nylig": 50
       },
       "seneste_saltning": "2026-12-05T02:00:00+00:00",
-      "timer_siden_saltning": 5.0,
+      "timer_siden_saltning": 5.1,
       "kildedata_opdateret": "2026-12-04T20:32:09.337000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass1",
+            "roadClass2"
+          ],
+          "tidspunkt": "2026-12-04T20:32:09.337000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass2",
+            "cyclepathClass3"
+          ],
+          "tidspunkt": "2026-12-04T20:32:09.337000+00:00"
+        }
+      }
     },
     "Assens Kommune": {
       "kommune": "Assens Kommune",
@@ -89,7 +137,25 @@
       "seneste_saltning": "2026-12-05T03:01:00+00:00",
       "timer_siden_saltning": 4.0,
       "kildedata_opdateret": "2026-12-05T03:02:03.510000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2"
+          ],
+          "tidspunkt": "2026-12-05T03:02:03.510000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass2"
+          ],
+          "tidspunkt": "2026-12-05T03:02:03.510000+00:00"
+        }
+      }
     },
     "Billund Kommune": {
       "kommune": "Billund Kommune",
@@ -124,7 +190,15 @@
       "seneste_saltning": "2026-12-05T03:50:00+00:00",
       "timer_siden_saltning": 3.2,
       "kildedata_opdateret": "2026-12-03T06:11:45.743000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Egedal Kommune": {
       "kommune": "Egedal Kommune",
@@ -139,9 +213,17 @@
         "ingen_registrering": 16
       },
       "seneste_saltning": "2026-11-20T01:40:06.460000+00:00",
-      "timer_siden_saltning": 365.3,
+      "timer_siden_saltning": 365.4,
       "kildedata_opdateret": "2026-10-08T07:44:51.877000+00:00",
-      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Esbjerg Kommune": {
       "kommune": "Esbjerg Kommune",
@@ -157,7 +239,15 @@
       "seneste_saltning": "2026-12-05T06:45:00+00:00",
       "timer_siden_saltning": 0.3,
       "kildedata_opdateret": "2026-11-27T07:56:58.433000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Fredensborg Kommune": {
       "kommune": "Fredensborg Kommune",
@@ -173,7 +263,15 @@
       "seneste_saltning": "2026-12-03T02:13:00+00:00",
       "timer_siden_saltning": 52.8,
       "kildedata_opdateret": "2026-11-22T04:16:52.253000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Fredericia Kommune": {
       "kommune": "Fredericia Kommune",
@@ -190,7 +288,29 @@
       "seneste_saltning": "2026-12-05T02:07:00+00:00",
       "timer_siden_saltning": 4.9,
       "kildedata_opdateret": "2026-12-05T02:08:30.317000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass1",
+            "roadClass2",
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:08:30.317000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass1",
+            "cyclepathClass2",
+            "cyclepathClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:08:30.317000+00:00"
+        }
+      }
     },
     "Frederikshavn Kommune": {
       "kommune": "Frederikshavn Kommune",
@@ -207,7 +327,27 @@
       "seneste_saltning": "2026-12-05T01:50:00+00:00",
       "timer_siden_saltning": 5.2,
       "kildedata_opdateret": "2026-12-04T16:54:44.243000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2",
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-04T16:54:44.243000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass1",
+            "cyclepathClass2"
+          ],
+          "tidspunkt": "2026-12-04T16:54:44.243000+00:00"
+        }
+      }
     },
     "Gentofte Kommune": {
       "kommune": "Gentofte Kommune",
@@ -223,7 +363,15 @@
       "seneste_saltning": null,
       "timer_siden_saltning": null,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": "Kommunen har ingen registrerede saltninger i data."
+      "advarsel": "Kommunen har ingen registrerede saltninger i data.",
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Greve Kommune": {
       "kommune": "Greve Kommune",
@@ -240,7 +388,15 @@
       "seneste_saltning": "2026-11-26T05:49:15+00:00",
       "timer_siden_saltning": 217.2,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Guldborgsund Kommune": {
       "kommune": "Guldborgsund Kommune",
@@ -255,9 +411,17 @@
         "ingen_registrering": 64
       },
       "seneste_saltning": "2026-03-02T09:17:23+00:00",
-      "timer_siden_saltning": 6669.7,
+      "timer_siden_saltning": 6669.8,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Haderslev Kommune": {
       "kommune": "Haderslev Kommune",
@@ -274,7 +438,15 @@
       "seneste_saltning": "2026-12-05T01:19:00+00:00",
       "timer_siden_saltning": 5.7,
       "kildedata_opdateret": "2026-11-28T09:21:57.427000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Hedensted Kommune": {
       "kommune": "Hedensted Kommune",
@@ -290,9 +462,30 @@
         "ikke_for_nylig": 3
       },
       "seneste_saltning": "2026-12-05T06:35:49+00:00",
-      "timer_siden_saltning": 0.4,
+      "timer_siden_saltning": 0.5,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass1",
+            "roadClass2",
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:09:37+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass2",
+            "cyclepathClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:09:37+00:00"
+        }
+      }
     },
     "Herning Kommune": {
       "kommune": "Herning Kommune",
@@ -311,7 +504,15 @@
       "seneste_saltning": "2026-12-05T06:26:05+00:00",
       "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Hillerød Kommune": {
       "kommune": "Hillerød Kommune",
@@ -327,7 +528,15 @@
       "seneste_saltning": "2026-11-19T20:00:16.343000+00:00",
       "timer_siden_saltning": 371.0,
       "kildedata_opdateret": "2026-11-20T05:29:20.220000+00:00",
-      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Hjørring Kommune": {
       "kommune": "Hjørring Kommune",
@@ -343,9 +552,30 @@
         "ingen_registrering": 1
       },
       "seneste_saltning": "2026-12-05T02:00:00+00:00",
-      "timer_siden_saltning": 5.0,
+      "timer_siden_saltning": 5.1,
       "kildedata_opdateret": "2026-12-05T06:32:10.547000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2",
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:09:58.830000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass1",
+            "cyclepathClass2",
+            "cyclepathClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:55:47.540000+00:00"
+        }
+      }
     },
     "Holstebro Kommune": {
       "kommune": "Holstebro Kommune",
@@ -362,7 +592,15 @@
       "seneste_saltning": "2026-12-05T05:26:00+00:00",
       "timer_siden_saltning": 1.6,
       "kildedata_opdateret": "2026-11-24T09:33:03.437000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Høje-Taastrup Kommune": {
       "kommune": "Høje-Taastrup Kommune",
@@ -378,7 +616,15 @@
       "seneste_saltning": "2026-11-27T03:03:00+00:00",
       "timer_siden_saltning": 196.0,
       "kildedata_opdateret": "2026-11-27T06:42:50.580000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Hørsholm Kommune": {
       "kommune": "Hørsholm Kommune",
@@ -394,9 +640,17 @@
         "ingen_registrering": 16
       },
       "seneste_saltning": "2026-12-03T07:22:42+00:00",
-      "timer_siden_saltning": 47.6,
+      "timer_siden_saltning": 47.7,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Ikast-Brande Kommune": {
       "kommune": "Ikast-Brande Kommune",
@@ -416,7 +670,22 @@
       "seneste_saltning": "2026-12-05T06:54:50+00:00",
       "timer_siden_saltning": 0.1,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-05T03:13:27+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T03:13:27+00:00"
+        }
+      }
     },
     "Ishøj Kommune": {
       "kommune": "Ishøj Kommune",
@@ -432,7 +701,7 @@
         "ingen_registrering": 4
       },
       "seneste_saltning": "2026-12-04T10:52:08+00:00",
-      "timer_siden_saltning": 20.1,
+      "timer_siden_saltning": 20.2,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
       "advarsel": null
     },
@@ -451,9 +720,24 @@
         "ingen_registrering": 7
       },
       "seneste_saltning": "2026-12-05T06:28:23+00:00",
-      "timer_siden_saltning": 0.5,
+      "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2"
+          ],
+          "tidspunkt": "2026-12-05T02:05:14+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T02:05:14+00:00"
+        }
+      }
     },
     "Kolding Kommune": {
       "kommune": "Kolding Kommune",
@@ -470,7 +754,15 @@
       "seneste_saltning": "2026-12-05T01:33:00+00:00",
       "timer_siden_saltning": 5.5,
       "kildedata_opdateret": "2026-12-03T01:08:24.877000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "København Kommune": {
       "kommune": "København Kommune",
@@ -488,7 +780,19 @@
       "seneste_saltning": "2026-12-04T12:24:34+00:00",
       "timer_siden_saltning": 18.6,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T04:00:04+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T04:00:04+00:00"
+        }
+      }
     },
     "Køge Kommune": {
       "kommune": "Køge Kommune",
@@ -505,7 +809,15 @@
       "seneste_saltning": "2026-12-03T06:55:45+00:00",
       "timer_siden_saltning": 48.1,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Lejre Kommune": {
       "kommune": "Lejre Kommune",
@@ -522,7 +834,15 @@
       "seneste_saltning": "2025-09-23T09:08:50+00:00",
       "timer_siden_saltning": 10509.9,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Lolland Kommune": {
       "kommune": "Lolland Kommune",
@@ -539,7 +859,15 @@
       "seneste_saltning": "2026-11-26T08:07:47+00:00",
       "timer_siden_saltning": 214.9,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Mariagerfjord Kommune": {
       "kommune": "Mariagerfjord Kommune",
@@ -553,9 +881,30 @@
         "salter_nu": 14
       },
       "seneste_saltning": "2026-12-05T02:46:00+00:00",
-      "timer_siden_saltning": 4.2,
+      "timer_siden_saltning": 4.3,
       "kildedata_opdateret": "2026-12-05T02:33:44.663000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass1",
+            "roadClass2",
+            "roadClass3",
+            "roadClass4"
+          ],
+          "tidspunkt": "2026-12-05T02:33:44.663000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass1"
+          ],
+          "tidspunkt": "2026-12-05T02:33:44.663000+00:00"
+        }
+      }
     },
     "Morsø Kommune": {
       "kommune": "Morsø Kommune",
@@ -573,7 +922,19 @@
       "seneste_saltning": "2026-12-04T06:20:55+00:00",
       "timer_siden_saltning": 24.7,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T08:38:02+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T08:38:02+00:00"
+        }
+      }
     },
     "Nordfyns Kommune": {
       "kommune": "Nordfyns Kommune",
@@ -588,9 +949,28 @@
         "saltet_12t": 9
       },
       "seneste_saltning": "2026-12-05T03:36:00+00:00",
-      "timer_siden_saltning": 3.4,
+      "timer_siden_saltning": 3.5,
       "kildedata_opdateret": "2026-12-05T06:21:41.780000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2"
+          ],
+          "tidspunkt": "2026-12-05T06:21:41.780000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass1",
+            "cyclepathClass2"
+          ],
+          "tidspunkt": "2026-12-05T06:21:41.780000+00:00"
+        }
+      }
     },
     "Odder Kommune": {
       "kommune": "Odder Kommune",
@@ -604,9 +984,24 @@
         "salter_nu": 14
       },
       "seneste_saltning": "2026-12-05T02:53:00+00:00",
-      "timer_siden_saltning": 4.1,
+      "timer_siden_saltning": 4.2,
       "kildedata_opdateret": "2026-12-05T02:54:29.273000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass1",
+            "roadClass2",
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-05T02:54:29.273000+00:00"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Odense Kommune": {
       "kommune": "Odense Kommune",
@@ -623,9 +1018,17 @@
         "ingen_registrering": 111
       },
       "seneste_saltning": "2026-12-05T04:27:57+00:00",
-      "timer_siden_saltning": 2.5,
+      "timer_siden_saltning": 2.6,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Randers Kommune": {
       "kommune": "Randers Kommune",
@@ -643,7 +1046,15 @@
       "seneste_saltning": "2026-12-05T02:50:00+00:00",
       "timer_siden_saltning": 4.2,
       "kildedata_opdateret": "2026-11-30T05:25:07.687000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Rebild Kommune": {
       "kommune": "Rebild Kommune",
@@ -657,9 +1068,22 @@
         "salter_nu": 1
       },
       "seneste_saltning": "2026-12-05T02:00:00+00:00",
-      "timer_siden_saltning": 5.0,
+      "timer_siden_saltning": 5.1,
       "kildedata_opdateret": "2026-11-23T06:30:45.853000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass2"
+          ],
+          "tidspunkt": "2026-12-05T02:45:56.663000+00:00"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Ringkøbing-Skjern Kommune": {
       "kommune": "Ringkøbing-Skjern Kommune",
@@ -674,9 +1098,17 @@
         "ikke_for_nylig": 17
       },
       "seneste_saltning": "2026-12-04T18:58:00+00:00",
-      "timer_siden_saltning": 12.0,
+      "timer_siden_saltning": 12.1,
       "kildedata_opdateret": "2026-11-27T07:18:14.570000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Roskilde Kommune": {
       "kommune": "Roskilde Kommune",
@@ -692,9 +1124,17 @@
         "ingen_registrering": 181
       },
       "seneste_saltning": "2026-12-03T07:48:04+00:00",
-      "timer_siden_saltning": 47.2,
+      "timer_siden_saltning": 47.3,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Rudersdal Kommune": {
       "kommune": "Rudersdal Kommune",
@@ -710,7 +1150,15 @@
       "seneste_saltning": "2026-12-03T00:01:00+00:00",
       "timer_siden_saltning": 55.0,
       "kildedata_opdateret": "2026-11-20T06:29:55.913000+00:00",
-      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå."
+      "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Rødovre Kommune": {
       "kommune": "Rødovre Kommune",
@@ -726,7 +1174,15 @@
       "seneste_saltning": null,
       "timer_siden_saltning": null,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": "Kommunen har ingen registrerede saltninger i data."
+      "advarsel": "Kommunen har ingen registrerede saltninger i data.",
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Silkeborg Kommune": {
       "kommune": "Silkeborg Kommune",
@@ -742,9 +1198,29 @@
         "ikke_for_nylig": 50
       },
       "seneste_saltning": "2026-12-04T20:00:00+00:00",
-      "timer_siden_saltning": 11.0,
+      "timer_siden_saltning": 11.1,
       "kildedata_opdateret": "2026-12-04T23:40:04.193000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass3",
+            "roadClass4"
+          ],
+          "tidspunkt": "2026-12-04T01:59:25.677000+00:00"
+        },
+        "cykelstier": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "cyclepathClass3",
+            "cyclepathClass4"
+          ],
+          "tidspunkt": "2026-12-04T01:59:25.677000+00:00"
+        }
+      }
     },
     "Skanderborg Kommune": {
       "kommune": "Skanderborg Kommune",
@@ -759,9 +1235,24 @@
         "ikke_for_nylig": 14
       },
       "seneste_saltning": "2026-12-05T02:04:00+00:00",
-      "timer_siden_saltning": 4.9,
+      "timer_siden_saltning": 5.0,
       "kildedata_opdateret": "2026-12-04T07:43:57.987000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "glat",
+          "tekst": "Glat på udsatte steder",
+          "klasser": [
+            "roadClass3"
+          ],
+          "tidspunkt": "2026-12-04T01:49:13.237000+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T07:43:57.987000+00:00"
+        }
+      }
     },
     "Skive Kommune": {
       "kommune": "Skive Kommune",
@@ -780,7 +1271,15 @@
       "seneste_saltning": "2026-12-05T00:57:09+00:00",
       "timer_siden_saltning": 6.1,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Slagelse Kommune": {
       "kommune": "Slagelse Kommune",
@@ -796,7 +1295,15 @@
       "seneste_saltning": "2026-12-04T03:26:00+00:00",
       "timer_siden_saltning": 27.6,
       "kildedata_opdateret": "2026-12-04T04:09:50.220000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Statsveje": {
       "kommune": "Statsveje",
@@ -814,9 +1321,19 @@
         "ingen_registrering": 1693
       },
       "seneste_saltning": "2026-12-05T06:53:17+00:00",
-      "timer_siden_saltning": 0.1,
+      "timer_siden_saltning": 0.2,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-05T01:13:38+00:00"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Svendborg Kommune": {
       "kommune": "Svendborg Kommune",
@@ -836,7 +1353,19 @@
       "seneste_saltning": "2026-12-05T03:00:46+00:00",
       "timer_siden_saltning": 4.0,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T23:38:11+00:00"
+        },
+        "cykelstier": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T23:38:11+00:00"
+        }
+      }
     },
     "Syddjurs Kommune": {
       "kommune": "Syddjurs Kommune",
@@ -851,9 +1380,19 @@
         "ikke_for_nylig": 54
       },
       "seneste_saltning": "2026-12-05T02:40:00+00:00",
-      "timer_siden_saltning": 4.3,
+      "timer_siden_saltning": 4.4,
       "kildedata_opdateret": "2026-12-04T07:03:34.620000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T07:03:34.620000+00:00"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Sønderborg Kommune": {
       "kommune": "Sønderborg Kommune",
@@ -868,9 +1407,17 @@
         "ikke_for_nylig": 18
       },
       "seneste_saltning": "2026-12-04T05:22:00+00:00",
-      "timer_siden_saltning": 25.6,
+      "timer_siden_saltning": 25.7,
       "kildedata_opdateret": "2026-12-02T15:46:57.343000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Thisted Kommune": {
       "kommune": "Thisted Kommune",
@@ -887,7 +1434,15 @@
       "seneste_saltning": "2026-11-29T18:39:46+00:00",
       "timer_siden_saltning": 132.4,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Tønder Kommune": {
       "kommune": "Tønder Kommune",
@@ -903,9 +1458,17 @@
         "ikke_for_nylig": 17
       },
       "seneste_saltning": "2026-12-05T03:24:00+00:00",
-      "timer_siden_saltning": 3.6,
+      "timer_siden_saltning": 3.7,
       "kildedata_opdateret": "2026-11-29T15:30:34.857000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Vejen Kommune": {
       "kommune": "Vejen Kommune",
@@ -920,9 +1483,17 @@
         "saltet_48t": 38
       },
       "seneste_saltning": "2026-12-05T03:48:00+00:00",
-      "timer_siden_saltning": 3.2,
+      "timer_siden_saltning": 3.3,
       "kildedata_opdateret": "2026-11-28T09:22:54.943000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Vejle Kommune": {
       "kommune": "Vejle Kommune",
@@ -938,9 +1509,19 @@
         "saltet_48t": 38
       },
       "seneste_saltning": "2026-12-05T06:00:00+00:00",
-      "timer_siden_saltning": 1.0,
+      "timer_siden_saltning": 1.1,
       "kildedata_opdateret": "2026-12-04T10:55:51.690000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-04T10:55:51.690000+00:00"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Vesthimmerland Kommune": {
       "kommune": "Vesthimmerland Kommune",
@@ -954,9 +1535,17 @@
         "saltet_12t": 35
       },
       "seneste_saltning": "2026-12-05T02:06:00+00:00",
-      "timer_siden_saltning": 4.9,
+      "timer_siden_saltning": 5.0,
       "kildedata_opdateret": "2026-11-29T21:03:24.713000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Viborg Kommune": {
       "kommune": "Viborg Kommune",
@@ -967,14 +1556,22 @@
       "status": "saltet_48t",
       "tekst": "Saltet inden for 48 timer",
       "fordeling": {
-        "saltet_48t": 36,
-        "ikke_for_nylig": 162,
+        "saltet_48t": 35,
+        "ikke_for_nylig": 163,
         "ingen_registrering": 36
       },
       "seneste_saltning": "2026-12-04T07:25:38+00:00",
       "timer_siden_saltning": 23.6,
       "kildedata_opdateret": "2026-12-05T06:56:35+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     },
     "Vordingborg Kommune": {
       "kommune": "Vordingborg Kommune",
@@ -990,7 +1587,15 @@
       "seneste_saltning": "2026-11-23T00:39:30.113000+00:00",
       "timer_siden_saltning": 294.4,
       "kildedata_opdateret": "2026-11-23T06:29:45.963000+00:00",
-      "advarsel": null
+      "advarsel": null,
+      "foere": {
+        "veje": {
+          "status": "ukendt"
+        },
+        "cykelstier": {
+          "status": "ukendt"
+        }
+      }
     }
   },
   "kreditering": "Data: Vejdirektoratet (Dataudveksleren), CC BY 4.0"
