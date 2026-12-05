@@ -222,7 +222,7 @@ if ($a === 'besked') {
     $id = p_id($_GET['ep'] ?? '');
     $s = p_jload($P_SUBS)[$id] ?? null;
     $b = $s['besked'] ?? null;
-    p_svar(200, $b ? ['titel' => $b['titel'], 'tekst' => $b['tekst'], 'url' => $b['url']] : ['titel' => 'FindSalt', 'tekst' => 'Tjek vejen, før du kører.', 'url' => P_APP_URL]);
+    p_svar(200, $b ? ['titel' => $b['titel'], 'tekst' => $b['tekst'], 'url' => $b['url']] : ['titel' => 'FindSalt.dk', 'tekst' => 'Tjek vejen, før du kører.', 'url' => P_APP_URL]);
 }
 
 if ($method === 'POST' && $a === 'test') {
@@ -233,7 +233,7 @@ if ($method === 'POST' && $a === 'test') {
         $t = array_filter($d[$id]['test'] ?? [], fn($v) => time() - $v < 3600);
         if (count($t) >= 3) return 'for mange';
         $t[] = time(); $d[$id]['test'] = array_values($t);
-        $d[$id]['besked'] = ['titel' => 'Push virker 👍', 'tekst' => 'Sådan ser en besked fra FindSalt ud. Tjek vejen, før du kører.', 'tid' => date('c'), 'url' => P_APP_URL];
+        $d[$id]['besked'] = ['titel' => 'Push virker 👍', 'tekst' => 'Sådan ser en besked fra FindSalt.dk ud. Tjek vejen, før du kører.', 'tid' => date('c'), 'url' => P_APP_URL];
         return 'ok';
     });
     if ($res !== 'ok') p_svar($res === 'ukendt' ? 404 : 429, ['ok' => false, 'fejl' => $res]);

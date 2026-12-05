@@ -19,7 +19,7 @@ $csrf_ok = fn() => hash_equals($csrf, (string)($_POST['csrf'] ?? ''));
 $msg = '';
 
 function admin_side($titel, $body) {
-    echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>$titel · FindSalt admin</title>
+    echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>$titel · FindSalt.dk admin</title>
 <style>body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f3ef;color:#16181b;margin:0;padding:24px 16px}main{max-width:1000px;margin:auto}
 h1{font-size:24px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5d636b;margin-top:28px}
 .k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:12px 16px;min-width:140px}.k b{display:block;font-size:26px}
