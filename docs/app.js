@@ -83,7 +83,7 @@
   const noMc = () => !userTypes().includes("mc");
   function alertLabel(name) {
     const where = name === STATSVEJE ? "statsvejene" : name;
-    return mcOnly() ? "Få besked, når der saltes i " + where : noMc() ? "Få besked om vejen i " + where : "Få besked om saltning og glat i " + where;
+    return "Få besked om saltning og glat i " + where;
   }
   function typeChoices(sel) {
     return TYPES.map(([k, n, q]) => `<button type="button" class="ut-opt" data-ut="${k}" aria-pressed="${sel.includes(k)}"><b>${n}</b><span>${q}</span></button>`).join("");
@@ -1017,7 +1017,7 @@
     const ps = store("fs.push");
     if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
-      <b>🔔 Få besked på telefonen</b><span>Slip for at tjekke appen. Vi giver besked, når der er glat, når der saltes, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
+      <b>🔔 Få besked om saltning og glat</b><span>Slip for at tjekke appen. Vi giver besked på telefonen, når der saltes, når kommunen melder glat, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
   function viewPro(pre) {
     if (store("fs.vtok")) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
@@ -1027,8 +1027,8 @@
     const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
     const dage = v ? v.dage : 7;
-    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked, når det betyder noget</h1>
-      <p class="lead">Vi holder øje med vejene for dig og giver besked, når der sker noget i dine områder.</p></div>
+    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatte veje</h1>
+      <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glat i dine områder.</p></div>
       ${pushBox(pre)}
       <h2 class="mail-h">Eller få en mail</h2>
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
@@ -1036,11 +1036,11 @@
       <form class="pro-form" id="proForm" novalidate>
         <label>Hvordan kommer du rundt?</label>
         <div class="ut-opts">${typeChoices(store("fs.type") || [])}</div>
-        ${noMc() && store("fs.type") ? `<p class="small">Varsler om glatføre kommer snart som push-besked. Indtil da får du mail om saltning.</p>` : ""}
         <label>Områder</label>
         ${list.length ? `<div class="chks">${opts}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
+        <label class="chk"><input type="checkbox" id="alGlat"${!v || v.glat ? " checked" : ""}> <span><b>Når kommunen melder glat</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${!v || v.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b> (højst én mail pr. område pr. 12 timer)</span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, t]) => `<option value="${d}"${d === dage ? " selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -1154,20 +1154,20 @@
       const msg = $("#proMsg");
       const email = $("#proEmail").value.trim(), ok = $("#proOk").checked;
       const omr = [...f.querySelectorAll('input[name="omr"]:checked')].map((i) => i.value);
-      const saltes = $("#alSalt").checked, dage = parseInt($("#alDage").value, 10) || 0;
+      const saltes = $("#alSalt").checked, glat = $("#alGlat").checked, dage = parseInt($("#alDage").value, 10) || 0;
       if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
-      if (!saltes && !dage) { msg.textContent = "Vælg mindst én slags varsel."; return; }
+      if (!saltes && !dage && !glat) { msg.textContent = "Vælg mindst én slags varsel."; return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv en gyldig e-mailadresse."; return; }
       if (!ok) { msg.textContent = "Sæt hak, så vi må skrive til dig."; return; }
       const btn = f.querySelector("button[type=submit]"); btn.disabled = true; msg.textContent = "Sender …";
       try {
         const url = (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT;
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, dage, website: $("#proHp").value }) });
+          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, glat, dage, website: $("#proHp").value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         const was = store("fs.varsel");
-        store("fs.varsel", { email, omr, saltes, dage, ok: false });
+        store("fs.varsel", { email, omr, saltes, glat, dage, ok: false });
         track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
@@ -1191,7 +1191,7 @@
           <button class="btn primary block" type="submit">Send mig et link</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>
-        <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få en mail, når der saltes</a>.</p>`;
+        <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få besked om saltning og glat</a>.</p>`;
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = [...new Set([...MINE.omr, ...myAreas()])];
@@ -1202,6 +1202,7 @@
         <label>Områder</label><div class="chks">${opts}</div>
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
+        <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glat</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, x]) => `<option value="${d}"${d === MINE.dage ? " selected" : ""}>${x}</option>`).join("")}</select></label>
@@ -1235,7 +1236,7 @@
         const j = await r.json();
         if (r.status === 404) { unstore("fs.vtok"); render(); return; }
         if (!j.ok) throw new Error();
-        MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, dage: j.dage, ok: true });
+        MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, ok: true });
         track("Min side", "vist", "");
         render();
       } catch (e) { const m = $("#mineMsg"); if (m) m.textContent = "Vi kunne ikke hente dine varsler lige nu. Prøv igen om lidt."; }
@@ -1246,14 +1247,14 @@
       e.preventDefault();
       const f = e.target, msg = $("#mineMsg");
       const omr = [...f.querySelectorAll('input[name="omr"]:checked')].map((i) => i.value);
-      const saltes = $("#alSalt").checked, dage = parseInt($("#alDage").value, 10) || 0;
+      const saltes = $("#alSalt").checked, glat = $("#alGlat").checked, dage = parseInt($("#alDage").value, 10) || 0;
       if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
-      if (!saltes && !dage) { msg.textContent = "Vælg mindst én slags varsel – eller slet dig nederst."; return; }
+      if (!saltes && !dage && !glat) { msg.textContent = "Vælg mindst én slags varsel – eller slet dig nederst."; return; }
       msg.textContent = "Gemmer …";
       try {
-        const { r, j } = await post({ handling: "gem", omraader: omr, saltes, dage });
+        const { r, j } = await post({ handling: "gem", omraader: omr, saltes, glat, dage });
         if (!r.ok || !j.ok) throw new Error();
-        MINE = Object.assign(MINE, { omr, saltes, dage }); store("fs.varsel", { email: MINE.email, omr, saltes, dage, ok: true });
+        MINE = Object.assign(MINE, { omr, saltes, glat, dage }); store("fs.varsel", { email: MINE.email, omr, saltes, glat, dage, ok: true });
         track("Varsel", "ændret", omr.join(", "));
         msg.textContent = "Gemt ✓";
       } catch (err) { msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
