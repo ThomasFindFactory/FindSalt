@@ -555,6 +555,8 @@
     roadCanvas = null;
     roadLayer = L.layerGroup(); if (layerOn("lyrRoads")) roadLayer.addTo(map);
     map.on("moveend", () => drawRoads());
+    let wasSmall = map.getZoom() < ROAD_MIN_ZOOM;
+    map.on("zoomend", () => { const sm = map.getZoom() < ROAD_MIN_ZOOM; if (sm !== wasSmall) { wasSmall = sm; drawStations(); } });
     if (!DESK) map.on("zoomend", () => { const st = $("#mstatus"); if (st) st.classList.toggle("mini", map.getZoom() >= 13); });
     drawStations();
     drawRoads();
@@ -731,6 +733,7 @@
     const stOff = !layerOn("lyrSt");
     if (!stOff) mapLayer.addTo(map);
     const list = (S && S.stationer) || [];
+    const small = map.getZoom() < ROAD_MIN_ZOOM;   // udzoomet: små stationsprikker, så kommuneprikkerne træder frem
     let n = 0, salt = 0;
     // tegn ukendte først, så de vigtige ligger øverst
     const rank = { ukendt: 0, maaler_ikke_salt: 1, intet_salt_maalt: 2, salt_paa_vejen: 3 };
@@ -739,7 +742,7 @@
       .forEach(({ s, st }) => {
         n++; if (st === "salt_paa_vejen") salt++;
         const m = L.circleMarker([s.lat, s.lon], {
-          radius: st === "salt_paa_vejen" ? 8 : 6, weight: 2, color: "#fff",
+          radius: small ? (st === "salt_paa_vejen" ? 4 : 3) : (st === "salt_paa_vejen" ? 8 : 6), weight: small ? 1 : 2, color: "#fff",
           fillColor: ST_COLOR[st], fillOpacity: st === "maaler_ikke_salt" || st === "ukendt" ? 0.55 : 0.95,
         });
         const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>`;
@@ -777,7 +780,7 @@
     if (!map || !roadLayer) return;
     const seq = ++ROAD_SEQ;
     const note = $(DESK ? "#droadnote" : "#mnote");
-    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); if (note) note.textContent = "Zoom ind for at se de saltede veje."; return; }
+    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); drawAreaDots(); if (note) note.textContent = "Prikkerne viser kommunens seneste saltning. Zoom ind for at se vejene."; return; }
     await roadData();
     if (seq !== ROAD_SEQ) return;
     if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
@@ -810,6 +813,20 @@
     });
     if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : (DESK ? "Tryk på en vej for at se, hvornår den sidst blev saltet." : "");
     if (meMarker) meMarker.bringToFront();
+  }
+  // Udzoomet: én prik pr. kommune i farven for kommunens seneste saltning (samme farver som vejene).
+  const AREA_CODE = { salter_nu: "n", saltet_12t: "a", saltet_48t: "b", ikke_for_nylig: "c", ingen_registrering: "d" };
+  function drawAreaDots() {
+    if (!K || !roadLayer) return;
+    const stale = dataIsStale();
+    Object.values(K.kommuner).forEach((m) => {
+      if (m.kommune === STATSVEJE || !m.foere || !m.foere.pos) return;
+      const name = norm(m.kommune), a = areaInfo(name);
+      const code = stale ? "u" : AREA_CODE[a.status] || "u";
+      L.circleMarker(m.foere.pos, { radius: 10, weight: 3, color: "#16181b", fillColor: ROAD_COLOR[code], fillOpacity: code === "u" ? 0.6 : 0.95 })
+        .bindPopup(`<b>${esc(name)}</b><br>${esc(shortStatus(a) || "Ukendt")}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
+        .addTo(roadLayer);
+    });
   }
   function whenTxt(iso) { return when(iso) + " · " + ago(iso); }
 
