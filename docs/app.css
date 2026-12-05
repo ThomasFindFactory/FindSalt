@@ -362,3 +362,24 @@ dl.facts dd { margin: 0; }
 .st-glat { --st: #3b9ee6; }
 .m-big.st-glat b { color: #134e7c; }
 .chip-ice { color: #3b9ee6; font-weight: 700; }
+
+/* fælles lagvalg + forklaring der følger lagene */
+.dm-legend.off-lyrRoads b:first-child, .dm-legend.off-lyrRoads .dm-bar, .dm-legend.off-lyrRoads .dm-lbl, .dm-legend.off-lyrRoads .dm-grey,
+.dm-legend.off-lyrIce .dm-ice, .dm-legend.off-lyrSt .dm-st { display: none !important; }
+.dm-st { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.dm-st i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.m-legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.m-legend[hidden] { display: none !important; }
+.m-logo { width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.m-brand { font-weight: 400; color: var(--ink); } .m-brand span { font-weight: 800; }
+.desknav a { font-size: 13px; padding: 5px 10px; }
+.tabs { grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 960px) { .tabs { grid-template-columns: repeat(4, auto); } }
+@media (max-width: 1099.98px) {
+  .desk .dm-layers { display: flex; position: absolute; z-index: 600; left: 12px; bottom: 162px; gap: 2px; padding: 3px; background: var(--surface);
+    border-radius: 999px; box-shadow: 0 2px 10px rgba(22,24,27,.16); }
+  .desk .dm-layers button { border: 0; font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+  .desk .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .m-note { bottom: 206px; }
+  .m-ctl { bottom: 206px; }
+}

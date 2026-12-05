@@ -31,7 +31,7 @@
   <a href="#/" class="brand" aria-label="FindSalt forside">
     <img src="icon.svg" alt="" width="28" height="28"><span>Find<b>Salt</b></span>
   </a>
-  <nav class="desknav" aria-label="Menu"><a href="#/">Mine områder</a><a href="#/om">Om data</a><a href="#/min-side">Min side</a></nav>
+  <nav class="desknav" aria-label="Menu"><a href="#/">Start</a><a href="#/omraader">Mine områder</a><a href="#/om">Om data</a><a href="#/min-side">Min side</a></nav>
   <div id="fresh" class="fresh" aria-live="polite"></div>
 </header>
 
@@ -52,6 +52,7 @@
     <div class="dm-lbl"><span>Saltes nu</span><span>Under 12 t</span><span>Under 48 t</span><span>Over 48 t</span></div>
     <span class="dm-grey"><i></i>Grå: kommunen registrerer ikke tidspunkt</span>
     <span class="dm-ice"><i>⚠</i>Blå ring: kommunen melder glatføre (is eller sne)</span>
+    <span class="dm-st"><b>Målestationer:</b> <i style="background:#d6452f"></i>salt målt <i style="background:#3f8f5f"></i>intet salt <i style="background:#8a9098"></i>måler ikke salt</span>
     <span id="droadnote" class="dm-note"></span>
   </div>
   <div id="mstatus" class="m-status" aria-live="polite"></div>
@@ -61,7 +62,7 @@
     <button type="button" id="mZout" aria-label="Zoom ud">−</button>
   </div>
   <div id="mnote" class="m-note" aria-live="polite"></div>
-  <div class="m-legend" aria-label="Farver på vejene"><span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span><span><b class="ice-mini">⚠</b>Glat</span></div>
+  <div class="m-legend" aria-label="Forklaring til kortet"></div>
   <div id="msheet" class="m-sheet"></div>
 </section>
 
@@ -69,6 +70,7 @@
   <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Start</a>
   <a href="#/omraader" data-tab="omraader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Mine områder</a>
   <a href="#/om" data-tab="om"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Om data</a>
+  <a href="#/min-side" data-tab="min-side"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Min side</a>
 </nav>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

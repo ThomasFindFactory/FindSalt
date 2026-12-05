@@ -538,7 +538,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
     map.createPane("roads").style.zIndex = 350;   // vejene under målestationerne
     roadCanvas = null;
-    roadLayer = L.layerGroup().addTo(map);
+    roadLayer = L.layerGroup(); if (layerOn("lyrRoads")) roadLayer.addTo(map);
     map.on("moveend", () => drawRoads());
     if (!DESK) map.on("zoomend", () => { const st = $("#mstatus"); if (st) st.classList.toggle("mini", map.getZoom() >= 13); });
     drawStations();
@@ -561,7 +561,9 @@
     if (!map) return;
     if (name === STATSVEJE) { map.setView([56.1, 10.4], 7); return; }
     const c = store("fs.kpos") || {};
-    let ll = c[name];
+    // Først vores eget kommunepunkt (fra føre-data), så gemt opslag, til sidst Nominatim
+    const own = K && Object.values(K.kommuner).find((m) => norm(m.kommune) === name && m.foere && m.foere.pos);
+    let ll = own ? own.foere.pos : c[name];
     if (!ll) {
       try {
         const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
@@ -588,7 +590,7 @@
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    const times = `<div class="m-times">${stale ? "<b>Data ikke opdateret</b>" : "App opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
+    const times = `<div class="m-times"><img src="icon.svg" alt="" class="m-logo"><b class="m-brand">Find<span>Salt</span></b> · ${stale ? "<b>Data ikke opdateret</b>" : "App opdateret " + esc(clock(K.genereret))} · Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -633,6 +635,7 @@
   }
   function initMobile() {
     if (DESK) return;
+    bindLayers();
     const sh = $("#msheet"), st = $("#mstatus");
     const setOpen = (on) => { sh.classList.toggle("open", on); const t = sh.querySelector(".m-sh-title"); if (t) t.setAttribute("aria-expanded", String(on)); if (!on) sh.scrollTop = 0; };
     $("#mLocate").addEventListener("click", () => { FOCUS = null; locate(); track("Kort", "find mig", "knap"); });
@@ -653,20 +656,36 @@
     st.addEventListener("click", (e) => { if (e.target.closest("[data-act=loc],[data-act=me]")) { e.preventDefault(); FOCUS = null; renderMapUI(); locate(); track("Kort", "til min placering", "statuskort"); } });
     window.addEventListener("hashchange", () => setOpen(false));
   }
+  // Lag på kortet: samme tre knapper på pc og mobil. Valget huskes på enheden.
+  const LAYERS = ["lyrRoads", "lyrIce", "lyrSt"];
+  function layerOn(id) { const b = $("#" + id); return !b || b.getAttribute("aria-pressed") !== "false"; }
+  (function restoreLayers() { const s = store("fs.layers") || {}; LAYERS.forEach((id) => { const b = $("#" + id); if (b && s[id] === false) b.setAttribute("aria-pressed", "false"); }); })();
+  function renderLegend() {
+    const leg = $(".dm-legend"); if (leg) LAYERS.forEach((id) => leg.classList.toggle("off-" + id, !layerOn(id)));
+    const m = $(".m-legend"); if (!m) return;
+    let h = "";
+    if (layerOn("lyrRoads")) h += `<span><i style="background:#d6452f"></i>Saltes nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span>`;
+    if (layerOn("lyrIce")) h += `<span><b class="ice-mini">⚠</b>Glat</span>`;
+    if (layerOn("lyrSt")) h += `<span><i class="dot" style="background:#d6452f"></i>Salt målt</span><span><i class="dot" style="background:#3f8f5f"></i>Intet salt</span>`;
+    m.innerHTML = h; m.hidden = !h;
+  }
+  function bindLayers() {
+    const get = { lyrRoads: () => roadLayer, lyrIce: () => iceLayer, lyrSt: () => mapLayer };
+    LAYERS.forEach((id) => { const btn = $("#" + id); if (!btn) return; btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(on));
+      const s = store("fs.layers") || {}; s[id] = on; store("fs.layers", s);
+      renderLegend();
+      const layer = get[id](); if (layer && map) { if (on) layer.addTo(map); else layer.remove(); }
+      track("Kort", "lag", id + (on ? " til" : " fra"));
+    }); });
+    renderLegend();
+  }
   function initDesk() {
     if (!DESK || typeof L === "undefined") return;
     initMap("dmap");
     $("#dmLocate").addEventListener("click", () => locate());
-    const tog = (btn, get) => btn.addEventListener("click", () => {
-      const on = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(on));
-      const layer = get(); if (!layer || !map) return;
-      if (on) layer.addTo(map); else layer.remove();
-      track("Kort", "lag", btn.id + (on ? " til" : " fra"));
-    });
-    tog($("#lyrRoads"), () => roadLayer);
-    tog($("#lyrSt"), () => mapLayer);
-    tog($("#lyrIce"), () => iceLayer);
+    bindLayers();
   }
   // Laget "Glatføre": orange markør for kommuner, der melder glat føre (føre meldes pr. kommune, ikke pr. vej)
   let iceLayer = null;
@@ -674,7 +693,7 @@
     if (!map) return;
     if (iceLayer) iceLayer.remove();
     iceLayer = L.layerGroup();
-    const off = DESK && $("#lyrIce") && $("#lyrIce").getAttribute("aria-pressed") === "false";
+    const off = !layerOn("lyrIce");
     if (!off) iceLayer.addTo(map);
     if (!K || dataIsStale()) return;
     Object.values(K.kommuner).forEach((m) => {
@@ -694,7 +713,7 @@
     drawIce();
     if (mapLayer) mapLayer.remove();
     mapLayer = L.layerGroup();
-    const stOff = DESK && $("#lyrSt") && $("#lyrSt").getAttribute("aria-pressed") === "false";
+    const stOff = !layerOn("lyrSt");
     if (!stOff) mapLayer.addTo(map);
     const list = (S && S.stationer) || [];
     let n = 0, salt = 0;
@@ -1025,13 +1044,13 @@
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg); bind = bindMine; }
+    else if (r.name === "min-side") { html = viewMine(r.arg); bind = bindMine; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;
     if (bind) bind();
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
-    document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name)));
+    document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name === "omraade" ? "omraader" : r.name)));
   }
 
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); trackPage(); });
