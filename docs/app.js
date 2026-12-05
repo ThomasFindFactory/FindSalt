@@ -413,6 +413,17 @@
     const f = src && src[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
+  // Værste risiko blandt de (op til) 3 nærmeste målestationer inden for 12 km
+  function riskNear(a, src) {
+    const kp = store("fs.kpos") || {};
+    const pos = (src && src.pos) || (a && HERE && HERE.kommune === a.name && [HERE.lat, HERE.lon]) || (a && kp[a.name]);
+    if (!pos || !S || !S.stationer) return null;
+    const ord = ["lav", "mulig", "hoej"];
+    const near = S.stationer.filter((x) => x.lat && x.lon && ord.includes(x.risiko))
+      .map((x) => ({ x, d: km(pos[0], pos[1], x.lat, x.lon) })).filter((o) => o.d <= 12).sort((p, q) => p.d - q.d).slice(0, 3);
+    if (!near.length) return null;
+    return near.reduce((w, o) => (ord.indexOf(o.x.risiko) > ord.indexOf(w) ? o.x.risiko : w), "lav");
+  }
   // Glatføre vises altid på områdekortene: glat (isblå), ellers en neutral linje, så man kan se, at der er tjekket.
   function foereLine(a, cls) {
     const f = foere(a);
@@ -420,6 +431,11 @@
     if (dataIsStale()) return "";
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     const st = src && src.veje && src.veje.status;
+    // Test: risiko for glatføre fra målestationerne i nærheden (?risiko=1). Kommunens egen glat-melding går altid forud.
+    const r = RISK_TEST() ? riskNear(a, src) : null;
+    if (r === "hoej") return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> Høj risiko for glat · målt i nærheden</div>`;
+    if (r === "mulig") return `<div class="${cls || "foere"} foere-mid"><span aria-hidden="true">❄</span> Mulig risiko for glat · målt i nærheden</div>`;
+    if (r === "lav") return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Lav risiko for glat · målt i nærheden</div>`;
     const txt = st ? "Ingen glatføre meldt" : "Kommunen melder ikke føre";
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
@@ -800,6 +816,7 @@
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
+      ${glat ? "" : foereLine(a, "foere m-foere")}
       ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
@@ -811,6 +828,7 @@
     out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}${foere(a) ? ' <b class="chip-ice" title="Glat føre">⚠</b>' : ""}</button>`).join("")}</div>`;
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
+      <p class="m-slogan">Tjek vejen, før du kører</p>
       <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
   }
   function renderMapUI() {
@@ -1110,7 +1128,7 @@
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
       ${pushBox(pre)}
-      <h2 class="mail-h">Eller få en mail</h2>
+      <details class="mail-more"${v ? " open" : ""}><summary>Foretrækker du mail i stedet?</summary>
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
       ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
@@ -1132,7 +1150,7 @@
         <p class="small" id="proMsg" role="status"></p>
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
         <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
-      </form>
+      </form></details>
       <h2>Kommer senere: FindSalt.dk Pro</h2>
       <ul class="pro-list">
         <li><b>Så mange områder du vil</b> og status langs din faste tur</li>

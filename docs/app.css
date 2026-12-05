@@ -445,3 +445,13 @@ details.more > summary::-webkit-details-marker { display: none; }
 .sel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sel-chip { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid #16181b; background: #fff; color: #16181b; cursor: pointer; }
 .sel-chip span { margin-left: 4px; color: #5d636b; }
+/* v1.16: slogan, mulig risiko, mail som sekundær */
+.brand-txt { display: flex; flex-direction: column; line-height: 1.05; }
+.brand .slogan { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 3px; }
+@media (min-width: 1100px) { .brand .slogan { font-size: 14px; } }
+@media (max-width: 599px) { .brand .slogan { display: none; } }
+.m-slogan { margin: 18px 0 4px; font-weight: 600; font-style: italic; color: var(--muted); text-align: center; }
+.card .foere.foere-mid, .big .foere.foere-mid, .m-foere.foere-mid { background: #eef6fd; color: #134e7c; font-weight: 500; }
+.m-foere.foere-ok { background: #eef0f1; color: #5d636b; font-weight: 500; }
+.mail-more { margin-top: 24px; }
+.mail-more > summary { cursor: pointer; font-weight: 600; color: var(--muted); }
