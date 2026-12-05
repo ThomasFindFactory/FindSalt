@@ -817,6 +817,13 @@
       track("Kort", "lag", id + (on ? " til" : " fra"));
     }); });
     renderLegend();
+    const mn = $("#dmMin"), lg = $(".dm-legend");
+    if (mn && lg && !mn.dataset.bound) {
+      mn.dataset.bound = "1";
+      const set = (open) => { lg.classList.toggle("min", !open); mn.setAttribute("aria-expanded", String(open)); };
+      set(store("fs.legend") !== false);
+      mn.addEventListener("click", () => { const open = lg.classList.contains("min"); set(open); store("fs.legend", open); });
+    }
   }
   function initDesk() {
     if (!DESK || typeof L === "undefined") return;
@@ -840,7 +847,7 @@
       const name = norm(m.kommune);
       const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Cykelstier: " + esc(m.foere.cykelstier.tekst) : "";
       // Stor isblå ring omkring kommunen – glatføre meldes for hele kommunen, ikke pr. vej
-      L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 4, opacity: 0.9, fillColor: "#bfe4f7", fillOpacity: 0.18, interactive: false }).addTo(iceLayer);
+      L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 4, opacity: 0.9, fillColor: "#3b9ee6", fillOpacity: 0.13, interactive: false }).addTo(iceLayer);
       L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin", html: "⚠", iconSize: [30, 30], iconAnchor: [15, 15] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
         .bindPopup(`<b>${esc(name)}</b><br>⚠ ${esc(f.tekst)}${f.klasser ? `<br><span style="color:#777">${esc(f.klasser.map((k) => KLASSE[k] || k).join(", "))}</span>` : ""}${cyc}${f.tidspunkt ? `<br><span style="color:#777">Meldt ${esc(when(f.tidspunkt))}</span>` : ""}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
         .addTo(iceLayer);
@@ -901,7 +908,7 @@
     if (!map || !roadLayer) return;
     const seq = ++ROAD_SEQ;
     const note = $(DESK ? "#droadnote" : "#mnote");
-    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); drawAreaDots(); if (note) note.textContent = "Prikkerne viser kommunens seneste saltning. Zoom ind for at se vejene."; return; }
+    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); drawAreaDots(); if (note) note.textContent = DESK ? "Prik = kommunens seneste saltning. Zoom ind for at se vejene." : "Prikkerne viser kommunens seneste saltning. Zoom ind for at se vejene."; return; }
     await roadData();
     if (seq !== ROAD_SEQ) return;
     if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
@@ -932,7 +939,7 @@
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
-    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : (DESK ? "Tryk på en vej for at se, hvornår den sidst blev saltet." : "");
+    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : (DESK ? "Tryk på en vej eller prik for detaljer." : "");
     if (meMarker) meMarker.bringToFront();
   }
   // Udzoomet: én prik pr. kommune i farven for kommunens seneste saltning (samme farver som vejene).

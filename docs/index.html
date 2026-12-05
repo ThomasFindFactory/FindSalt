@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FindSalt.dk">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="app.css?v=37">
+<link rel="stylesheet" href="app.css?v=38">
 </head>
 <body>
 <header class="top">
@@ -46,14 +46,15 @@
     <button type="button" id="lyrSt" aria-pressed="true">Målestationer</button>
   </div>
   <button type="button" id="dmLocate" class="dm-locate" aria-label="Find mig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-  <div class="dm-legend">
-    <b>Hvornår er vejen sidst saltet?</b>
-    <div class="dm-bar"><i style="background:#d6452f"></i><i style="background:#e07a1f"></i><i style="background:#d9a520"></i><i style="background:#3f8f5f"></i></div>
-    <div class="dm-lbl"><span>Saltes nu</span><span>Under 12 t</span><span>Under 48 t</span><span>Over 48 t</span></div>
-    <span class="dm-grey"><i></i>Grå: kommunen registrerer ikke tidspunkt</span>
-    <span class="dm-ice"><i>⚠</i>Blå ring: kommunen melder glatføre (is eller sne)</span>
-    <span class="dm-st"><b>Målestationer:</b> <i style="background:#d6452f"></i>salt målt <i style="background:#3f8f5f"></i>intet salt <i style="background:#8a9098"></i>måler ikke salt</span>
-    <span id="droadnote" class="dm-note"></span>
+  <div class="dm-legend" role="region" aria-label="Forklaring til kortet">
+    <button type="button" class="dm-head" id="dmMin" aria-expanded="true"><b>Forklaring</b><span class="dm-chev" aria-hidden="true"></span></button>
+    <div class="dm-body">
+      <div class="dm-row dm-r-roads"><span class="dm-k">Sidst saltet</span><span class="dm-v">
+        <span><i class="ln" style="--c:#d6452f"></i>Nu</span><span><i class="ln" style="--c:#e07a1f"></i>&lt;12 t</span><span><i class="ln" style="--c:#d9a520"></i>&lt;48 t</span><span><i class="ln" style="--c:#3f8f5f"></i>&gt;48 t</span><span><i class="ln" style="--c:#8a9098"></i>Ingen tid</span></span></div>
+      <div class="dm-row dm-r-ice"><span class="dm-k">Glatføre</span><span class="dm-v"><span><i class="ring"></i>Kommunen melder is eller sne</span></span></div>
+      <div class="dm-row dm-r-st"><span class="dm-k">Målestation</span><span class="dm-v"><span><i class="dot" style="--c:#d6452f"></i>Salt</span><span><i class="dot" style="--c:#3f8f5f"></i>Intet salt</span><span><i class="dot" style="--c:#8a9098"></i>Måler ikke</span></span></div>
+      <span id="droadnote" class="dm-note"></span>
+    </div>
   </div>
   <div id="mstatus" class="m-status" aria-live="polite"></div>
   <div class="m-ctl">
@@ -74,6 +75,6 @@
 </nav>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>

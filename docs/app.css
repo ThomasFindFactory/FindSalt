@@ -265,16 +265,23 @@ dl.facts dd { margin: 0; }
   .dm-locate { position: absolute; z-index: 500; top: 96px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--surface); box-shadow: 0 2px 10px rgba(22,24,27,.14); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .dm-locate svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
   .leaflet-top.leaflet-right { top: 6px; }
-  .dm-legend { position: absolute; z-index: 500; left: 16px; bottom: 24px; width: 340px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: var(--surface); border-radius: 14px; box-shadow: 0 2px 10px rgba(22,24,27,.14); font-size: 12px; color: var(--muted); }
-  .dm-legend b { font-size: 13px; color: var(--ink); font-weight: 600; }
-  .dm-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
-  .dm-bar i { height: 8px; }
-  .dm-bar i:first-child { border-radius: 4px 0 0 4px; } .dm-bar i:last-child { border-radius: 0 4px 4px 0; }
-  .dm-lbl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
-  .dm-grey { display: flex; align-items: center; gap: 6px; }
-  .dm-grey i { width: 18px; height: 3px; border-radius: 2px; background: #8a9098; }
+  .dm-legend { position: absolute; z-index: 500; left: 16px; bottom: 24px; box-sizing: border-box; width: 424px; max-width: calc(100% - 32px); background: var(--surface); border-radius: 14px; box-shadow: 0 2px 12px rgba(22,24,27,.16); font-size: 12.5px; color: var(--ink); overflow: hidden; }
+  .dm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; font: inherit; color: var(--ink); padding: 10px 14px; cursor: pointer; text-align: left; }
+  .dm-head b { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .dm-chev { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s; }
+  .dm-legend.min .dm-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+  .dm-legend.min .dm-body { display: none; }
+  .dm-body { display: grid; gap: 9px; padding: 0 14px 12px; }
+  .dm-row { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: start; }
+  .dm-k { color: var(--muted); font-weight: 600; line-height: 18px; }
+  .dm-v { display: flex; flex-wrap: wrap; gap: 4px 10px; line-height: 18px; }
+  .dm-v > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .dm-v i { display: inline-block; flex: none; }
+  .dm-v i.ln { width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+  .dm-v i.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.5px rgba(22,24,27,.12); }
+  .dm-v i.ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
   .dm-note:empty { display: none; }
-  .dm-note { color: var(--ink); }
+  .dm-note { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 }
 @media (min-width: 1100px) {
   main .row a[href="#/kort"] { display: none; }
@@ -364,8 +371,7 @@ dl.facts dd { margin: 0; }
 .chip-ice { color: #3b9ee6; font-weight: 700; }
 
 /* fælles lagvalg + forklaring der følger lagene */
-.dm-legend.off-lyrRoads b:first-child, .dm-legend.off-lyrRoads .dm-bar, .dm-legend.off-lyrRoads .dm-lbl, .dm-legend.off-lyrRoads .dm-grey,
-.dm-legend.off-lyrIce .dm-ice, .dm-legend.off-lyrSt .dm-st { display: none !important; }
+.dm-legend.off-lyrRoads .dm-r-roads, .dm-legend.off-lyrIce .dm-r-ice, .dm-legend.off-lyrSt .dm-r-st { display: none !important; }
 .dm-st { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .dm-st i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .m-legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
