@@ -357,3 +357,8 @@ dl.facts dd { margin: 0; }
 .dm-ice { display: flex; align-items: center; gap: 6px; }
 .dm-ice i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #e07a1f; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
 .ice-mini { color: #e07a1f; font-size: 12px; }
+
+/* glat som overskrift i statuskortet; ⚠ på områdeknapper */
+.st-glat { --st: #e07a1f; }
+.m-big.st-glat b { color: #8a3f00; }
+.chip-ice { color: #e07a1f; font-weight: 700; }

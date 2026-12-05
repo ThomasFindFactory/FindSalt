@@ -278,6 +278,23 @@
   }
 
   // ---------- visninger ----------
+  // Korte statustekster (forstås straks): "Saltes nu", "Saltet i dag kl. 04.01", "Ikke saltet i 2 døgn"
+  function shortStatus(a) {
+    const d = a.data, t = d && d.seneste_saltning;
+    if (a.status === "salter_nu") return "Saltes nu";
+    if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
+    if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
+    if (a.status === "ingen_registrering") return "Ingen saltning registreret";
+    return LABEL[a.status];
+  }
+  function shortSub(a) {
+    const d = a.data, t = d && d.seneste_saltning;
+    if (a.status === "nodata") return a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
+    if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
+    if (!t) return "";
+    if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t);
+    return ago(t).replace(/^for /, "For ");
+  }
   function subText(a) {
     const d = a.data;
     if (a.status === "nodata") return a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
@@ -286,22 +303,24 @@
     return "";
   }
   // Føre (sne og isglat) fra kommunens/Vejdirektoratets vintertjeneste. Vises kun, når der er glat.
-  const KLASSE = { stateRoads: "statsveje", roadClass1: "klasse 1", roadClass2: "klasse 2", roadClass3: "klasse 3", roadClass4: "klasse 4",
-    cyclepathClass1: "stier klasse 1", cyclepathClass2: "stier klasse 2", cyclepathClass3: "stier klasse 3", cyclepathClass4: "stier klasse 4" };
+  // Kommunernes vejklasser (serviceniveau) i almindelige ord. Klasse 1 ryddes først, klasse 4 sidst.
+  const KLASSE = { stateRoads: "statsveje", roadClass1: "hovedveje", roadClass2: "større veje", roadClass3: "villaveje", roadClass4: "mindre veje",
+    cyclepathClass1: "vigtigste cykelstier", cyclepathClass2: "større cykelstier", cyclepathClass3: "lokale cykelstier", cyclepathClass4: "mindre stier" };
+  const klasser = (f) => f && f.klasser && f.klasser.length ? f.klasser.map((k) => KLASSE[k] || k).join(", ") : "";
   function foere(a, kind) {
     const f = a && a.data && a.data.foere && a.data.foere[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
   function foereLine(a, cls) {
     const f = foere(a);
-    return f ? `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}</div>` : "";
+    return f ? `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}</div>` : "";
   }
   function card(a) {
-    const sub = subText(a);
+    const sub = shortSub(a);
     const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
     return `<a class="card st-${a.status}${a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
       <span class="bar"></span>
-      <span><div class="name">${esc(label)}</div><div class="status">${esc(LABEL[a.status])}</div>${foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
+      <span><div class="name">${esc(label)}</div><div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
       <span class="chev" aria-hidden="true">›</span></a>`;
   }
 
@@ -469,8 +488,8 @@
     const stale = a.status === "ukendt";
     return `<h1>${esc(title)}</h1>
       <div class="big st-${a.status}"><span class="sq"></span><div>
-        <div class="status">${esc(LABEL[a.status])}</div>${foereLine(a)}
-        ${d.seneste_saltning ? `<div class="when">Seneste saltning ${esc(when(d.seneste_saltning))} · ${esc(ago(d.seneste_saltning))}</div>` : ""}
+        <div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}
+        ${shortSub(a) ? `<div class="when">${esc(shortSub(a))}</div>` : ""}
       </div></div>
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
       ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
@@ -581,11 +600,15 @@
     const a = areaInfo(name);
     const here = HERE && HERE.kommune === name && !(FOCUS && FOCUS.manual);
     const label = name === STATSVEJE ? "Statsveje (motorveje m.m.)" : name;
-    const sub = subText(a);
+    const glat = foere(a);
+    // Farver beskriver vejen, teksten svarer på spørgsmålet: melder kommunen glat, er det overskriften – saltningen står under.
+    const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
+      : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
+    const sub = glat ? [klasser(glat) && "På " + klasser(glat), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
-      <div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(LABEL[a.status])}</b></div>
-      ${foereLine(a, "m-foere")}${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      ${head}
+      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
     const areas = myAreas();
@@ -593,7 +616,7 @@
       <div class="m-sh-head"><button class="m-sh-title" data-act="sheet" aria-expanded="${$("#msheet").classList.contains("open")}">Mine områder</button>${areas.length ? `<a href="#/vaelg">Rediger</a>` : ""}</div>`;
     if (!areas.length) return out + `<a class="btn primary block" href="#/vaelg">Vælg de kommuner, du kører i</a>`;
     const items = areas.map(areaInfo).filter(Boolean);
-    out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}</button>`).join("")}</div>`;
+    out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}${foere(a) ? ' <b class="chip-ice" title="Glat føre">⚠</b>' : ""}</button>`).join("")}</div>`;
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
       <p class="small">FindSalt drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
@@ -645,7 +668,7 @@
     tog($("#lyrSt"), () => mapLayer);
     tog($("#lyrIce"), () => iceLayer);
   }
-  // Laget "Is og sneglat": orange markør for kommuner, der melder glat føre (føre meldes pr. kommune, ikke pr. vej)
+  // Laget "Glatføre": orange markør for kommuner, der melder glat føre (føre meldes pr. kommune, ikke pr. vej)
   let iceLayer = null;
   function drawIce() {
     if (!map) return;
