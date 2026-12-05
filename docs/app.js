@@ -1089,6 +1089,16 @@
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // Nye versioner skal ses med det samme: tjek for opdatering ved start og når appen åbnes igen,
+    // og genindlæs én gang, når den nye version har taget over.
+    let hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) { hadController = true; return; }   // første installation: ingen genindlæsning
+      if (!reloaded) { reloaded = true; location.reload(); }
+    });
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {}));
   }
 })();
