@@ -1,0 +1,39 @@
+# Undersøger nye datasæt (manuelt). Skriver overblik og de første 60 KB til data/probe/.
+name: FindSalt probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Datasæt-id'er, adskilt af mellemrum"
+        required: false
+        default: "59 727"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: findsalt
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Undersøg datasæt
+        env:
+          FINDSALT_CLIENT_SECRET: ${{ secrets.FINDSALT_CLIENT_SECRET }}
+        run: python -m findsalt.probe ${{ github.event.inputs.ids || '59 727' }}
+      - name: Gem overblik
+        run: |
+          git config user.name "findsalt-bot"
+          git config user.email "findsalt-bot@users.noreply.github.com"
+          git pull --rebase || true
+          git add data/probe || true
+          git diff --cached --quiet || git commit -m "Probe: datasæt ${{ github.event.inputs.ids || '59 727' }}"
+          git push || true
