@@ -365,12 +365,24 @@
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
-    if (a.status === "nodata" && a.foere) return "Kommunen deler ikke saltninger";
+    if (a.status === "nodata" && a.foere) return "Ingen saltningstider fra kommunen";
     return LABEL[a.status];
+  }
+  // Nærmeste målestation som erstatning, når kommunen ikke deler saltningstider: "Målt salt i nærheden: Intet salt målt"
+  function stationHint(a) {
+    const pos = (a && a.foere && a.foere.pos) || (HERE && HERE.kommune === (a && a.name) && [HERE.lat, HERE.lon]);
+    if (!pos || !S) return "";
+    const n = nearStations(pos[0], pos[1], 1)[0];
+    return n && n.st !== "ukendt" ? "Målt salt i nærheden: " + ST_LABEL[n.st].toLowerCase() : "";
   }
   function shortSub(a) {
     const d = a.data, t = d && d.seneste_saltning;
-    if (a.status === "nodata") return a.name === STATSVEJE ? "" : "Statsveje i området kan stadig være saltet";
+    if (a.status === "nodata") {
+      if (a.name === STATSVEJE) return "";
+      const st = stationHint(a);
+      if (a.foere) return st || "Kommunen melder glatføre, men ikke hvornår der saltes";
+      return st || "Statsvejene i området er stadig med";
+    }
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     if (!t) return "";
     if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t);
@@ -393,9 +405,15 @@
     const f = src && src[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
+  // Glatføre vises altid på områdekortene: glat (isblå), ellers en neutral linje, så man kan se, at der er tjekket.
   function foereLine(a, cls) {
     const f = foere(a);
-    return f ? `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}</div>` : "";
+    if (f) return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}</div>`;
+    if (dataIsStale()) return "";
+    const src = (a && a.data && a.data.foere) || (a && a.foere);
+    const st = src && src.veje && src.veje.status;
+    const txt = st ? "Ingen glatføre meldt" : "Ingen data om glatføre";
+    return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
   function card(a) {
     const sub = shortSub(a);
@@ -523,10 +541,13 @@
       const tag = n === STATSVEJE ? "motorveje m.m." : "";
       return `<li data-n="${esc(n.toLowerCase())}"><label><input type="checkbox" value="${esc(n)}"${sel.has(n) ? " checked" : ""}><span class="nm">${esc(n)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</label></li>`;
     }).join("");
-    return `<h1>Vælg områder</h1>
-      <p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>
+    // Overblik øverst: de valgte områder med ✕, så man kan fjerne dem uden at lede i listen.
+    const chosen = myAreas().map((n) => `<button type="button" class="sel-chip" data-rm="${esc(n)}" aria-label="Fjern ${esc(n)}">${esc(n === STATSVEJE ? "Statsveje" : n)} <span aria-hidden="true">✕</span></button>`).join("");
+    return `<h1>${sel.size ? "Rediger mine områder" : "Vælg områder"}</h1>
+      ${sel.size ? `<h2 class="sel-h">Dine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
+      <h2 class="sel-h">Tilføj flere</h2>` : `<p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>`}
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
-      ${sel.size ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
+      ${sel.size > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
       <ul class="list" id="pick">${li}</ul>
       <div class="sticky-foot"><a class="btn primary block" href="#/">Gem og vis status</a></div>`;
   }
@@ -534,6 +555,9 @@
     const q = $("#q"), list = $("#pick");
     if (!list) return;
     const rs = $("#resetAreas");
+    document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
+      setAreas(myAreas().filter((n) => n !== b.dataset.rm)); track("Område", "fjernet", b.dataset.rm); render();
+    }));
     if (rs) rs.addEventListener("click", () => { setAreas([]); track("Område", "nulstillet", String(list.querySelectorAll("input:checked").length)); render(); });
     q.addEventListener("input", () => {
       const v = q.value.trim().toLowerCase();
@@ -553,7 +577,7 @@
     if (!K) return `<div class="skel"></div>`;
     const a = areaInfo(name);
     const mine = myAreas().includes(name);
-    const toggle = `<button class="btn" id="toggleArea">${mine ? "Fjern fra mine områder" : "Tilføj til mine områder"}</button>`;
+    const toggle = mine ? `<a class="btn" href="#/vaelg">Rediger mine områder</a>` : `<button class="btn" id="toggleArea">Tilføj til mine områder</button>`;
     const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
     const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
     const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv && sv.status === "glat" ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}</dd>` : ""; };
@@ -692,6 +716,15 @@
   const isMapRoute = (r) => !DESK && (r.name === "home" || r.name === "kort");
   function clock(iso) { return iso ? fmtTime.format(new Date(iso)) : ""; }
   function focusName() {
+    // Er det valgte område fjernet fra "Mine områder", slipper vi det – og viser placeringen eller det første område i stedet.
+    const r0 = route();
+    if (FOCUS && !myAreas().includes(FOCUS.name) && !(HERE && HERE.kommune === FOCUS.name) && !(r0.name === "kort" && r0.arg === FOCUS.name)) {
+      FOCUS = null;
+      if (!(HERE && HERE.kommune) && !LOCATING) {
+        const a = myAreas().filter((n) => n !== STATSVEJE)[0] || myAreas()[0];
+        if (a) { FOCUS = { name: a, manual: false }; flyToArea(a); }
+      }
+    }
     if (FOCUS && FOCUS.manual) return FOCUS.name;
     if (HERE && HERE.kommune) return HERE.kommune;
     return FOCUS ? FOCUS.name : null;
@@ -744,6 +777,15 @@
     const label = name === STATSVEJE ? "Statsveje (motorveje m.m.)" : name;
     const glat = mcOnly() ? null : foere(a);
     // Farver beskriver vejen, teksten svarer på spørgsmålet: melder kommunen glat, er det overskriften – saltningen står under.
+    // Deler kommunen kun glatføre (ikke saltning), svarer vi på glatføre-spørgsmålet – undtagen for rene motorcyklister.
+    const onlyFoere = !glat && a.status === "nodata" && a.foere && !mcOnly();
+    if (onlyFoere) {
+      const sub2 = ["Kommunen deler ikke saltningstider", stationHint(a)].filter(Boolean).join(" · ");
+      return `<a class="m-card" href="#/omraade/${slug(name)}">
+      <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
+      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>Ingen glatføre meldt</b></div>
+      <div class="m-sub">${esc(sub2)}</div>${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+    }
     const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
     const sub = glat ? [klasser(glat) && "På " + klasser(glat), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
@@ -1077,7 +1119,7 @@
     const head = `<section class="push-box" id="pushBox"><h2>🔔 Besked direkte på telefonen</h2>`;
     if (!pushSupported()) {
       return head + (isIOS() && !isStandalone()
-        ? `<p>På iPhone virker push, når FindSalt.dk ligger på hjemmeskærmen: tryk på <b>Del</b> (firkanten med pilen) → <b>Føj til hjemmeskærm</b>, og åbn FindSalt.dk derfra. <a href="#/installer">Se hvordan</a>.</p>`
+        ? `<p>Få push-beskeder om saltning og glatføre direkte på din mobil – både på iPhone og Android. Læg FindSalt.dk på hjemmeskærmen, åbn den derfra, og slå push til.</p><a class="btn block" href="#/installer">Se her hvordan</a>`
         : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet.</p>`) + `</section>`;
     }
     if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt.dk i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
@@ -1190,7 +1232,7 @@
     if (arg && /^[a-f0-9]{32}$/.test(arg)) { store("fs.vtok", arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
     const t = store("fs.vtok");
     if (!t) {
-      return `<div class="prose"><h1>Min side</h1><p class="lead">Se og ændr dine varsler. Vi sender dig et link på mail – ingen adgangskode.</p></div>
+      return `<div class="prose"><h1>Min side</h1><p class="lead">Se og ret dine varsler. Vi sender dig et link på mail – ingen adgangskode.</p></div>
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
