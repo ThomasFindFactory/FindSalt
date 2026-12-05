@@ -221,8 +221,11 @@
     el.classList.toggle("stale", stale);
     // "Tjekket" = vores seneste kørsel (hvert 10. min. i sæsonen). Vejdirektoratets eget tidspunkt står i værktøjstip og på kommunesiderne.
     el.title = "Vejdirektoratets data fra " + when(K.data_sidst_opdateret);
-    el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>" : "<b>App opdateret " + esc(when(K.genereret)) + "</b>")
-      + "<small>Vejdirektoratet: " + esc(when(K.data_sidst_opdateret)) + "</small></span>";
+    // Kort form på mobil ("Opdateret 16.27"), lang form på pc ("App opdateret i dag kl. 16.27").
+    const kort = (iso) => (iso && dayKey.format(new Date(iso)) === dayKey.format(new Date()) ? clock(iso) : when(iso));
+    el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>"
+        : '<b><span class="lg">App opdateret ' + esc(when(K.genereret)) + '</span><span class="sh">Opdateret ' + esc(kort(K.genereret)) + "</span></b>")
+      + '<small><span class="lg">Vejdirektoratet: ' + esc(when(K.data_sidst_opdateret)) + '</span><span class="sh">Vejdirektoratet ' + esc(kort(K.data_sidst_opdateret)) + "</span></small></span>";
   }
 
   // ---------- annoncer ----------

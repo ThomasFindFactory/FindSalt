@@ -433,3 +433,8 @@ details.more > summary::-webkit-details-marker { display: none; }
 .push-box .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 .mail-h { margin-top: 28px; }
 .m-brand .dk, .ut-brand .dk { font-weight: 500; opacity: .55; color: inherit; }
+
+/* Topbjælkens tidspunkter: kort form på smalle skærme, aldrig ombrudt */
+.fresh .fr { white-space: nowrap; }
+.fresh .sh { display: none; }
+@media (max-width: 599px) { .fresh .lg { display: none; } .fresh .sh { display: inline; } .fresh { align-items: flex-start; } .fresh .dot { margin-top: 5px; } }
