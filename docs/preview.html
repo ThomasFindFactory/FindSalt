@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FindSalt.dk – mobil og pc side om side</title>
+<style>
+  :root { --bg: #e9e7e2; --ink: #16181b; --muted: #5d636b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 20px; }
+  header b { font-size: 16px; margin-right: 8px; }
+  header button { font: inherit; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9c6bf; background: #fff; cursor: pointer; }
+  header button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  header .hint { color: var(--muted); margin-left: auto; }
+  .wrap { display: flex; gap: 28px; align-items: flex-start; padding: 8px 20px 24px; }
+  .dev { flex: none; }
+  .dev p { margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  .phone { width: 390px; height: 844px; border: 10px solid #16181b; border-radius: 44px; overflow: hidden; background: #fff; }
+  .phone iframe { width: 100%; height: 100%; border: 0; }
+  .pcbox { width: calc(1366px * var(--s)); height: calc(860px * var(--s)); border: 1px solid #c9c6bf; border-radius: 10px; overflow: hidden; background: #fff; }
+  .pcbox iframe { width: 1366px; height: 860px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <b>Mobil og pc side om side</b>
+  <span id="routes"></span>
+  <button id="reload" type="button">↻ Genindlæs begge</button>
+  <span class="hint">Klik i den ene – den anden følger med</span>
+</header>
+<div class="wrap">
+  <div class="dev"><p>iPhone (390 px)</p><div class="phone"><iframe id="m" title="Mobil"></iframe></div></div>
+  <div class="dev" id="pcdev"><p>Pc (1366 px, formindsket)</p><div class="pcbox"><iframe id="d" title="Pc"></iframe></div></div>
+</div>
+<script>
+  // Kun til test: viser appen i to størrelser samtidig. Samme kode, samme data – kun layoutet er forskelligt.
+  const R = [["Start", "#/"], ["Mine områder", "#/omraader"], ["Få besked", "#/pro"], ["Om data", "#/om"], ["Min side", "#/min-side"]];
+  const m = document.getElementById("m"), d = document.getElementById("d");
+  const base = "./index.html?preview=" + Date.now();
+  function fit() {
+    const free = window.innerWidth - 390 - 20 - 20 - 20 - 28 - 4;
+    document.getElementById("pcdev").style.setProperty("--s", Math.max(0.35, Math.min(1, free / 1366)).toFixed(3));
+  }
+  function go(h) {
+    for (const f of [m, d]) { try { if (f.contentWindow.location.hash !== h) f.contentWindow.location.hash = h; } catch (e) { f.src = base + h; } }
+    document.querySelectorAll("#routes button").forEach((b) => b.classList.toggle("on", b.dataset.h === h));
+  }
+  document.getElementById("routes").innerHTML = R.map(([t, h]) => `<button type="button" data-h="${h}">${t}</button>`).join(" ");
+  document.getElementById("routes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.h); });
+  document.getElementById("reload").addEventListener("click", () => { for (const f of [m, d]) f.contentWindow.location.reload(); });
+  // Følg med: når der navigeres i den ene ramme, går den anden samme sted hen.
+  for (const [a, b] of [[m, d], [d, m]]) a.addEventListener("load", () => {
+    a.contentWindow.addEventListener("hashchange", () => {
+      const h = a.contentWindow.location.hash;
+      try { if (b.contentWindow.location.hash !== h) b.contentWindow.location.hash = h; } catch (e) {}
+      document.querySelectorAll("#routes button").forEach((x) => x.classList.toggle("on", x.dataset.h === h));
+    });
+  });
+  m.src = base + "#/"; d.src = base + "#/";
+  fit(); addEventListener("resize", fit);
+</script>
+</body>
+</html>
