@@ -340,3 +340,9 @@ dl.facts dd { margin: 0; }
   .m-sheet.open .m-full { display: block; }
   .m-sheet.open .m-chips { display: none; }
 }
+
+/* føre (sne og isglat) */
+.card .foere, .big .foere, .m-foere { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 10px; border-radius: 999px;
+  background: #fdeedd; color: #8a3f00; font-size: 14px; font-weight: 600; }
+.m-foere { margin-top: 6px; }
+.m-status.mini .m-foere { display: none; }

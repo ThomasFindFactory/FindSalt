@@ -285,12 +285,23 @@
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     return "";
   }
+  // Føre (sne og isglat) fra kommunens/Vejdirektoratets vintertjeneste. Vises kun, når der er glat.
+  const KLASSE = { stateRoads: "statsveje", roadClass1: "klasse 1", roadClass2: "klasse 2", roadClass3: "klasse 3", roadClass4: "klasse 4",
+    cyclepathClass1: "stier klasse 1", cyclepathClass2: "stier klasse 2", cyclepathClass3: "stier klasse 3", cyclepathClass4: "stier klasse 4" };
+  function foere(a, kind) {
+    const f = a && a.data && a.data.foere && a.data.foere[kind || "veje"];
+    return f && f.status === "glat" && !dataIsStale() ? f : null;
+  }
+  function foereLine(a, cls) {
+    const f = foere(a);
+    return f ? `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}</div>` : "";
+  }
   function card(a) {
     const sub = subText(a);
     const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
     return `<a class="card st-${a.status}${a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
       <span class="bar"></span>
-      <span><div class="name">${esc(label)}</div><div class="status">${esc(LABEL[a.status])}</div>${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
+      <span><div class="name">${esc(label)}</div><div class="status">${esc(LABEL[a.status])}</div>${foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
       <span class="chev" aria-hidden="true">›</span></a>`;
   }
 
@@ -458,7 +469,7 @@
     const stale = a.status === "ukendt";
     return `<h1>${esc(title)}</h1>
       <div class="big st-${a.status}"><span class="sq"></span><div>
-        <div class="status">${esc(LABEL[a.status])}</div>
+        <div class="status">${esc(LABEL[a.status])}</div>${foereLine(a)}
         ${d.seneste_saltning ? `<div class="when">Seneste saltning ${esc(when(d.seneste_saltning))} · ${esc(ago(d.seneste_saltning))}</div>` : ""}
       </div></div>
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
@@ -468,6 +479,10 @@
       <dl class="facts">
         ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
         <dt>Ruter</dt><dd>${total}</dd>
+        ${(() => { const fo = a.data && a.data.foere; if (!fo) return "";
+          const row = (lbl, f) => !f || f.status === "ukendt" ? `<dt>${lbl}</dt><dd>Ingen aktuel melding</dd>`
+            : `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.tekst)}${f.klasser ? ` (${f.klasser.map((k) => KLASSE[k] || k).join(", ")})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
+          return row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier); })()}
         <dt>Kilde</dt><dd>Vejdirektoratet</dd>
         <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
         <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
@@ -570,7 +585,7 @@
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       <div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(LABEL[a.status])}</b></div>
-      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      ${foereLine(a, "m-foere")}${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
     const areas = myAreas();
