@@ -57,6 +57,14 @@
     const s = document.createElement("script"); s.async = true; s.src = u + "matomo.js"; document.head.appendChild(s);
     trackingOn = true;
     trackPage();
+    // Interesse for en rigtig app: åbnes FindSalt.dk fra hjemmeskærmen eller i browseren? (én gang pr. besøg)
+    try {
+      if (!sessionStorage.getItem("fs.opened")) {
+        sessionStorage.setItem("fs.opened", "1");
+        const dev = /iphone|ipad|ipod/i.test(navigator.userAgent) ? "iPhone" : /android/i.test(navigator.userAgent) ? "Android" : "Pc/andet";
+        track("App", isStandalone() ? "Åbnet fra hjemmeskærm" : "Åbnet i browser", dev);
+      }
+    } catch (e) { /* privat tilstand */ }
   }
   function trackPage() {
     if (!trackingOn) return;
@@ -1361,7 +1369,10 @@
     const t = e.target.closest ? e.target : null; if (!t) return;
     const a = t.closest("[data-ad]"); if (a) track("Annonce", "klik", a.dataset.ad);
     const p = t.closest("[data-pro]"); if (p) track("Pro", "klik", p.dataset.pro);
+    const i = t.closest('a[href="#/installer"]'); if (i) track("Installer", "klik på vejledning", route().name || "forside");
   });
+  // Android/Chrome melder selv, når appen er lagt på hjemmeskærmen (iPhone gør ikke)
+  window.addEventListener("appinstalled", () => track("App", "Lagt på hjemmeskærm", "Android"));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
   function refreshView() {
     const r = route();
