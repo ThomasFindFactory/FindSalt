@@ -713,11 +713,14 @@
     if (!TILES.has(key)) TILES.set(key, fetch(DATA + "ruter/" + key + ".json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
     return TILES.get(key);
   }
+  let ROAD_SEQ = 0;   // kun den nyeste tegning må vinde (ellers kan en langsom, gammel visning overskrive den nye)
   async function drawRoads() {
     if (!map || !roadLayer) return;
+    const seq = ++ROAD_SEQ;
     const note = $(DESK ? "#droadnote" : "#mnote");
     if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); if (note) note.textContent = "Zoom ind for at se de saltede veje."; return; }
     await roadData();
+    if (seq !== ROAD_SEQ) return;
     if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
     const stale = !RSTAT || hoursSince(RSTAT.g) > FEED_STALE_H;
     const b = map.getBounds(), tl = ROADIDX.tile_lon, ta = ROADIDX.tile_lat, have = new Set(ROADIDX.fliser);
@@ -727,7 +730,7 @@
         if (have.has(x + "_" + y)) keys.push(x + "_" + y);
     if (keys.length > 90) { if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
     const data = await Promise.all(keys.map(tile));
-    if (!map) return;
+    if (!map || seq !== ROAD_SEQ) return;
     roadCanvas = roadCanvas || L.canvas({ padding: 0.3, pane: "roads" });
     roadLayer.clearLayers();
     let n = 0;
