@@ -57,6 +57,7 @@
     const s = document.createElement("script"); s.async = true; s.src = u + "matomo.js"; document.head.appendChild(s);
     trackingOn = true;
     trackPage();
+    flushVisit();
     // Interesse for en rigtig app: åbnes FindSalt.dk fra hjemmeskærmen eller i browseren? (én gang pr. besøg)
     try {
       if (!sessionStorage.getItem("fs.opened")) {
@@ -74,6 +75,48 @@
     _paq.push(["trackPageView"]);
   }
   function track(cat, action, name) { if (trackingOn) _paq.push(["trackEvent", cat, action, name]); }
+
+  // ---------- Besøg: tælles kun på enheden (ingen ID, ingen cookie). Åbninger inden for samme time = ét besøg. ----------
+  // Matomo får kun gruppen (1 / 2–4 / 5–9 / 10–24 / 25+), så vi kan se, om folk kommer igen.
+  let PENDING_VISIT = null;
+  function countVisit() {
+    let v = null; try { v = JSON.parse(localStorage.getItem("fs.visits")); } catch (e) { /* */ }
+    v = v && typeof v.n === "number" ? v : { n: 0, last: 0 };
+    const now = Date.now();
+    if (now - v.last < 3600e3) return v.n;
+    v.n += 1; v.last = now;
+    try { localStorage.setItem("fs.visits", JSON.stringify(v)); } catch (e) { return 0; }
+    const n = v.n;
+    PENDING_VISIT = n === 1 ? "1. besøg" : n < 5 ? "2–4" : n < 10 ? "5–9" : n < 25 ? "10–24" : "25+";
+    flushVisit();
+    setTimeout(maybeAskFeedback, 4000);
+    return n;
+  }
+  function flushVisit() { if (trackingOn && PENDING_VISIT) { track("App", "Besøg nr.", PENDING_VISIT); PENDING_VISIT = null; } }
+
+  // ---------- Spørg om feedback efter 5 besøg (højst 2 gange, aldrig efter "Nej tak" eller sendt feedback) ----------
+  const FB_ASK_AFTER = 5, FB_ASK_END = "2027-02-01";
+  function maybeAskFeedback() {
+    try {
+      if (new Date() >= new Date(FB_ASK_END) || localStorage.getItem("fs.fbSent") || localStorage.getItem("fs.fbNo")) return;
+      const v = JSON.parse(localStorage.getItem("fs.visits") || "{}");
+      const a = JSON.parse(localStorage.getItem("fs.fbAsk") || "null") || { times: 0, next: FB_ASK_AFTER };
+      if (a.times >= 2 || (v.n || 0) < a.next) return;
+      if (location.hash.indexOf("feedback") >= 0 || document.querySelector(".ut-back, #askAlert, #fbAsk")) return;
+      const el = document.createElement("div"); el.id = "fbAsk"; el.className = "ask-alert"; el.setAttribute("role", "dialog");
+      el.innerHTML = `<p><b>Har du 2 minutter?</b> Hjælp os med at gøre FindSalt.dk bedre – og vær med i lodtrækningen om et års gratis Pro.</p>
+        <div class="row"><button class="btn primary" type="button" data-fb="ja">Ja, gerne</button><button class="btn" type="button" data-fb="senere">Ikke nu</button><button class="btn" type="button" data-fb="nej">Nej tak</button></div>`;
+      document.body.appendChild(el);
+      track("Feedback", "spurgt", String(a.times + 1));
+      el.querySelectorAll("[data-fb]").forEach((b) => b.addEventListener("click", () => {
+        const c = b.dataset.fb; el.remove();
+        track("Feedback", "svar på spørgsmål", c);
+        if (c === "nej") { localStorage.setItem("fs.fbNo", "1"); return; }
+        localStorage.setItem("fs.fbAsk", JSON.stringify(c === "ja" ? { times: 2, next: 1e9 } : { times: a.times + 1, next: (v.n || 0) + FB_ASK_AFTER }));
+        if (c === "ja") location.hash = "#/feedback/prompt";
+      }));
+    } catch (e) { /* privat tilstand */ }
+  }
 
   // ---------- hjælpere ----------
   // Logoet: ikon + FindSalt.dk + "Tjek vejen, før du kører" – samme lås overalt (Thomas, 5. dec.)
@@ -1616,7 +1659,7 @@
   });
   // Android/Chrome melder selv, når appen er lagt på hjemmeskærmen (iPhone gør ikke)
   window.addEventListener("appinstalled", () => track("App", "Lagt på hjemmeskærm", "Android"));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(refreshView); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { countVisit(); load().then(refreshView); } });
   function refreshView() {
     const r = route();
     if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
@@ -1627,6 +1670,7 @@
   render();
   initDesk();
   initMobile();
+  countVisit();
   initTracking();
   load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
   askTypeFirstVisit();
