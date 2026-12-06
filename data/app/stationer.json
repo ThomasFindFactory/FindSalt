@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-06T00:18:46.210216+00:00",
+  "genereret": "2026-12-06T00:20:27.796280+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -222,24 +222,6 @@
       "frysepunkt_c": -0.2,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
-    },
-    {
-      "station_id": "1018",
-      "navn": "Tjærebyvej",
-      "lat": 55.59961,
-      "lon": 12.100911,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.3,
-      "vejtemperatur_c": 1.2,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T23:50:00+00:00",
-      "dugpunkt_c": -1.1,
-      "frysepunkt_c": -1.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -1.0 °C)"
     },
     {
       "station_id": "1019",
@@ -2019,25 +2001,6 @@
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
-    },
-    {
-      "station_id": "1550",
-      "navn": "Øster Allé",
-      "lat": 55.703304,
-      "lon": 12.568656,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 2.1,
-      "vejbane": [
-        "dry",
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-05T23:50:00+00:00",
-      "dugpunkt_c": -0.6,
-      "frysepunkt_c": -0.4,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.4 °C)"
     },
     {
       "station_id": "1551",
@@ -8137,21 +8100,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "4227",
-      "navn": "Tebstrupvej",
-      "lat": 55.989143,
-      "lon": 9.917697,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 0.4,
-      "vejbane": null,
-      "maalt": "2026-12-05T23:48:00+00:00",
-      "dugpunkt_c": -0.551923,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "4228",
       "navn": "Århusvej Hørning",
       "lat": 56.095337,
@@ -11100,21 +11048,6 @@
       "vejbane": null,
       "maalt": "2026-12-06T00:04:00+00:00",
       "dugpunkt_c": 4.2,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6188",
-      "navn": "Svinkløvvej",
-      "lat": 57.12438,
-      "lon": 9.323968,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.8,
-      "vejbane": null,
-      "maalt": "2026-12-05T23:50:00+00:00",
-      "dugpunkt_c": 4.4,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
