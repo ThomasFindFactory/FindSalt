@@ -256,11 +256,11 @@ if ($handling === 'feedback') {
     file_put_contents("$DIR/feedback.jsonl", json_encode($f, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     $v = fn($x) => $x === null ? '–' : (is_int($x) ? "$x/5" : $x);
     $txt = "Ny feedback (" . ($f['kilde'] ?: 'appen') . ")\n\nType: " . (implode(', ', $f['typer']) ?: '–') . "\nSamlet: " . $v($f['samlet']) .
-        "\nVarsler relevante: " . $v($f['varsler']) . "\nFast tjek før turen: " . $v($f['fast_tjek']) . "\nAnbefale: " . $v($f['anbefale']) .
+        "\nVærdi af varsler: " . $v($f['varsler']) . "\nFast tjek før turen: " . $v($f['fast_tjek']) . "\nAnbefale: " . $v($f['anbefale']) .
         "\nBetale for Pro: " . $v($f['betale']) . "\n\nMest tilfreds: " . ($f['bedst'] ?: '–') . "\nLaves bedre: " . ($f['bedre'] ?: '–') .
         "\nTilføjes: " . ($f['tilfoej'] ?: '–') . "\n\nKonkurrence: " . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : '') .
         "\nOmråder: " . (implode(', ', $f['omr']) ?: '–') . "\nEnhed: " . $f['enhed'] . " · v" . $f['version'] . "\n";
-    $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Varsler ' . $v($f['varsler']), 'info']];
+    $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Værdi af varsler ' . $v($f['varsler']), 'info']];
     foreach (['bedst' => 'Mest tilfreds', 'bedre' => 'Laves bedre', 'tilfoej' => 'Tilføjes'] as $k => $lbl) if ($f[$k]) $pk[] = ["$lbl: " . $f[$k], $k === 'bedst' ? 'salt' : 'glat'];
     send(ADMIN, 'FindSalt.dk feedback: ' . $v($f['samlet']) . ($f['kilde'] ? ' · ' . $f['kilde'] : ''), $txt,
         mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null,
