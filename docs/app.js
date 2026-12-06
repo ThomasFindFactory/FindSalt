@@ -1416,8 +1416,7 @@
         <label>1. Er du motorcyklist, bilist eller cyklist?</label><p class="small follow">Sæt gerne flere kryds.</p>
         <div class="ut-opts">${typeChoices(t)}</div>
         <label>2. Hvad er din samlede vurdering af FindSalt.dk?</label>${scale("samlet", "meget dårlig", "rigtig god")}
-        <label>3. Hvor relevante er varslerne for dig?</label>${scale("varsler", "slet ikke", "meget relevante",
-          `<label class="chk fb-not"><input type="radio" name="varsler" value="ikke"> <span>Har ikke prøvet varslerne</span></label>`)}
+        <label>3. Hvor værdifuldt er det for dig at få besked, når der saltes eller er glatføre i dine områder?</label>${scale("varsler", "slet ikke værdifuldt", "meget værdifuldt")}
         <label>4. Hvor sandsynligt er det, at FindSalt.dk bliver dit faste tjek af vejen, før du kører?</label>${scale("fast_tjek", "meget usandsynligt", "meget sandsynligt")}
         <label>5. Hvor sandsynligt er det, at du vil anbefale FindSalt.dk til en ven?</label>${scale("anbefale", "meget usandsynligt", "meget sandsynligt")}
         <label>6. Hvor sandsynligt er det, at du vil betale 49 kr. om året for FindSalt.dk Pro?</label>
