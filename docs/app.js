@@ -908,7 +908,7 @@
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
       <p class="m-slogan">Tjek vejen, før du kører</p>
-      <p class="small" style="text-align:center"><a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a></p>
+      <p class="small" style="text-align:center"><a href="#/feedback">Giv feedback</a> · <a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a></p>
       <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
   }
   function renderMapUI() {
@@ -1149,7 +1149,7 @@
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
     return `<div class="prose"><h1>Om FindSalt.dk</h1>
       <p class="lead">FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
-      <p><a class="btn" href="#/faq">Spørgsmål og svar</a></p>
+      <p><a class="btn" href="#/faq">Spørgsmål og svar</a> <a class="btn" href="#/feedback">Giv feedback</a></p>
       <h2>Hvad dækker FindSalt.dk?</h2>
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
@@ -1213,7 +1213,7 @@
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
       ["Hvad får jeg med Pro?", "Efter testperioden: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Pris: 49 kr. om året. Kort og status forbliver gratis for alle."],
       ["Hvorfor er det ikke en rigtig app?", "FindSalt.dk er en webapp: læg den på hjemmeskærmen, så åbner den som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan."],
-      ["Hvem skal jeg kontakte ved fejl eller idéer?", "Skriv til thomas@findfactory.dk."],
+      ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
   ];
   function viewFaq() {
@@ -1397,6 +1397,82 @@
     });
   }
 
+
+  // ---------- Feedback (testperioden) – #/feedback eller #/feedback/<kilde>, fx #/feedback/bmw-nordsjaelland ----------
+  const FB_LOT = "31. januar 2027";
+  function scale(name, lo, hi, extra) {
+    return `<div class="fb-scale" role="radiogroup">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${name}" value="${n}"><span>${n}</span></label>`).join("")}</div>
+      <div class="fb-ends"><span>1 = ${lo}</span><span>5 = ${hi}</span></div>${extra || ""}`;
+  }
+  function viewFeedback(kilde) {
+    if (store("fs.fbSent")) {
+      setTimeout(() => { const x = $("#fbAgain"); if (x) x.addEventListener("click", () => { unstore("fs.fbSent"); render(); }); }, 0);
+      return `<div class="prose"><h1>Tak for din feedback</h1><p class="lead">Vi har fået dit svar. Har du mere på hjerte, er du velkommen til at sende igen.</p><p><button class="btn" id="fbAgain" type="button">Send ny feedback</button> <a class="btn" href="#/">Til forsiden</a></p></div>`;
+    }
+    const t = store("fs.type") || [];
+    return `<div class="prose"><span class="pro-tag">Testperiode</span><h1>Hjælp os med at gøre FindSalt.dk bedre</h1>
+      <p class="lead">Det tager 1–2 minutter. Alle spørgsmål er frivillige – og du kan være med i lodtrækningen om et års gratis FindSalt.dk Pro.</p></div>
+      <form class="pro-form fb-form" id="fbForm" novalidate>
+        <label>1. Er du motorcyklist, bilist eller cyklist?</label><p class="small follow">Sæt gerne flere kryds.</p>
+        <div class="ut-opts">${typeChoices(t)}</div>
+        <label>2. Hvad er din samlede vurdering af FindSalt.dk?</label>${scale("samlet", "meget dårlig", "rigtig god")}
+        <label>3. Hvor relevante er varslerne for dig?</label>${scale("varsler", "slet ikke", "meget relevante",
+          `<label class="chk fb-not"><input type="radio" name="varsler" value="ikke"> <span>Har ikke prøvet varslerne</span></label>`)}
+        <label>4. Hvor sandsynligt er det, at FindSalt.dk bliver dit faste tjek af vejen, før du kører?</label>${scale("fast_tjek", "meget usandsynligt", "meget sandsynligt")}
+        <label>5. Hvor sandsynligt er det, at du vil anbefale FindSalt.dk til en ven?</label>${scale("anbefale", "meget usandsynligt", "meget sandsynligt")}
+        <label>6. Hvor sandsynligt er det, at du vil betale 49 kr. om året for FindSalt.dk Pro?</label>
+        <p class="small follow">Pro: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Kort og status forbliver gratis.</p>
+        ${scale("betale", "meget usandsynligt", "meget sandsynligt")}
+        <label for="fbBedst">7. Hvad var du mest tilfreds med?</label><textarea class="search fb-txt" id="fbBedst" rows="3" maxlength="1500"></textarea>
+        <label for="fbBedre">8. Hvad skal laves bedre?</label><textarea class="search fb-txt" id="fbBedre" rows="3" maxlength="1500"></textarea>
+        <label for="fbTilfoej">9. Hvad skal tilføjes?</label><textarea class="search fb-txt" id="fbTilfoej" rows="3" maxlength="1500"></textarea>
+        <label>10. Vil du være med i lodtrækningen om et års gratis Pro?</label>
+        <div class="chks"><label class="chk"><input type="radio" name="lod" value="ja"> <span>Ja tak</span></label><label class="chk"><input type="radio" name="lod" value="nej"> <span>Nej tak</span></label></div>
+        <div id="fbLod" hidden>
+          <label for="fbEmail">Din e-mail</label>
+          <input class="search" id="fbEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk">
+          <label class="chk"><input type="checkbox" id="fbMaa"> <span>Må vi også skrive til dig om FindSalt.dk? (frivilligt)</span></label>
+          <p class="small">Vi trækker lod blandt alle, der svarer, ${FB_LOT}. Vinderen får besked på mail og et års gratis FindSalt.dk Pro fra 1. april 2027. Din e-mail bruges kun til lodtrækningen, medmindre du sætter hak ovenfor.</p>
+        </div>
+        <input type="text" id="fbHp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="hidden" id="fbKilde" value="${esc(kilde || "")}">
+        <button class="btn primary block" type="submit">Send feedback</button>
+        <p class="small" id="fbMsg" role="status"></p>
+      </form>`;
+  }
+  function bindFeedback() {
+    const f = $("#fbForm"); if (!f) return;
+    track("Feedback", "vist", $("#fbKilde").value || "app");
+    bindTypeButtons(f);
+    f.querySelectorAll('input[name="lod"]').forEach((i) => i.addEventListener("change", () => { $("#fbLod").hidden = i.value !== "ja" || !i.checked; }));
+    const val = (n) => { const i = f.querySelector(`input[name="${n}"]:checked`); return i ? i.value : null; };
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $("#fbMsg"), lod = val("lod") === "ja", email = $("#fbEmail").value.trim();
+      if (lod && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv din e-mail for at være med i lodtrækningen – eller vælg \"Nej tak\"."; return; }
+      const body = { handling: "feedback", typer: pickedTypes(f), samlet: val("samlet"), varsler: val("varsler"), fast_tjek: val("fast_tjek"),
+        anbefale: val("anbefale"), betale: val("betale"), bedst: $("#fbBedst").value, bedre: $("#fbBedre").value, tilfoej: $("#fbTilfoej").value,
+        email: lod ? email : "", maa_skrive: lod && $("#fbMaa").checked, kilde: $("#fbKilde").value, omr: myAreas(),
+        enhed: (isIOS() ? "iPhone" : /Android/i.test(navigator.userAgent) ? "Android" : "pc") + (isStandalone() ? " app" : " browser"),
+        version: ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, ""), website: $("#fbHp").value };
+      if (!body.samlet && !body.fast_tjek && !body.anbefale && !body.betale && !body.bedst.trim() && !body.bedre.trim() && !body.tilfoej.trim()) { msg.textContent = "Svar gerne på mindst ét spørgsmål."; return; }
+      const btn = f.querySelector("button[type=submit]"); btn.disabled = true; msg.textContent = "Sender …";
+      try {
+        const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
+        store("fs.fbSent", new Date().toISOString());
+        track("Feedback", "sendt", body.kilde || "app");
+        $("#view").innerHTML = `<div class="prose"><h1>Tak for din feedback!</h1><p class="lead">Den hjælper os med at gøre FindSalt.dk bedre.${lod ? ` Du er med i lodtrækningen ${FB_LOT}.` : ""}</p><p><a class="btn" href="#/">Til forsiden</a></p></div>`;
+        window.scrollTo(0, 0);
+      } catch (err) {
+        btn.disabled = false;
+        msg.textContent = err && err.message === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke at sende. Prøv igen om lidt.";
+      }
+    });
+  }
+  const fbCard = () => `<section class="fb-card"><h2>Hvad synes du om FindSalt.dk?</h2><p class="small">Giv os 1–2 minutters feedback – og vær med i lodtrækningen om et års gratis Pro.</p><a class="btn block" href="#/feedback">Giv feedback</a></section>`;
+
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
   function alertUrl() { return (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT; }
@@ -1519,10 +1595,11 @@
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; }
     else if (r.name === "faq") { html = viewFaq(); tab = "om"; }
+    else if (r.name === "feedback") { html = viewFeedback(r.arg); bind = bindFeedback; tab = "min-side"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg) + pushBox() + typeBox(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg) + pushBox() + typeBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;
@@ -1545,7 +1622,7 @@
     const r = route();
     if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
     if (isMapRoute(r)) renderMapUI();
-    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq"].includes(r.name)) render();
+    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq", "feedback"].includes(r.name)) render();
   }
 
   render();
