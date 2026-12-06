@@ -776,7 +776,20 @@
         if (j && j[0]) { ll = [+j[0].lat, +j[0].lon]; c[name] = ll; store("fs.kpos", c); }
       } catch (e) { /* offline */ }
     }
-    if (ll && map) map.setView(ll, 12);
+    if (ll && map) map.setView(ll, 11);
+    // Hele kommunen i billedet: kommunens omrids (bounding box) fra Nominatim, gemt lokalt efter første opslag
+    const bx = store("fs.kbox") || {};
+    let box = bx[name];
+    if (!box) {
+      try {
+        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
+        if (j && j[0] && j[0].boundingbox) { const q = j[0].boundingbox.map(Number); box = [[q[0], q[2]], [q[1], q[3]]]; bx[name] = box; store("fs.kbox", bx); }
+      } catch (e) { /* offline – vi bliver på punktet */ }
+    }
+    if (box && map && (!FOCUS || FOCUS.name === name)) {
+      const mob = window.innerWidth < 900;
+      map.fitBounds(box, mob ? { paddingTopLeft: [10, 260], paddingBottomRight: [10, 250], maxZoom: 12 } : { padding: [30, 30], maxZoom: 12 });
+    }
   }
   async function hereFrom(lat, lon) {
     let k = null; try { k = await kommuneAt(lat, lon); } catch (e) { /* offline */ }
