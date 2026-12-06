@@ -145,7 +145,55 @@
     bindTypeButtons(box);
     $("#utSave").addEventListener("click", () => { saveTypes(pickedTypes(box), true); store("fs.typeAsked", true); $("#utMsg").textContent = "Gemt."; });
   }
-  function setAreas(a) { store("fs.areas", a); }
+  // Mine områder er den eneste liste: varsler (push og mail) følger den.
+  function setAreas(a) {
+    const old = myAreas(); store("fs.areas", a);
+    const removed = old.filter((n) => !a.includes(n)), added = a.filter((n) => !old.includes(n));
+    if (removed.length) syncAlerts([], removed);
+    if (added.length && (store("fs.push") || store("fs.vtok"))) askAlert(added);
+  }
+  // Føj områder til Mine områder uden at spørge (fx når man tilmelder sig varsler for et område)
+  function addAreasQuiet(list) { const a = myAreas(); const add = list.filter((n) => !a.includes(n)); if (add.length) store("fs.areas", a.concat(add)); }
+  // Opdaterer push (denne enhed) og mail-varsler på serveren. Tom liste rører vi ikke – så slår man ikke varsler fra ved et uheld.
+  async function syncAlerts(add, remove) {
+    const fix = (omr) => [...new Set(omr.filter((n) => !remove.includes(n)).concat(add))];
+    const ps = store("fs.push");
+    if (ps && "serviceWorker" in navigator) {
+      const omr = fix(ps.omr || []);
+      if (omr.length && omr.join("|") !== (ps.omr || []).join("|")) {
+        try { await pushRegister(Object.assign({ omr }, ps.opt)); } catch (e) { /* prøver igen næste gang */ }
+      }
+    }
+    const t = store("fs.vtok");
+    if (t) {
+      try {
+        const j = await fetch(alertUrl() + "?a=hent&t=" + t, { cache: "no-store" }).then((r) => r.json());
+        if (j && j.ok) {
+          const omr = fix(j.omr || []);
+          if (omr.length && omr.join("|") !== j.omr.join("|")) {
+            const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ t, handling: "gem", omraader: omr, saltes: j.saltes, glat: j.glat, dage: j.dage }) }).then((x) => x.json());
+            if (r.ok) { if (MINE) MINE.omr = omr; store("fs.varsel", { email: j.email, omr, saltes: j.saltes, glat: j.glat, dage: j.dage, ok: true }); }
+          }
+        }
+      } catch (e) { /* */ }
+    }
+  }
+  // Lille spørgsmål nederst: "Vil du også have besked om …?"
+  let ASK = [];
+  function askAlert(added) {
+    ASK = [...new Set(ASK.concat(added))];
+    let el = document.getElementById("askAlert");
+    if (!el) { el = document.createElement("div"); el.id = "askAlert"; el.className = "ask-alert"; el.setAttribute("role", "dialog"); document.body.appendChild(el); }
+    const names = ASK.map((n) => n === STATSVEJE ? "statsvejene" : n);
+    const txt = names.length > 1 ? names.slice(0, -1).join(", ") + " og " + names[names.length - 1] : names[0];
+    el.innerHTML = `<p>Vil du også have besked om <b>${esc(txt)}</b>?</p><div class="row"><button class="btn primary" type="button" data-ask="ja">Ja</button><button class="btn" type="button" data-ask="nej">Nej tak</button></div>`;
+    el.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => {
+      const ja = b.dataset.ask === "ja", list = ASK; ASK = []; el.remove();
+      track("Varsel", ja ? "område tilføjet" : "område ikke tilføjet", list.join(", "));
+      if (ja) syncAlerts(list, []).then(() => { const r = route(); if (r.name === "min-side") { MINE = null; render(); } });
+    }));
+  }
 
   const fmtTime = new Intl.DateTimeFormat("da-DK", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
   const fmtDay = new Intl.DateTimeFormat("da-DK", { timeZone: TZ, day: "numeric", month: "short" });
@@ -1161,6 +1209,7 @@
     ]],
     ["Varsler, privatliv og app", [
       ["Hvordan får jeg besked på telefonen?", "Gå til \"Få besked\", vælg dine områder og tryk \"Slå push til\". Du kan få besked, når kommunen melder glatføre, når der saltes, og et morgenvarsel kl. 05.30, hvis der er glatføre eller saltet i nat. Virker på både iPhone og Android – på iPhone skal FindSalt.dk først ligge på hjemmeskærmen."],
+      ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
       ["Hvad får jeg med Pro?", "Efter testperioden: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Pris: 49 kr. om året. Kort og status forbliver gratis for alle."],
       ["Hvorfor er det ikke en rigtig app?", "FindSalt.dk er en webapp: læg den på hjemmeskærmen, så åbner den som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan."],
@@ -1245,12 +1294,13 @@
     if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt.dk i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
     const t = userTypes();
     const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
-    const omr = ps ? ps.omr : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
-    const all = [...new Set([...omr, ...myAreas(), ...(pre ? [pre] : [])])];
+    const omr = ps ? ps.omr.filter((n) => myAreas().includes(n)) : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
+    const all = ps ? myAreas() : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const chk = (id, on, txt) => `<label class="chk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> <span>${txt}</span></label>`;
     return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : "Gratis i testperioden. Virker på Android, pc og iPhone (fra hjemmeskærmen)."}</p>
       <div class="pro-form">
-        <label>Områder</label>
+        <label>${ps ? "Hvilke af dine områder vil du have besked om?" : "Områder"}</label>
+        <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
         ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
         <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
@@ -1273,6 +1323,8 @@
   }
   function bindPush() {
     const box = $("#pushBox"); if (!box) return;
+    const ps0 = store("fs.push");
+    if (ps0 && myAreas().length) { const gone = (ps0.omr || []).filter((n) => !myAreas().includes(n)); if (gone.length) syncAlerts([], gone); }
     const msg = (t) => { const m = $("#pushMsg"); if (m) m.textContent = t; };
     const read = () => ({ omr: [...box.querySelectorAll('input[name="pomr"]:checked')].map((i) => i.value),
       glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked });
@@ -1283,7 +1335,7 @@
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
         if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen."); }
-        await pushRegister(o);
+        await pushRegister(o); addAreasQuiet(o.omr);
         track("Push", first ? "slået til" : "ændret", o.omr.join(", "));
         const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
         const m2 = $("#pushMsg"); if (m2) m2.textContent = first ? "Push er slået til. Tryk \"Send en test\" for at se, hvordan det ser ud." : "Gemt.";
@@ -1335,7 +1387,7 @@
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         const was = store("fs.varsel");
-        store("fs.varsel", { email, omr, saltes, glat, dage, ok: false });
+        store("fs.varsel", { email, omr, saltes, glat, dage, ok: false }); addAreasQuiet(omr);
         track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
@@ -1362,13 +1414,14 @@
         <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få besked om saltning og glatføre</a>.</p>`;
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
-    const list = [...new Set([...MINE.omr, ...myAreas()])];
+    const list = myAreas();
     const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
       <p class="lead">Varsler sendes til <b>${esc(MINE.email)}</b>.</p></div>
       <form class="pro-form" id="mineForm" novalidate>
-        <label>Områder</label><div class="chks">${opts}</div>
-        <a class="small" href="#/vaelg">+ Vælg flere områder</a>
+        <label>Hvilke af dine områder vil du have besked om?</label>
+        <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.</p>
+        <div class="chks">${opts}</div>
         <label>Hvornår vil du have en mail?</label>
         <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
@@ -1405,6 +1458,7 @@
         if (r.status === 404) { unstore("fs.vtok"); render(); return; }
         if (!j.ok) throw new Error();
         MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, ok: true });
+        addAreasQuiet(j.omr || []);
         track("Min side", "vist", "");
         render();
       } catch (e) { const m = $("#mineMsg"); if (m) m.textContent = "Vi kunne ikke hente dine varsler lige nu. Prøv igen om lidt."; }
