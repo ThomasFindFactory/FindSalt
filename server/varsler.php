@@ -48,7 +48,7 @@ function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
     $sm = ''; foreach ($smaa as $x) $sm .= "<p style='margin:0 0 6px;font-size:13px;color:#5d636b'>" . $e($x) . "</p>";
     $fd = []; foreach ($fod as $f) $fd[] = "<a href='" . $e($f[1]) . "' style='color:#5d636b'>" . $e($f[0]) . "</a>";
     $icon = APP_URL . 'icon-192.png';
-    return "<!doctype html><html lang=da><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head>
+    return "<!doctype html><html lang=da><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=format-detection content='telephone=no,date=no,address=no'><style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}</style></head>
 <body style='margin:0;background:#f4f3ef;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181b'>
 <table role=presentation width='100%' cellpadding=0 cellspacing=0 style='background:#f4f3ef'><tr><td align=center style='padding:24px 12px'>
 <table role=presentation width='100%' cellpadding=0 cellspacing=0 style='max-width:520px;background:#ffffff;border-radius:16px'><tr><td style='padding:22px 22px 8px'>
@@ -59,7 +59,7 @@ function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
     ($li ? "<table role=presentation width='100%' cellpadding=0 cellspacing=0>$li</table>" : "") .
     ($knap ? "<p style='margin:14px 0 18px'><a href='" . $e($knap[1]) . "' style='display:inline-block;background:#16181b;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px'>" . $e($knap[0]) . "</a></p>" : "") .
     $sm . "</td></tr><tr><td style='padding:14px 22px 20px;border-top:1px solid #ecebe6;font-size:12px;color:#8a8f96'>" .
-    ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</td></tr></table>
+    ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 4691&#8203;1741 · <a href='mailto:thomas@findfactory.dk' style='color:#8a8f96'>thomas@findfactory.dk</a></td></tr></table>
 </td></tr></table></body></html>";
 }
 function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk') {
@@ -118,7 +118,10 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     });
     if ($r === null) side($a === 'stop' ? 'Du er afmeldt' : 'Linket er udløbet', $a === 'stop' ? 'Vi har ikke din e-mail længere.' : 'Tilmeld dig igen i FindSalt.');
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
-    if ($r[2]) send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $r[1]['email'] . "\nOmråder: " . implode(', ', $r[1]['omr']) . "\nDer saltes nu: " . ($r[1]['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($r[1]['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($r[1]['dage'] ?: 'fra') . "\n");
+    if ($r[2]) { $u = $r[1]; $vl = [];
+        if ($u['saltes']) $vl[] = ['Der saltes nu', 'salt']; if (!empty($u['glat'])) $vl[] = ['Glatføre', 'glat']; if ($u['dage']) $vl[] = [$u['dage'] . ' dage uden saltning', 'info'];
+        send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $u['email'] . "\nOmråder: " . implode(', ', $u['omr']) . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
+            mail_html('Ny bekræftet tilmelding', $u['email'] . ' · ' . implode(', ', $u['omr']), $vl, null, ['Kun til dig som admin.'])); }
     side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler');
 }
 
