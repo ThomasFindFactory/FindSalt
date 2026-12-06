@@ -772,23 +772,32 @@
     let ll = own ? own.foere.pos : (fa && fa.foere && fa.foere.pos) || c[name];
     if (!ll) {
       try {
-        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
+        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name === "Bornholm" ? "Bornholms Regionskommune" : name + " Kommune")).then((r) => r.json());
         if (j && j[0]) { ll = [+j[0].lat, +j[0].lon]; c[name] = ll; store("fs.kpos", c); }
       } catch (e) { /* offline */ }
     }
     if (ll && map) map.setView(ll, 11);
     // Hele kommunen i billedet: kommunens omrids (bounding box) fra Nominatim, gemt lokalt efter første opslag
-    const bx = store("fs.kbox") || {};
+    const bx = store("fs.kbox2") || {};
     let box = bx[name];
     if (!box) {
       try {
-        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name + " Kommune")).then((r) => r.json());
-        if (j && j[0] && j[0].boundingbox) { const q = j[0].boundingbox.map(Number); box = [[q[0], q[2]], [q[1], q[3]]]; bx[name] = box; store("fs.kbox", bx); }
+        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name === "Bornholm" ? "Bornholms Regionskommune" : name + " Kommune")).then((r) => r.json());
+        if (j && j[0] && j[0].boundingbox) { const q = j[0].boundingbox.map(Number); box = [[q[0], q[2]], [q[1], q[3]]]; bx[name] = box; store("fs.kbox2", bx); }
       } catch (e) { /* offline – vi bliver på punktet */ }
     }
     if (box && map && (!FOCUS || FOCUS.name === name)) {
+      // Zoom så kommunen fylder billedet – men aldrig længere ud end zoom 10 (ellers ser man halve landsdele)
+      // og aldrig tættere på end 12. Et urimeligt stort omrids (forkert opslag) ignoreres.
+      // Omridset skal indeholde kommunens eget punkt – ellers har opslaget ramt noget forkert (fx en vej i en anden by)
+      const inside = !ll || (ll[0] >= box[0][0] - 0.02 && ll[0] <= box[1][0] + 0.02 && ll[1] >= box[0][1] - 0.02 && ll[1] <= box[1][1] + 0.02);
+      if (!inside) { delete bx[name]; store("fs.kbox2", bx); if (ll) map.setView(ll, 10); return; }
+      const big = km(box[0][0], box[0][1], box[1][0], box[1][1]) > 90;
       const mob = window.innerWidth < 900;
-      map.fitBounds(box, mob ? { paddingTopLeft: [10, 260], paddingBottomRight: [10, 250], maxZoom: 12 } : { padding: [30, 30], maxZoom: 12 });
+      const pad = mob ? [L.point(10, 230), L.point(10, 230)] : [L.point(30, 30), L.point(30, 30)];
+      const z = big ? 10 : Math.max(10, Math.min(12, map.getBoundsZoom(box, false, pad[0].add(pad[1]))));
+      const c = big && ll ? L.latLng(ll) : L.latLngBounds(box).getCenter();
+      map.setView(c, z);
     }
   }
   async function hereFrom(lat, lon) {
