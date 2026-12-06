@@ -234,6 +234,40 @@ $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) $in = $_POST;
 $handling = $in['handling'] ?? 'tilmeld';
 
+// ---------- Feedback fra testbrugere (formularen #/feedback i appen) ----------
+if ($handling === 'feedback') {
+    if (!empty($in['website'])) svar(200, ['ok' => true]);              // robot-fælde
+    if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    $tal = fn($k) => in_array((int)($in[$k] ?? 0), [1, 2, 3, 4, 5], true) ? (int)$in[$k] : null;
+    $tekst = fn($k) => mb_substr(trim(strip_tags((string)($in[$k] ?? ''))), 0, 1500);
+    $typer = array_values(array_intersect((array)($in['typer'] ?? []), ['mc', 'bil', 'cykel']));
+    $email = trim((string)($in['email'] ?? ''));
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
+    $f = ['tid' => date('c'), 'typer' => $typer, 'samlet' => $tal('samlet'),
+          'varsler' => ($in['varsler'] ?? '') === 'ikke' ? 'ikke prøvet' : $tal('varsler'),
+          'fast_tjek' => $tal('fast_tjek'), 'anbefale' => $tal('anbefale'), 'betale' => $tal('betale'),
+          'bedst' => $tekst('bedst'), 'bedre' => $tekst('bedre'), 'tilfoej' => $tekst('tilfoej'),
+          'konkurrence' => $email !== '', 'email' => $email, 'maa_skrive' => $email !== '' && !empty($in['maa_skrive']),
+          'kilde' => mb_substr(preg_replace('/[^a-z0-9\-]/', '', strtolower((string)($in['kilde'] ?? ''))), 0, 40),
+          'omr' => array_slice(array_map('rens', (array)($in['omr'] ?? [])), 0, 20),
+          'enhed' => mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\/]/u', '', (string)($in['enhed'] ?? '')), 0, 60),
+          'version' => mb_substr(preg_replace('/[^0-9a-z\.]/', '', (string)($in['version'] ?? '')), 0, 12)];
+    if (!$f['samlet'] && !$f['fast_tjek'] && !$f['anbefale'] && !$f['betale'] && !$f['bedst'] && !$f['bedre'] && !$f['tilfoej']) svar(400, ['ok' => false, 'fejl' => 'tom']);
+    file_put_contents("$DIR/feedback.jsonl", json_encode($f, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+    $v = fn($x) => $x === null ? '–' : (is_int($x) ? "$x/5" : $x);
+    $txt = "Ny feedback (" . ($f['kilde'] ?: 'appen') . ")\n\nType: " . (implode(', ', $f['typer']) ?: '–') . "\nSamlet: " . $v($f['samlet']) .
+        "\nVarsler relevante: " . $v($f['varsler']) . "\nFast tjek før turen: " . $v($f['fast_tjek']) . "\nAnbefale: " . $v($f['anbefale']) .
+        "\nBetale for Pro: " . $v($f['betale']) . "\n\nMest tilfreds: " . ($f['bedst'] ?: '–') . "\nLaves bedre: " . ($f['bedre'] ?: '–') .
+        "\nTilføjes: " . ($f['tilfoej'] ?: '–') . "\n\nKonkurrence: " . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : '') .
+        "\nOmråder: " . (implode(', ', $f['omr']) ?: '–') . "\nEnhed: " . $f['enhed'] . " · v" . $f['version'] . "\n";
+    $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Varsler ' . $v($f['varsler']), 'info']];
+    foreach (['bedst' => 'Mest tilfreds', 'bedre' => 'Laves bedre', 'tilfoej' => 'Tilføjes'] as $k => $lbl) if ($f[$k]) $pk[] = ["$lbl: " . $f[$k], $k === 'bedst' ? 'salt' : 'glat'];
+    send(ADMIN, 'FindSalt.dk feedback: ' . $v($f['samlet']) . ($f['kilde'] ? ' · ' . $f['kilde'] : ''), $txt,
+        mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null,
+            ['Konkurrence: ' . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : ''), 'Områder: ' . (implode(', ', $f['omr']) ?: '–') . ' · ' . $f['enhed'] . ' · v' . $f['version']]));
+    svar(200, ['ok' => true]);
+}
+
 // ---------- Min side: gem / slet (nøglen fra mailen er beviset) ----------
 if ($handling === 'gem' || $handling === 'slet') {
     $t = tok($in['t'] ?? '');
