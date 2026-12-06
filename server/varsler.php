@@ -29,9 +29,38 @@ function jload($f) { return file_exists($f) ? (json_decode(file_get_contents($f)
 function jsave($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
 function navn($k) { return trim(preg_replace('/\s+Kommune$/u', '', (string)$k)); }
 function rens($o) { return mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\(\)]/u', '', (string)$o), 0, 40); }
-function send($to, $subj, $body) {
-    $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n";
-    return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h);
+function send($to, $subj, $body, $html = null) {
+    $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\n";
+    if ($html === null) return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h . "Content-Type: text/plain; charset=utf-8\r\n");
+    // Både ren tekst og HTML – mail-appen viser den pæne udgave, ældre klienter teksten
+    $b = 'fs' . bin2hex(random_bytes(8));
+    $msg = "--$b\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body)) .
+           "--$b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$b--\r\n";
+    return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $msg, $h . "Content-Type: multipart/alternative; boundary=\"$b\"\r\n");
+}
+// Fælles mail-skabelon med logo + slogan (samme lås som i appen). $punkter: [[tekst, 'salt'|'glat'|'info'], ...]
+function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
+    $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
+    $farve = ['salt' => ['#fdeee5', '#8a3b12'], 'glat' => ['#e3f2fc', '#0f4c75'], 'info' => ['#eef0f1', '#3d434a']];
+    $li = '';
+    foreach ($punkter as $p) { [$bg, $fg] = $farve[$p[1] ?? 'info'] ?? $farve['info'];
+        $li .= "<tr><td style='padding:0 0 8px'><div style='background:$bg;color:$fg;border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px'>" . $e($p[0]) . "</div></td></tr>"; }
+    $sm = ''; foreach ($smaa as $x) $sm .= "<p style='margin:0 0 6px;font-size:13px;color:#5d636b'>" . $e($x) . "</p>";
+    $fd = []; foreach ($fod as $f) $fd[] = "<a href='" . $e($f[1]) . "' style='color:#5d636b'>" . $e($f[0]) . "</a>";
+    $icon = APP_URL . 'icon-192.png';
+    return "<!doctype html><html lang=da><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head>
+<body style='margin:0;background:#f4f3ef;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181b'>
+<table role=presentation width='100%' cellpadding=0 cellspacing=0 style='background:#f4f3ef'><tr><td align=center style='padding:24px 12px'>
+<table role=presentation width='100%' cellpadding=0 cellspacing=0 style='max-width:520px;background:#ffffff;border-radius:16px'><tr><td style='padding:22px 22px 8px'>
+<table role=presentation cellpadding=0 cellspacing=0><tr><td style='padding-right:10px'><img src='$icon' width=40 height=40 alt='' style='display:block;border-radius:9px'></td>
+<td><div style='font-size:20px;line-height:1.1'>Find<b>Salt</b><span style='color:#8a8f96;font-weight:500'>.dk</span></div><div style='font-size:13px;color:#5d636b;margin-top:2px'>Tjek vejen, før du kører</div></td></tr></table>
+</td></tr><tr><td style='padding:14px 22px 0'><h1 style='font-size:22px;line-height:1.25;margin:0 0 8px'>" . $e($rubrik) . "</h1>" .
+    ($intro ? "<p style='margin:0 0 14px;font-size:15px;line-height:1.5'>" . $e($intro) . "</p>" : "") .
+    ($li ? "<table role=presentation width='100%' cellpadding=0 cellspacing=0>$li</table>" : "") .
+    ($knap ? "<p style='margin:14px 0 18px'><a href='" . $e($knap[1]) . "' style='display:inline-block;background:#16181b;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px'>" . $e($knap[0]) . "</a></p>" : "") .
+    $sm . "</td></tr><tr><td style='padding:14px 22px 20px;border-top:1px solid #ecebe6;font-size:12px;color:#8a8f96'>" .
+    ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</td></tr></table>
+</td></tr></table></body></html>";
 }
 function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk') {
     header('Content-Type: text/html; charset=utf-8');
@@ -39,7 +68,7 @@ function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk') {
     echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>$t · FindSalt.dk</title>
 <style>body{font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f3ef;color:#16181b;margin:0;padding:40px 20px}main{max-width:520px;margin:auto}
 a.b{display:inline-block;margin-top:16px;background:#16181b;color:#f4f3ef;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}</style>
-<main><p><b>Find</b>Salt.dk</p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a><p style='margin-top:32px;font-size:13px;color:#5d636b'>FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</p></main></html>";
+<main><p style='display:flex;align-items:center;gap:10px;margin:0 0 8px'><img src='" . APP_URL . "icon-192.png' width=40 height=40 alt='' style='border-radius:9px'><span style='line-height:1.1'><span style='font-size:20px'>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span></span><br><span style='font-size:13px;color:#5d636b'>Tjek vejen, før du kører</span></span></p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a><p style='margin-top:32px;font-size:13px;color:#5d636b'>FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</p></main></html>";
     exit;
 }
 function minside($tok) { return APP_URL . '#/min-side/' . $tok; }
@@ -123,7 +152,7 @@ if ($method === 'GET' && $a === 'tjek') {
     laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige, &$sendt, &$log) {
         foreach ($d as $tok => &$s) {
             if (empty($s['bekraeftet']) || $sendt >= MAX_MAILS) continue;
-            $linjer = []; $emne = [];
+            $linjer = []; $emne = []; $pkt = [];
             foreach ($s['omr'] as $o) {
                 if (!isset($nu[$o]) && !isset($fk[$o])) continue;
                 $m = $nu[$o] ?? ['status' => '', 'kommune' => $o]; $label = $o === 'Statsveje' ? 'statsvejene' : $o;
@@ -131,7 +160,7 @@ if ($method === 'GET' && $a === 'tjek') {
                 if (!empty($s['saltes']) && $m['status'] === 'salter_nu' && ($forrige[$o] ?? '') !== 'salter_nu') {
                     $k = "$o|salt";
                     if (time() - ($s['sendt'][$k] ?? 0) > SALT_PAUSE_H * 3600) {
-                        $linjer[] = "• Der saltes nu i $label.";
+                        $linjer[] = "• Der saltes nu i $label."; $pkt[] = ["Der saltes nu i $label", 'salt'];
                         $emne[] = "Der saltes nu i $label";
                         $s['sendt'][$k] = time();
                     }
@@ -145,6 +174,7 @@ if ($method === 'GET' && $a === 'tjek') {
                         $k = "$o|glat|" . ($x['tidspunkt'] ?? '');
                         if (!empty($s['sendt'][$k])) break;
                         $linjer[] = "• Kommunen melder glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
+                        $pkt[] = ["Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : ''), 'glat'];
                         $emne[] = "Glatføre i $label";
                         $s['sendt'][$k] = time();
                         break;
@@ -156,7 +186,7 @@ if ($method === 'GET' && $a === 'tjek') {
                     $t = (time() - strtotime($m['seneste_saltning'])) / 3600;
                     $k = "$o|dage|" . $m['seneste_saltning'];
                     if ($t >= $dage * 24 && $t < ($dage + 2) * 24 && empty($s['sendt'][$k])) {
-                        $linjer[] = "• Der er ikke registreret saltning i $label i $dage dage.";
+                        $linjer[] = "• Der er ikke registreret saltning i $label i $dage dage."; $pkt[] = ["$dage dage uden registreret saltning i $label", 'info'];
                         $emne[] = "$dage dage uden saltning i $label";
                         $s['sendt'][$k] = time();
                     }
@@ -170,7 +200,11 @@ if ($method === 'GET' && $a === 'tjek') {
                 "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.\n" .
                 "Data: Vejdirektoratet. Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
                 "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
-            if (send($s['email'], $subj, $body) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
+            $html = mail_html($subj, '', $pkt, ['Se status på kortet', APP_URL],
+                ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Kør efter forholdene.',
+                 'Vejdata fra 85 kommuner og samtlige statsveje i Danmark. Gratis i testperioden til 1. april 2027.'],
+                [['Ret dine varsler', minside($tok)], ['Afmeld', SELF_URL . "?a=stop&t=$tok"]]);
+            if (send($s['email'], $subj, $body, $html) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
         }
         unset($s);
     });
@@ -223,7 +257,8 @@ if ($handling === 'link') {
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
     foreach (jload($SUBS) as $t => $s) if ($s['email'] === $email) {
-        send($email, 'Dit link til FindSalt.dk – Min side', "Hej\n\nHer er dit link til at se og ændre dine varsler:\n\n" . minside($t) . "\n\nLinket er personligt – del det ikke.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n");
+        send($email, 'Dit link til FindSalt.dk – Min side', "Hej\n\nHer er dit link til at se og ændre dine varsler:\n\n" . minside($t) . "\n\nLinket er personligt – del det ikke.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+            mail_html('Dit link til Min side', 'Her kan du se og ændre dine varsler.', [], ['Åbn Min side', minside($t)], ['Linket er personligt – del det ikke.']));
         break;
     }
     svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
@@ -255,8 +290,12 @@ if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // høj
 });
 
 $valg = []; if ($glat) $valg[] = 'når kommunen melder glatføre'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
+$pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
 send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt.dk-varsler' : 'Bekræft dine FindSalt.dk-varsler',
     "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
     SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .
-    "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n");
+    "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+    mail_html($bekraeftet ? 'Bekræft ændringen af dine varsler' : 'Bekræft dine varsler', 'Du får besked i ' . implode(', ', $omr) . ':', $pk,
+        ['Ja, bekræft', SELF_URL . "?a=bekraeft&t=$tok"],
+        ['Varslerne er gratis i testperioden til 1. april 2027.', 'Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.']));
 svar(200, ['ok' => true, 'bekraeft' => true]);
