@@ -1,31 +1,31 @@
 {
-  "genereret": "2026-12-07T09:00:50.536302+00:00",
+  "genereret": "2026-12-07T09:10:32.510075+00:00",
   "data_sidst_opdateret": "2026-12-07T08:59:11+00:00",
   "kilder": {
     "vinterman_ruter_info": {
       "tidspunkt": "2026-12-07T08:59:11+00:00",
       "frisk": true,
       "ruter": 8706,
-      "nye_saltninger": 10
+      "nye_saltninger": 0
     },
     "skyhost_ruter_info": {
-      "tidspunkt": "2026-12-07T09:00:05.089970+00:00",
+      "tidspunkt": "2026-12-07T09:10:06.358605+00:00",
       "frisk": true,
       "ruter": 1811,
       "nye_saltninger": 0
     },
     "foere_vd": {
-      "tidspunkt": "2026-12-07T08:59:44+00:00",
+      "tidspunkt": "2026-12-07T11:08:53+00:00",
       "meldinger": 421
     },
     "foere_skyhost": {
-      "tidspunkt": "2026-12-07T09:00:01.449119+00:00",
+      "tidspunkt": "2026-12-07T09:10:01.881639+00:00",
       "meldinger": 152
     },
     "vejvejr_maalinger": {
-      "tidspunkt": "2026-12-07T09:00:08+00:00",
+      "tidspunkt": "2026-12-07T09:10:12+00:00",
       "frisk": true,
-      "stationer": 748
+      "stationer": 676
     }
   },
   "kommuner": {
@@ -38,12 +38,12 @@
       "status": "salter_nu",
       "tekst": "Der saltes nu",
       "fordeling": {
-        "salter_nu": 12,
-        "saltet_12t": 5,
+        "salter_nu": 7,
+        "saltet_12t": 10,
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-07T05:05:00+00:00",
-      "timer_siden_saltning": 3.9,
+      "timer_siden_saltning": 4.1,
       "kildedata_opdateret": "2026-12-06T09:04:56.807000+00:00",
       "advarsel": null,
       "foere": {
@@ -72,13 +72,13 @@
       "status": "saltet_12t",
       "tekst": "Saltet inden for 12 timer",
       "fordeling": {
-        "saltet_12t": 54,
-        "saltet_48t": 29,
+        "saltet_12t": 53,
+        "saltet_48t": 30,
         "ikke_for_nylig": 54,
         "ingen_registrering": 82
       },
       "seneste_saltning": "2026-12-07T08:06:43+00:00",
-      "timer_siden_saltning": 0.9,
+      "timer_siden_saltning": 1.1,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -118,7 +118,7 @@
         "ikke_for_nylig": 50
       },
       "seneste_saltning": "2026-12-07T01:23:00+00:00",
-      "timer_siden_saltning": 7.6,
+      "timer_siden_saltning": 7.8,
       "kildedata_opdateret": "2026-12-05T08:27:36.353000+00:00",
       "advarsel": null,
       "foere": {
@@ -148,7 +148,7 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-07T03:00:00+00:00",
-      "timer_siden_saltning": 6.0,
+      "timer_siden_saltning": 6.2,
       "kildedata_opdateret": "2026-12-07T08:45:12.243000+00:00",
       "advarsel": null,
       "foere": {
@@ -182,7 +182,7 @@
         "ingen_registrering": 2076
       },
       "seneste_saltning": "2026-12-07T07:35:16+00:00",
-      "timer_siden_saltning": 1.4,
+      "timer_siden_saltning": 1.6,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null
     },
@@ -200,7 +200,7 @@
         "saltet_48t": 12
       },
       "seneste_saltning": "2026-12-07T06:11:00+00:00",
-      "timer_siden_saltning": 2.8,
+      "timer_siden_saltning": 3.0,
       "kildedata_opdateret": "2026-12-07T06:12:33.457000+00:00",
       "advarsel": null,
       "foere": {
@@ -236,7 +236,7 @@
         "ingen_registrering": 16
       },
       "seneste_saltning": "2026-11-20T01:40:06.460000+00:00",
-      "timer_siden_saltning": 415.3,
+      "timer_siden_saltning": 415.5,
       "kildedata_opdateret": "2026-10-08T07:44:51.877000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
@@ -265,7 +265,7 @@
         "ikke_for_nylig": 4
       },
       "seneste_saltning": "2026-12-06T22:59:00+00:00",
-      "timer_siden_saltning": 10.0,
+      "timer_siden_saltning": 10.2,
       "kildedata_opdateret": "2026-11-27T07:56:58.433000+00:00",
       "advarsel": null,
       "foere": {
@@ -293,7 +293,7 @@
         "ikke_for_nylig": 72
       },
       "seneste_saltning": "2026-12-03T02:13:00+00:00",
-      "timer_siden_saltning": 102.8,
+      "timer_siden_saltning": 103.0,
       "kildedata_opdateret": "2026-11-22T04:16:52.253000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
@@ -321,7 +321,7 @@
         "salter_nu": 24
       },
       "seneste_saltning": "2026-12-07T02:06:00+00:00",
-      "timer_siden_saltning": 6.9,
+      "timer_siden_saltning": 7.1,
       "kildedata_opdateret": "2026-12-07T02:07:06.573000+00:00",
       "advarsel": null,
       "foere": {
@@ -363,7 +363,7 @@
         "ikke_for_nylig": 25
       },
       "seneste_saltning": "2026-12-07T02:38:00+00:00",
-      "timer_siden_saltning": 6.4,
+      "timer_siden_saltning": 6.5,
       "kildedata_opdateret": "2026-12-06T02:39:33.160000+00:00",
       "advarsel": null,
       "foere": {
@@ -431,7 +431,7 @@
         "ingen_registrering": 12
       },
       "seneste_saltning": "2026-11-26T05:49:15+00:00",
-      "timer_siden_saltning": 267.2,
+      "timer_siden_saltning": 267.4,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -460,7 +460,7 @@
         "ingen_registrering": 64
       },
       "seneste_saltning": "2026-03-02T09:17:23+00:00",
-      "timer_siden_saltning": 6719.7,
+      "timer_siden_saltning": 6719.9,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -488,7 +488,7 @@
         "saltet_12t": 27
       },
       "seneste_saltning": "2026-12-07T03:12:00+00:00",
-      "timer_siden_saltning": 5.8,
+      "timer_siden_saltning": 6.0,
       "kildedata_opdateret": "2026-12-06T09:01:12.617000+00:00",
       "advarsel": null,
       "foere": {
@@ -521,7 +521,7 @@
         "ikke_for_nylig": 4
       },
       "seneste_saltning": "2026-12-07T07:38:00+00:00",
-      "timer_siden_saltning": 1.4,
+      "timer_siden_saltning": 1.5,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -565,7 +565,7 @@
         "ingen_registrering": 39
       },
       "seneste_saltning": "2026-12-07T06:12:27+00:00",
-      "timer_siden_saltning": 2.8,
+      "timer_siden_saltning": 3.0,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -603,7 +603,7 @@
         "ikke_for_nylig": 35
       },
       "seneste_saltning": "2026-11-19T20:00:16.343000+00:00",
-      "timer_siden_saltning": 421.0,
+      "timer_siden_saltning": 421.2,
       "kildedata_opdateret": "2026-11-20T05:29:20.220000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
@@ -632,7 +632,7 @@
         "ingen_registrering": 1
       },
       "seneste_saltning": "2026-12-06T14:15:00+00:00",
-      "timer_siden_saltning": 18.8,
+      "timer_siden_saltning": 18.9,
       "kildedata_opdateret": "2026-12-06T18:51:55.167000+00:00",
       "advarsel": null,
       "foere": {
@@ -666,7 +666,7 @@
         "ikke_for_nylig": 3
       },
       "seneste_saltning": "2026-12-07T01:32:00+00:00",
-      "timer_siden_saltning": 7.5,
+      "timer_siden_saltning": 7.6,
       "kildedata_opdateret": "2026-11-24T09:33:03.437000+00:00",
       "advarsel": null,
       "foere": {
@@ -694,7 +694,7 @@
         "ikke_for_nylig": 22
       },
       "seneste_saltning": "2026-11-27T03:03:00+00:00",
-      "timer_siden_saltning": 246.0,
+      "timer_siden_saltning": 246.1,
       "kildedata_opdateret": "2026-11-27T06:42:50.580000+00:00",
       "advarsel": null,
       "foere": {
@@ -723,7 +723,7 @@
         "ingen_registrering": 16
       },
       "seneste_saltning": "2026-12-03T07:22:42+00:00",
-      "timer_siden_saltning": 97.6,
+      "timer_siden_saltning": 97.8,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -754,22 +754,19 @@
         "ingen_registrering": 50
       },
       "seneste_saltning": "2026-12-07T05:40:33+00:00",
-      "timer_siden_saltning": 3.3,
+      "timer_siden_saltning": 3.5,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "glat",
-          "tekst": "Glat på udsatte steder",
-          "klasser": [
-            "roadClass3"
-          ],
-          "tidspunkt": "2026-12-07T04:19:32+00:00"
+          "status": "normal",
+          "tekst": "Normalt føre efter årstiden",
+          "tidspunkt": "2026-12-07T09:04:18+00:00"
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T04:19:32+00:00"
+          "tidspunkt": "2026-12-07T09:04:18+00:00"
         },
         "pos": [
           56.041,
@@ -790,7 +787,7 @@
         "ingen_registrering": 4
       },
       "seneste_saltning": "2026-12-04T10:52:08+00:00",
-      "timer_siden_saltning": 70.1,
+      "timer_siden_saltning": 70.3,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null
     },
@@ -809,7 +806,7 @@
         "ingen_registrering": 7
       },
       "seneste_saltning": "2026-12-07T06:58:02+00:00",
-      "timer_siden_saltning": 2.0,
+      "timer_siden_saltning": 2.2,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -849,7 +846,7 @@
         "ikke_for_nylig": 12
       },
       "seneste_saltning": "2026-12-07T02:15:00+00:00",
-      "timer_siden_saltning": 6.8,
+      "timer_siden_saltning": 6.9,
       "kildedata_opdateret": "2026-12-03T01:08:24.877000+00:00",
       "advarsel": null,
       "foere": {
@@ -879,7 +876,7 @@
         "ingen_registrering": 100
       },
       "seneste_saltning": "2026-12-06T16:57:48+00:00",
-      "timer_siden_saltning": 16.1,
+      "timer_siden_saltning": 16.2,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -912,7 +909,7 @@
         "ingen_registrering": 30
       },
       "seneste_saltning": "2026-12-03T06:55:45+00:00",
-      "timer_siden_saltning": 98.1,
+      "timer_siden_saltning": 98.2,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -941,7 +938,7 @@
         "ingen_registrering": 48
       },
       "seneste_saltning": "2025-09-23T09:08:50+00:00",
-      "timer_siden_saltning": 10559.9,
+      "timer_siden_saltning": 10560.0,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -970,7 +967,7 @@
         "ingen_registrering": 83
       },
       "seneste_saltning": "2026-11-26T08:07:47+00:00",
-      "timer_siden_saltning": 264.9,
+      "timer_siden_saltning": 265.0,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -998,7 +995,7 @@
         "saltet_12t": 14
       },
       "seneste_saltning": "2026-12-07T01:55:00+00:00",
-      "timer_siden_saltning": 7.1,
+      "timer_siden_saltning": 7.3,
       "kildedata_opdateret": "2026-12-06T08:05:32.917000+00:00",
       "advarsel": null,
       "foere": {
@@ -1032,7 +1029,7 @@
         "ingen_registrering": 50
       },
       "seneste_saltning": "2026-12-06T20:08:49+00:00",
-      "timer_siden_saltning": 12.9,
+      "timer_siden_saltning": 13.0,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1064,7 +1061,7 @@
         "salter_nu": 59
       },
       "seneste_saltning": "2026-12-07T03:06:00+00:00",
-      "timer_siden_saltning": 5.9,
+      "timer_siden_saltning": 6.1,
       "kildedata_opdateret": "2026-12-07T03:07:10.907000+00:00",
       "advarsel": null,
       "foere": {
@@ -1103,7 +1100,7 @@
         "salter_nu": 14
       },
       "seneste_saltning": "2026-12-07T03:02:00+00:00",
-      "timer_siden_saltning": 6.0,
+      "timer_siden_saltning": 6.1,
       "kildedata_opdateret": "2026-12-07T03:03:08.987000+00:00",
       "advarsel": null,
       "foere": {
@@ -1142,7 +1139,7 @@
         "ingen_registrering": 111
       },
       "seneste_saltning": "2026-12-07T08:51:07+00:00",
-      "timer_siden_saltning": 0.2,
+      "timer_siden_saltning": 0.3,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1179,7 +1176,7 @@
         "ikke_for_nylig": 49
       },
       "seneste_saltning": "2026-12-07T02:01:00+00:00",
-      "timer_siden_saltning": 7.0,
+      "timer_siden_saltning": 7.2,
       "kildedata_opdateret": "2026-11-30T05:25:07.687000+00:00",
       "advarsel": null,
       "foere": {
@@ -1207,7 +1204,7 @@
         "saltet_48t": 1
       },
       "seneste_saltning": "2026-12-06T02:35:00+00:00",
-      "timer_siden_saltning": 30.4,
+      "timer_siden_saltning": 30.6,
       "kildedata_opdateret": "2026-11-23T06:30:45.853000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
@@ -1238,7 +1235,7 @@
         "ikke_for_nylig": 17
       },
       "seneste_saltning": "2026-12-06T18:26:00+00:00",
-      "timer_siden_saltning": 14.6,
+      "timer_siden_saltning": 14.7,
       "kildedata_opdateret": "2026-11-27T07:18:14.570000+00:00",
       "advarsel": null,
       "foere": {
@@ -1267,7 +1264,7 @@
         "ingen_registrering": 181
       },
       "seneste_saltning": "2026-12-03T07:48:04+00:00",
-      "timer_siden_saltning": 97.2,
+      "timer_siden_saltning": 97.4,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1295,7 +1292,7 @@
         "ikke_for_nylig": 13
       },
       "seneste_saltning": "2026-12-03T00:01:00+00:00",
-      "timer_siden_saltning": 105.0,
+      "timer_siden_saltning": 105.2,
       "kildedata_opdateret": "2026-11-20T06:29:55.913000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
@@ -1357,7 +1354,7 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-07T02:07:00+00:00",
-      "timer_siden_saltning": 6.9,
+      "timer_siden_saltning": 7.1,
       "kildedata_opdateret": "2026-12-06T21:00:22.337000+00:00",
       "advarsel": null,
       "foere": {
@@ -1399,7 +1396,7 @@
         "ikke_for_nylig": 14
       },
       "seneste_saltning": "2026-12-07T02:04:00+00:00",
-      "timer_siden_saltning": 6.9,
+      "timer_siden_saltning": 7.1,
       "kildedata_opdateret": "2026-12-06T15:31:06.730000+00:00",
       "advarsel": null,
       "foere": {
@@ -1432,7 +1429,7 @@
         "ingen_registrering": 34
       },
       "seneste_saltning": "2026-12-07T05:17:57+00:00",
-      "timer_siden_saltning": 3.7,
+      "timer_siden_saltning": 3.9,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1464,7 +1461,7 @@
         "ikke_for_nylig": 73
       },
       "seneste_saltning": "2026-12-04T03:26:00+00:00",
-      "timer_siden_saltning": 77.6,
+      "timer_siden_saltning": 77.7,
       "kildedata_opdateret": "2026-12-04T04:09:50.220000+00:00",
       "advarsel": null,
       "foere": {
@@ -1496,7 +1493,7 @@
         "ingen_registrering": 1689
       },
       "seneste_saltning": "2026-12-07T08:56:27+00:00",
-      "timer_siden_saltning": 0.1,
+      "timer_siden_saltning": 0.2,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1529,7 +1526,7 @@
         "ingen_registrering": 1499
       },
       "seneste_saltning": "2026-12-07T06:45:53+00:00",
-      "timer_siden_saltning": 2.2,
+      "timer_siden_saltning": 2.4,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1562,7 +1559,7 @@
         "ikke_for_nylig": 40
       },
       "seneste_saltning": "2026-12-07T03:00:00+00:00",
-      "timer_siden_saltning": 6.0,
+      "timer_siden_saltning": 6.2,
       "kildedata_opdateret": "2026-12-04T07:03:34.620000+00:00",
       "advarsel": null,
       "foere": {
@@ -1584,15 +1581,14 @@
         "skyhost"
       ],
       "ruter": 39,
-      "status": "salter_nu",
-      "tekst": "Der saltes nu",
+      "status": "saltet_12t",
+      "tekst": "Saltet inden for 12 timer",
       "fordeling": {
-        "salter_nu": 16,
-        "saltet_12t": 8,
+        "saltet_12t": 24,
         "ikke_for_nylig": 15
       },
       "seneste_saltning": "2026-12-07T03:16:00+00:00",
-      "timer_siden_saltning": 5.7,
+      "timer_siden_saltning": 5.9,
       "kildedata_opdateret": "2026-12-06T06:51:21.253000+00:00",
       "advarsel": null,
       "foere": {
@@ -1626,7 +1622,7 @@
         "ingen_registrering": 33
       },
       "seneste_saltning": "2026-12-07T07:39:02+00:00",
-      "timer_siden_saltning": 1.4,
+      "timer_siden_saltning": 1.5,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1659,7 +1655,7 @@
         "ikke_for_nylig": 30
       },
       "seneste_saltning": "2026-12-07T01:11:00+00:00",
-      "timer_siden_saltning": 7.8,
+      "timer_siden_saltning": 8.0,
       "kildedata_opdateret": "2026-12-06T09:03:52.120000+00:00",
       "advarsel": null,
       "foere": {
@@ -1692,7 +1688,7 @@
         "ikke_for_nylig": 16
       },
       "seneste_saltning": "2026-12-07T01:23:00+00:00",
-      "timer_siden_saltning": 7.6,
+      "timer_siden_saltning": 7.8,
       "kildedata_opdateret": "2026-12-06T09:05:44.667000+00:00",
       "advarsel": null,
       "foere": {
@@ -1725,7 +1721,7 @@
         "saltet_12t": 103
       },
       "seneste_saltning": "2026-12-07T04:43:00+00:00",
-      "timer_siden_saltning": 4.3,
+      "timer_siden_saltning": 4.5,
       "kildedata_opdateret": "2026-12-07T07:09:55.590000+00:00",
       "advarsel": null,
       "foere": {
@@ -1758,7 +1754,7 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-06T18:08:00+00:00",
-      "timer_siden_saltning": 14.9,
+      "timer_siden_saltning": 15.0,
       "kildedata_opdateret": "2026-11-29T21:03:24.713000+00:00",
       "advarsel": null,
       "foere": {
@@ -1790,7 +1786,7 @@
         "ingen_registrering": 36
       },
       "seneste_saltning": "2026-12-07T07:12:07+00:00",
-      "timer_siden_saltning": 1.8,
+      "timer_siden_saltning": 2.0,
       "kildedata_opdateret": "2026-12-07T08:59:11+00:00",
       "advarsel": null,
       "foere": {
@@ -1825,7 +1821,7 @@
         "ikke_for_nylig": 86
       },
       "seneste_saltning": "2026-11-23T00:39:30.113000+00:00",
-      "timer_siden_saltning": 344.4,
+      "timer_siden_saltning": 344.5,
       "kildedata_opdateret": "2026-11-23T06:29:45.963000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
