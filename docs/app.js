@@ -33,7 +33,7 @@
   };
   const ORDER = ["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering", "ukendt"];
 
-  const ST_COLOR = { salt_paa_vejen: "#d6452f", intet_salt_maalt: "#3f8f5f", maaler_ikke_salt: "#8a9098", ukendt: "#c4c8cd" };
+  const ST_COLOR = { salt_paa_vejen: "#b3141d", intet_salt_maalt: "#4f8a6b", maaler_ikke_salt: "#8a9098", ukendt: "#c4c8cd" };
   const ST_LABEL = { salt_paa_vejen: "Salt målt på vejen", intet_salt_maalt: "Intet salt målt", maaler_ikke_salt: "Måler ikke salt", ukendt: "Ingen ny måling" };
   const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug" };
 
@@ -995,9 +995,9 @@
     const leg = $(".dm-legend"); if (leg) LAYERS.forEach((id) => leg.classList.toggle("off-" + id, !layerOn(id)));
     const m = $(".m-legend"); if (!m) return;
     let h = "";
-    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#d6452f"></i>nu</span><span><i style="background:#e07a1f"></i>&lt;12 t</span><span><i style="background:#d9a520"></i>&lt;48 t</span><span><i style="background:#3f8f5f"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
+    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt;12 t</span><span><i style="background:#f2c230"></i>&lt;48 t</span><span><i style="background:#4f8a6b"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
     if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glatføre</span></span>`;
-    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#d6452f"></i>Salt målt</span><span><i class="dot" style="background:#3f8f5f"></i>Intet salt</span></span>`;
+    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#b3141d"></i>Salt målt</span><span><i class="dot" style="background:#4f8a6b"></i>Intet salt</span></span>`;
     m.innerHTML = h; m.hidden = !h;
     // knapper og noter over forklaringen flytter sig efter dens højde (den kan fylde 1-2 linjer)
     // ResizeObserver måler igen, hver gang forklaringen faktisk skifter højde (fx når kortet først bliver synligt eller skriften er indlæst).
@@ -1098,7 +1098,7 @@
   // ---------- saltede veje på kortet ----------
   // Vejnet fra Vejdirektoratet (forenklet, delt i fliser) + status pr. rute (rutestatus.json, opdateres hvert 10. min).
   const ROAD_MIN_ZOOM = 10;   // fra regionsniveau (fx Nordsjælland); tyndere streger under zoom 12
-  const ROAD_COLOR = { n: "#d6452f", a: "#e07a1f", b: "#d9a520", c: "#3f8f5f", d: "#8a9098", u: "#b3b7bd" };
+  const ROAD_COLOR = { n: "#b3141d", a: "#f07c12", b: "#f2c230", c: "#4f8a6b", d: "#8a9098", u: "#b3b7bd" };
   const ROAD_LABEL = { n: "Der saltes nu", a: "Saltet ≤ 12 t", b: "Saltet ≤ 48 t", c: "Ikke saltet i 48 t", d: "Ingen registrering" };
   let roadLayer = null, ROADIDX = null, RSTAT = null, RSTAT_AT = 0;
   const TILES = new Map();

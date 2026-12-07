@@ -6,10 +6,10 @@
   --line: #e2e0da;
   --accent: #16181b;
   /* status */
-  --s-now: #d6452f;      /* der saltes nu */
-  --s-12: #e07a1f;       /* saltet ≤ 12 t */
-  --s-48: #d9a520;       /* saltet ≤ 48 t */
-  --s-old: #3f8f5f;      /* ingen saltning seneste 48 t */
+  --s-now: #b3141d;      /* der saltes nu – dyb rød */
+  --s-12: #f07c12;       /* saltet ≤ 12 t – orange */
+  --s-48: #f2c230;       /* saltet ≤ 48 t – lys gul (tydelige trin i lysstyrke) */
+  --s-old: #4f8a6b;      /* ingen saltning seneste 48 t */
   --s-none: #8a9098;     /* ingen registrering */
   --s-unk: #b3b7bd;      /* ukendt */
   --radius: 14px;
@@ -278,7 +278,7 @@ dl.facts dd { margin: 0; }
   .dm-v { display: flex; flex-wrap: wrap; gap: 4px 10px; line-height: 18px; }
   .dm-v > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .dm-v i { display: inline-block; flex: none; }
-  .dm-v i.ln { width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+  .dm-v i.ln { width: 22px; height: 6px; border-radius: 3px; background: var(--c); }
   .dm-v i.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.5px rgba(22,24,27,.12); }
   .dm-v i.ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
   .dm-note:empty { display: none; }
@@ -331,7 +331,7 @@ dl.facts dd { margin: 0; }
   .m-legend .g { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
   .m-legend .g b { font-weight: 600; color: #16181b; }
   .m-legend span span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .m-legend i { width: 12px; height: 4px; border-radius: 2px; flex: none; }
+  .m-legend i { width: 18px; height: 6px; border-radius: 3px; flex: none; }
   .m-legend i.ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
   .m-note { display: block; position: absolute; z-index: 600; left: 12px; bottom: 160px; max-width: calc(100% - 84px); padding: 7px 12px; border-radius: 999px;
     background: var(--ink); color: var(--bg); font-size: 13px; }
