@@ -838,6 +838,8 @@
     map.on("moveend", () => drawRoads());
     let wasSmall = map.getZoom() < ROAD_MIN_ZOOM;
     map.on("zoomend", () => { const sm = map.getZoom() < ROAD_MIN_ZOOM; if (sm !== wasSmall) { wasSmall = sm; drawStations(); } });
+    let iceWide = map.getZoom() >= 10;
+    map.on("zoomend", () => { const w = map.getZoom() >= 10; if (w !== iceWide) { iceWide = w; drawIce(); } });
     if (!DESK) map.on("zoomend", () => { const st = $("#mstatus"); if (st) st.classList.toggle("mini", map.getZoom() >= 13); });
     drawStations();
     drawRoads();
@@ -1024,6 +1026,7 @@
       const s = store("fs.layers") || {}; s[id] = on; store("fs.layers", s);
       renderLegend();
       const layer = get[id](); if (layer && map) { if (on) layer.addTo(map); else layer.remove(); }
+      iceOnlyZoom();
       track("Kort", "lag", id + (on ? " til" : " fra"));
     }); });
     renderLegend();
@@ -1057,11 +1060,21 @@
       const name = norm(m.kommune);
       const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Cykelstier: " + esc(m.foere.cykelstier.tekst) : "";
       // Stor isblå ring omkring kommunen – glatføre meldes for hele kommunen, ikke pr. vej
-      L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 4, opacity: 0.9, fillColor: "#3b9ee6", fillOpacity: 0.13, interactive: false }).addTo(iceLayer);
-      L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin", html: "⚠", iconSize: [30, 30], iconAnchor: [15, 15] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
+      // Stiplet ring + mærkat "Glat", så den ikke kan forveksles med "min position" (blå prik)
+      L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 3, opacity: 0.95, dashArray: "10 7", fillColor: "#3b9ee6", fillOpacity: 0.07, interactive: false }).addTo(iceLayer);
+      const wide = map.getZoom() >= 10;   // udzoomet: kun ❄, så mærkaterne ikke dækker hinanden
+      L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin" + (wide ? "" : " sm"), html: wide ? "❄ Glat" : "❄", iconSize: wide ? [64, 26] : [26, 26], iconAnchor: wide ? [32, 13] : [13, 13] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
         .bindPopup(`<b>${esc(name)}</b><br>⚠ ${esc(f.tekst)}${f.klasser ? `<br><span style="color:#777">${esc(f.klasser.map((k) => KLASSE[k] || k).join(", "))}</span>` : ""}${cyc}${f.tidspunkt ? `<br><span style="color:#777">Meldt ${esc(when(f.tidspunkt))}</span>` : ""}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
         .addTo(iceLayer);
     });
+  }
+  // Vises kun glatføre, zoomer vi ud, så alle steder med glat føre kan ses (eller hele landet, hvis der ingen er)
+  function iceOnlyZoom() {
+    if (!map || !layerOn("lyrIce") || layerOn("lyrRoads") || layerOn("lyrSt")) return;
+    const pos = [];
+    if (K && !dataIsStale()) Object.values(K.kommuner).concat(Object.values(K.foere_kommuner || {}).map((f) => ({ foere: f }))).forEach((m) => {
+      const f = m.foere && m.foere.veje; if (f && f.status === "glat" && m.foere.pos && m.kommune !== STATSVEJE) pos.push(m.foere.pos); });
+    if (pos.length) map.fitBounds(L.latLngBounds(pos), { maxZoom: 9, paddingTopLeft: [30, DESK ? 30 : 230], paddingBottomRight: [30, DESK ? 30 : 260] }); else map.setView([56.1, 10.4], 7);
   }
   // Skjult testvisning af "risiko for glatføre": åbn appen med ?risiko=1 (slå fra med ?risiko=0). Kun for os.
   try { const q = location.search.match(/risiko=([01])/); if (q) store("fs.risiko", q[1] === "1"); } catch (e) { /* */ }
@@ -1191,7 +1204,8 @@
       if (!map) return;
       map.setView(ll, 12);
       if (meMarker) meMarker.remove();
-      meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map).bindPopup("Du er her");
+      meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map)
+        .bindTooltip("Du er her", { permanent: true, direction: "right", offset: [8, 0], className: "me-tip" });
       drawStations();
       if (!auto) mapNote("");
       if (!DESK) { LOCATING = false; hereFrom(ll[0], ll[1]); }

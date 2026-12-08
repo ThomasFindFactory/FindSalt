@@ -280,7 +280,7 @@ dl.facts dd { margin: 0; }
   .dm-v i { display: inline-block; flex: none; }
   .dm-v i.ln { width: 22px; height: 6px; border-radius: 3px; background: var(--c); }
   .dm-v i.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.5px rgba(22,24,27,.12); }
-  .dm-v i.ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
+  .dm-v i.ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px dashed #3b9ee6; background: rgba(59,158,230,.10); box-sizing: border-box; }
   .dm-note:empty { display: none; }
   .dm-note { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 }
@@ -332,7 +332,7 @@ dl.facts dd { margin: 0; }
   .m-legend .g b { font-weight: 600; color: #16181b; }
   .m-legend span span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
   .m-legend i { width: 18px; height: 6px; border-radius: 3px; flex: none; }
-  .m-legend i.ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #3b9ee6; background: rgba(59,158,230,.18); box-sizing: border-box; }
+  .m-legend i.ring { width: 11px; height: 11px; border-radius: 50%; border: 2px dashed #3b9ee6; background: rgba(59,158,230,.10); box-sizing: border-box; }
   .m-note { display: block; position: absolute; z-index: 600; left: 12px; bottom: 160px; max-width: calc(100% - 84px); padding: 7px 12px; border-radius: 999px;
     background: var(--ink); color: var(--bg); font-size: 13px; }
   .m-note:empty { display: none; }
@@ -363,8 +363,11 @@ dl.facts dd { margin: 0; }
 .m-status.mini .m-foere { display: none; }
 
 /* laget "Is og sneglat" */
-.ice-pin { display: flex !important; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
-  background: #3b9ee6; color: #fff; font-size: 16px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(22,24,27,.35); }
+.ice-pin { display: flex !important; align-items: center; justify-content: center; width: 64px; height: 26px; border-radius: 999px;
+  background: #3b9ee6; color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(22,24,27,.35); white-space: nowrap; }
+.ice-pin.sm { width: 26px; height: 26px; font-size: 14px; }
+.leaflet-tooltip.me-tip { background: #fff; color: #16181b; border: 1.5px solid #2b6fd6; border-radius: 999px; padding: 2px 8px; font-weight: 600; font-size: 12px; box-shadow: 0 1px 4px rgba(22,24,27,.3); }
+.leaflet-tooltip.me-tip::before { display: none; }
 .dm-ice { display: flex; align-items: center; gap: 6px; }
 .dm-ice i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #3b9ee6; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
 .ice-mini { color: #3b9ee6; font-size: 12px; }
