@@ -274,7 +274,15 @@
     const hit = Object.values(K.kommuner).find((m) => norm(m.kommune) === name);
     if (!hit) {   // kommunen deler ikke saltninger – men melder den måske glatføre?
       const fk = K.foere_kommuner && Object.keys(K.foere_kommuner).find((k) => norm(k) === name);
-      return { name, status: "nodata", data: null, foere: fk ? K.foere_kommuner[fk] : null };
+      const fo = fk ? K.foere_kommuner[fk] : null;
+      // Seneste saltning pr. vejklasse (samme datasæt som glatføre – det Trafikinfo viser)
+      const st = fo && fo.veje && fo.veje.saltet;
+      if (st) {
+        const h = hoursSince(st);
+        const status = dataIsStale() ? "ukendt" : h <= 12 ? "saltet_12t" : h <= 48 ? "saltet_48t" : "ikke_for_nylig";
+        return { name, status, vejklasse: true, foere: fo, data: { kommune: fk, seneste_saltning: st, vejklasse: true, foere: fo, ruter: 0 } };
+      }
+      return { name, status: "nodata", data: null, foere: fo };
     }
     const status = dataIsStale() ? "ukendt" : hit.status;
     return { name, status, data: hit };
@@ -285,10 +293,11 @@
   const KOMMUNER_MED_DATA = 85;
   function coverage() {
     if (!K) return { salt: 55, glat: 89, alle: 91 };
-    const salt = Object.keys(K.kommuner).filter((k) => k !== STATSVEJE).length;
+    const vk = Object.values(K.foere_kommuner || {}).filter((f) => f.veje && f.veje.saltet).length;   // saltning pr. vejklasse
+    const salt = Object.keys(K.kommuner).filter((k) => k !== STATSVEJE).length + vk;
     const fo = Object.keys(K.foere_kommuner || {}).length;
     const glat = Object.values(K.kommuner).filter((m) => m.kommune !== STATSVEJE && m.foere).length + fo;
-    return { salt, glat, alle: salt + fo };
+    return { salt, glat, alle: salt - vk + fo };
   }
   // Statsvejenes føre nær et punkt (statsvejene går gennem det meste af landet)
   function stateRoadNear(pos, maxKm) {
@@ -466,7 +475,7 @@
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
-    if (a.status === "nodata" && a.foere) return "Ingen saltningstider fra kommunen";
+    if (a.status === "nodata" && a.foere) return "FindSalt.dk venter på saltningsdata";
     return LABEL[a.status];
   }
   // Nærmeste målestation som erstatning, når kommunen ikke deler saltningstider: "Målt salt i nærheden: Intet salt målt"
@@ -481,13 +490,14 @@
     if (a.status === "nodata") {
       if (a.name === STATSVEJE) return "";
       const st = stationHint(a);
-      if (a.foere) return st || "Kommunen melder glatføre, men ikke hvornår der saltes";
+      if (a.foere) return st || "Glatføre meldes stadig";
       return st || "Statsvejene i området er stadig med";
     }
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     if (!t) return "";
-    if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t);
-    return ago(t).replace(/^for /, "For ");
+    const vk = a.vejklasse ? " · pr. vejklasse" : "";
+    if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t) + vk;
+    return ago(t).replace(/^for /, "For ") + vk;
   }
   function subText(a) {
     const d = a.data;
@@ -629,7 +639,7 @@
     const all = items.map((a) => ({ a, d: daysWithout(a) }));
     const rows = all.filter((x) => x.d != null);
     // Områder, vi ikke kan tælle for, vises nederst med grunden – de må ikke bare forsvinde
-    const why = (a) => a.status === "nodata" ? "Kommunen deler ikke saltningstider" : a.status === "ukendt" ? "Ingen friske data lige nu" : "Ingen saltning registreret endnu";
+    const why = (a) => a.status === "nodata" ? "FindSalt.dk venter på saltningsdata" : a.status === "ukendt" ? "Ingen friske data lige nu" : "Ingen saltning registreret endnu";
     const missing = all.filter((x) => x.d == null).map(({ a }) => `<a class="season-row nocount" href="#/omraade/${slug(a.name)}"><span class="nm">${esc(a.name === STATSVEJE ? "Statsveje" : a.name)}</span>
           <span class="why">${esc(why(a))}</span></a>`).join("");
     if (!rows.length && !missing) return "";
@@ -760,11 +770,12 @@
         <summary>Detaljer</summary>
         ${svcSection(name)}
         ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
-        <h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
-        <div class="dist">${dist}</div>
+        ${d.vejklasse ? `<h2>Seneste saltning pr. vejklasse</h2><dl class="facts">${Object.entries((fo && fo.veje && fo.veje.saltet_klasser) || {}).concat(Object.entries((fo && fo.cykelstier && fo.cykelstier.saltet_klasser) || {})).map(([k, v]) => `<dt>${esc((KLASSE[k] || k).replace(/^./, (c) => c.toUpperCase()))}</dt><dd>${esc(when(v))}</dd>`).join("")}</dl>
+        <p class="small">Kommunen sender saltninger pr. vejklasse, ikke pr. rute. Derfor vises de ikke som streger på kortet.</p>` : `<h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
+        <div class="dist">${dist}</div>`}
         <dl class="facts">
           ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
-          <dt>Ruter</dt><dd>${total}</dd>
+          ${d.vejklasse ? "" : `<dt>Ruter</dt><dd>${total}</dd>`}
           ${fo ? row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier) : ""}
           <dt>Kilde</dt><dd>Vejdirektoratet</dd>
           <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
@@ -926,7 +937,7 @@
     // Deler kommunen kun glatføre (ikke saltning), svarer vi på glatføre-spørgsmålet – undtagen for rene motorcyklister.
     const onlyFoere = !glat && a.status === "nodata" && a.foere && !mcOnly();
     if (onlyFoere) {
-      const sub2 = ["Kommunen deler ikke saltningstider", stationHint(a)].filter(Boolean).join(" · ");
+      const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>Ingen glatføre meldt</b></div>
@@ -1212,7 +1223,7 @@
       <h2>Hvornår er data opdateret?</h2>
       <p>Øverst i appen står to tidspunkter:</p>
       <ul><li><b>App opdateret</b> – sidste gang FindSalt.dk har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
-      <li><b>Vejdirektoratet</b> – sidste gang Vejdirektoratet selv har opdateret sine saltdata. Kommunerne og Vejdirektoratet melder saltninger ind løbende, så der kan gå lidt tid, før en saltning dukker op.</li></ul>
+      <li><b>Vejdirektoratet</b> – sidste gang Vejdirektoratet selv har opdateret sine saltdata. Kommunerne og Vejdirektoratet melder saltninger ind løbende, så der kan gå lidt tid, før en saltning dukker op. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen – så en saltning kan være op til en time om at vise sig.</li></ul>
       <p>Er "App opdateret" frisk, men Vejdirektoratets tidspunkt lidt ældre, betyder det bare, at vi har tjekket – og at der ikke er kommet noget nyt siden. Er data mere end ${FEED_STALE_H} timer gamle, viser vi status som "ukendt" i stedet for at gætte.</p>
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
@@ -1239,8 +1250,8 @@
     ]],
     ["Data", [
       ["Hvor kommer data fra?", "Fra den officielle vintertjeneste: kommunernes og Vejdirektoratets meldinger om saltning og føre og Vejdirektoratets målestationer (salt på vejen, vejtemperatur). FindSalt.dk samler det hele og giver dig ét svar for dit område."],
-      ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Er data mere end 3 timer gamle, viser vi status som ukendt i stedet for at vise noget forkert."],
-      ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. 55 kommuner deler deres saltningstider, de øvrige melder glatføre. Statsvejene i din kommune er med under alle omstændigheder. Deler din kommune ikke saltningstider, skriver vi det – så du ved, at vi ikke ved det."],
+      ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen, så en saltning kan være op til en time om at dukke op. Er data mere end 3 timer gamle, viser vi status som ukendt i stedet for at vise noget forkert."],
+      ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. De fleste kommuner deler deres saltningstider – enten pr. rute (vises som streger på kortet) eller pr. vejklasse, fx hovedveje og villaveje. Statsvejene i din kommune er med under alle omstændigheder. Mangler vi saltningstider fra din kommune, skriver vi \"FindSalt.dk venter på saltningsdata\" – så du ved, at vi ikke ved det."],
       ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
     ]],
     ["Salt og glatføre", [
