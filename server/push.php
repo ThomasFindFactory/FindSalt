@@ -13,8 +13,8 @@
 
 if (!defined('FS_PUSH_LIB')) define('FS_PUSH_LIB', 0);
 
-const P_APP_URL   = 'https://thomasfindfactory.github.io/FindSalt/';
-const P_DATA_URLS = ['https://thomasfindfactory.github.io/FindSalt/data/kommuner.json', 'https://findsalt.dk/data/kommuner.json'];
+const P_APP_URL   = 'https://findsalt.dk/';
+const P_DATA_URLS = ['https://findsalt.dk/data/kommuner.json', 'https://thomasfindfactory.github.io/FindSalt/data/kommuner.json'];
 const P_CONTACT   = 'mailto:info@findfactory.dk';
 const P_STALE_H   = 3;
 const P_SALT_PAUSE_H = 12;

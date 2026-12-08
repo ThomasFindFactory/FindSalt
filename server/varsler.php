@@ -9,8 +9,8 @@
 //
 // Ingen hemmeligheder her: "tjek" er ufarlig at kalde og må højst køre hvert 2. minut.
 
-const APP_URL   = 'https://thomasfindfactory.github.io/FindSalt/';   // skift til https://findsalt.dk/ når domænet virker
-const DATA_URLS = ['https://thomasfindfactory.github.io/FindSalt/data/kommuner.json', 'https://findsalt.dk/data/kommuner.json'];
+const APP_URL   = 'https://findsalt.dk/';   // skiftet 8. dec. 2026 (findsalt.dk live med HTTPS)
+const DATA_URLS = ['https://findsalt.dk/data/kommuner.json', 'https://thomasfindfactory.github.io/FindSalt/data/kommuner.json'];
 const SELF_URL  = 'https://findstel.dk/findsalt/varsler.php';
 const FROM      = 'FindSalt.dk <info@findstel.dk>';
 const ADMIN     = 'thomas@findfactory.dk';
