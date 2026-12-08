@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-08T19:20:28.166392+00:00",
+  "genereret": "2026-12-08T19:30:34.221441+00:00",
   "data_sidst_opdateret": "2026-12-08T18:56:45+00:00",
   "kilder": {
     "vinterman_ruter_info": {
@@ -9,23 +9,23 @@
       "nye_saltninger": 0
     },
     "skyhost_ruter_info": {
-      "tidspunkt": "2026-12-08T19:20:05.476430+00:00",
+      "tidspunkt": "2026-12-08T19:30:05.745028+00:00",
       "frisk": true,
       "ruter": 1818,
       "nye_saltninger": 0
     },
     "foere_vd": {
-      "tidspunkt": "2026-12-08T19:17:43+00:00",
+      "tidspunkt": "2026-12-08T19:29:27+00:00",
       "meldinger": 421
     },
     "foere_skyhost": {
-      "tidspunkt": "2026-12-08T19:20:01.496288+00:00",
+      "tidspunkt": "2026-12-08T19:30:01.578792+00:00",
       "meldinger": 152
     },
     "vejvejr_maalinger": {
-      "tidspunkt": "2026-12-08T19:20:07+00:00",
+      "tidspunkt": "2026-12-08T19:30:07+00:00",
       "frisk": true,
-      "stationer": 757
+      "stationer": 756
     }
   },
   "kommuner": {
@@ -43,15 +43,26 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-08T14:03:00+00:00",
-      "timer_siden_saltning": 5.3,
+      "timer_siden_saltning": 5.5,
       "kildedata_opdateret": "2026-12-06T09:04:56.807000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T14:03:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-05T02:21:00+00:00",
+            "roadClass2": "2026-12-07T05:04:00+00:00",
+            "roadClass1": "2026-12-08T14:03:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T14:03:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-07T05:05:00+00:00",
+            "cyclepathClass1": "2026-12-08T14:03:00+00:00"
+          }
         },
         "pos": [
           55.0136,
@@ -75,19 +86,30 @@
         "ingen_registrering": 82
       },
       "seneste_saltning": "2026-12-08T18:55:43+00:00",
-      "timer_siden_saltning": 0.4,
+      "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T06:06:43+00:00"
+          "tidspunkt": "2026-12-08T06:06:43+00:00",
+          "saltet": "2026-12-08T01:53:31+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-07T01:25:00+00:00",
+            "roadClass1": "2026-12-08T01:53:25+00:00",
+            "roadClass2": "2026-12-08T01:53:31+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T06:06:43+00:00"
+          "tidspunkt": "2026-12-08T06:06:43+00:00",
+          "saltet": "2026-12-08T01:53:33+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-07T01:25:00+00:00",
+            "cyclepathClass1": "2026-12-08T01:53:33+00:00"
+          }
         },
         "pos": [
           57.044,
@@ -109,15 +131,26 @@
         "ikke_for_nylig": 50
       },
       "seneste_saltning": "2026-12-08T18:00:00+00:00",
-      "timer_siden_saltning": 1.3,
+      "timer_siden_saltning": 1.5,
       "kildedata_opdateret": "2026-12-05T08:27:36.353000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T18:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-20T02:00:18.937000+00:00",
+            "roadClass2": "2026-12-08T02:00:00+00:00",
+            "roadClass1": "2026-12-08T18:00:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:00:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T02:00:00+00:00",
+            "cyclepathClass3": "2026-12-08T02:00:00+00:00"
+          }
         },
         "pos": [
           56.1541,
@@ -137,19 +170,29 @@
         "saltet_12t": 49
       },
       "seneste_saltning": "2026-12-08T14:11:00+00:00",
-      "timer_siden_saltning": 5.2,
+      "timer_siden_saltning": 5.3,
       "kildedata_opdateret": "2026-12-07T08:45:12.243000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T08:45:12.243000+00:00"
+          "tidspunkt": "2026-12-07T08:45:12.243000+00:00",
+          "saltet": "2026-12-08T14:11:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-08T13:20:00+00:00",
+            "roadClass1": "2026-12-08T13:24:00+00:00",
+            "roadClass2": "2026-12-08T14:11:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T08:45:12.243000+00:00"
+          "tidspunkt": "2026-12-07T08:45:12.243000+00:00",
+          "saltet": "2026-12-08T13:20:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T13:20:00+00:00"
+          }
         },
         "pos": [
           55.3455,
@@ -172,7 +215,7 @@
         "ingen_registrering": 2076
       },
       "seneste_saltning": "2026-12-08T16:26:06+00:00",
-      "timer_siden_saltning": 2.9,
+      "timer_siden_saltning": 3.1,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null
     },
@@ -190,7 +233,7 @@
         "ikke_for_nylig": 1
       },
       "seneste_saltning": "2026-12-08T19:03:00+00:00",
-      "timer_siden_saltning": 0.3,
+      "timer_siden_saltning": 0.5,
       "kildedata_opdateret": "2026-12-08T19:03:56.420000+00:00",
       "advarsel": null,
       "foere": {
@@ -201,12 +244,25 @@
             "roadClass1",
             "roadClass2"
           ],
-          "tidspunkt": "2026-12-08T19:03:56.420000+00:00"
+          "tidspunkt": "2026-12-08T19:03:56.420000+00:00",
+          "saltet": "2026-12-08T19:03:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-06T03:03:00+00:00",
+            "roadClass4": "2026-12-06T03:03:00+00:00",
+            "roadClass1": "2026-12-08T19:02:00+00:00",
+            "roadClass2": "2026-12-08T19:03:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:46:30.410000+00:00"
+          "tidspunkt": "2026-12-08T09:46:30.410000+00:00",
+          "saltet": "2026-12-08T06:14:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass3": "2026-12-07T06:11:00+00:00",
+            "cyclepathClass1": "2026-12-08T02:27:00+00:00",
+            "cyclepathClass2": "2026-12-08T06:14:00+00:00"
+          }
         },
         "pos": [
           57.2441,
@@ -226,15 +282,25 @@
         "saltet_48t": 32
       },
       "seneste_saltning": "2026-12-08T01:03:00+00:00",
-      "timer_siden_saltning": 18.3,
+      "timer_siden_saltning": 18.5,
       "kildedata_opdateret": "2026-10-08T07:44:51.877000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T01:03:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T01:03:00+00:00",
+            "roadClass2": "2026-12-08T01:03:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T01:03:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T01:03:00+00:00",
+            "cyclepathClass2": "2026-12-08T01:03:00+00:00"
+          }
         },
         "pos": [
           55.7797,
@@ -255,15 +321,24 @@
         "ikke_for_nylig": 4
       },
       "seneste_saltning": "2026-12-06T22:59:00+00:00",
-      "timer_siden_saltning": 44.4,
+      "timer_siden_saltning": 44.5,
       "kildedata_opdateret": "2026-11-27T07:56:58.433000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-06T22:59:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-05T02:34:00+00:00",
+            "roadClass2": "2026-12-06T22:59:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-06T22:59:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-06T22:59:00+00:00"
+          }
         },
         "pos": [
           55.4514,
@@ -284,15 +359,25 @@
         "ikke_for_nylig": 16
       },
       "seneste_saltning": "2026-12-08T02:27:00+00:00",
-      "timer_siden_saltning": 16.9,
+      "timer_siden_saltning": 17.1,
       "kildedata_opdateret": "2026-11-22T04:16:52.253000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:27:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-26T02:33:00+00:00",
+            "roadClass1": "2026-12-08T02:27:00+00:00",
+            "roadClass2": "2026-12-08T02:27:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:27:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T02:27:00+00:00"
+          }
         },
         "pos": [
           55.9735,
@@ -312,15 +397,27 @@
         "saltet_48t": 24
       },
       "seneste_saltning": "2026-12-07T02:06:00+00:00",
-      "timer_siden_saltning": 41.2,
+      "timer_siden_saltning": 41.4,
       "kildedata_opdateret": "2026-12-07T02:07:06.573000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T02:06:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-07T00:30:00+00:00",
+            "roadClass2": "2026-12-07T02:06:00+00:00",
+            "roadClass3": "2026-12-07T02:06:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T02:06:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T02:06:00+00:00",
+            "cyclepathClass2": "2026-12-07T02:06:00+00:00",
+            "cyclepathClass3": "2026-12-07T02:06:00+00:00"
+          }
         },
         "pos": [
           55.5804,
@@ -341,7 +438,7 @@
         "ikke_for_nylig": 25
       },
       "seneste_saltning": "2026-12-08T02:51:00+00:00",
-      "timer_siden_saltning": 16.5,
+      "timer_siden_saltning": 16.7,
       "kildedata_opdateret": "2026-12-08T07:36:44.327000+00:00",
       "advarsel": null,
       "foere": {
@@ -351,12 +448,23 @@
           "klasser": [
             "roadClass3"
           ],
-          "tidspunkt": "2026-12-08T07:36:44.327000+00:00"
+          "tidspunkt": "2026-12-08T07:36:44.327000+00:00",
+          "saltet": "2026-12-08T02:50:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T02:50:00+00:00",
+            "roadClass3": "2026-11-29T16:46:00+00:00",
+            "roadClass2": "2026-12-08T02:50:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T07:36:44.327000+00:00"
+          "tidspunkt": "2026-12-08T07:36:44.327000+00:00",
+          "saltet": "2026-12-08T02:51:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T02:50:00+00:00",
+            "cyclepathClass2": "2026-12-08T02:51:00+00:00"
+          }
         },
         "pos": [
           57.426,
@@ -383,12 +491,21 @@
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T14:08:32+00:00"
+          "tidspunkt": "2026-12-08T14:08:32+00:00",
+          "saltet": "2026-12-08T06:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T01:30:00+00:00",
+            "roadClass2": "2026-12-08T06:00:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T14:08:32+00:00"
+          "tidspunkt": "2026-12-08T14:08:32+00:00",
+          "saltet": "2026-12-08T01:30:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T01:30:00+00:00"
+          }
         },
         "pos": [
           55.752,
@@ -411,7 +528,7 @@
         "ingen_registrering": 12
       },
       "seneste_saltning": "2026-12-08T18:43:38+00:00",
-      "timer_siden_saltning": 0.6,
+      "timer_siden_saltning": 0.8,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
@@ -440,7 +557,7 @@
         "ingen_registrering": 64
       },
       "seneste_saltning": "2026-03-02T09:17:23+00:00",
-      "timer_siden_saltning": 6754.1,
+      "timer_siden_saltning": 6754.2,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
@@ -469,19 +586,29 @@
         "saltet_48t": 19
       },
       "seneste_saltning": "2026-12-08T14:02:00+00:00",
-      "timer_siden_saltning": 5.3,
+      "timer_siden_saltning": 5.5,
       "kildedata_opdateret": "2026-12-08T09:15:36.157000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:15:36.157000+00:00"
+          "tidspunkt": "2026-12-08T09:15:36.157000+00:00",
+          "saltet": "2026-12-08T14:02:00+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-07T03:11:00+00:00",
+            "roadClass1": "2026-12-08T14:02:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:15:36.157000+00:00"
+          "tidspunkt": "2026-12-08T09:15:36.157000+00:00",
+          "saltet": "2026-12-07T03:12:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T03:12:00+00:00",
+            "cyclepathClass2": "2026-12-07T03:12:00+00:00"
+          }
         },
         "pos": [
           55.2414,
@@ -503,15 +630,26 @@
         "ikke_for_nylig": 4
       },
       "seneste_saltning": "2026-12-08T16:18:27+00:00",
-      "timer_siden_saltning": 3.0,
+      "timer_siden_saltning": 3.2,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T01:42:35+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-07T01:22:00+00:00",
+            "roadClass1": "2026-12-08T01:42:34+00:00",
+            "roadClass2": "2026-12-08T01:42:35+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T01:22:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-07T01:22:00+00:00",
+            "cyclepathClass3": "2026-12-07T01:22:00+00:00"
+          }
         },
         "pos": [
           55.732,
@@ -534,19 +672,30 @@
         "ingen_registrering": 39
       },
       "seneste_saltning": "2026-12-08T10:22:11+00:00",
-      "timer_siden_saltning": 9.0,
+      "timer_siden_saltning": 9.1,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T10:50:59+00:00"
+          "tidspunkt": "2026-12-08T10:50:59+00:00",
+          "saltet": "2026-12-08T02:08:55+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-20T06:22:17+00:00",
+            "roadClass1": "2026-12-08T02:08:53+00:00",
+            "roadClass2": "2026-12-08T02:08:55+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T10:50:59+00:00"
+          "tidspunkt": "2026-12-08T10:50:59+00:00",
+          "saltet": "2026-12-08T02:09:02+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-11-20T06:22:15+00:00",
+            "cyclepathClass1": "2026-12-08T02:09:02+00:00"
+          }
         },
         "pos": [
           56.156,
@@ -566,15 +715,26 @@
         "ikke_for_nylig": 35
       },
       "seneste_saltning": "2026-11-19T20:00:16.343000+00:00",
-      "timer_siden_saltning": 455.3,
+      "timer_siden_saltning": 455.5,
       "kildedata_opdateret": "2026-11-20T05:29:20.220000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-19T20:00:16.343000+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-10-28T11:00:00.227000+00:00",
+            "roadClass1": "2026-11-19T20:00:16.343000+00:00",
+            "roadClass2": "2026-11-19T20:00:16.343000+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-19T20:00:16.343000+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-10-28T11:00:00.227000+00:00",
+            "cyclepathClass1": "2026-11-19T20:00:16.343000+00:00"
+          }
         },
         "pos": [
           55.9229,
@@ -595,19 +755,31 @@
         "ingen_registrering": 1
       },
       "seneste_saltning": "2026-12-08T02:32:00+00:00",
-      "timer_siden_saltning": 16.8,
+      "timer_siden_saltning": 17.0,
       "kildedata_opdateret": "2026-12-08T12:20:16.093000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T12:20:16.093000+00:00"
+          "tidspunkt": "2026-12-08T12:20:16.093000+00:00",
+          "saltet": "2026-12-08T02:32:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T02:32:00+00:00",
+            "roadClass2": "2026-12-08T02:32:00+00:00",
+            "roadClass3": "2026-12-08T02:32:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T12:20:16.093000+00:00"
+          "tidspunkt": "2026-12-08T12:20:16.093000+00:00",
+          "saltet": "2026-12-08T02:32:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T02:32:00+00:00",
+            "cyclepathClass2": "2026-12-08T02:32:00+00:00",
+            "cyclepathClass3": "2026-12-08T02:32:00+00:00"
+          }
         },
         "pos": [
           57.46,
@@ -628,15 +800,27 @@
         "ikke_for_nylig": 3
       },
       "seneste_saltning": "2026-12-08T12:00:00+00:00",
-      "timer_siden_saltning": 7.3,
+      "timer_siden_saltning": 7.5,
       "kildedata_opdateret": "2026-11-24T09:33:03.437000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T12:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass4": "2026-11-27T13:07:00+00:00",
+            "roadClass1": "2026-12-08T12:00:00+00:00",
+            "roadClass2": "2026-12-08T12:00:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T12:00:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass3": "2026-11-27T13:07:00+00:00",
+            "cyclepathClass4": "2026-11-27T13:07:00+00:00",
+            "cyclepathClass2": "2026-12-08T12:00:00+00:00"
+          }
         },
         "pos": [
           56.3572,
@@ -656,15 +840,25 @@
         "ikke_for_nylig": 22
       },
       "seneste_saltning": "2026-11-27T03:03:00+00:00",
-      "timer_siden_saltning": 280.3,
+      "timer_siden_saltning": 280.5,
       "kildedata_opdateret": "2026-11-27T06:42:50.580000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-27T03:03:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-25T04:57:37.983000+00:00",
+            "roadClass1": "2026-11-27T03:03:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-27T03:03:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass3": "2026-11-25T04:57:37.983000+00:00",
+            "cyclepathClass1": "2026-11-27T03:03:00+00:00"
+          }
         },
         "pos": [
           55.661,
@@ -686,15 +880,25 @@
         "ingen_registrering": 16
       },
       "seneste_saltning": "2026-12-08T18:45:25+00:00",
-      "timer_siden_saltning": 0.6,
+      "timer_siden_saltning": 0.8,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-03T02:22:00+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-03T02:22:00+00:00",
+            "roadClass3": "2026-12-03T02:22:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-03T02:22:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-03T02:22:00+00:00",
+            "cyclepathClass3": "2026-12-03T02:22:00+00:00"
+          }
         },
         "pos": [
           55.889,
@@ -717,7 +921,7 @@
         "ingen_registrering": 50
       },
       "seneste_saltning": "2026-12-08T08:56:42+00:00",
-      "timer_siden_saltning": 10.4,
+      "timer_siden_saltning": 10.6,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
@@ -728,12 +932,22 @@
             "roadClass2",
             "roadClass3"
           ],
-          "tidspunkt": "2026-12-08T18:25:22+00:00"
+          "tidspunkt": "2026-12-08T18:25:22+00:00",
+          "saltet": "2026-12-08T02:19:43+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-06T17:53:02+00:00",
+            "roadClass1": "2026-12-08T02:04:15+00:00",
+            "roadClass2": "2026-12-08T02:19:43+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T18:25:22+00:00"
+          "tidspunkt": "2026-12-08T18:25:22+00:00",
+          "saltet": "2026-12-08T02:19:49+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T02:19:49+00:00"
+          }
         },
         "pos": [
           56.041,
@@ -755,7 +969,7 @@
         "ingen_registrering": 4
       },
       "seneste_saltning": "2026-12-08T18:30:44+00:00",
-      "timer_siden_saltning": 0.8,
+      "timer_siden_saltning": 1.0,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null
     },
@@ -769,21 +983,30 @@
       "tekst": "Der saltes nu",
       "fordeling": {
         "salter_nu": 3,
-        "saltet_12t": 4,
-        "saltet_48t": 13,
+        "saltet_12t": 3,
+        "saltet_48t": 14,
         "ikke_for_nylig": 43,
         "ingen_registrering": 7
       },
       "seneste_saltning": "2026-12-08T17:32:06+00:00",
-      "timer_siden_saltning": 1.8,
+      "timer_siden_saltning": 2.0,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T02:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-07T02:00:00+00:00",
+            "roadClass2": "2026-12-07T02:00:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T02:00:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-07T02:00:00+00:00"
+          }
         },
         "pos": [
           57.119,
@@ -805,15 +1028,25 @@
         "ikke_for_nylig": 12
       },
       "seneste_saltning": "2026-12-08T16:31:00+00:00",
-      "timer_siden_saltning": 2.8,
+      "timer_siden_saltning": 3.0,
       "kildedata_opdateret": "2026-12-03T01:08:24.877000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T16:31:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-04T04:34:00+00:00",
+            "roadClass2": "2026-12-07T02:15:00+00:00",
+            "roadClass1": "2026-12-08T16:31:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T02:15:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T02:15:00+00:00"
+          }
         },
         "pos": [
           55.4649,
@@ -830,25 +1063,34 @@
       "status": "saltet_12t",
       "tekst": "Saltet inden for 12 timer",
       "fordeling": {
-        "saltet_12t": 5,
-        "saltet_48t": 45,
+        "saltet_12t": 4,
+        "saltet_48t": 46,
         "ikke_for_nylig": 91,
         "ingen_registrering": 100
       },
       "seneste_saltning": "2026-12-08T17:50:01+00:00",
-      "timer_siden_saltning": 1.5,
+      "timer_siden_saltning": 1.7,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T06:49:11+00:00"
+          "tidspunkt": "2026-12-08T06:49:11+00:00",
+          "saltet": "2026-12-07T22:06:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-07T22:06:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T06:49:11+00:00"
+          "tidspunkt": "2026-12-08T06:49:11+00:00",
+          "saltet": "2026-12-07T22:06:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-11-25T15:34:27+00:00",
+            "cyclepathClass1": "2026-12-07T22:06:00+00:00"
+          }
         },
         "pos": [
           55.685,
@@ -871,19 +1113,28 @@
         "ingen_registrering": 35
       },
       "seneste_saltning": "2026-12-08T18:12:47+00:00",
-      "timer_siden_saltning": 1.1,
+      "timer_siden_saltning": 1.3,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T16:51:54+00:00"
+          "tidspunkt": "2026-12-08T16:51:54+00:00",
+          "saltet": "2026-12-08T16:52:00+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-08T02:04:00+00:00",
+            "roadClass1": "2026-12-08T16:52:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T16:51:54+00:00"
+          "tidspunkt": "2026-12-08T16:51:54+00:00",
+          "saltet": "2026-12-08T02:04:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T02:04:00+00:00"
+          }
         },
         "pos": [
           55.46,
@@ -904,14 +1155,19 @@
         "ingen_registrering": 48
       },
       "seneste_saltning": "2025-09-23T09:08:50+00:00",
-      "timer_siden_saltning": 10594.2,
+      "timer_siden_saltning": 10594.4,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T17:48:54+00:00"
+          "tidspunkt": "2026-12-08T17:48:54+00:00",
+          "saltet": "2026-12-08T17:48:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T17:48:00+00:00",
+            "roadClass2": "2026-12-08T17:48:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
@@ -938,7 +1194,7 @@
         "ingen_registrering": 83
       },
       "seneste_saltning": "2026-12-08T18:55:20+00:00",
-      "timer_siden_saltning": 0.4,
+      "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
@@ -950,7 +1206,12 @@
             "roadClass2",
             "roadClass3"
           ],
-          "tidspunkt": "2026-12-08T15:40:04+00:00"
+          "tidspunkt": "2026-12-08T15:40:04+00:00",
+          "saltet": "2026-12-08T15:44:03+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-04T03:21:00+00:00",
+            "roadClass1": "2026-12-08T15:44:03+00:00"
+          }
         },
         "cykelstier": {
           "status": "glat",
@@ -959,7 +1220,12 @@
             "cyclepathClass1",
             "cyclepathClass2"
           ],
-          "tidspunkt": "2026-12-08T15:40:04+00:00"
+          "tidspunkt": "2026-12-08T15:40:04+00:00",
+          "saltet": "2026-12-04T03:21:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-04T03:21:00+00:00",
+            "cyclepathClass2": "2026-12-04T03:21:00+00:00"
+          }
         },
         "pos": [
           54.781,
@@ -980,15 +1246,26 @@
         "saltet_48t": 11
       },
       "seneste_saltning": "2026-12-08T08:00:00+00:00",
-      "timer_siden_saltning": 11.3,
+      "timer_siden_saltning": 11.5,
       "kildedata_opdateret": "2026-12-06T08:05:32.917000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T08:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-07T01:55:00+00:00",
+            "roadClass4": "2026-12-07T01:55:00+00:00",
+            "roadClass2": "2026-12-08T02:00:00+00:00",
+            "roadClass1": "2026-12-08T08:00:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:00:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-08T02:00:00+00:00"
+          }
         },
         "pos": [
           56.638,
@@ -1012,15 +1289,24 @@
         "ingen_registrering": 50
       },
       "seneste_saltning": "2026-12-08T17:26:10+00:00",
-      "timer_siden_saltning": 1.9,
+      "timer_siden_saltning": 2.1,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T05:10:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T02:12:10+00:00",
+            "roadClass2": "2026-12-08T05:10:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-06T16:21:41+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-06T16:21:41+00:00"
+          }
         },
         "pos": [
           56.8,
@@ -1041,19 +1327,29 @@
         "saltet_48t": 50
       },
       "seneste_saltning": "2026-12-08T11:51:00+00:00",
-      "timer_siden_saltning": 7.5,
+      "timer_siden_saltning": 7.7,
       "kildedata_opdateret": "2026-12-07T11:40:30.163000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T11:40:30.163000+00:00"
+          "tidspunkt": "2026-12-07T11:40:30.163000+00:00",
+          "saltet": "2026-12-08T11:51:00+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-07T03:06:00+00:00",
+            "roadClass1": "2026-12-08T11:51:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T11:40:30.163000+00:00"
+          "tidspunkt": "2026-12-07T11:40:30.163000+00:00",
+          "saltet": "2026-12-07T03:06:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T03:06:00+00:00",
+            "cyclepathClass2": "2026-12-07T03:06:00+00:00"
+          }
         },
         "pos": [
           55.519,
@@ -1073,7 +1369,7 @@
         "salter_nu": 14
       },
       "seneste_saltning": "2026-12-08T16:18:00+00:00",
-      "timer_siden_saltning": 3.0,
+      "timer_siden_saltning": 3.2,
       "kildedata_opdateret": "2026-12-08T16:16:20.323000+00:00",
       "advarsel": null,
       "foere": {
@@ -1085,7 +1381,13 @@
             "roadClass2",
             "roadClass3"
           ],
-          "tidspunkt": "2026-12-08T16:16:20.323000+00:00"
+          "tidspunkt": "2026-12-08T16:16:20.323000+00:00",
+          "saltet": "2026-12-08T16:18:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T16:18:00+00:00",
+            "roadClass2": "2026-12-08T16:18:00+00:00",
+            "roadClass3": "2026-12-08T16:18:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "ukendt"
@@ -1112,15 +1414,26 @@
         "ingen_registrering": 111
       },
       "seneste_saltning": "2026-12-08T17:41:29+00:00",
-      "timer_siden_saltning": 1.6,
+      "timer_siden_saltning": 1.8,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T11:30:16+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-12-07T05:08:02+00:00",
+            "roadClass3": "2026-12-07T05:29:13+00:00",
+            "roadClass1": "2026-12-08T11:30:16+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T11:30:20+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-07T00:53:49+00:00",
+            "cyclepathClass1": "2026-12-08T11:30:20+00:00"
+          }
         },
         "pos": [
           55.384,
@@ -1141,15 +1454,26 @@
         "ikke_for_nylig": 49
       },
       "seneste_saltning": "2026-12-08T13:09:00+00:00",
-      "timer_siden_saltning": 6.2,
+      "timer_siden_saltning": 6.4,
       "kildedata_opdateret": "2026-11-30T05:25:07.687000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T13:09:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-02-01T12:25:00+00:00",
+            "roadClass4": "2026-02-01T12:25:00+00:00",
+            "roadClass2": "2026-12-08T10:13:00+00:00",
+            "roadClass1": "2026-12-08T13:09:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-27T02:33:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-11-27T02:33:00+00:00"
+          }
         },
         "pos": [
           56.458,
@@ -1169,14 +1493,20 @@
         "saltet_48t": 16
       },
       "seneste_saltning": "2026-12-08T02:17:00+00:00",
-      "timer_siden_saltning": 17.1,
+      "timer_siden_saltning": 17.2,
       "kildedata_opdateret": "2026-12-08T09:27:18.423000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:27:18.423000+00:00"
+          "tidspunkt": "2026-12-08T09:27:18.423000+00:00",
+          "saltet": "2026-12-08T02:17:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T02:17:00+00:00",
+            "roadClass2": "2026-12-08T02:17:00+00:00",
+            "roadClass3": "2026-12-08T02:17:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "ukendt"
@@ -1199,19 +1529,30 @@
         "ikke_for_nylig": 61
       },
       "seneste_saltning": "2026-12-06T18:26:00+00:00",
-      "timer_siden_saltning": 48.9,
+      "timer_siden_saltning": 49.1,
       "kildedata_opdateret": "2026-12-07T16:13:17.220000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T16:13:17.220000+00:00"
+          "tidspunkt": "2026-12-07T16:13:17.220000+00:00",
+          "saltet": "2026-12-06T18:07:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-02-06T01:58:51.573000+00:00",
+            "roadClass4": "2026-02-06T01:58:51.573000+00:00",
+            "roadClass1": "2026-12-06T15:00:00+00:00",
+            "roadClass2": "2026-12-06T18:07:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-07T16:13:17.220000+00:00"
+          "tidspunkt": "2026-12-07T16:13:17.220000+00:00",
+          "saltet": "2026-12-06T18:26:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-06T18:26:00+00:00"
+          }
         },
         "pos": [
           56.0432,
@@ -1234,7 +1575,7 @@
         "ingen_registrering": 181
       },
       "seneste_saltning": "2026-12-08T18:54:54+00:00",
-      "timer_siden_saltning": 0.4,
+      "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
@@ -1245,7 +1586,12 @@
             "roadClass1",
             "roadClass2"
           ],
-          "tidspunkt": "2026-12-08T14:34:23+00:00"
+          "tidspunkt": "2026-12-08T14:34:23+00:00",
+          "saltet": "2026-12-08T13:30:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T13:30:00+00:00",
+            "roadClass2": "2026-12-08T13:30:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "glat",
@@ -1253,7 +1599,11 @@
           "klasser": [
             "cyclepathClass2"
           ],
-          "tidspunkt": "2026-12-08T14:34:23+00:00"
+          "tidspunkt": "2026-12-08T14:34:23+00:00",
+          "saltet": "2026-12-08T13:30:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T13:30:00+00:00"
+          }
         },
         "pos": [
           55.641,
@@ -1273,15 +1623,26 @@
         "ikke_for_nylig": 13
       },
       "seneste_saltning": "2026-12-03T00:01:00+00:00",
-      "timer_siden_saltning": 139.3,
+      "timer_siden_saltning": 139.5,
       "kildedata_opdateret": "2026-11-20T06:29:55.913000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-03T00:01:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-03T00:01:00+00:00",
+            "roadClass2": "2026-12-03T00:01:00+00:00",
+            "roadClass3": "2026-12-03T00:01:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-03T00:01:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-03T00:01:00+00:00",
+            "cyclepathClass2": "2026-12-03T00:01:00+00:00"
+          }
         },
         "pos": [
           55.811,
@@ -1330,7 +1691,7 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-08T02:05:00+00:00",
-      "timer_siden_saltning": 17.3,
+      "timer_siden_saltning": 17.4,
       "kildedata_opdateret": "2026-12-08T02:23:45.310000+00:00",
       "advarsel": null,
       "foere": {
@@ -1341,10 +1702,23 @@
             "roadClass1",
             "roadClass2"
           ],
-          "tidspunkt": "2026-12-08T02:23:45.310000+00:00"
+          "tidspunkt": "2026-12-08T02:23:45.310000+00:00",
+          "saltet": "2026-12-08T02:00:00+00:00",
+          "saltet_klasser": {
+            "roadClass4": "2026-11-17T02:00:36.707000+00:00",
+            "roadClass3": "2026-12-07T02:06:00+00:00",
+            "roadClass1": "2026-12-08T02:00:00+00:00",
+            "roadClass2": "2026-12-08T02:00:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:05:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass4": "2026-10-14T09:50:16.197000+00:00",
+            "cyclepathClass3": "2026-12-07T02:07:00+00:00",
+            "cyclepathClass2": "2026-12-08T02:05:00+00:00"
+          }
         },
         "pos": [
           56.1968,
@@ -1366,15 +1740,25 @@
         "ikke_for_nylig": 14
       },
       "seneste_saltning": "2026-12-08T15:30:00+00:00",
-      "timer_siden_saltning": 3.8,
+      "timer_siden_saltning": 4.0,
       "kildedata_opdateret": "2026-12-06T15:31:06.730000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T15:30:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-27T02:44:00+00:00",
+            "roadClass1": "2026-12-08T02:37:00+00:00",
+            "roadClass2": "2026-12-08T15:30:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T15:30:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T15:30:00+00:00"
+          }
         },
         "pos": [
           56.051,
@@ -1397,12 +1781,17 @@
         "ingen_registrering": 6
       },
       "seneste_saltning": "2026-12-08T16:37:43+00:00",
-      "timer_siden_saltning": 2.7,
+      "timer_siden_saltning": 2.9,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-29T03:27:08+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-11-29T02:00:00+00:00",
+            "roadClass2": "2026-11-29T03:27:08+00:00"
+          }
         },
         "cykelstier": {
           "status": "ukendt"
@@ -1426,7 +1815,7 @@
         "ikke_for_nylig": 17
       },
       "seneste_saltning": "2026-12-08T17:37:00+00:00",
-      "timer_siden_saltning": 1.7,
+      "timer_siden_saltning": 1.9,
       "kildedata_opdateret": "2026-12-08T17:36:49.113000+00:00",
       "advarsel": null,
       "foere": {
@@ -1436,10 +1825,20 @@
           "klasser": [
             "roadClass2"
           ],
-          "tidspunkt": "2026-12-08T17:36:49.113000+00:00"
+          "tidspunkt": "2026-12-08T17:36:49.113000+00:00",
+          "saltet": "2026-12-08T17:37:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-04T03:26:00+00:00",
+            "roadClass1": "2026-12-08T17:37:00+00:00",
+            "roadClass2": "2026-12-08T17:37:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-04T03:26:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-04T03:26:00+00:00"
+          }
         },
         "pos": [
           55.38,
@@ -1457,20 +1856,24 @@
       "tekst": "Der saltes nu",
       "fordeling": {
         "salter_nu": 8,
-        "saltet_12t": 73,
-        "saltet_48t": 274,
+        "saltet_12t": 69,
+        "saltet_48t": 278,
         "ikke_for_nylig": 485,
         "ingen_registrering": 1689
       },
       "seneste_saltning": "2026-12-08T15:46:01+00:00",
-      "timer_siden_saltning": 3.6,
+      "timer_siden_saltning": 3.7,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T06:49:46+00:00"
+          "tidspunkt": "2026-12-08T06:49:46+00:00",
+          "saltet": "2026-12-08T02:29:13+00:00",
+          "saltet_klasser": {
+            "stateRoads": "2026-12-08T02:29:13+00:00"
+          }
         },
         "cykelstier": {
           "status": "ukendt"
@@ -1496,19 +1899,28 @@
         "ingen_registrering": 1502
       },
       "seneste_saltning": "2026-12-08T18:15:45+00:00",
-      "timer_siden_saltning": 1.1,
+      "timer_siden_saltning": 1.2,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T13:04:20+00:00"
+          "tidspunkt": "2026-12-08T13:04:20+00:00",
+          "saltet": "2026-12-08T13:04:24+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T13:04:23+00:00",
+            "roadClass2": "2026-12-08T13:04:24+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T13:04:20+00:00"
+          "tidspunkt": "2026-12-08T13:04:20+00:00",
+          "saltet": "2026-12-08T13:04:25+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T13:04:25+00:00"
+          }
         },
         "pos": [
           55.07,
@@ -1529,15 +1941,26 @@
         "ikke_for_nylig": 40
       },
       "seneste_saltning": "2026-12-08T02:39:00+00:00",
-      "timer_siden_saltning": 16.7,
+      "timer_siden_saltning": 16.9,
       "kildedata_opdateret": "2026-12-04T07:03:34.620000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:39:00+00:00",
+          "saltet_klasser": {
+            "roadClass4": "2026-01-12T06:00:00+00:00",
+            "roadClass3": "2026-11-27T06:00:00+00:00",
+            "roadClass1": "2026-12-08T01:05:00+00:00",
+            "roadClass2": "2026-12-08T02:39:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-07T03:00:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T03:00:00+00:00"
+          }
         },
         "pos": [
           56.3124,
@@ -1559,19 +1982,30 @@
         "ikke_for_nylig": 15
       },
       "seneste_saltning": "2026-12-08T14:05:00+00:00",
-      "timer_siden_saltning": 5.3,
+      "timer_siden_saltning": 5.4,
       "kildedata_opdateret": "2026-12-08T09:17:01.797000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:17:01.797000+00:00"
+          "tidspunkt": "2026-12-08T09:17:01.797000+00:00",
+          "saltet": "2026-12-08T14:05:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-11-26T03:30:00+00:00",
+            "roadClass2": "2026-12-07T03:16:00+00:00",
+            "roadClass1": "2026-12-08T14:05:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:17:01.797000+00:00"
+          "tidspunkt": "2026-12-08T09:17:01.797000+00:00",
+          "saltet": "2026-12-07T03:16:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-07T03:16:00+00:00",
+            "cyclepathClass2": "2026-12-07T03:16:00+00:00"
+          }
         },
         "pos": [
           54.9128,
@@ -1594,19 +2028,28 @@
         "ingen_registrering": 33
       },
       "seneste_saltning": "2026-12-08T11:31:29+00:00",
-      "timer_siden_saltning": 7.8,
+      "timer_siden_saltning": 8.0,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T10:20:32+00:00"
+          "tidspunkt": "2026-12-08T10:20:32+00:00",
+          "saltet": "2026-12-08T05:02:28+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T02:02:05+00:00",
+            "roadClass2": "2026-12-08T05:02:28+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T10:20:32+00:00"
+          "tidspunkt": "2026-12-08T10:20:32+00:00",
+          "saltet": "2026-12-08T05:02:31+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T05:02:31+00:00"
+          }
         },
         "pos": [
           56.976,
@@ -1627,19 +2070,33 @@
         "ikke_for_nylig": 30
       },
       "seneste_saltning": "2026-12-08T14:01:00+00:00",
-      "timer_siden_saltning": 5.3,
+      "timer_siden_saltning": 5.5,
       "kildedata_opdateret": "2026-12-08T09:17:16.267000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:17:16.267000+00:00"
+          "tidspunkt": "2026-12-08T09:17:16.267000+00:00",
+          "saltet": "2026-12-08T14:01:00+00:00",
+          "saltet_klasser": {
+            "roadClass2": "2026-11-24T01:35:00+00:00",
+            "roadClass3": "2026-12-05T03:24:00+00:00",
+            "roadClass4": "2026-12-05T03:24:00+00:00",
+            "roadClass1": "2026-12-08T14:01:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:17:16.267000+00:00"
+          "tidspunkt": "2026-12-08T09:17:16.267000+00:00",
+          "saltet": "2026-12-05T03:24:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass1": "2026-12-05T03:23:00+00:00",
+            "cyclepathClass2": "2026-12-05T03:23:00+00:00",
+            "cyclepathClass3": "2026-12-05T03:24:00+00:00",
+            "cyclepathClass4": "2026-12-05T03:24:00+00:00"
+          }
         },
         "pos": [
           54.9606,
@@ -1659,19 +2116,29 @@
         "salter_nu": 49
       },
       "seneste_saltning": "2026-12-08T13:59:00+00:00",
-      "timer_siden_saltning": 5.4,
+      "timer_siden_saltning": 5.5,
       "kildedata_opdateret": "2026-12-08T09:18:02.720000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:18:02.720000+00:00"
+          "tidspunkt": "2026-12-08T09:18:02.720000+00:00",
+          "saltet": "2026-12-08T13:59:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T13:59:00+00:00",
+            "roadClass2": "2026-12-08T13:59:00+00:00",
+            "roadClass3": "2026-12-08T13:59:00+00:00"
+          }
         },
         "cykelstier": {
           "status": "normal",
           "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T09:18:02.720000+00:00"
+          "tidspunkt": "2026-12-08T09:18:02.720000+00:00",
+          "saltet": "2026-12-08T13:59:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T13:59:00+00:00"
+          }
         },
         "pos": [
           55.484,
@@ -1691,15 +2158,25 @@
         "saltet_48t": 141
       },
       "seneste_saltning": "2026-12-08T05:01:00+00:00",
-      "timer_siden_saltning": 14.3,
+      "timer_siden_saltning": 14.5,
       "kildedata_opdateret": "2026-12-07T07:09:55.590000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T05:01:00+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T01:05:00+00:00",
+            "roadClass2": "2026-12-08T05:01:00+00:00",
+            "roadClass3": "2026-12-08T05:01:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T05:01:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T05:01:00+00:00"
+          }
         },
         "pos": [
           55.718,
@@ -1720,15 +2197,25 @@
         "ikke_for_nylig": 9
       },
       "seneste_saltning": "2026-12-08T01:26:00+00:00",
-      "timer_siden_saltning": 17.9,
+      "timer_siden_saltning": 18.1,
       "kildedata_opdateret": "2026-11-29T21:03:24.713000+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T01:26:00+00:00",
+          "saltet_klasser": {
+            "roadClass3": "2026-12-05T02:04:00+00:00",
+            "roadClass1": "2026-12-08T01:26:00+00:00",
+            "roadClass2": "2026-12-08T01:26:00+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-12-08T01:26:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T01:26:00+00:00"
+          }
         },
         "pos": [
           56.846,
@@ -1752,19 +2239,24 @@
         "ingen_registrering": 36
       },
       "seneste_saltning": "2026-12-08T18:52:47+00:00",
-      "timer_siden_saltning": 0.5,
+      "timer_siden_saltning": 0.6,
       "kildedata_opdateret": "2026-12-08T18:56:45+00:00",
       "advarsel": null,
       "foere": {
         "veje": {
-          "status": "normal",
-          "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T14:20:31+00:00"
+          "status": "ukendt",
+          "saltet": "2026-12-08T14:20:36+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-12-08T14:20:35+00:00",
+            "roadClass2": "2026-12-08T14:20:36+00:00"
+          }
         },
         "cykelstier": {
-          "status": "normal",
-          "tekst": "Normalt føre efter årstiden",
-          "tidspunkt": "2026-12-08T14:20:31+00:00"
+          "status": "ukendt",
+          "saltet": "2026-12-08T02:30:00+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-12-08T02:30:00+00:00"
+          }
         },
         "pos": [
           56.478,
@@ -1784,15 +2276,25 @@
         "ikke_for_nylig": 86
       },
       "seneste_saltning": "2026-11-23T00:39:30.113000+00:00",
-      "timer_siden_saltning": 378.7,
+      "timer_siden_saltning": 378.9,
       "kildedata_opdateret": "2026-11-23T06:29:45.963000+00:00",
       "advarsel": "Kommunens data er ikke opdateret i over 14 dage – kan være gået i stå.",
       "foere": {
         "veje": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-23T00:39:30.113000+00:00",
+          "saltet_klasser": {
+            "roadClass1": "2026-11-23T00:39:30.113000+00:00",
+            "roadClass2": "2026-11-23T00:39:30.113000+00:00",
+            "roadClass3": "2026-11-23T00:39:30.113000+00:00"
+          }
         },
         "cykelstier": {
-          "status": "ukendt"
+          "status": "ukendt",
+          "saltet": "2026-11-23T00:39:30.113000+00:00",
+          "saltet_klasser": {
+            "cyclepathClass2": "2026-11-23T00:39:30.113000+00:00"
+          }
         },
         "pos": [
           55.0245,
@@ -1804,10 +2306,20 @@
   "foere_kommuner": {
     "Frederiksberg Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-26T02:13:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-11-26T02:13:00+00:00",
+          "roadClass2": "2026-11-26T02:13:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-26T02:13:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-26T02:13:00+00:00",
+          "cyclepathClass2": "2026-11-26T02:13:00+00:00"
+        }
       },
       "pos": [
         55.682,
@@ -1816,10 +2328,19 @@
     },
     "Ballerup Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-20T20:24:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-11-20T20:24:00+00:00",
+          "roadClass2": "2026-11-20T20:24:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-20T20:24:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-20T20:24:00+00:00"
+        }
       },
       "pos": [
         55.733,
@@ -1830,12 +2351,21 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T11:44:23+00:00"
+        "tidspunkt": "2026-12-08T11:44:23+00:00",
+        "saltet": "2026-12-08T11:43:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T11:43:00+00:00",
+          "roadClass2": "2026-12-08T11:43:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T11:44:23+00:00"
+        "tidspunkt": "2026-12-08T11:44:23+00:00",
+        "saltet": "2026-12-08T11:44:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-08T11:44:00+00:00"
+        }
       },
       "pos": [
         55.593,
@@ -1880,10 +2410,22 @@
     },
     "Hvidovre Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-27T07:57:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-11-27T07:57:00+00:00",
+          "roadClass2": "2026-11-27T07:57:00+00:00",
+          "roadClass3": "2026-11-27T07:57:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-27T07:59:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-27T07:59:00+00:00",
+          "cyclepathClass2": "2026-11-27T07:59:00+00:00",
+          "cyclepathClass3": "2026-11-27T07:59:00+00:00"
+        }
       },
       "pos": [
         55.651,
@@ -1892,7 +2434,12 @@
     },
     "Lyngby-Taarbæk Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-24T04:37:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-11-24T04:37:00+00:00",
+          "roadClass2": "2026-11-24T04:37:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "ukendt"
@@ -1906,12 +2453,21 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T18:14:51+00:00"
+        "tidspunkt": "2026-12-08T18:14:51+00:00",
+        "saltet": "2026-12-08T18:14:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T18:14:00+00:00",
+          "roadClass2": "2026-12-08T18:14:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T18:14:51+00:00"
+        "tidspunkt": "2026-12-08T18:14:51+00:00",
+        "saltet": "2026-12-08T18:14:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-08T18:14:00+00:00"
+        }
       },
       "pos": [
         55.623,
@@ -1932,10 +2488,21 @@
     },
     "Furesø Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T01:55:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T01:55:00+00:00",
+          "roadClass2": "2026-12-08T01:55:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T01:55:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass3": "2026-12-03T02:07:00+00:00",
+          "cyclepathClass1": "2026-12-08T01:55:00+00:00",
+          "cyclepathClass2": "2026-12-08T01:55:00+00:00"
+        }
       },
       "pos": [
         55.797,
@@ -1944,10 +2511,22 @@
     },
     "Allerød Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T02:00:00+00:00",
+        "saltet_klasser": {
+          "roadClass3": "2026-11-19T20:29:00+00:00",
+          "roadClass1": "2026-12-08T01:58:00+00:00",
+          "roadClass2": "2026-12-08T02:00:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-25T19:48:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-11-19T20:30:00+00:00",
+          "cyclepathClass3": "2026-11-19T20:30:00+00:00",
+          "cyclepathClass1": "2026-11-25T19:48:00+00:00"
+        }
       },
       "pos": [
         55.864,
@@ -1973,12 +2552,20 @@
         "klasser": [
           "roadClass1"
         ],
-        "tidspunkt": "2026-12-08T17:48:38+00:00"
+        "tidspunkt": "2026-12-08T17:48:38+00:00",
+        "saltet": "2026-12-08T17:48:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T17:48:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T17:48:38+00:00"
+        "tidspunkt": "2026-12-08T17:48:38+00:00",
+        "saltet": "2026-11-25T23:18:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-25T23:18:00+00:00"
+        }
       },
       "pos": [
         55.837,
@@ -1987,10 +2574,20 @@
     },
     "Halsnæs Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-27T01:20:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-11-27T01:20:00+00:00",
+          "roadClass2": "2026-11-27T01:20:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-26T01:19:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-26T01:19:00+00:00",
+          "cyclepathClass2": "2026-11-26T01:19:00+00:00"
+        }
       },
       "pos": [
         55.987,
@@ -1999,10 +2596,19 @@
     },
     "Solrød Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T02:54:00+00:00",
+        "saltet_klasser": {
+          "roadClass2": "2026-10-28T11:53:00+00:00",
+          "roadClass1": "2026-12-08T02:54:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-22T02:07:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-11-22T02:07:00+00:00"
+        }
       },
       "pos": [
         55.542,
@@ -2017,7 +2623,12 @@
           "roadClass1",
           "roadClass2"
         ],
-        "tidspunkt": "2026-12-08T14:26:02+00:00"
+        "tidspunkt": "2026-12-08T14:26:02+00:00",
+        "saltet": "2026-12-08T14:25:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T14:25:00+00:00",
+          "roadClass2": "2026-12-08T14:25:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "glat",
@@ -2025,7 +2636,11 @@
         "klasser": [
           "cyclepathClass2"
         ],
-        "tidspunkt": "2026-12-08T14:26:02+00:00"
+        "tidspunkt": "2026-12-08T14:26:02+00:00",
+        "saltet": "2026-12-08T14:25:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-08T14:25:00+00:00"
+        }
       },
       "pos": [
         56.063,
@@ -2041,7 +2656,13 @@
           "roadClass2",
           "roadClass3"
         ],
-        "tidspunkt": "2026-12-08T11:10:25+00:00"
+        "tidspunkt": "2026-12-08T11:10:25+00:00",
+        "saltet": "2026-12-08T11:10:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T11:10:00+00:00",
+          "roadClass2": "2026-12-08T11:10:00+00:00",
+          "roadClass3": "2026-12-08T11:10:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "glat",
@@ -2049,7 +2670,11 @@
         "klasser": [
           "cyclepathClass3"
         ],
-        "tidspunkt": "2026-12-08T11:10:25+00:00"
+        "tidspunkt": "2026-12-08T11:10:25+00:00",
+        "saltet": "2026-12-08T11:10:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass3": "2026-12-08T11:10:00+00:00"
+        }
       },
       "pos": [
         55.86,
@@ -2058,10 +2683,20 @@
     },
     "Holbæk Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-27T06:28:00+00:00",
+        "saltet_klasser": {
+          "roadClass2": "2026-11-27T06:26:00+00:00",
+          "roadClass1": "2026-11-27T06:28:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-27T06:27:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-11-27T06:27:00+00:00",
+          "cyclepathClass3": "2026-11-27T06:27:00+00:00"
+        }
       },
       "pos": [
         55.674,
@@ -2072,12 +2707,22 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T06:00:58+00:00"
+        "tidspunkt": "2026-12-08T06:00:58+00:00",
+        "saltet": "2026-12-08T02:03:00+00:00",
+        "saltet_klasser": {
+          "roadClass3": "2026-11-24T05:56:00+00:00",
+          "roadClass1": "2026-12-08T01:43:00+00:00",
+          "roadClass2": "2026-12-08T02:03:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T06:00:58+00:00"
+        "tidspunkt": "2026-12-08T06:00:58+00:00",
+        "saltet": "2026-12-08T02:03:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-08T02:03:00+00:00"
+        }
       },
       "pos": [
         55.276,
@@ -2093,7 +2738,12 @@
           "roadClass2",
           "roadClass3"
         ],
-        "tidspunkt": "2026-12-08T17:07:22+00:00"
+        "tidspunkt": "2026-12-08T17:07:22+00:00",
+        "saltet": "2026-12-08T17:06:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T17:06:00+00:00",
+          "roadClass2": "2026-12-08T17:06:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "glat",
@@ -2103,7 +2753,12 @@
           "cyclepathClass2",
           "cyclepathClass3"
         ],
-        "tidspunkt": "2026-12-08T17:07:22+00:00"
+        "tidspunkt": "2026-12-08T17:07:22+00:00",
+        "saltet": "2026-12-08T17:07:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-08T17:07:00+00:00",
+          "cyclepathClass2": "2026-12-08T17:07:00+00:00"
+        }
       },
       "pos": [
         55.63,
@@ -2119,12 +2774,24 @@
           "roadClass2",
           "roadClass3"
         ],
-        "tidspunkt": "2026-12-08T16:27:23+00:00"
+        "tidspunkt": "2026-12-08T16:27:23+00:00",
+        "saltet": "2026-12-08T16:27:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T16:27:00+00:00",
+          "roadClass2": "2026-12-08T16:27:00+00:00",
+          "roadClass3": "2026-12-08T16:27:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T16:27:23+00:00"
+        "tidspunkt": "2026-12-08T16:27:23+00:00",
+        "saltet": "2026-12-08T10:29:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-08T10:29:00+00:00",
+          "cyclepathClass2": "2026-12-08T10:29:00+00:00",
+          "cyclepathClass3": "2026-12-08T10:29:00+00:00"
+        }
       },
       "pos": [
         55.323,
@@ -2135,12 +2802,24 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T15:18:00+00:00"
+        "tidspunkt": "2026-12-08T15:18:00+00:00",
+        "saltet": "2026-12-08T15:17:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T12:50:00+00:00",
+          "roadClass2": "2026-12-08T15:17:00+00:00",
+          "roadClass3": "2026-12-08T15:17:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T15:18:00+00:00"
+        "tidspunkt": "2026-12-08T15:18:00+00:00",
+        "saltet": "2026-12-08T15:17:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-08T15:17:00+00:00",
+          "cyclepathClass2": "2026-12-08T15:17:00+00:00",
+          "cyclepathClass3": "2026-12-08T15:17:00+00:00"
+        }
       },
       "pos": [
         55.456,
@@ -2149,10 +2828,20 @@
     },
     "Næstved Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-03T07:08:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-03T07:08:00+00:00",
+          "roadClass2": "2026-12-03T07:08:00+00:00",
+          "roadClass3": "2026-12-03T07:08:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-03T07:09:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-03T07:09:00+00:00"
+        }
       },
       "pos": [
         55.235,
@@ -2161,10 +2850,20 @@
     },
     "Bornholm Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T03:47:45+00:00",
+        "saltet_klasser": {
+          "roadClass3": "2026-10-12T13:54:00+00:00",
+          "roadClass2": "2026-12-08T03:47:45+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-25T04:00:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-10-12T13:54:00+00:00",
+          "cyclepathClass1": "2026-11-25T04:00:00+00:00"
+        }
       },
       "pos": [
         55.15,
@@ -2173,10 +2872,22 @@
     },
     "Middelfart Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-03T10:59:37+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-02T23:20:00+00:00",
+          "roadClass2": "2026-12-03T10:59:35+00:00",
+          "roadClass3": "2026-12-03T10:59:37+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-03T10:59:41+00:00",
+        "saltet_klasser": {
+          "cyclepathClass1": "2026-12-03T10:59:38+00:00",
+          "cyclepathClass2": "2026-12-03T10:59:40+00:00",
+          "cyclepathClass3": "2026-12-03T10:59:41+00:00"
+        }
       },
       "pos": [
         55.491,
@@ -2185,10 +2896,20 @@
     },
     "Faaborg-Midtfyn Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-07T01:33:00+00:00",
+        "saltet_klasser": {
+          "roadClass3": "2026-12-03T21:49:00+00:00",
+          "roadClass1": "2026-12-07T01:33:00+00:00",
+          "roadClass2": "2026-12-07T01:33:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-03T21:49:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass3": "2026-12-03T21:49:00+00:00"
+        }
       },
       "pos": [
         55.2,
@@ -2199,12 +2920,23 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T13:55:46+00:00"
+        "tidspunkt": "2026-12-08T13:55:46+00:00",
+        "saltet": "2026-12-08T13:55:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T13:55:00+00:00",
+          "roadClass2": "2026-12-08T13:55:00+00:00",
+          "roadClass3": "2026-12-08T13:55:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T13:55:46+00:00"
+        "tidspunkt": "2026-12-08T13:55:46+00:00",
+        "saltet": "2026-12-08T13:55:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-08T13:55:00+00:00",
+          "cyclepathClass3": "2026-12-08T13:55:00+00:00"
+        }
       },
       "pos": [
         55.481,
@@ -2215,12 +2947,21 @@
       "veje": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T12:52:22+00:00"
+        "tidspunkt": "2026-12-08T12:52:22+00:00",
+        "saltet": "2026-12-08T12:52:00+00:00",
+        "saltet_klasser": {
+          "roadClass2": "2026-12-04T02:16:00+00:00",
+          "roadClass1": "2026-12-08T12:52:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "normal",
         "tekst": "Normalt føre efter årstiden",
-        "tidspunkt": "2026-12-08T12:52:22+00:00"
+        "tidspunkt": "2026-12-08T12:52:22+00:00",
+        "saltet": "2026-12-04T02:16:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-04T02:16:00+00:00"
+        }
       },
       "pos": [
         55.286,
@@ -2241,10 +2982,20 @@
     },
     "Varde Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-06T21:43:00+00:00",
+        "saltet_klasser": {
+          "roadClass3": "2026-12-04T03:01:00+00:00",
+          "roadClass2": "2026-12-06T03:39:00+00:00",
+          "roadClass1": "2026-12-06T21:43:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-04T03:01:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-04T03:01:00+00:00"
+        }
       },
       "pos": [
         55.685,
@@ -2253,10 +3004,21 @@
     },
     "Horsens Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T04:13:00+00:00",
+        "saltet_klasser": {
+          "roadClass1": "2026-12-08T02:09:00+00:00",
+          "roadClass2": "2026-12-08T02:09:00+00:00",
+          "roadClass3": "2026-12-08T04:13:00+00:00"
+        }
       },
       "cykelstier": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-12-08T02:09:00+00:00",
+        "saltet_klasser": {
+          "cyclepathClass2": "2026-12-08T02:09:00+00:00",
+          "cyclepathClass3": "2026-12-08T02:09:00+00:00"
+        }
       },
       "pos": [
         55.85,
@@ -2289,7 +3051,11 @@
     },
     "Norddjurs Kommune": {
       "veje": {
-        "status": "ukendt"
+        "status": "ukendt",
+        "saltet": "2026-11-25T10:32:00+00:00",
+        "saltet_klasser": {
+          "roadClass2": "2026-11-25T10:32:00+00:00"
+        }
       },
       "cykelstier": {
         "status": "ukendt"
