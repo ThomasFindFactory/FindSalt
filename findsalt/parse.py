@@ -142,6 +142,11 @@ def _float(s):
         return None
 
 
+def _valid_salting(ts):
+    """Vejdirektoratet bruger 1899-12-30 som 'ingen registrering'."""
+    return ts if ts is not None and ts.year >= 2000 else None
+
+
 def parse_road_conditions(path):
     """Føre pr. kommune og vejklasse (datasæt 59 og 727). Returnerer en liste af meldinger."""
     root = ET.parse(path).getroot()
@@ -159,6 +164,8 @@ def parse_road_conditions(path):
             "weather": _text(ed, "weatherRelatedRoadConditionType"),  # other / icyPatches / ...
             "comment": _text(ed, "DRDComment"),
             "time": parse_ts(_text(ed, "measurementOrCalculationTime")),
+            # Seneste saltning pr. vejklasse (det Trafikinfo viser). 1899-12-30 = ingen registrering.
+            "salting_time": _valid_salting(parse_ts(_text(ed, "DRDSaltingTime"))),
             "lat": _float(_text(ed, "latitude")),
             "lon": _float(_text(ed, "longitude")),
         })

@@ -10,6 +10,8 @@ Rutestatus:
 
 Vi siger aldrig "saltfri". Fravær af data er ikke det samme som en saltfri vej.
 """
+from datetime import timedelta
+
 from . import config
 from .timeutil import hours_between
 
@@ -169,6 +171,14 @@ def summarize_conditions(items, now, max_h):
         roads = [i for i in its if not i["road_class"].startswith("cyclepath")]
         cyc = [i for i in its if i["road_class"].startswith("cyclepath")]
         out[mun] = {"veje": _foere_group(roads, now, max_h), "cykelstier": _foere_group(cyc, now, max_h)}
+        # Seneste saltning pr. vejklasse (fra samme datasæt). Bruges, når kommunen ikke har saltning pr. rute.
+        for key, grp in (("veje", roads), ("cykelstier", cyc)):
+            st = [i["salting_time"] for i in grp if i.get("salting_time") and i["salting_time"] <= now + timedelta(minutes=10)]
+            if st:
+                out[mun][key]["saltet"] = max(st).isoformat()
+                out[mun][key]["saltet_klasser"] = {i["road_class"]: i["salting_time"].isoformat()
+                                                   for i in sorted(grp, key=lambda x: x.get("salting_time") or now)
+                                                   if i.get("salting_time") and i["salting_time"] <= now + timedelta(minutes=10)}
         pts = [(i["lat"], i["lon"]) for i in its if i.get("lat") and i.get("lon")]
         if pts:  # kommunens meldepunkt (bruges til markøren "Is og sneglat" på kortet)
             out[mun]["pos"] = [round(sum(p[0] for p in pts) / len(pts), 4), round(sum(p[1] for p in pts) / len(pts), 4)]
