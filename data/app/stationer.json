@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-08T04:20:25.918710+00:00",
+  "genereret": "2026-12-08T04:22:42.714737+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -830,21 +830,6 @@
       "frysepunkt_c": -0.2,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
-    },
-    {
-      "station_id": "1161",
-      "navn": "Endrupvej",
-      "lat": 55.997765,
-      "lon": 12.407879,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 3.8,
-      "vejbane": null,
-      "maalt": "2026-12-08T03:47:00+00:00",
-      "dugpunkt_c": 4.36951,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
     },
     {
       "station_id": "1162",
@@ -10789,24 +10774,6 @@
       "frysepunkt_c": -8.4,
       "risiko": "mulig",
       "risiko_grund": "salt holder vejen fri (frysepunkt -8.4 °C)"
-    },
-    {
-      "station_id": "6141",
-      "navn": "Hallundvej",
-      "lat": 57.24744,
-      "lon": 10.078796,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": -1.4,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-08T03:50:00+00:00",
-      "dugpunkt_c": 3.5,
-      "frysepunkt_c": -0.2,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
     },
     {
       "station_id": "6144",
