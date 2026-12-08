@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-08T12:36:50.012999+00:00",
+  "genereret": "2026-12-08T12:40:31.291136+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -883,21 +883,6 @@
       "vejbane": null,
       "maalt": "2026-12-08T12:22:00+00:00",
       "dugpunkt_c": -0.334413,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1165",
-      "navn": "Vejenbrødvej",
-      "lat": 55.933304,
-      "lon": 12.472089,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-08T12:08:00+00:00",
-      "dugpunkt_c": 0.103187,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -9673,24 +9658,6 @@
       "frysepunkt_c": -2.5,
       "risiko": "mulig",
       "risiko_grund": "salt holder vejen fri (frysepunkt -2.5 °C)"
-    },
-    {
-      "station_id": "5180",
-      "navn": "Rydhave",
-      "lat": 56.44895,
-      "lon": 8.743332,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 0.6,
-      "vejtemperatur_c": 2.8,
-      "vejbane": [
-        "moist",
-        "other"
-      ],
-      "maalt": "2026-12-08T12:10:00+00:00",
-      "dugpunkt_c": 3.0,
-      "frysepunkt_c": -2.4,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -2.4 °C)"
     },
     {
       "station_id": "5181",
