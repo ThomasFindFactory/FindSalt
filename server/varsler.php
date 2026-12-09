@@ -18,6 +18,7 @@ const BETA_SLUT = '2027-04-01';
 const STALE_H   = 3;      // data ældre end dette: send intet
 const SALT_PAUSE_H = 12;  // højst ét "der saltes nu" pr. område pr. abonnent pr. 12 t
 const MAX_MAILS = 300;    // pr. kørsel
+const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
 
 $DIR = __DIR__ . '/data';
 if (!is_dir($DIR)) mkdir($DIR, 0750, true);
@@ -25,6 +26,7 @@ if (!file_exists("$DIR/.htaccess")) file_put_contents("$DIR/.htaccess", "Require
 $SUBS  = "$DIR/varsler.json";
 $STATE = "$DIR/varsler-state.json";
 
+function hc($suffix = '') { if (getenv('FS_DATA_URL') || strpos(HC_VARSLER, 'https://') !== 0) return; @file_get_contents(HC_VARSLER . $suffix, false, stream_context_create(['http' => ['timeout' => 5]])); }
 function jload($f) { return file_exists($f) ? (json_decode(file_get_contents($f), true) ?: []) : []; }
 function jsave($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
 function navn($k) { return trim(preg_replace('/\s+Kommune$/u', '', (string)$k)); }
@@ -140,15 +142,15 @@ if ($method === 'GET' && $a === 'tjek') {
         $raw = @file_get_contents($u . '?t=' . time(), false, $ctx);
         if ($raw && ($j = json_decode($raw, true)) && !empty($j['kommuner'])) { $K = $j; break; }
     }
-    if (!$K) { jsave($STATE, $st); echo json_encode(['ok' => false, 'fejl' => 'ingen data']); exit; }
+    if (!$K) { jsave($STATE, $st); hc('/fail'); echo json_encode(['ok' => false, 'fejl' => 'ingen data']); exit; }
     $alder = (time() - strtotime($K['genereret'])) / 3600;
-    if ($alder > STALE_H) { jsave($STATE, $st); echo json_encode(['ok' => false, 'fejl' => 'data for gamle', 'timer' => round($alder, 1)]); exit; }
+    if ($alder > STALE_H) { jsave($STATE, $st); hc('/log'); echo json_encode(['ok' => false, 'fejl' => 'data for gamle', 'timer' => round($alder, 1)]); exit; }
 
     $nu = [];
     foreach ($K['kommuner'] as $m) $nu[navn($m['kommune'])] = $m;
     $forrige = $st['status'] ?? null;               // status ved sidste tjek
     $st['status'] = array_map(fn($m) => $m['status'], $nu);
-    if ($forrige === null) { jsave($STATE, $st); echo json_encode(['ok' => true, 'init' => true]); exit; }  // første kørsel: send intet
+    if ($forrige === null) { jsave($STATE, $st); hc(); echo json_encode(['ok' => true, 'init' => true]); exit; }  // første kørsel: send intet
 
     $sendt = 0; $log = [];
     $fk = []; foreach (($K['foere_kommuner'] ?? []) as $k => $f) $fk[navn($k)] = $f;   // kommuner, der kun melder glat
@@ -201,11 +203,11 @@ if ($method === 'GET' && $a === 'tjek') {
             $subj = count($emne) === 1 ? $emne[0] : $emne[0] . ' m.fl.';
             $body = "Hej\n\n" . implode("\n", $linjer) . "\n\nSe status: " . APP_URL . "\n\n" .
                 "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.\n" .
-                "Data: Vejdirektoratet. Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
+                "Data: Vejdirektoratet (www.vd.dk). Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
                 "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
             $html = mail_html($subj, '', $pkt, ['Se status på kortet', APP_URL],
                 ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Kør efter forholdene.',
-                 'Vejdata fra 85 kommuner og samtlige statsveje i Danmark. Gratis i testperioden til 1. april 2027.'],
+                 'Vejdata fra 85 kommuner og samtlige statsveje i Danmark – kilde: Vejdirektoratet (www.vd.dk). Gratis i testperioden til 1. april 2027.'],
                 [['Ret dine varsler', minside($tok)], ['Afmeld', SELF_URL . "?a=stop&t=$tok"]]);
             if (send($s['email'], $subj, $body, $html) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
         }
@@ -213,6 +215,7 @@ if ($method === 'GET' && $a === 'tjek') {
     });
     if ($log) { $fp = fopen(__DIR__ . '/data/varsler-log.csv', 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
     jsave($STATE, $st);
+    hc();
     echo json_encode(['ok' => true, 'sendt' => $sendt]);
     exit;
 }
