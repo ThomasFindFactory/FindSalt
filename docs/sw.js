@@ -1,5 +1,5 @@
 // FindSalt service worker: appen virker offline, men data hentes altid friskt først.
-const CACHE = "findsalt-v63";
+const CACHE = "findsalt-v64";
 const SHELL = ["./", "index.html", "app.css", "app.js", "icon.svg", "manifest.json", "ads.json", "config.json"];
 // Ny version: hent altid friske filer (forbi browserens egen cache) og tag over med det samme.
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });

@@ -829,11 +829,23 @@
   const DESK = !!(DESK_MQ && DESK_MQ.matches);
   if (DESK_MQ && DESK_MQ.addEventListener) DESK_MQ.addEventListener("change", () => location.reload());
   function mapNote(txt) { const n = $(DESK ? "#droadnote" : "#mnote"); if (n) n.textContent = txt; }
+  // Baggrundskort: OpenFreeMap (gratis, kommerciel brug ok, ingen nøgle) via MapLibre.
+  // Reserve: OpenStreetMaps egne fliser, hvis MapLibre/WebGL ikke virker på telefonen. Skift kilde her ét sted.
+  const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
+  function baseLayer() {
+    const osm = () => L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" });
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl2") || c.getContext("webgl");
+      if (!gl || !L.maplibreGL || !window.maplibregl) return osm();
+      return L.maplibreGL({ style: BASEMAP_STYLE, attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data fra <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+    } catch (e) { return osm(); }
+  }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
     map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
     if (DESK) map.zoomControl.setPosition("topright");
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+    baseLayer().addTo(map);
     map.createPane("roads").style.zIndex = 350;   // vejene under målestationerne
     roadCanvas = null;
     roadLayer = L.layerGroup(); if (layerOn("lyrRoads")) roadLayer.addTo(map);
