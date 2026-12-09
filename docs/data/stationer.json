@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-09T00:50:26.560057+00:00",
+  "genereret": "2026-12-09T01:00:50.005427+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -6574,7 +6574,7 @@
       "navn": "Vejlefjord N",
       "lat": 55.70822,
       "lon": 9.576028,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": [
@@ -8232,7 +8232,7 @@
       "navn": "Præstbjerg",
       "lat": 56.214638,
       "lon": 8.590439,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 0.6,
       "vejbane": [
@@ -8241,8 +8241,8 @@
       "maalt": "2026-12-08T23:51:00+00:00",
       "dugpunkt_c": 1.4,
       "frysepunkt_c": 0.0,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5013",
@@ -8474,7 +8474,7 @@
       "navn": "Ørum",
       "lat": 56.48288,
       "lon": 9.63413,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 3.0,
       "vejtemperatur_c": 0.1,
       "vejbane": [
@@ -8485,8 +8485,8 @@
       "maalt": "2026-12-08T23:51:00+00:00",
       "dugpunkt_c": 0.7,
       "frysepunkt_c": -6.4,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -6.4 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5029",
@@ -9689,7 +9689,7 @@
       "navn": "Hjallerup",
       "lat": 57.186485,
       "lon": 10.197393,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": -1.5,
       "vejbane": [
@@ -9699,8 +9699,8 @@
       "maalt": "2026-12-08T23:51:00+00:00",
       "dugpunkt_c": -1.9,
       "frysepunkt_c": -0.5,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6018",
@@ -11482,7 +11482,7 @@
       "navn": "Flyvestation Aalborg",
       "lat": 57.095165,
       "lon": 9.855434,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.5,
       "vejtemperatur_c": -0.8,
       "vejbane": [
@@ -11492,8 +11492,8 @@
       "maalt": "2026-12-08T23:51:00+00:00",
       "dugpunkt_c": -0.8,
       "frysepunkt_c": -2.6,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -2.6 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6900",
