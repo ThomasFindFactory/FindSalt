@@ -518,10 +518,12 @@
   }
   // Kommuner, der hverken har føre-data eller anden placering i data (midtpunkt, afrundet)
   const KPOS = { "Billund": [55.73, 9.11], "Ishøj": [55.62, 12.33] };
+  // Alle 98 kommuners midtpunkt + zoom (Wikidata, dec. 2026). Erstatter opslag hos OpenStreetMap (Nominatim).
+  const KCENTER = {"Albertslund":[55.65,12.35,12],"Allerød":[55.867,12.367,11],"Assens":[55.27,9.901,11],"Ballerup":[55.733,12.367,12],"Billund":[55.732,8.956,10],"Bornholm":[55.11,14.917,10],"Brøndby":[55.655,12.416,12],"Brønderslev":[57.268,9.946,10],"Dragør":[55.594,12.67,12],"Egedal":[55.769,12.213,11],"Esbjerg":[55.467,8.45,10],"Fanø":[55.417,8.417,11],"Favrskov":[56.329,10.046,10],"Faxe":[55.267,12.2,11],"Fredensborg":[55.967,12.4,11],"Fredericia":[55.583,9.767,11],"Frederiksberg":[55.678,12.533,12],"Frederikshavn":[57.437,10.393,10],"Frederikssund":[55.837,12.065,11],"Furesø":[55.796,12.374,12],"Faaborg-Midtfyn":[55.227,10.407,10],"Gentofte":[55.75,12.552,12],"Gladsaxe":[55.733,12.483,12],"Glostrup":[55.667,12.4,12],"Greve":[55.584,12.295,11],"Gribskov":[56.05,12.217,11],"Guldborgsund":[54.77,11.883,10],"Haderslev":[55.25,9.5,10],"Halsnæs":[56,12,11],"Hedensted":[55.771,9.699,11],"Helsingør":[56.035,12.611,11],"Herlev":[55.726,12.434,12],"Herning":[56.133,8.983,10],"Hillerød":[55.933,12.317,11],"Hjørring":[57.467,9.983,10],"Holbæk":[55.7,11.7,10],"Holstebro":[56.367,8.617,10],"Horsens":[55.86,9.84,10],"Hvidovre":[55.65,12.483,12],"Høje-Taastrup":[55.648,12.27,11],"Hørsholm":[55.883,12.5,12],"Ikast-Brande":[56.141,9.152,10],"Ishøj":[55.617,12.317,12],"Jammerbugt":[57.133,9.567,10],"Kalundborg":[55.681,11.098,10],"Kerteminde":[55.45,10.667,11],"Kolding":[55.49,9.47,10],"København":[55.683,12.55,11],"Køge":[55.45,12.183,11],"Langeland":[55,10.833,11],"Lejre":[55.604,11.975,11],"Lemvig":[56.533,8.3,10],"Lolland":[54.769,11.424,10],"Lyngby-Taarbæk":[55.783,12.5,12],"Læsø":[57.256,11,11],"Mariagerfjord":[56.683,9.933,10],"Middelfart":[55.5,9.75,11],"Morsø":[56.783,8.75,11],"Norddjurs":[56.5,10.8,10],"Nordfyns":[55.522,10.222,10],"Nyborg":[55.295,10.703,11],"Næstved":[55.25,11.667,10],"Odder":[55.976,10.15,11],"Odense":[55.396,10.389,11],"Odsherred":[55.931,11.662,11],"Randers":[56.46,10.036,10],"Rebild":[56.886,9.819,10],"Ringkøbing-Skjern":[56.01,8.397,10],"Ringsted":[55.445,11.789,11],"Roskilde":[55.65,12.1,11],"Rudersdal":[55.825,12.492,11],"Rødovre":[55.681,12.455,12],"Samsø":[55.87,10.62,11],"Silkeborg":[56.178,9.551,10],"Skanderborg":[56.04,9.91,10],"Skive":[56.564,9.031,11],"Slagelse":[55.402,11.354,10],"Solrød":[55.536,12.173,12],"Sorø":[55.433,11.567,11],"Stevns":[55.333,12.317,11],"Struer":[56.504,8.599,11],"Svendborg":[55.1,10.6,11],"Syddjurs":[56.313,10.521,10],"Sønderborg":[54.917,9.783,10],"Thisted":[56.953,8.603,10],"Tønder":[54.933,8.9,11],"Tårnby":[55.633,12.6,11],"Vallensbæk":[55.633,12.367,12],"Varde":[55.633,8.483,10],"Vejen":[55.483,9.15,10],"Vejle":[55.705,9.533,10],"Vesthimmerland":[56.802,9.523,10],"Viborg":[56.45,9.367,10],"Vordingborg":[55.008,11.91,10],"Ærø":[54.883,10.333,11],"Aabenraa":[55.033,9.417,10],"Aalborg":[57.046,9.919,10],"Aarhus":[56.167,10.25,10]};
   // Værste risiko blandt de (op til) 3 nærmeste målestationer inden for 12 km
   function riskNear(a, src) {
     const kp = store("fs.kpos") || {};
-    const pos = (src && src.pos) || (a && HERE && HERE.kommune === a.name && [HERE.lat, HERE.lon]) || (a && (KPOS[a.name] || kp[a.name]));
+    const pos = (src && src.pos) || (a && HERE && HERE.kommune === a.name && [HERE.lat, HERE.lon]) || (a && (KPOS[a.name] || kp[a.name] || (KCENTER[a.name] && KCENTER[a.name].slice(0, 2))));
     if (!pos || !S || !S.stationer) return null;
     const ord = ["lav", "mulig", "hoej"];
     const near = S.stationer.filter((x) => x.lat && x.lon && ord.includes(x.risiko))
@@ -777,7 +779,7 @@
           ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
           ${d.vejklasse ? "" : `<dt>Ruter</dt><dd>${total}</dd>`}
           ${fo ? row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier) : ""}
-          <dt>Kilde</dt><dd>Vejdirektoratet</dd>
+          <dt>Kilde</dt><dd><a href="https://www.vd.dk" target="_blank" rel="noopener">Vejdirektoratet</a> (www.vd.dk)</dd>
           <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
           <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
         </dl>
@@ -870,26 +872,16 @@
     if (!map) return;
     if (name === STATSVEJE) { map.setView([56.1, 10.4], 7); return; }
     const c = store("fs.kpos") || {};
-    // Først vores eget kommunepunkt (fra føre-data), så gemt opslag, til sidst Nominatim
+    // Først vores eget kommunepunkt (fra føre-data), så gemt punkt, til sidst den faste liste (KCENTER)
     const own = K && Object.values(K.kommuner).find((m) => norm(m.kommune) === name && m.foere && m.foere.pos);
     const fa = !own && areaInfo(name);
-    let ll = own ? own.foere.pos : (fa && fa.foere && fa.foere.pos) || c[name];
-    if (!ll) {
-      try {
-        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name === "Bornholm" ? "Bornholms Regionskommune" : name + " Kommune")).then((r) => r.json());
-        if (j && j[0]) { ll = [+j[0].lat, +j[0].lon]; c[name] = ll; store("fs.kpos", c); }
-      } catch (e) { /* offline */ }
-    }
-    if (ll && map) map.setView(ll, 11);
-    // Hele kommunen i billedet: kommunens omrids (bounding box) fra Nominatim, gemt lokalt efter første opslag
+    const kc = KCENTER[name];
+    let ll = own ? own.foere.pos : (fa && fa.foere && fa.foere.pos) || c[name] || (kc && [kc[0], kc[1]]);
+    // Hele kommunen i billedet: tidligere gemt omrids bruges stadig; ellers fast zoom fra listen (10–12)
     const bx = store("fs.kbox2") || {};
-    let box = bx[name];
-    if (!box) {
-      try {
-        const j = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=dk&limit=1&q=" + encodeURIComponent(name === "Bornholm" ? "Bornholms Regionskommune" : name + " Kommune")).then((r) => r.json());
-        if (j && j[0] && j[0].boundingbox) { const q = j[0].boundingbox.map(Number); box = [[q[0], q[2]], [q[1], q[3]]]; bx[name] = box; store("fs.kbox2", bx); }
-      } catch (e) { /* offline – vi bliver på punktet */ }
-    }
+    const box = bx[name];
+    if (!box) { if (ll && map && (!FOCUS || FOCUS.name === name)) map.setView(ll, kc ? kc[2] : 11); return; }
+    if (ll && map) map.setView(ll, 11);
     if (box && map && (!FOCUS || FOCUS.name === name)) {
       // Zoom så kommunen fylder billedet – men aldrig længere ud end zoom 10 (ellers ser man halve landsdele)
       // og aldrig tættere på end 12. Et urimeligt stort omrids (forkert opslag) ignoreres.
@@ -965,7 +957,7 @@
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
       <p class="m-slogan">Tjek vejen, før du kører</p>
       <p class="small" style="text-align:center"><a href="#/feedback">Giv feedback</a> · <a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a></p>
-      <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: Vejdirektoratet</p></div>`;
+      <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: <a href="https://www.vd.dk" target="_blank" rel="noopener">Vejdirektoratet</a></p></div>`;
   }
   function renderMapUI() {
     if (DESK || !isMapRoute(route())) return;
