@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-09T20:40:36.277401+00:00",
+  "genereret": "2026-12-09T20:50:26.871842+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -2454,7 +2454,7 @@
       "navn": "Lumsås",
       "lat": 55.938145,
       "lon": 11.520689,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 4.4,
       "vejbane": [
@@ -2464,8 +2464,8 @@
       "maalt": "2026-12-09T19:41:00+00:00",
       "dugpunkt_c": 5.7,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2003",
@@ -7256,7 +7256,7 @@
       "navn": "Ikast Golf 2",
       "lat": 56.12676,
       "lon": 9.20555,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.0,
       "vejbane": [
@@ -7265,8 +7265,8 @@
       "maalt": "2026-12-09T19:41:00+00:00",
       "dugpunkt_c": 5.7,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5026",
@@ -9383,7 +9383,7 @@
       "navn": "Vegger",
       "lat": 56.88377,
       "lon": 9.55995,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 4.1,
       "vejbane": [
@@ -9392,8 +9392,8 @@
       "maalt": "2026-12-09T19:41:00+00:00",
       "dugpunkt_c": 5.2,
       "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6265",
@@ -9726,7 +9726,7 @@
       "navn": "Flyvestation Aalborg",
       "lat": 57.095165,
       "lon": 9.855434,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 1.2,
       "vejtemperatur_c": 4.0,
       "vejbane": [
@@ -9737,8 +9737,8 @@
       "maalt": "2026-12-09T19:41:00+00:00",
       "dugpunkt_c": 4.6,
       "frysepunkt_c": -6.3,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -6.3 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6900",
