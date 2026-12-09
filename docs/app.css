@@ -498,3 +498,6 @@ details.more > summary::-webkit-details-marker { display: none; }
 .fb-txt { min-height: 76px; resize: vertical; font: inherit; }
 .fb-card { margin: 24px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface, #fff); }
 .fb-card h2 { margin: 0 0 4px; font-size: 18px; }
+
+/* Kildelinje på kortet: lille og på én linje */
+.leaflet-control-attribution{font-size:10px;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.7)!important}

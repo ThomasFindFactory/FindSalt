@@ -842,13 +842,14 @@
       if (m !== map) return;   // kortet er lavet om imens
       const base = Object.assign({}, st, { layers: st.layers.filter((l) => l.type !== "symbol") });
       const labels = Object.assign({}, st, { layers: st.layers.filter((l) => l.type === "symbol") });
-      L.maplibreGL({ style: base }).addTo(m);
+      L.maplibreGL({ style: base, attributionControl: { customAttribution: '© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } }).addTo(m);
       L.maplibreGL({ style: labels, pane: "labels", attributionControl: false }).addTo(m);
     }).catch(() => { if (m === map) osm(); });
   }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
     map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
+    map.attributionControl.setPrefix(false);   // ingen "Leaflet"-link – kun de påkrævede kilder
     if (DESK) map.zoomControl.setPosition("topright");
     const lp = map.createPane("labels"); lp.style.zIndex = 380; lp.style.pointerEvents = "none";   // bynavne over vejene
     addBaseLayers(map);
