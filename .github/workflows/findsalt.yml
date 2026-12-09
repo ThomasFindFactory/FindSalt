@@ -36,6 +36,12 @@ jobs:
           FINDSALT_AUTH_MODE: ${{ vars.FINDSALT_AUTH_MODE || 'oauth' }}
           FINDSALT_URL_TEMPLATE: ${{ vars.FINDSALT_URL_TEMPLATE || 'https://distribution.dataudveksler.app.vd.dk/api/dataset/{id}/latest/{fmt}' }}
         run: python -m findsalt.run --out data
+      - name: Overvågning – meld "jeg kører" (eller "fejl") til healthchecks.io
+        if: always()
+        run: |
+          URL="https://hc-ping.com/94660620-8348-4a43-9e2b-95db46e45032"
+          case "$URL" in https://*) ;; *) exit 0;; esac
+          if [ "${{ job.status }}" = "success" ]; then curl -fsS -m 10 --retry 3 "$URL" || true; else curl -fsS -m 10 --retry 3 "$URL/fail" || true; fi
       - name: Gem filerne i cachen til næste kørsel
         if: always()
         uses: actions/cache/save@v4
