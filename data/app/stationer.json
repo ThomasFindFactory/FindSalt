@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-10T01:00:49.916598+00:00",
+  "genereret": "2026-12-10T01:10:27.700747+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -5850,7 +5850,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 5.9,
       "vejbane": [
@@ -5861,8 +5861,8 @@
       "maalt": "2026-12-10T00:01:00+00:00",
       "dugpunkt_c": 7.3,
       "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
@@ -9036,7 +9036,7 @@
       "navn": "Søby",
       "lat": 56.059807,
       "lon": 8.998297,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": null,
@@ -9871,7 +9871,7 @@
       "navn": "Flyvestation Karup",
       "lat": 56.297287,
       "lon": 9.100365,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.3,
       "vejtemperatur_c": 4.1,
       "vejbane": [
@@ -9883,8 +9883,8 @@
       "maalt": "2026-12-10T00:01:00+00:00",
       "dugpunkt_c": 2.8,
       "frysepunkt_c": -0.3,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.3 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5820",
