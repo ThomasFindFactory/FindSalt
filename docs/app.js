@@ -785,6 +785,7 @@
         </dl>
         <p class="small">"Saltes nu" vises højst 48 timer efter seneste saltning, ligesom på Vejdirektoratets Trafikkort.</p>
       </details>
+      <p class="small">Vejledende – tjek altid selv vejen.</p>
       ${adSlot("omraade", name)}`;
   }
   // Serviceniveau: hvordan kommunen salter og rydder hver vejklasse (860 + 1003, hentes ugentligt)
@@ -1253,7 +1254,7 @@
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
-      <li>FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
+      <li>FindSalt.dk er vejledende – tjek altid selv vejen. FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
 
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
@@ -1269,6 +1270,7 @@
   const FAQ = [
     ["Om FindSalt.dk", [
       ["Hvad er FindSalt.dk?", "FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet. Vejdata fra 85 kommuner og samtlige statsveje i Danmark."],
+      ["Kan jeg stole på FindSalt.dk?", "FindSalt.dk er vejledende – tjek altid selv vejen. Appen viser det, vi har fået fra Vejdirektoratet og kommunerne. Det er et øjebliksbillede – hverken en prognose eller en garanti. Kør efter forholdene."],
       ["Hvorfor spørger appen, om jeg er motorcyklist, bilist eller cyklist?", "Så viser vi det, der betyder noget for dig. Motorcyklister ser saltningen øverst, bilister og cyklister ser glatføre øverst. Du kan vælge flere – og ændre det når som helst på Min side."],
       ["Koster det noget?", "Nej. Kort og status er altid gratis – uden login. Push-beskeder og mail-varsler er gratis i testperioden til 1. april 2027. Derefter kommer FindSalt.dk Pro til 49 kr. om året."],
       ["Hvem står bag?", "FindSalt.dk drives af FindFactory (CVR 46911741), en lille dansk virksomhed. Kontakt: thomas@findfactory.dk."],
