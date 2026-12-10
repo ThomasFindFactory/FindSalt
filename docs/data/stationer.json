@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-10T10:10:27.116266+00:00",
+  "genereret": "2026-12-10T10:20:26.358633+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -632,7 +632,7 @@
       "navn": "M3M12-Rødovre",
       "lat": 55.687294,
       "lon": 12.429697,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": [
@@ -649,7 +649,7 @@
       "navn": "Jægersborgvej",
       "lat": 55.76775,
       "lon": 12.522417,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": 3.4,
       "vejbane": [
@@ -658,8 +658,8 @@
       "maalt": "2026-12-10T09:11:00+00:00",
       "dugpunkt_c": null,
       "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1051",
@@ -9212,7 +9212,7 @@
       "navn": "Skarrild",
       "lat": 55.96961,
       "lon": 8.871139,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 3.3,
       "vejbane": [
@@ -9221,8 +9221,8 @@
       "maalt": "2026-12-10T09:11:00+00:00",
       "dugpunkt_c": 2.2,
       "frysepunkt_c": -0.4,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.4 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5204",
@@ -10086,7 +10086,7 @@
       "navn": "Vennebjerg",
       "lat": 57.45607,
       "lon": 9.824703,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.7,
       "vejtemperatur_c": -1.0,
       "vejbane": [
@@ -10096,8 +10096,8 @@
       "maalt": "2026-12-10T09:11:00+00:00",
       "dugpunkt_c": -4.2,
       "frysepunkt_c": -2.6,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -2.6 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6124",
