@@ -41,6 +41,11 @@ def matomo_tal(token, typ, i_gaar):
     d = i_gaar.isoformat()
     v = api("VisitsSummary.get", token, period=per, date=d)
     out = {"besoeg": int(v.get("nb_visits", 0))}
+    try:
+        forrige = i_gaar - timedelta(days=1 if typ == "dag" else 7)
+        out["besoeg_forrige"] = int(api("VisitsSummary.get", token, period=per, date=forrige.isoformat()).get("nb_visits", 0))
+    except Exception:
+        pass
     if "nb_uniq_visitors" in v:
         out["unikke"] = int(v["nb_uniq_visitors"])
     if "avg_time_on_site" in v:
