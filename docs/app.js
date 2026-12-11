@@ -1039,7 +1039,7 @@
     let h = "";
     if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt;12 t</span><span><i style="background:#f2c230"></i>&lt;48 t</span><span><i style="background:#4f8a6b"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
     if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glatføre</span></span>`;
-    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#b3141d"></i>Salt målt</span><span><i class="dot" style="background:#4f8a6b"></i>Intet salt</span></span>`;
+    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#b3141d"></i>Salt målt</span><span><i class="dot" style="background:#4f8a6b"></i>Intet salt målt</span></span>`;
     m.innerHTML = h; m.hidden = !h;
     // knapper og noter over forklaringen flytter sig efter dens højde (den kan fylde 1-2 linjer)
     // ResizeObserver måler igen, hver gang forklaringen faktisk skifter højde (fx når kortet først bliver synligt eller skriften er indlæst).
@@ -1251,6 +1251,8 @@
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
+      <h2>Prikkerne på kortet</h2>
+      <p>De små prikker er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
       <h2>Sådan læser du glatføre</h2>
       <ul><li><b>⚠ Glat …</b> (isblå) – kommunen eller Vejdirektoratet melder is, sne eller glat på udsatte steder.</li>
       <li><b>Ingen glatføre meldt</b> – kommunen sender meldinger om føret, og der er ikke meldt glat lige nu.</li>
@@ -1302,6 +1304,7 @@
       ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
     ]],
     ["Salt og glatføre", [
+      ["Hvorfor er der røde prikker, når vejen ikke er saltet for nylig?", "De små prikker på kortet er målestationer. De måler, om der ligger salt på selve vejen lige nu, og det er noget andet end, hvornår kommunen sidst har saltet. En rød prik betyder, at der er målt salt på stedet. Salt kan blive liggende efter en saltning. Tiderne for 'Sidst saltet' og 'Saltes nu' kommer fra kommunens og Vejdirektoratets indmeldinger og kan være forsinkede. Oplysningerne er vejledende, så tjek altid selv vejen."],
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
       ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
