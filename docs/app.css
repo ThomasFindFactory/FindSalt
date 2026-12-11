@@ -530,3 +530,9 @@ i.dia.no { background: #c4c8cd; }
 /* brugertype første gang: ét tryk – pil i stedet for afkrydsning */
 .ut-opts.one .ut-opt::after { content: "›"; border: 0; width: auto; height: auto; margin-top: -14px; font-size: 28px; line-height: 28px; color: var(--muted); right: 18px; }
 .ut-opts.one .ut-opt { min-height: 62px; }
+
+/* v1.32.2: knapperne til højre (?, find mig, zoom) står fast, når forklaringen åbnes – forklaringen får i stedet lidt mindre bredde */
+@media (max-width: 1099.98px) {
+  .m-ctl { bottom: 214px; }
+  .m-legend { right: 68px; }
+}
