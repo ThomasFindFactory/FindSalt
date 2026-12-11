@@ -182,18 +182,17 @@
     d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH">
       <div class="ut-brand">${lockup("md")}</div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
-      <p>Så viser vi det, der betyder noget for dig. Vælg gerne flere.</p>
+      <p>Tryk på det, der passer bedst – så viser vi det, der betyder noget for dig.</p>
       <p class="small">${"Vejdata fra " + KOMMUNER_MED_DATA + " kommuner og samtlige statsveje i Danmark."}</p>
-      <div class="ut-opts">${typeChoices([])}</div>
-      <button type="button" class="btn primary block" id="utGo">Vis kortet</button>
-      <button type="button" class="ut-skip" id="utSkip">Spring over</button>
+      <div class="ut-opts one">${typeChoices([])}</div>
+      <button type="button" class="ut-skip" id="utAll">Jeg kører på flere måder – vis det hele</button>
       <p class="small">Du kan altid ændre det på Min side.</p></div>`;
     document.body.appendChild(d);
-    bindTypeButtons(d);
     const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); };
-    $("#utGo").addEventListener("click", () => close(pickedTypes(d)));
-    $("#utSkip").addEventListener("click", () => close(null));
-    setTimeout(() => $("#utGo").focus(), 50);
+    // Ét tryk: et valg lukker spørgsmålet med det samme
+    d.querySelectorAll(".ut-opt").forEach((b) => b.addEventListener("click", () => close([b.dataset.ut])));
+    $("#utAll").addEventListener("click", () => close(["mc", "bil", "cykel"]));
+    setTimeout(() => { const f = d.querySelector(".ut-opt"); if (f) f.focus(); }, 50);
   }
   function typeBox() {
     const t = store("fs.type") || [];
@@ -560,7 +559,7 @@
     if (r === "hoej") return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> Høj risiko for glat · målt i nærheden</div>`;
     if (r === "mulig") return `<div class="${cls || "foere"} foere-mid"><span aria-hidden="true">❄</span> Mulig risiko for glat · målt i nærheden</div>`;
     if (r === "lav") return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Lav risiko for glat · målt i nærheden</div>`;
-    const txt = st ? "Ingen glatføre meldt" : "Kommunen melder ikke føre";
+    const txt = st ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre";
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
   function card(a) {
@@ -702,11 +701,20 @@
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
       ${sel.size > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
       <ul class="list" id="pick">${li}</ul>
-      <div class="sticky-foot"><a class="btn primary block" href="#/">Gem og vis status</a></div>`;
+      <div class="sticky-foot"><a class="btn primary block" id="pickGo" href="#/">Gem og vis status</a></div>`;
   }
+  let PICK_OLD = new Set(), PICK_KEEP = false, GO_FLY = null;   // GO_FLY: område, kortet skal zoome ind på efter "Gem og vis status"
   function bindPick() {
     const q = $("#q"), list = $("#pick");
     if (!list) return;
+    if (!PICK_KEEP) { PICK_OLD = new Set(myAreas()); PICK_KEEP = true; }   // huskes, så længe man er på siden
+    const go = $("#pickGo");
+    if (go) go.addEventListener("click", () => {
+      // Zoom ind på det område, man netop har tilføjet (ellers det første); statuskortet viser så det område
+      const as = myAreas(), real = as.filter((n) => n !== STATSVEJE);
+      const target = real.filter((n) => !PICK_OLD.has(n)).pop() || real[0] || as[0];
+      if (target) { FOCUS = { name: target, manual: true }; GO_FLY = target; track("Område", "gem og vis", target); }
+    });
     const rs = $("#resetAreas");
     document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
       setAreas(myAreas().filter((n) => n !== b.dataset.rm)); track("Område", "fjernet", b.dataset.rm); render();
@@ -740,7 +748,7 @@
         const g = foere(a);
         return `<h1>${esc(title)}</h1>
           <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
-            <div class="status">${g ? "⚠ " + esc(g.tekst) : "Ingen glatføre meldt"}</div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : "Ingen glatføre meldt lige nu"}</div>
             <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
           <dl class="facts quick">
             <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
@@ -859,7 +867,12 @@
     fetch(BASEMAP_STYLE).then((r) => r.json()).then((st) => {
       if (m !== map) return;   // kortet er lavet om imens
       const base = Object.assign({}, st, { layers: st.layers.filter((l) => l.type !== "symbol") });
-      const labels = Object.assign({}, st, { layers: st.layers.filter((l) => l.type === "symbol") });
+      // Landenavne på dansk ("Danmark", ikke "Denmark"): dansk navn fra kortdata, ellers en lille oversættelsesliste, ellers som før
+      const daCountry = ["coalesce", ["get", "name:da"], ["match", ["to-string", ["get", "name_en"]], "Denmark", "Danmark", "Germany", "Tyskland", "Sweden", "Sverige", "Norway", "Norge",
+        "Poland", "Polen", "Netherlands", "Holland", "United Kingdom", "Storbritannien", "Finland", "Finland", "Iceland", "Island", "Belgium", "Belgien", "France", "Frankrig",
+        ["coalesce", ["get", "name_en"], ["get", "name"]]]];
+      const labels = Object.assign({}, st, { layers: st.layers.filter((l) => l.type === "symbol").map((l) => /^label_country/.test(l.id || "") && l.layout
+        ? Object.assign({}, l, { layout: Object.assign({}, l.layout, { "text-field": daCountry }) }) : l) });
       L.maplibreGL({ style: base, attributionControl: { customAttribution: '© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } }).addTo(m);
       L.maplibreGL({ style: labels, pane: "labels", attributionControl: false }).addTo(m);
     }).catch(() => { if (m === map) osm(); });
@@ -947,6 +960,9 @@
     }
     renderMapUI();
   }
+  // "Få besked"-knap lige under statuskortet – kun hvis man ikke allerede har varsler
+  const alertOff = () => !store("fs.push") && !store("fs.vtok") && !store("fs.varsel");
+  const alertBtn = (name) => alertOff() ? `<a class="m-alert" href="#/pro/${slug(name)}" data-pro="statuskort">🔔 Få besked om ${esc(name === STATSVEJE ? "statsvejene" : name)}</a>` : "";
   function mapStatusHTML() {
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
@@ -971,8 +987,8 @@
       const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
-      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>Ingen glatføre meldt</b></div>
-      <div class="m-sub">${esc(sub2)}</div>${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>Ingen glatføre meldt lige nu</b></div>
+      <div class="m-sub">${esc(sub2)}</div>${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
     }
     const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
@@ -981,7 +997,7 @@
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
       ${glat ? "" : foereLine(a, "foere m-foere")}
-      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
     const areas = myAreas();
@@ -1012,6 +1028,21 @@
     const sh = $("#msheet"), st = $("#mstatus");
     const setOpen = (on) => { sh.classList.toggle("open", on); const t = sh.querySelector(".m-sh-title"); if (t) t.setAttribute("aria-expanded", String(on)); if (!on) sh.scrollTop = 0; };
     $("#mLocate").addEventListener("click", () => { FOCUS = null; locate(); track("Kort", "find mig", "knap"); });
+    const lg = $("#mLegBtn");
+    if (lg) lg.addEventListener("click", () => { LEG_OPEN = !LEG_OPEN; renderLegend(); track("Kort", "forklaring", LEG_OPEN ? "vist" : "skjult"); });
+    // Hjælpeboblen på kortet vises kort, én gang pr. tekst, og forsvinder så af sig selv
+    const nt = $("#mnote");
+    if (nt && window.MutationObserver) {
+      const seen = new Set(); let tm = null;
+      new MutationObserver(() => {
+        const txt = nt.textContent;
+        clearTimeout(tm);
+        if (!txt) { nt.classList.remove("gone"); return; }
+        if (seen.has(txt)) { nt.classList.add("gone"); return; }
+        seen.add(txt); nt.classList.remove("gone");
+        tm = setTimeout(() => nt.classList.add("gone"), 6000);
+      }).observe(nt, { childList: true, characterData: true, subtree: true });
+    }
     $("#mZin").addEventListener("click", () => map && map.zoomIn());
     $("#mZout").addEventListener("click", () => map && map.zoomOut());
     sh.addEventListener("click", (e) => {
@@ -1033,14 +1064,16 @@
   const LAYERS = ["lyrRoads", "lyrIce", "lyrSt"];
   function layerOn(id) { const b = $("#" + id); return !b || b.getAttribute("aria-pressed") !== "false"; }
   (function restoreLayers() { const s = store("fs.layers") || {}; LAYERS.forEach((id) => { const b = $("#" + id); if (b && s[id] === false) b.setAttribute("aria-pressed", "false"); }); })();
+  let LEG_OPEN = false;   // mobil: forklaringen er skjult fra start
   function renderLegend() {
     const leg = $(".dm-legend"); if (leg) LAYERS.forEach((id) => leg.classList.toggle("off-" + id, !layerOn(id)));
     const m = $(".m-legend"); if (!m) return;
     let h = "";
-    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt;12 t</span><span><i style="background:#f2c230"></i>&lt;48 t</span><span><i style="background:#4f8a6b"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
+    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet (veje)</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt;12 t</span><span><i style="background:#f2c230"></i>&lt;48 t</span><span><i style="background:#4f8a6b"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
     if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glatføre</span></span>`;
-    if (layerOn("lyrSt")) h += `<span class="g"><span><i class="dot" style="background:#b3141d"></i>Salt målt</span><span><i class="dot" style="background:#4f8a6b"></i>Intet salt målt</span></span>`;
-    m.innerHTML = h; m.hidden = !h;
+    if (layerOn("lyrSt")) h += `<span class="g"><b>Salt målt (stationer)</b><span><i class="dia on"></i>Salt målt</span><span><i class="dia off"></i>Intet salt målt</span><span><i class="dia no"></i>Måler ikke</span></span>`;
+    m.innerHTML = h; m.hidden = !h || !LEG_OPEN;   // forklaringen ligger bag knappen "?" og vises kun, når man beder om den
+    const lb = $("#mLegBtn"); if (lb) { lb.setAttribute("aria-expanded", String(!!LEG_OPEN)); lb.classList.toggle("on", !!LEG_OPEN); }
     // knapper og noter over forklaringen flytter sig efter dens højde (den kan fylde 1-2 linjer)
     // ResizeObserver måler igen, hver gang forklaringen faktisk skifter højde (fx når kortet først bliver synligt eller skriften er indlæst).
     const setH = () => document.documentElement.style.setProperty("--mleg", (m.hidden ? 0 : m.offsetHeight) + "px");
@@ -1063,7 +1096,7 @@
     if (mn && lg && !mn.dataset.bound) {
       mn.dataset.bound = "1";
       const set = (open) => { lg.classList.toggle("min", !open); mn.setAttribute("aria-expanded", String(open)); };
-      set(store("fs.legend") !== false);
+      set(store("fs.legend") === true);   // pc: forklaringen er foldet sammen fra start
       mn.addEventListener("click", () => { const open = lg.classList.contains("min"); set(open); store("fs.legend", open); });
     }
   }
@@ -1110,6 +1143,11 @@
   const RISK_TEST = () => store("fs.risiko") === true;
   const RISK_COLOR = { hoej: "#1565c0", mulig: "#90caf9", lav: "#cfd5db", ukendt: "#eef0f1" };
   const RISK_LABEL = { hoej: "Høj", mulig: "Mulig", lav: "Lav", ukendt: "Ukendt" };
+  const ST_CLASS = { salt_paa_vejen: "on", intet_salt_maalt: "off", maaler_ikke_salt: "no", ukendt: "no" };
+  function stIcon(st, small) {
+    const sz = small ? 11 : (st === "salt_paa_vejen" ? 19 : 14);
+    return L.divIcon({ className: "st-pin", html: '<i class="st-dia ' + (ST_CLASS[st] || "no") + '"></i>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
+  }
   function drawStations() {
     if (!map) return;
     drawIce();
@@ -1127,13 +1165,12 @@
       .forEach(({ s, st }) => {
         n++; if (st === "salt_paa_vejen") salt++;
         const rt = RISK_TEST() && s.risiko;
+        if (!rt && small && st !== "salt_paa_vejen") return;   // udzoomet: kun stationer med salt målt, så kortet ikke drukner i prikker
+        // Målestationer er firkanter på spidsen (ruder) i lilla – vejene er farvede streger. Så de kan ikke forveksles.
         const m = rt ? L.circleMarker([s.lat, s.lon], {
           radius: small ? (s.risiko === "hoej" ? 5 : 3) : (s.risiko === "hoej" ? 9 : 6), weight: small ? 1 : 2, color: "#fff",
           fillColor: RISK_COLOR[s.risiko] || RISK_COLOR.ukendt, fillOpacity: 0.95,
-        }) : L.circleMarker([s.lat, s.lon], {
-          radius: small ? (st === "salt_paa_vejen" ? 4 : 3) : (st === "salt_paa_vejen" ? 8 : 6), weight: small ? 1 : 2, color: "#fff",
-          fillColor: ST_COLOR[st], fillOpacity: st === "maaler_ikke_salt" || st === "ukendt" ? 0.55 : 0.95,
-        });
+        }) : L.marker([s.lat, s.lon], { icon: stIcon(st, small), keyboard: false, zIndexOffset: st === "salt_paa_vejen" ? 200 : 0 });
         const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>`;
         const surf = (s.vejbane || []).map((v) => SURFACE[v] || v).join(", ");
         m.bindPopup(`<b>${esc(s.navn || "Station " + s.station_id)}</b><br>${esc(ST_LABEL[st])}<br>${saltTxt}` +
@@ -1215,7 +1252,7 @@
       if (m.kommune === STATSVEJE || !m.foere || !m.foere.pos) return;
       const name = norm(m.kommune), a = areaInfo(name);
       const code = stale ? "u" : AREA_CODE[a.status] || "u";
-      L.circleMarker(m.foere.pos, { radius: 10, weight: 3, color: "#16181b", fillColor: ROAD_COLOR[code], fillOpacity: code === "u" ? 0.6 : 0.95 })
+      L.circleMarker(m.foere.pos, { radius: 7, weight: 2, color: "#16181b", fillColor: ROAD_COLOR[code], fillOpacity: code === "u" ? 0.6 : 0.9 })
         .bindPopup(`<b>${esc(name)}</b><br>${esc(shortStatus(a) || "Ukendt")}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
         .addTo(roadLayer);
     });
@@ -1231,7 +1268,7 @@
       store("fs.pos", { lat: ll[0], lon: ll[1] });
       track("Kort", "position", auto ? "auto" : "knap");
       if (!map) return;
-      map.setView(ll, 12);
+      if (!(auto && FOCUS && FOCUS.manual)) map.setView(ll, 12);   // et område, man selv har valgt, må den automatiske placering ikke overstyre
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map)
         .bindTooltip("Du er her", { permanent: true, direction: "right", offset: [8, 0], className: "me-tip" });
@@ -1251,8 +1288,10 @@
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
-      <h2>Prikkerne på kortet</h2>
-      <p>De små prikker er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
+      <p><b>Vigtigt:</b> FindSalt.dk er vejledende – tjek altid selv vejen. "Ingen saltning" betyder ikke, at vejen er fri for salt.</p>
+      <details class="more" id="omMore"><summary>Læs mere</summary>
+      <h2>Målestationerne på kortet</h2>
+      <p>De lilla ruder er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Fyldt rude = salt målt, hul rude = intet salt målt, grå = måler ikke. Vejene er de farvede streger. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
       <h2>Sådan læser du glatføre</h2>
       <ul><li><b>⚠ Glat …</b> (isblå) – kommunen eller Vejdirektoratet melder is, sne eller glat på udsatte steder.</li>
       <li><b>Ingen glatføre meldt</b> – kommunen sender meldinger om føret, og der er ikke meldt glat lige nu.</li>
@@ -1283,6 +1322,7 @@
       <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
       <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis i testperioden til ${BETA_END}.</p>
       <p>Vil du annoncere på FindSalt.dk? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
+      </details>
       ${K ? `<p class="small">Data opdateret ${esc(when(K.data_sidst_opdateret))}. Genereret ${esc(when(K.genereret))}.</p>` : ""}
       <p class="small">Kilde: Vejdirektoratet og kommunerne (CC BY 4.0). Kort og kommuneopslag: © OpenStreetMap.</p></div>`;
   }
@@ -1304,7 +1344,7 @@
       ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
     ]],
     ["Salt og glatføre", [
-      ["Hvorfor er der røde prikker, når vejen ikke er saltet for nylig?", "De små prikker på kortet er målestationer. De måler, om der ligger salt på selve vejen lige nu, og det er noget andet end, hvornår kommunen sidst har saltet. En rød prik betyder, at der er målt salt på stedet. Salt kan blive liggende efter en saltning. Tiderne for 'Sidst saltet' og 'Saltes nu' kommer fra kommunens og Vejdirektoratets indmeldinger og kan være forsinkede. Oplysningerne er vejledende, så tjek altid selv vejen."],
+      ["Hvad er de lilla ruder på kortet – og hvorfor står der salt målt, når vejen ikke er saltet for nylig?", "De lilla ruder på kortet er målestationer. De måler, om der ligger salt på selve vejen lige nu, og det er noget andet end, hvornår kommunen sidst har saltet (det viser de farvede veje). En fyldt rude betyder, at der er målt salt på stedet, en hul rude at der ikke er målt salt, og en grå rude at stationen ikke måler salt. Salt kan blive liggende efter en saltning. Tiderne for 'Sidst saltet' og 'Saltes nu' kommer fra kommunens og Vejdirektoratets indmeldinger og kan være forsinkede. Oplysningerne er vejledende, så tjek altid selv vejen."],
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
       ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
@@ -1582,14 +1622,18 @@
     if (arg && /^[a-f0-9]{32}$/.test(arg)) { store("fs.vtok", arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
     const t = store("fs.vtok");
     if (!t) {
-      return `<div class="prose"><h1>Min side</h1><p class="lead">Se og ret dine varsler. Vi sender dig et link på mail – ingen adgangskode.</p></div>
+      return `<div class="prose"><h1>Min side</h1></div>
+        <section class="new-here"><h2>Ny her?</h2>
+          <p>Få besked på telefonen, når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
+          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔 Få besked om saltning og glatføre</a></section>
+        <h2>Allerede tilmeldt?</h2>
+        <p class="small">Se og ret dine varsler. Vi sender dig et link på mail – ingen adgangskode.</p>
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
           <button class="btn primary block" type="submit">Send mig et link</button>
           <p class="small" id="mineMsg" role="status"></p>
-        </form>
-        <p class="small">Ikke tilmeldt endnu? <a href="#/pro">Få besked om saltning og glatføre</a>.</p>`;
+        </form>`;
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = myAreas();
@@ -1684,10 +1728,12 @@
     const v = $("#view");
     let html = "", bind = null, tab = "home";
     document.body.classList.toggle("mapmode", isMapRoute(r));
+    if (r.name !== "vaelg") PICK_KEEP = false;
     if (isMapRoute(r)) {
       if (r.name === "kort" && r.arg) FOCUS = { name: r.arg, manual: true };
       ensureMobileMap(); renderMapUI();
       if (r.name === "kort" && r.arg) flyToArea(r.arg);
+      if (GO_FLY) { const g = GO_FLY; GO_FLY = null; flyToArea(g); }   // efter "Gem og vis status": zoom ind på området
       document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === "home"));
       return;
     }
@@ -1706,6 +1752,7 @@
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;
     if (bind) bind();
+    if (DESK && GO_FLY && r.name === "home") { const g = GO_FLY; GO_FLY = null; flyToArea(g); }   // pc: zoom ind efter "Gem og vis status"
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
     document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name === "omraade" ? "omraader" : r.name)));
   }

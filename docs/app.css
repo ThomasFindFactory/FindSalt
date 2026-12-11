@@ -501,3 +501,32 @@ details.more > summary::-webkit-details-marker { display: none; }
 
 /* Kildelinje på kortet: lille og på én linje */
 .leaflet-control-attribution{font-size:10px;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.7)!important}
+
+/* v1.32: målestationer = lilla ruder (egen form og farve – vejene er farvede streger) */
+.st-pin { background: none; border: 0; }
+.st-dia { display: block; width: 100%; height: 100%; box-sizing: border-box; transform: rotate(45deg) scale(.72); border-radius: 2px; }
+.st-dia.on { background: #6a3fb5; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(22,24,27,.4); }
+.st-dia.off { background: #fff; border: 2px solid #6a3fb5; }
+.st-dia.no { background: #c4c8cd; border: 1.5px solid #fff; opacity: .8; }
+i.dia { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); box-sizing: border-box; margin: 0 2px; }
+i.dia.on { background: #6a3fb5; }
+i.dia.off { background: #fff; border: 2px solid #6a3fb5; }
+i.dia.no { background: #c4c8cd; }
+.m-legend i.dia { width: 9px; height: 9px; border-radius: 1px; }
+.m-legend .g b { margin-right: 2px; }
+.dm-row { grid-template-columns: 104px 1fr; }
+/* forklaring bag knap + hjælpeboble der forsvinder (mobil) */
+.m-note.gone { display: none !important; }
+.m-ctl .m-leg-btn { font-size: 20px; font-weight: 700; }
+.m-ctl .m-leg-btn.on { background: var(--ink); color: var(--bg); }
+/* "Ingen glatføre meldt" på kortets statuskort: grå, aldrig blå (blå = glat) */
+.m-foere.foere-ok { background: #eef0f1; color: #5d636b; font-weight: 500; }
+/* Få besked-knap på statuskort + "Ny her?" på Min side */
+.m-alert { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; text-decoration: none; }
+.m-status.mini .m-alert { display: none; }
+.new-here { margin: 6px 0 22px; padding: 16px 18px; border-radius: var(--radius, 16px); background: var(--surface); border: 2px solid var(--ink); }
+.new-here h2 { margin: 0 0 4px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 800; }
+.new-here p { margin: 0 0 12px; }
+/* brugertype første gang: ét tryk – pil i stedet for afkrydsning */
+.ut-opts.one .ut-opt::after { content: "›"; border: 0; width: auto; height: auto; margin-top: -14px; font-size: 28px; line-height: 28px; color: var(--muted); right: 18px; }
+.ut-opts.one .ut-opt { min-height: 62px; }
