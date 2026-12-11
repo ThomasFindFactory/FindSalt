@@ -64,6 +64,61 @@ function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
     ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 4691&#8203;1741 · <a href='mailto:thomas@findfactory.dk' style='color:#8a8f96'>thomas@findfactory.dk</a></td></tr></table>
 </td></tr></table></body></html>";
 }
+// Rapport-mail til Thomas: overskuelig tabel-layout (nøgletal, kilder, abonnenter, feedback, kommuner)
+function rapport_html($type, $titel, $d) {
+    $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
+    $icon = APP_URL . 'icon-192.png';
+    $sek = fn($s) => sprintf('%d:%02d', intdiv((int)$s, 60), (int)$s % 60);
+    $dl = function ($nu, $for) { if ($for === null) return ''; $x = (int)$nu - (int)$for; return ($x >= 0 ? '+' : '−') . abs($x); };
+    $vs = $type === 'dag' ? 'dagen før' : 'ugen før';
+    $h2 = fn($t) => "<tr><td style='padding:20px 22px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a8f96;font-weight:700'>" . $e($t) . "</td></tr>";
+    $tile = fn($lbl, $val, $sub) => "<td width='33%' valign=top style='padding:0 4px'><div style='background:#f4f3ef;border-radius:12px;padding:12px 10px;text-align:center'><div style='font-size:12px;color:#5d636b'>" . $e($lbl) . "</div><div style='font-size:26px;font-weight:700;line-height:1.2;margin:2px 0'>" . $e($val) . "</div><div style='font-size:12px;color:#5d636b'>" . $e($sub) . "</div></div></td>";
+    $o = '';
+    if (!empty($d['fejl'])) $o .= "<tr><td style='padding:14px 22px 0'><div style='background:#e3f2fc;color:#0f4c75;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px'>Matomo-tal mangler: " . $e($d['fejl']) . "</div></td></tr>";
+    else {
+        $b = $d['besoeg'] ?? null;
+        $o .= "<tr><td style='padding:14px 18px 0'><table role=presentation width='100%' cellpadding=0 cellspacing=0><tr>" .
+            $tile('Besøg', $b ?? '–', isset($d['besoeg_forrige'], $b) ? $dl($b, $d['besoeg_forrige']) . " vs. $vs" : (isset($d['unikke']) ? 'ca. ' . $d['unikke'] . ' unikke' : '')) .
+            $tile('Gns. tid', isset($d['tid_sek']) ? $sek($d['tid_sek']) : '–', 'minutter') .
+            $tile('Nye abonnenter', $d['nye_p'] + $d['nye_m'], 'push ' . $d['nye_p'] . ' · mail ' . $d['nye_m']) .
+            "</tr></table></td></tr>";
+        if (!empty($d['kilder'])) {
+            arsort($d['kilder']); $mx = max($d['kilder']) ?: 1; $r = '';
+            foreach ($d['kilder'] as $k => $v) { $w = max(4, (int)round($v / $mx * 100));
+                $r .= "<tr><td width='28%' style='padding:3px 0;font-size:14px'>" . $e($k) . "</td><td style='padding:3px 8px'><div style='background:#ecebe6;border-radius:6px'><div style='width:$w%;background:#16181b;border-radius:6px;height:12px;line-height:12px;font-size:1px'>&nbsp;</div></div></td><td width='12%' align=right style='padding:3px 0;font-size:14px;font-weight:600'>" . (int)$v . "</td></tr>"; }
+            $o .= $h2('Hvor kommer de fra') . "<tr><td style='padding:0 22px'><table role=presentation width='100%' cellpadding=0 cellspacing=0>$r</table></td></tr>";
+        }
+    }
+    $o .= $h2('Abonnenter i alt') . "<tr><td style='padding:0 22px;font-size:15px'><b>" . (int)$d['tot_p'] . "</b> push &nbsp;·&nbsp; <b>" . (int)$d['tot_m'] . "</b> mail</td></tr>";
+    $fbn = count($d['fb']);
+    $o .= $h2('Nyt feedback') . "<tr><td style='padding:0 22px;font-size:15px'>" . ($fbn ? "<b>$fbn</b> nye" . ($d['snit'] !== null ? ' · gns. ' . $e($d['snit']) . '/5' : '') : "<span style='color:#5d636b'>Ingen nye</span>") . "</td></tr>";
+    foreach (array_slice($d['fb'], 0, 3) as $f) {
+        $q = trim($f['bedst'] ?: ($f['bedre'] ?: ($f['tilfoej'] ?: ''))); if ($q === '') continue;
+        $o .= "<tr><td style='padding:8px 22px 0'><div style='border-left:3px solid #16181b;padding:2px 0 2px 10px;font-size:14px;line-height:1.45;color:#3d434a'>&ldquo;" . $e(mb_strimwidth($q, 0, 220, '…')) . "&rdquo;<div style='font-size:12px;color:#8a8f96;margin-top:2px'>" . $e(($f['samlet'] ? $f['samlet'] . '/5' : '') . (!empty($f['typer']) ? ' · ' . implode(', ', $f['typer']) : '')) . "</div></div></td></tr>";
+    }
+    $km = $d['km']; $kf = $d['kf']; $abo = $d['abo'];
+    $navne = array_keys($km); foreach ($abo as $k => $v) if (!isset($km[$k])) $navne[] = $k;
+    $navne = array_slice($navne, 0, $type === 'dag' ? 10 : 200);
+    if ($navne) {
+        $tr = ''; $th = "padding:6px 4px;font-size:12px;color:#8a8f96;font-weight:600;border-bottom:1px solid #ecebe6";
+        foreach ($navne as $k) { $v = (int)($km[$k] ?? 0); $c = $type === 'uge' ? $dl($v, (int)($kf[$k] ?? 0)) : '';
+            $cf = $c === '' || $c === '+0' ? '#8a8f96' : (($c[0] === '+') ? '#1c7a3e' : '#b3261e');
+            $tr .= "<tr><td style='padding:7px 4px;font-size:14px;border-bottom:1px solid #f1f0ec'>" . $e($k) . "</td><td align=right style='padding:7px 4px;font-size:14px;font-weight:600;border-bottom:1px solid #f1f0ec'>$v</td>" .
+                ($type === 'uge' ? "<td align=right style='padding:7px 4px;font-size:13px;color:$cf;border-bottom:1px solid #f1f0ec'>" . $e($c) . "</td>" : '') .
+                "<td align=right style='padding:7px 4px;font-size:14px;border-bottom:1px solid #f1f0ec'>" . (int)($abo[$k] ?? 0) . "</td></tr>"; }
+        $o .= $h2($type === 'dag' ? 'Top 10 kommuner' : 'Kommuner') . "<tr><td style='padding:0 22px'><table role=presentation width='100%' cellpadding=0 cellspacing=0><tr><td style='$th'>Kommune</td><td align=right style='$th'>Enheder</td>" .
+            ($type === 'uge' ? "<td align=right style='$th'>Ændring</td>" : '') . "<td align=right style='$th'>Abonn.</td></tr>$tr</table></td></tr>";
+    }
+    $o .= "<tr><td style='padding:18px 22px 0'><a href='" . $e(SELF_URL . '?a=admin') . "' style='display:inline-block;background:#16181b;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px'>Åbn admin</a></td></tr>" .
+        "<tr><td style='padding:14px 22px 0;font-size:12px;line-height:1.5;color:#8a8f96'>Enheder = browsere/telefoner med kommunen i Mine områder (højst én pr. uge pr. enhed), derfor kan tallet ligge under abonnenter. Anonymt, uden ID. Facebook-trafik kan stå som Direkte, hvis Facebook ikke sender afsender.</td></tr>";
+    return "<!doctype html><html lang=da><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=format-detection content='telephone=no,date=no,address=no'></head>
+<body style='margin:0;background:#f4f3ef;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181b'>
+<table role=presentation width='100%' cellpadding=0 cellspacing=0 style='background:#f4f3ef'><tr><td align=center style='padding:24px 12px'>
+<table role=presentation width='100%' cellpadding=0 cellspacing=0 style='max-width:560px;background:#ffffff;border-radius:16px'><tr><td style='padding:22px 22px 4px'>
+<table role=presentation cellpadding=0 cellspacing=0><tr><td style='padding-right:10px'><img src='$icon' width=40 height=40 alt='' style='display:block;border-radius:9px'></td>
+<td><div style='font-size:20px;line-height:1.1'>Find<b>Salt</b><span style='color:#8a8f96;font-weight:500'>.dk</span></div><div style='font-size:13px;color:#5d636b;margin-top:2px'>" . $e($titel) . "</div></td></tr></table></td></tr>$o
+<tr><td style='padding:18px 22px 20px;border-top:0;font-size:12px;color:#8a8f96'>FindSalt.dk drives af FindFactory</td></tr></table></td></tr></table></body></html>";
+}
 function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk') {
     header('Content-Type: text/html; charset=utf-8');
     $t = htmlspecialchars($titel); $x = $tekst; $l = htmlspecialchars($link); $lt = htmlspecialchars($linktekst);
@@ -279,8 +334,10 @@ if ($handling === 'rapport') {
     }
     $subj = $type === 'dag' ? 'FindSalt.dk dagsrapport ' . date('j/n') : 'FindSalt.dk ugerapport uge ' . date('W', time() - 86400);
     $txt = $subj . "\n\n" . implode("\n", array_map(fn($x) => '• ' . $x[0], $pk)) . "\n\nAdmin: " . SELF_URL . "?a=admin\n";
-    send(ADMIN, $subj, $txt, mail_html($subj, '', $pk, ['Åbn admin', SELF_URL . '?a=admin'],
-        ['Enheder = browsere/telefoner med kommunen i Mine områder (højst én pr. uge pr. enhed). Anonymt, uden ID. Facebook-trafik kan stå som Direkte, hvis Facebook ikke sender afsender.']));
+    $dato = $type === 'dag' ? date('j/n', time() - 86400) : 'uge ' . date('W', time() - 86400);
+    $html = rapport_html($type, ($type === 'dag' ? 'Dagsrapport · ' : 'Ugerapport · ') . $dato,
+        $m + ['nye_p' => $nyP, 'nye_m' => $nyM, 'tot_p' => count($ps), 'tot_m' => count($ms), 'fb' => $fb, 'snit' => $snit, 'km' => $km, 'kf' => $kf, 'abo' => $abo]);
+    send(ADMIN, $subj, $txt, $html);
     $rs['sidst_' . $type] = time(); if (empty($in['test'])) $rs['sendt_' . $type] = $nk; jsave($RS, $rs);
     svar(200, ['ok' => true, 'sendt' => $type]);
 }
