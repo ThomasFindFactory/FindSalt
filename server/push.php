@@ -156,7 +156,7 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                     $f = $o === 'Statsveje' ? ($nu[$o]['foere'] ?? null) : p_foere($K, $o);
                     if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { $m_l[] = "Glatføre i $label"; continue; }
                     $t = $nu[$o]['seneste_saltning'] ?? null;
-                    if ($t && time() - strtotime($t) < 12 * 3600) $m_l[] = "Saltet i nat i $label";
+                    if ($t && time() - strtotime($t) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $m_l[] = "Saltet i nat i $label";   // ikke dublet af "Der saltes nu" sendt inden for 3 timer
                 }
                 $s['morgen_sendt'] = $idag;
                 if ($m_l) { array_unshift($linjer, implode(' · ', $m_l)); $titel = 'God morgen – tjek vejen, før du kører'; }
