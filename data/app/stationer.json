@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-11T00:50:28.508877+00:00",
+  "genereret": "2026-12-11T01:00:49.132508+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -2393,7 +2393,7 @@
       "navn": "Lumsås",
       "lat": 55.938145,
       "lon": 11.520689,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.5,
       "vejtemperatur_c": -0.8,
       "vejbane": [
@@ -2403,8 +2403,8 @@
       "maalt": "2026-12-10T23:51:00+00:00",
       "dugpunkt_c": -1.0,
       "frysepunkt_c": -2.0,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -2.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2003",
@@ -8469,7 +8469,7 @@
       "navn": "Haverslev",
       "lat": 56.782738,
       "lon": 9.697661,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.2,
       "vejtemperatur_c": -3.9,
       "vejbane": [
@@ -8479,8 +8479,8 @@
       "maalt": "2026-12-10T23:51:00+00:00",
       "dugpunkt_c": -3.6,
       "frysepunkt_c": -0.9,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6014",
@@ -9856,7 +9856,7 @@
       "navn": "Flyvestation Aalborg",
       "lat": 57.095165,
       "lon": 9.855434,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.7,
       "vejtemperatur_c": -4.0,
       "vejbane": [
@@ -9867,8 +9867,8 @@
       "maalt": "2026-12-10T23:51:00+00:00",
       "dugpunkt_c": -1.2,
       "frysepunkt_c": -3.4,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6900",
