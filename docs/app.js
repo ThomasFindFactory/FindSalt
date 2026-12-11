@@ -112,24 +112,24 @@
   function flushVisit() { if (trackingOn && PENDING_VISIT) { track("App", "Besøg nr.", PENDING_VISIT); PENDING_VISIT = null; } }
 
   // ---------- Spørg om feedback efter 5 besøg (højst 2 gange, aldrig efter "Nej tak" eller sendt feedback) ----------
-  const FB_ASK_AFTER = 5, FB_ASK_END = "2027-02-01";
+  const FB_ASK_AT = [5, 10, 50], FB_ASK_END = "2027-05-01";   // spørg ved besøg nr. 5, 10 og 50 – lodtrækning hver måned til og med april
   function maybeAskFeedback() {
     try {
       if (new Date() >= new Date(FB_ASK_END) || localStorage.getItem("fs.fbSent") || localStorage.getItem("fs.fbNo")) return;
       const v = JSON.parse(localStorage.getItem("fs.visits") || "{}");
-      const a = JSON.parse(localStorage.getItem("fs.fbAsk") || "null") || { times: 0, next: FB_ASK_AFTER };
-      if (a.times >= 2 || (v.n || 0) < a.next) return;
+      const a = JSON.parse(localStorage.getItem("fs.fbAsk") || "null") || { times: 0 };
+      if (a.times >= FB_ASK_AT.length || (v.n || 0) < FB_ASK_AT[a.times]) return;
       if (location.hash.indexOf("feedback") >= 0 || document.querySelector(".ut-back, #askAlert, #fbAsk")) return;
       const el = document.createElement("div"); el.id = "fbAsk"; el.className = "ask-alert"; el.setAttribute("role", "dialog");
-      el.innerHTML = `<p><b>Har du 2 minutter?</b> Hjælp os med at gøre FindSalt.dk bedre – og vær med i lodtrækningen om et års gratis Pro.</p>
-        <div class="row"><button class="btn primary" type="button" data-fb="ja">Ja, gerne</button><button class="btn" type="button" data-fb="senere">Ikke nu</button><button class="btn" type="button" data-fb="nej">Nej tak</button></div>`;
+      el.innerHTML = `<p><b>🎁 Vind et års gratis Pro</b><br>Svar på 10 hurtige spørgsmål (2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p>
+        <div class="row"><button class="btn primary" type="button" data-fb="ja">Ja, jeg vil være med</button><button class="btn" type="button" data-fb="senere">Ikke nu</button><button class="btn" type="button" data-fb="nej">Nej tak</button></div>`;
       document.body.appendChild(el);
       track("Feedback", "spurgt", String(a.times + 1));
       el.querySelectorAll("[data-fb]").forEach((b) => b.addEventListener("click", () => {
         const c = b.dataset.fb; el.remove();
         track("Feedback", "svar på spørgsmål", c);
         if (c === "nej") { localStorage.setItem("fs.fbNo", "1"); return; }
-        localStorage.setItem("fs.fbAsk", JSON.stringify(c === "ja" ? { times: 2, next: 1e9 } : { times: a.times + 1, next: (v.n || 0) + FB_ASK_AFTER }));
+        localStorage.setItem("fs.fbAsk", JSON.stringify(c === "ja" ? { times: FB_ASK_AT.length } : { times: a.times + 1 }));
         if (c === "ja") location.hash = "#/feedback/prompt";
       }));
     } catch (e) { /* privat tilstand */ }
@@ -1274,6 +1274,8 @@
       <li>FindSalt.dk er vejledende – tjek altid selv vejen. FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
 
       <p>Vi måler anonymt og uden cookies, hvordan FindSalt.dk bruges: fx hvilke sider der besøges, hvor længe, og hvilke kommuner der er valgt i Mine områder. Det sker uden ID og uden din præcise placering, så det ikke kan føres tilbage til dig.</p>
+      <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="noTrack" style="width:20px;height:20px;flex:none"${store("fs.notrack") ? " checked" : ""}> <span><b>Tæl ikke denne enhed</b> i statistikken</span></label>
+      <p class="small" id="noTrackSt">${store("fs.notrack") ? "Status: denne enhed tælles ikke." : "Status: denne enhed tælles med."}</p>
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
       <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
@@ -1498,7 +1500,6 @@
 
 
   // ---------- Feedback (testperioden) – #/feedback eller #/feedback/<kilde>, fx #/feedback/bmw-nordsjaelland ----------
-  const FB_LOT = "31. januar 2027";
   function scale(name, lo, hi, extra) {
     return `<div class="fb-scale" role="radiogroup">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${name}" value="${n}"><span>${n}</span></label>`).join("")}</div>
       <div class="fb-ends"><span>1 = ${lo}</span><span>5 = ${hi}</span></div>${extra || ""}`;
@@ -1530,7 +1531,7 @@
           <label for="fbEmail">Din e-mail</label>
           <input class="search" id="fbEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk">
           <label class="chk"><input type="checkbox" id="fbMaa"> <span>Må vi også skrive til dig om FindSalt.dk? (frivilligt)</span></label>
-          <p class="small">Vi trækker lod blandt alle, der svarer, ${FB_LOT}. Vinderen får besked på mail og et års gratis FindSalt.dk Pro fra 1. april 2027. Din e-mail bruges kun til lodtrækningen, medmindre du sætter hak ovenfor.</p>
+          <p class="small">Vi trækker lod hver måned til og med april – første gang 1. februar 2027 og sidste gang 1. maj 2027. Du er med i alle lodtrækningerne, til du vinder. Vinderen får besked på mail og et års gratis FindSalt.dk Pro. Din e-mail bruges kun til lodtrækningen, medmindre du sætter hak ovenfor.</p>
         </div>
         <input type="text" id="fbHp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <input type="hidden" id="fbKilde" value="${esc(kilde || "")}">
@@ -1561,7 +1562,7 @@
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         store("fs.fbSent", new Date().toISOString());
         track("Feedback", "sendt", body.kilde || "app");
-        $("#view").innerHTML = `<div class="prose"><h1>Tak for din feedback!</h1><p class="lead">Den hjælper os med at gøre FindSalt.dk bedre.${lod ? ` Du er med i lodtrækningen ${FB_LOT}.` : ""}</p><p><a class="btn" href="#/">Til forsiden</a></p></div>`;
+        $("#view").innerHTML = `<div class="prose"><h1>Tak for din feedback!</h1><p class="lead">Den hjælper os med at gøre FindSalt.dk bedre.${lod ? ` Du er med i de månedlige lodtrækninger til og med 1. maj 2027.` : ""}</p><p><a class="btn" href="#/">Til forsiden</a></p></div>`;
         window.scrollTo(0, 0);
       } catch (err) {
         btn.disabled = false;
@@ -1569,7 +1570,7 @@
       }
     });
   }
-  const fbCard = () => `<section class="fb-card"><h2>Hvad synes du om FindSalt.dk?</h2><p class="small">Giv os 1–2 minutters feedback – og vær med i lodtrækningen om et års gratis Pro.</p><a class="btn block" href="#/feedback">Giv feedback</a></section>`;
+  const fbCard = () => `<section class="fb-card"><h2>Hvad synes du om FindSalt.dk?</h2><p class="small">Giv os 1–2 minutters feedback – og vær med i den månedlige lodtrækning om et års gratis Pro.</p><a class="btn block" href="#/feedback">Giv feedback</a></section>`;
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
@@ -1691,7 +1692,7 @@
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => { bindArea(r.arg); if (DESK) flyToArea(r.arg); }; }
     else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
-    else if (r.name === "om") { html = viewAbout(); tab = "om"; }
+    else if (r.name === "om") { html = viewAbout(); tab = "om"; bind = () => { const c = $("#noTrack"); if (c) c.addEventListener("change", () => { store("fs.notrack", c.checked); if (c.checked) window._paq.push(["optUserOut"]); $("#noTrackSt").textContent = c.checked ? "Status: denne enhed tælles ikke." : "Status: denne enhed tælles med (fra næste besøg)."; }); }; }
     else if (r.name === "faq") { html = viewFaq(); tab = "om"; }
     else if (r.name === "feedback") { html = viewFeedback(r.arg); bind = bindFeedback; tab = "min-side"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
