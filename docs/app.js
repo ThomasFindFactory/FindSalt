@@ -54,10 +54,12 @@
     _paq.push(["setTrackerUrl", u + "matomo.php"]);
     _paq.push(["setSiteId", String(m.siteId)]);
     _paq.push(["enableLinkTracking"]);
+    _paq.push(["enableHeartBeatTimer", 15]);   // tid pr. besøg (anonymt)
     const s = document.createElement("script"); s.async = true; s.src = u + "matomo.js"; document.head.appendChild(s);
     trackingOn = true;
     trackPage();
     flushVisit();
+    trackAreasWeekly();
     // Interesse for en rigtig app: åbnes FindSalt.dk fra hjemmeskærmen eller i browseren? (én gang pr. besøg)
     try {
       if (!sessionStorage.getItem("fs.opened")) {
@@ -75,6 +77,21 @@
     _paq.push(["trackPageView"]);
   }
   function track(cat, action, name) { if (trackingOn) _paq.push(["trackEvent", cat, action, name]); }
+  // Kommune i brug: højst ét event pr. enhed, kommune og uge – så antal events = antal enheder med kommunen i Mine områder den uge.
+  // Kun kommunenavn og ugenummer. Intet ID, ingen cookie, ingen placering.
+  function trackAreasWeekly() {
+    if (!trackingOn) return;
+    try {
+      const d = new Date(), u = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      u.setUTCDate(u.getUTCDate() + 4 - (u.getUTCDay() || 7));
+      const wk = Math.ceil(((u - Date.UTC(u.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+      const key = u.getUTCFullYear() + "-U" + String(wk).padStart(2, "0");
+      const sent = store("fs.areaWeek") || {};
+      if (sent.w !== key || !Array.isArray(sent.a)) { sent.w = key; sent.a = []; }
+      myAreas().filter((n) => n !== STATSVEJE).slice(0, 10).forEach((n) => { if (!sent.a.includes(n)) { sent.a.push(n); track("Kommune i brug", key, n); } });
+      store("fs.areaWeek", sent);
+    } catch (e) { /* privat tilstand */ }
+  }
 
   // ---------- Besøg: tælles kun på enheden (ingen ID, ingen cookie). Åbninger inden for samme time = ét besøg. ----------
   // Matomo får kun gruppen (1 / 2–4 / 5–9 / 10–24 / 25+), så vi kan se, om folk kommer igen.
@@ -190,13 +207,13 @@
   }
   // Mine områder er den eneste liste: varsler (push og mail) følger den.
   function setAreas(a) {
-    const old = myAreas(); store("fs.areas", a);
+    const old = myAreas(); store("fs.areas", a); trackAreasWeekly();
     const removed = old.filter((n) => !a.includes(n)), added = a.filter((n) => !old.includes(n));
     if (removed.length) syncAlerts([], removed);
     if (added.length && (store("fs.push") || store("fs.vtok"))) askAlert(added);
   }
   // Føj områder til Mine områder uden at spørge (fx når man tilmelder sig varsler for et område)
-  function addAreasQuiet(list) { const a = myAreas(); const add = list.filter((n) => !a.includes(n)); if (add.length) store("fs.areas", a.concat(add)); }
+  function addAreasQuiet(list) { const a = myAreas(); const add = list.filter((n) => !a.includes(n)); if (add.length) { store("fs.areas", a.concat(add)); trackAreasWeekly(); } }
   // Opdaterer push (denne enhed) og mail-varsler på serveren. Tom liste rører vi ikke – så slår man ikke varsler fra ved et uheld.
   async function syncAlerts(add, remove) {
     const fix = (omr) => [...new Set(omr.filter((n) => !remove.includes(n)).concat(add))];
@@ -1256,6 +1273,7 @@
       <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
       <li>FindSalt.dk er vejledende – tjek altid selv vejen. FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
 
+      <p>Vi måler anonymt og uden cookies, hvordan FindSalt.dk bruges: fx hvilke sider der besøges, hvor længe, og hvilke kommuner der er valgt i Mine områder. Det sker uden ID og uden din præcise placering, så det ikke kan føres tilbage til dig.</p>
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
       <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
