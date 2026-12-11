@@ -188,7 +188,7 @@
       <button type="button" class="ut-skip" id="utAll">Jeg kører på flere måder – vis det hele</button>
       <p class="small">Du kan altid ændre det på Min side.</p></div>`;
     document.body.appendChild(d);
-    const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); };
+    const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); if (map && !DESK) locate(true); };
     // Ét tryk: et valg lukker spørgsmålet med det samme
     d.querySelectorAll(".ut-opt").forEach((b) => b.addEventListener("click", () => close([b.dataset.ut])));
     $("#utAll").addEventListener("click", () => close(["mc", "bil", "cykel"]));
@@ -927,7 +927,18 @@
     drawRoads();
     const last = store("fs.pos");
     if (last && last.lat) map.setView([last.lat, last.lon], 12);
-    locate(true); // find brugeren automatisk; første gang spørger telefonen om lov
+    mapAutoLocate();
+  }
+  // Browserens/telefonens spørgsmål om placering må ikke komme som det første, før man ved hvorfor.
+  // Pc: spørg først, når brugeren selv trykker. Telefon: spørg først efter valget af brugertype. Er der allerede givet lov, finder vi stille og roligt.
+  async function mapAutoLocate() {
+    if (!navigator.geolocation) { locate(true); return; }
+    let state;
+    try { state = (await navigator.permissions.query({ name: "geolocation" })).state; } catch (e) { state = store("fs.pos") ? "granted" : "prompt"; }
+    if (state === "granted") { locate(true); return; }
+    if (DESK) return;
+    if (state === "denied" || !(store("fs.type") || store("fs.typeAsked"))) { noPos(); return; }   // telefon: vent med at spørge, til brugertypen er valgt
+    locate(true);
   }
   // ---------- mobil/app: kortet først ----------
   // Forsiden er et kort i fuld skærm: statuskort øverst for der, hvor man er (kun kommunen), og "Mine områder" i et ark nederst.
