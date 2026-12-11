@@ -266,7 +266,13 @@
     const k = dayKey.format(d);
     if (k === today) return "i dag kl. " + t;
     if (k === yest) return "i går kl. " + t;
-    return fmtDay.format(d) + " kl. " + t;
+    const yr = d.getFullYear() !== now.getFullYear() ? " " + d.getFullYear() : "";
+    return fmtDay.format(d) + yr + " kl. " + t;
+  }
+  // Dato uden klokkeslæt; årstal kun hvis datoen ikke er i år
+  function dayTxt(iso) {
+    const d = new Date(iso);
+    return fmtDay.format(d) + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
   }
   function ago(iso) {
     if (!iso) return "";
@@ -301,6 +307,20 @@
       return { name, status: "nodata", data: null, foere: fo };
     }
     const status = dataIsStale() ? "ukendt" : hit.status;
+    // Gamle data må ikke ligne friske: alder regnes ud fra seneste saltning, ikke fra kildens metadata-felt
+    // (ellers falsk alarm, når kilden kun opdaterer sit metadata-felt sjældent, fx Egedal og Holstebro).
+    if (status === "ikke_for_nylig") {
+      const last = hit.seneste_saltning, ko = hit.kildedata_opdateret;
+      const oldDays = !last || hoursSince(last) / 24 > 14;
+      if (oldDays) {
+        if (last && ko && hoursSince(ko) / 24 > 14) {
+          return { name, status: "ukendt", data: hit, msg: "Kommunen har ikke sendt data siden " + dayTxt(last), msg2: "Vi kan ikke sige, om vejene er saltet",
+            note: "Kommunens system har ikke sendt nye saltninger siden " + dayTxt(last) + " – det kan være en fejl hos kommunen. Vi viser derfor ikke en saltningsstatus." };
+        }
+        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Seneste registrerede saltning: " + dayTxt(last) : "Kommunen registrerer næsten ingen saltninger",
+          note: "Kommunen registrerer kun få saltninger i data" + (last ? " (den seneste er fra " + dayTxt(last) + ")" : "") + ". Vi viser derfor ikke en saltningsstatus. Se på vejen og skilte." };
+      }
+    }
     return { name, status, data: hit };
   }
 
@@ -487,6 +507,7 @@
   // Korte statustekster (forstås straks): "Saltes nu", "Saltet i dag kl. 04.01", "Ikke saltet i 2 døgn"
   function shortStatus(a) {
     const d = a.data, t = d && d.seneste_saltning;
+    if (a.msg) return a.msg;
     if (a.status === "salter_nu") return "Saltes nu";
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
@@ -503,6 +524,7 @@
   }
   function shortSub(a) {
     const d = a.data, t = d && d.seneste_saltning;
+    if (a.msg) return a.msg2 || "";
     if (a.status === "nodata") {
       if (a.name === STATSVEJE) return "";
       const st = stationHint(a);
@@ -550,8 +572,8 @@
   // Glatføre vises altid på områdekortene: glat (isblå), ellers en neutral linje, så man kan se, at der er tjekket.
   function foereLine(a, cls) {
     const f = foere(a);
-    if (f) return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}</div>`;
-    if (dataIsStale()) return "";
+    if (f) return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}${f.tidspunkt ? " · meldt " + esc(when(f.tidspunkt)) : ""}</div>`;
+    if (dataIsStale() || (a && a.msg)) return "";
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     const st = src && src.veje && src.veje.status;
     // Test: risiko for glatføre fra målestationerne i nærheden (?risiko=1). Kommunens egen glat-melding går altid forud.
@@ -559,7 +581,7 @@
     if (r === "hoej") return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> Høj risiko for glat · målt i nærheden</div>`;
     if (r === "mulig") return `<div class="${cls || "foere"} foere-mid"><span aria-hidden="true">❄</span> Mulig risiko for glat · målt i nærheden</div>`;
     if (r === "lav") return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Lav risiko for glat · målt i nærheden</div>`;
-    const txt = st ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre";
+    const txt = st && st !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre";
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
   function card(a) {
@@ -740,15 +762,15 @@
     const mine = myAreas().includes(name);
     const toggle = mine ? `<a class="btn" href="#/vaelg">Rediger mine områder</a>` : `<button class="btn" id="toggleArea">Tilføj til mine områder</button>`;
     const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
-    const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen aktuel melding" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
-    const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv && sv.status === "glat" ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}</dd>` : ""; };
+    const glatTxt = (f) => !f || f.status === "ukendt" ? "Kommunen melder ikke føre" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
+    const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv && sv.status === "glat" ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}${sv.tidspunkt ? `<br><small>Meldt ${esc(when(sv.tidspunkt))}</small>` : ""}</dd>` : ""; };
     if (a.status === "nodata") {
       const fo = a.foere;
       if (fo) {
         const g = foere(a);
         return `<h1>${esc(title)}</h1>
           <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
-            <div class="status">${g ? "⚠ " + esc(g.tekst) : "Ingen glatføre meldt lige nu"}</div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre")}</div>
             <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
           <dl class="facts quick">
             <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
@@ -770,7 +792,7 @@
       const n = d.fordeling[s], pct = total ? Math.round((n / total) * 100) : 0;
       return `<div class="r st-${s}"><span>${esc(LABEL[s])}</span><span>${n} af ${total}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
     }).join("");
-    const stale = a.status === "ukendt";
+    const stale = a.status === "ukendt" && !a.msg;
     // Slank side: svaret + 3 linjer. Resten ligger under "Detaljer", som man kan folde ud.
     const fo = d.foere || null;
     let maalt = "";
@@ -778,16 +800,17 @@
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
       if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
-    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen aktuel melding" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
+    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Kommunen melder ikke føre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     return `<h1>${esc(title)}</h1>
       <div class="big st-${a.status}"><span class="sq"></span><div>
         <div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}
         ${shortSub(a) ? `<div class="when">${esc(shortSub(a))}</div>` : ""}
       </div></div>
+      ${a.msg ? `<div class="notice bad">${esc(a.note)}</div>` : ""}
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
       <dl class="facts quick">
         <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
-        <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Ingen aktuel melding")}</dd>
+        <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Kommunen melder ikke føre")}</dd>
         ${name !== STATSVEJE && fo ? statsvejDd(fo.pos) : ""}
         ${maalt ? `<dt>Målt salt</dt><dd>${maalt}</dd>` : ""}
       </dl>
@@ -987,12 +1010,12 @@
       const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
-      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>Ingen glatføre meldt lige nu</b></div>
+      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${a.foere.veje && a.foere.veje.status && a.foere.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre"}</b></div>
       <div class="m-sub">${esc(sub2)}</div>${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
     }
     const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
-    const sub = glat ? [klasser(glat) && "På " + klasser(glat), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
+    const sub = glat ? [klasser(glat) && "På " + klasser(glat), glat.tidspunkt && "Meldt " + when(glat.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
