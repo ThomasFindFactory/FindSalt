@@ -237,6 +237,54 @@ $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) $in = $_POST;
 $handling = $in['handling'] ?? 'tilmeld';
 
+// ---------- Rapport til Thomas (dag/uge): Matomo-tal kommer fra GitHub-robotten (rapport.yml), resten tæller vi her ----------
+// Uden nøgle (valgt af Thomas 11. dec.): sender kun til ADMIN, højst én pr. type pr. time og én pr. dag/uge (testkørsel springer dagsspærren over).
+if ($handling === 'rapport') {
+    if (date('Y-m-d') > '2027-05-01') svar(410, ['ok' => false, 'fejl' => 'rapport slut']);
+    date_default_timezone_set('Europe/Copenhagen');
+    $type = ($in['type'] ?? '') === 'uge' ? 'uge' : 'dag';
+    $m = is_array($in['matomo'] ?? null) ? $in['matomo'] : [];
+    $RS = "$DIR/rapport-state.json"; $rs = jload($RS);
+    $nk = $type === 'dag' ? date('Y-m-d') : date('o-\WW');
+    if (time() - ($rs['sidst_' . $type] ?? 0) < 3600) svar(429, ['ok' => false, 'fejl' => 'højst én pr. time']);
+    if (empty($in['test']) && ($rs['sendt_' . $type] ?? '') === $nk) svar(200, ['ok' => true, 'sprunget' => 'allerede sendt']);
+    $fra = time() - ($type === 'dag' ? 1 : 7) * 86400;
+    $ps = jload(__DIR__ . '/data/push.json'); $ms = array_filter(jload($SUBS), fn($s) => !empty($s['bekraeftet']));
+    $nyP = count(array_filter($ps, fn($p) => strtotime($p['oprettet'] ?? '') >= $fra));
+    $nyM = count(array_filter($ms, fn($s) => strtotime($s['bekraeftet']) >= $fra));
+    $fb = []; $ff = __DIR__ . '/data/feedback.jsonl';
+    if (file_exists($ff)) foreach (file($ff, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $j = json_decode($l, true); if ($j && strtotime($j['tid'] ?? '') >= $fra) $fb[] = $j; }
+    $sm = array_values(array_filter(array_map(fn($j) => (int)($j['samlet'] ?? 0), $fb)));
+    $snit = $sm ? round(array_sum($sm) / count($sm), 1) : null;
+    $abo = [];   // abonnenter pr. kommune (push + mail)
+    foreach ($ps as $p) foreach (($p['omr'] ?? []) as $o) $abo[$o] = ($abo[$o] ?? 0) + 1;
+    foreach ($ms as $s) foreach (($s['omr'] ?? []) as $o) $abo[$o] = ($abo[$o] ?? 0) + 1;
+    $km = is_array($m['kommuner'] ?? null) ? $m['kommuner'] : []; $kf = is_array($m['kommuner_forrige'] ?? null) ? $m['kommuner_forrige'] : [];
+    arsort($km);
+    $min = fn($sek) => sprintf('%d:%02d', intdiv((int)$sek, 60), (int)$sek % 60);
+    $pk = [];
+    if (!empty($m['fejl'])) $pk[] = ['Matomo-tal mangler: ' . $m['fejl'], 'glat'];
+    else {
+        $pk[] = [($type === 'dag' ? 'Besøg i går: ' : 'Besøg sidste uge: ') . ($m['besoeg'] ?? '–') . (isset($m['unikke']) ? ' (ca. ' . $m['unikke'] . ' unikke)' : '') . (isset($m['tid_sek']) ? ' · gns. tid ' . $min($m['tid_sek']) . ' min.' : ''), 'info'];
+        if (!empty($m['kilder'])) { $t = []; foreach ($m['kilder'] as $k => $v) $t[] = "$k $v"; $pk[] = ['Kilder: ' . implode(' · ', $t), 'info']; }
+    }
+    $pk[] = ["Push: $nyP nye (i alt " . count($ps) . ") · Mail: $nyM nye (i alt " . count($ms) . ")", 'info'];
+    $pk[] = ['Feedback: ' . count($fb) . ' nye' . ($snit !== null ? " (gns. $snit/5)" : ''), 'info'];
+    if ($type === 'dag') {
+        $t = []; foreach (array_slice($km, 0, 10, true) as $k => $v) $t[] = "$k $v";
+        if ($t) $pk[] = ['Top 10 kommuner (enheder med kommunen i Mine områder, denne uge): ' . implode(' · ', $t), 'info'];
+    } else {
+        foreach ($km as $k => $v) { $d = $v - (int)($kf[$k] ?? 0); $pk[] = ["$k: $v enheder (" . ($d >= 0 ? '+' : '') . $d . " siden sidste uge) · abonnenter " . ($abo[$k] ?? 0), 'info']; }
+        foreach ($abo as $k => $v) if (!isset($km[$k])) $pk[] = ["$k: 0 enheder · abonnenter $v", 'info'];
+    }
+    $subj = $type === 'dag' ? 'FindSalt.dk dagsrapport ' . date('j/n') : 'FindSalt.dk ugerapport uge ' . date('W', time() - 86400);
+    $txt = $subj . "\n\n" . implode("\n", array_map(fn($x) => '• ' . $x[0], $pk)) . "\n\nAdmin: " . SELF_URL . "?a=admin\n";
+    send(ADMIN, $subj, $txt, mail_html($subj, '', $pk, ['Åbn admin', SELF_URL . '?a=admin'],
+        ['Enheder = browsere/telefoner med kommunen i Mine områder (højst én pr. uge pr. enhed). Anonymt, uden ID. Facebook-trafik kan stå som Direkte, hvis Facebook ikke sender afsender.']));
+    $rs['sidst_' . $type] = time(); if (empty($in['test'])) $rs['sendt_' . $type] = $nk; jsave($RS, $rs);
+    svar(200, ['ok' => true, 'sendt' => $type]);
+}
+
 // ---------- Feedback fra testbrugere (formularen #/feedback i appen) ----------
 if ($handling === 'feedback') {
     if (!empty($in['website'])) svar(200, ['ok' => true]);              // robot-fælde
