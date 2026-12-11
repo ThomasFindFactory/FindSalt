@@ -249,7 +249,7 @@ dl.facts dd { margin: 0; }
   .desknav a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .fresh { order: 3; width: 100%; justify-content: flex-start; text-align: left; }
   main {
-    position: fixed; left: 0; top: var(--deskhead); bottom: 40px; width: var(--side); max-width: none; margin: 0;
+    position: fixed; left: 0; top: var(--deskhead); bottom: 58px; width: var(--side); max-width: none; margin: 0;
     box-sizing: border-box; padding: 20px 24px 32px; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line);
   }
   main h1 { font-size: 22px; }
@@ -257,7 +257,7 @@ dl.facts dd { margin: 0; }
   main .card .status { font-size: 17px; }
   main .mapwrap { display: none; }
   .sticky-foot { bottom: 0; }
-  .legal { position: fixed; left: 0; bottom: 0; width: var(--side); height: 40px; box-sizing: border-box; margin: 0; padding: 12px 24px; text-align: left; background: var(--surface); border-right: 1px solid var(--line); border-top: 1px solid var(--line); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .legal { position: fixed; left: 0; bottom: 0; width: var(--side); height: 58px; box-sizing: border-box; margin: 0; padding: 8px 24px; text-align: left; background: var(--surface); border-right: 1px solid var(--line); border-top: 1px solid var(--line); font-size: 11px; line-height: 1.45; overflow: hidden; }
   .desk { display: block; position: fixed; left: var(--side); top: 0; right: 0; bottom: 0; background: #ebe9e2; }
   #dmap { position: absolute; inset: 0; }
   .dm-layers { position: absolute; z-index: 500; top: 16px; left: 16px; display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; box-shadow: 0 2px 10px rgba(22,24,27,.14); }
