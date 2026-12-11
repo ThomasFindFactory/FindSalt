@@ -1,0 +1,33 @@
+# Dags- og ugerapport til Thomas (mail kl. 7 dansk tid; ugerapport om mandagen). Til og med 1. maj 2027.
+# Henter anonyme tal fra Matomo og sender dem til varsler.php, som mailer rapporten.
+# Kræver ét "secret" i GitHub: MATOMO_TOKEN (læse-token fra Matomo).
+# Cron er i UTC og prøver flere timer, fordi sommertid/vintertid skifter, og GitHub ofte forsinker kørsler.
+# Scriptet sender kun kl. 7-10 dansk tid, og serveren sender højst én rapport pr. dag/uge.
+name: FindSalt rapport
+
+on:
+  schedule:
+    - cron: "17 5,6,7,8 * * *"
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Testkørsel: dag, uge eller begge"
+        default: "begge"
+
+permissions:
+  contents: read
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send rapport
+        env:
+          MATOMO_TOKEN: ${{ secrets.MATOMO_TOKEN }}
+          RAPPORT_TYPE: ${{ github.event.inputs.type }}
+        run: python -m findsalt.rapport
