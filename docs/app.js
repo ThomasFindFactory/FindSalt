@@ -35,7 +35,7 @@
 
   const ST_COLOR = { salt_paa_vejen: "#b3141d", intet_salt_maalt: "#4f8a6b", maaler_ikke_salt: "#8a9098", ukendt: "#c4c8cd" };
   const ST_LABEL = { salt_paa_vejen: "Salt målt på vejen", intet_salt_maalt: "Intet salt målt", maaler_ikke_salt: "Måler ikke salt", ukendt: "Ingen ny måling" };
-  const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug" };
+  const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug", rime: "rim", slushOnRoad: "sjap", surfaceWater: "vand på vejen" };
 
   let K = null, S = null, ADS = null, CFG = null, loadError = null, map = null, mapLayer = null, meMarker = null;
 
@@ -463,7 +463,7 @@
       HERE = { lat: p.lat, lon: p.lon, kommune: k };
       track("Placering", fromClick ? "slået til" : "auto", k || "ukendt");
     } catch (e) {
-      HERE = fromClick ? { denied: true } : null;
+      HERE = fromClick ? { denied: true, code: e && e.code } : null;
       if (fromClick) store("fs.loc", false);
     }
     hereBusy = false;
@@ -485,8 +485,15 @@
       if (store("fs.loc")) return "";
       return `<button class="here-cta" id="useLoc"><span class="pin">📍</span><span><b>Brug min placering</b><small>Se saltning og glatføre der, hvor du er.</small></span></button>`;
     }
-    if (HERE.pending) return `<h2>Her er du</h2><div class="skel"></div>`;
-    if (HERE.denied) return `<div class="notice">Vi fik ikke adgang til din placering. Du kan slå det til i telefonens indstillinger – eller vælge dine områder herunder.</div>`;
+    if (HERE.pending) return `<h2>Her er du</h2><div class="notice">Finder din placering … Tillad placering, hvis browseren spørger.</div>`;
+    if (HERE.denied) {
+      const phone = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      const msg = HERE.code === 3 ? "Vi kunne ikke finde din placering i tide. Prøv igen, eller vælg dine områder herunder."
+        : HERE.code === 2 ? "Din enhed kunne ikke finde din placering. Vælg dine områder herunder."
+        : phone ? "Vi fik ikke adgang til din placering. Du kan slå det til i telefonens indstillinger – eller vælge dine områder herunder."
+        : "Vi fik ikke adgang til din placering. Du kan tillade den i browserens indstillinger (ikonet ved siden af adressen) – eller vælge dine områder herunder.";
+      return `<div class="notice">${msg}</div>`;
+    }
     let out = `<h2>Her er du${HERE.kommune ? " · " + esc(HERE.kommune) : ""}</h2>`;
     if (HERE.kommune) {
       const a = areaInfo(HERE.kommune);
@@ -508,7 +515,7 @@
   function shortStatus(a) {
     const d = a.data, t = d && d.seneste_saltning;
     if (a.msg) return a.msg;
-    if (a.status === "salter_nu") return "Saltes nu";
+    if (a.status === "salter_nu") return t && hoursSince(t) >= 1 ? "Saltet " + when(t) : "Saltes nu";   // "Saltes nu" og "for 6 t siden" må ikke stå sammen
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
@@ -684,7 +691,7 @@
           <span class="why">${esc(why(a))}</span></a>`).join("");
     if (!rows.length && !missing) return "";
     const best = rows.length ? Math.max(...rows.map((x) => x.d)) : 0;
-    const head = best === 0 ? "Der saltes stadig – sæsonen er ikke startet endnu."
+    const head = best === 0 ? "Der er saltet i dag."
       : best < 3 ? "Der er saltet inden for de sidste par dage."
       : best < 7 ? "Saltbilerne har holdt pause i nogle dage. Hold øje med vejret."
       : "Over en uge uden saltning. Salt kan stadig ligge på vejen – især hvis det ikke har regnet.";
@@ -798,7 +805,7 @@
     let maalt = "";
     if (fo && fo.pos) {
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
-      if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
+      if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
     const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Kommunen melder ikke føre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     return `<h1>${esc(title)}</h1>
@@ -1194,8 +1201,8 @@
           radius: small ? (s.risiko === "hoej" ? 5 : 3) : (s.risiko === "hoej" ? 9 : 6), weight: small ? 1 : 2, color: "#fff",
           fillColor: RISK_COLOR[s.risiko] || RISK_COLOR.ukendt, fillOpacity: 0.95,
         }) : L.marker([s.lat, s.lon], { icon: stIcon(st, small), keyboard: false, zIndexOffset: st === "salt_paa_vejen" ? 200 : 0 });
-        const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>`;
-        const surf = (s.vejbane || []).map((v) => SURFACE[v] || v).join(", ");
+        const saltTxt = s.salt_g_m2 == null ? "Måler ikke salt" : `Salt: <b>${String(s.salt_g_m2.toFixed(1)).replace(".", ",")} g/m²</b>${st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : ""}`;
+        const surf = (s.vejbane || []).map((v) => SURFACE[v]).filter(Boolean).join(", ");   // ukendte (engelske) ord vises ikke
         m.bindPopup(`<b>${esc(s.navn || "Station " + s.station_id)}</b><br>${esc(ST_LABEL[st])}<br>${saltTxt}` +
           (s.vejtemperatur_c != null ? `<br>Vejtemperatur: ${s.vejtemperatur_c.toFixed(1).replace(".", ",")} °C` : "") +
           (surf ? `<br>Vejbane: ${esc(surf)}` : "") +
