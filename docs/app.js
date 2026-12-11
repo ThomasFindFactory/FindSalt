@@ -1252,7 +1252,9 @@
     const items = [];
     data.forEach((t) => Object.entries(t).forEach(([id, lines]) => {
       const st = RSTAT && RSTAT.r[id];
-      const code = stale || !st ? "u" : st[0];
+      // Veje, hvor seneste saltning er over 14 dage gammel, vises grå: ellers ligner "ikke saltet" en frisk status (fx Hillerød, hvor kilden er stoppet)
+      const gammel = st && st[0] === "c" && st[1] && Date.now() / 6e4 - st[1] > 14 * 1440;
+      const code = stale || !st || gammel ? "u" : st[0];
       items.push({ id, lines, code, t: st && st[1] });
     }));
     items.sort((p, q) => order[p.code] - order[q.code]);
