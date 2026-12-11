@@ -91,7 +91,7 @@ def main():
             m = matomo_tal(token, typ, i_gaar)
         except Exception as e:  # noqa: BLE001 – rapporten sendes alligevel, med besked om hvad der mangler
             m = {"fejl": str(e)[:200]}
-        body = json.dumps({"type": typ, "test": bool(test), "matomo": m}, ensure_ascii=False).encode()
+        body = json.dumps({"handling": "rapport", "type": typ, "test": bool(test), "matomo": m}, ensure_ascii=False).encode()
         req = urllib.request.Request(SERVER, body, {"Content-Type": "application/json", "User-Agent": "FindSalt-rapport"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
