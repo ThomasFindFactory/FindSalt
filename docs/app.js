@@ -378,7 +378,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     el.setAttribute("role", "button"); el.tabIndex = 0;
     if (!el._info) {
       el._info = 1;
-      const show = () => { let n = $("#freshInfo"); if (n) { n.remove(); return; } n = document.createElement("div"); n.id = "freshInfo"; n.className = "fresh-info"; n.textContent = "FindSalt tjekker data hvert 10. minut i vintersæsonen. Vejdirektoratet udgiver kun ny data, når der sker noget, så deres tid kan være flere timer gammel uden at være en fejl. Efter " + SOURCE_STALE_H + " timer uden nyt viser vi status som ukendt."; document.body.appendChild(n); setTimeout(() => n.remove(), 9000); };
+      const show = showFreshInfo;
       el.addEventListener("click", show); el.addEventListener("keydown", (e) => { if (e.key === "Enter") show(); });
     }
   }
@@ -1017,7 +1017,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret " + esc(clock(K.genereret))}<br>Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</span></div>`;
+    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret: FindSalt " + esc(clock(K.genereret))}<br>Vejdirektoratet ${esc(clock(K.data_sidst_opdateret))}</span></div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -1574,6 +1574,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     });
   }
   const resetBox = () => `<section class="reset-box" id="resetBox"><h2>Nulstil indstillinger</h2><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p><div class="row"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div></section>`;
+  function showFreshInfo() { let n = $("#freshInfo"); if (n) { n.remove(); return; } n = document.createElement("div"); n.id = "freshInfo"; n.className = "fresh-info"; n.textContent = "FindSalt tjekker data hvert 10. minut i vintersæsonen. Vejdirektoratet udgiver kun ny data, når der sker noget, så deres tid kan være flere timer gammel uden at være en fejl. Efter " + SOURCE_STALE_H + " timer uden nyt viser vi status som ukendt."; document.body.appendChild(n); setTimeout(() => n.remove(), 9000); }
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#mFresh")) showFreshInfo(); });
   function bindReset() {
     const box = $("#resetBox"); if (!box) return;
     const ask = $("#resetAsk");
