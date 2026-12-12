@@ -1409,7 +1409,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
       ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
-      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
+      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, en daglig status også når der intet er sket, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
@@ -1430,6 +1430,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="cmp-h" role="row"><span></span><b>Gratis</b><b class="pro">⭐ Pro</b></div>
         <div class="cmp-r" role="row"><span class="k">Områder</span><span>${FREE_AREAS}</span><span class="pro">Så mange du vil</span></div>
         <div class="cmp-r" role="row"><span class="k">Tidspunkter for varsler</span><span>Ét fast kl. 5.30</span><span class="pro">Op til ${PRO_TIMES} du selv vælger</span></div>
+        <div class="cmp-r" role="row"><span class="k">Daglig status</span><span>–</span><span class="pro">Også når der intet er sket</span></div>
         <div class="cmp-r" role="row"><span class="k">Annoncer</span><span>Kan forekomme</span><span class="pro">Ingen <i class="soon">kommer</i></span></div>
         <div class="cmp-r" role="row"><span class="k">Widget på hjemmeskærmen</span><span>–</span><span class="pro">Ja <i class="soon">med den rigtige app</i></span></div>
       </div>`;
@@ -1514,6 +1515,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(tider[i])}</select>`).join("")}</div>
+        <div class="chks">${chk("pDaglig", !!(ps && ps.opt && ps.opt.daglig), '<b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span>')}</div>
+        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
       </div></section>`;
@@ -1526,9 +1529,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(k.key) });
     }
     const r = await fetch(pushUrl() + "?a=abonner", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [] }) }).then((x) => x.json());
+      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }) }).then((x) => x.json());
     if (!r.ok) throw new Error(r.fejl || "fejl");
-    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [] }, id: r.id });
+    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }, id: r.id });
     return sub;
   }
   function bindPush() {
@@ -1537,12 +1540,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (ps0 && myAreas().length) { const gone = (ps0.omr || []).filter((n) => !myAreas().includes(n)); if (gone.length) syncAlerts([], gone); }
     const msg = (t) => { const m = $("#pushMsg"); if (m) m.textContent = t; };
     const read = () => ({ omr: [...box.querySelectorAll('input[name="pomr"]:checked')].map((i) => i.value),
-      glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked,
+      glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked, daglig: $("#pDaglig").checked,
       tider: [...new Set([...box.querySelectorAll(".ptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES) });
     const go = async (btn, first) => {
       const o = read();
       if (!o.omr.length) return msg("Vælg mindst ét område.");
       if (!o.glat && !o.saltes && !o.morgen && !o.tider.length) return msg("Vælg mindst én slags besked.");
+      if (o.daglig && !o.morgen && !o.tider.length) return msg("Daglig status sendes på morgenvarslet eller et af dine egne tidspunkter – vælg mindst ét tidspunkt.");
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
         if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen, eller få besked på mail i stedet (se Foretrækker du mail?)."); }

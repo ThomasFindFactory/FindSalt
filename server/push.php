@@ -3,7 +3,7 @@
 // Ligger på webhotellet: findstel.dk/findsalt/push.php. Data i ./data (lukket med .htaccess).
 //
 //   GET  ?a=key          offentlig VAPID-nøgle (laves automatisk første gang; den private nøgle forlader aldrig serveren)
-//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], glat, saltes, morgen}
+//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], glat, saltes, morgen, tider[], daglig}
 //   POST ?a=stop         {endpoint}
 //   GET  ?a=besked&ep=   seneste besked til denne telefon (service worker henter den, når der kommer et push)
 //   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
@@ -169,6 +169,12 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                 }
                 $s['tider_sendt'][$aktuel] = $idag; if ($aktuel === P_MORGEN) $s['morgen_sendt'] = $idag;
                 if ($m_l) { array_unshift($linjer, implode(' · ', $m_l)); $titel = 'God morgen – tjek vejen, før du kører'; }
+                elseif (!$linjer && !empty($s['daglig']) && !empty($s['omr'])) {   // Pro (gratis i beta): daglig status, også når der intet er sket
+                    $navne = array_map(fn($o) => $o === 'Statsveje' ? 'statsvejene' : $o, array_values($s['omr']));
+                    $sidste = array_pop($navne); $liste = $navne ? implode(', ', $navne) . ' og ' . $sidste : $sidste;
+                    array_unshift($linjer, 'Intet nyt – ingen glatføre og ingen saltning i ' . $liste);
+                    $titel = 'God morgen – tjek vejen, før du kører';
+                }
             }
             if (!$linjer) continue;
             $s['sendt'] = array_filter($s['sendt'] ?? [], fn($v) => time() - $v < 30 * 86400);
@@ -214,7 +220,7 @@ if ($method === 'POST' && $a === 'abonner') {
     $id = p_id($ep);
     p_laas($P_SUBS, function (&$d) use ($id, $ep, $omr, $b) {
         $old = $d[$id] ?? [];
-        $d[$id] = ['endpoint' => $ep, 'omr' => $omr, 'glat' => !empty($b['glat']), 'saltes' => !empty($b['saltes']), 'morgen' => !empty($b['morgen']),
+        $d[$id] = ['endpoint' => $ep, 'omr' => $omr, 'glat' => !empty($b['glat']), 'saltes' => !empty($b['saltes']), 'morgen' => !empty($b['morgen']), 'daglig' => !empty($b['daglig']),
                    'tider' => array_slice(array_values(array_unique(array_filter((array)($b['tider'] ?? []), fn($t) => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$t)))), 0, 3),
                    'tider_sendt' => $old['tider_sendt'] ?? [],
                    'oprettet' => $old['oprettet'] ?? date('c'), 'opdateret' => date('c'), 'sendt' => $old['sendt'] ?? [], 'morgen_sendt' => $old['morgen_sendt'] ?? ''];
