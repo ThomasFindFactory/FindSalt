@@ -80,6 +80,7 @@ function p_send($endpoint, $keys, $urgency = 'normal') {
     curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+    if (($code < 200 || $code >= 300) && $code !== 404 && $code !== 410) @file_put_contents(__DIR__ . '/data/fejl.jsonl', json_encode(['t' => date('c'), 'type' => 'push', 'd' => 'HTTP ' . $code . ' ' . ($u['host'] ?? '')], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     return $code;
 }
 

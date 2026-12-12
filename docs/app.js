@@ -79,6 +79,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     _paq.push(["setDocumentTitle", "FindSalt " + r]);
     _paq.push(["trackPageView"]);
   }
+  // Fejl-sporing (lag 1): hændelsen "Fejl" i Matomo – kun type og sted, aldrig e-mail eller andet persondata.
+  function fejl(type, sted) { track("Fejl", String(type), String(sted || "").slice(0, 60)); }
+  const errType = (err) => (err && err.message === "for mange" ? "grænse" : err && /^(email|samtykke|beta slut)/.test(err.message || "") ? String(err.message) : "fejl");
+  window.addEventListener("error", (e) => { try { fejl("kode", String(e.message || "").slice(0, 40) + " @" + String(e.lineno || "")); } catch (x) { /* */ } });
+  window.addEventListener("unhandledrejection", (e) => { try { fejl("kode", "løfte: " + String((e.reason && e.reason.message) || e.reason || "").slice(0, 40)); } catch (x) { /* */ } });
   function track(cat, action, name) { if (trackingOn) _paq.push(["trackEvent", cat, action, name]); }
   // Kommune i brug: højst ét event pr. enhed, kommune og uge – så antal events = antal enheder med kommunen i Mine områder den uge.
   // Kun kommunenavn og ugenummer. Intet ID, ingen cookie, ingen placering.
@@ -358,7 +363,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       K = k; S = s; loadError = null;
       if (!ADS) ADS = await fetch("ads.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     } catch (e) {
-      loadError = e;
+      loadError = e; fejl("fejl", "hent kortdata");
     }
     renderFresh();
   }
@@ -1554,7 +1559,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         track("Push", first ? "slået til" : "ændret", o.omr.join(", "));
         const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
         const m2 = $("#pushMsg"); if (m2) m2.textContent = first ? "Push er slået til. Tryk \"Send en test\" for at se, hvordan det ser ud." : "Gemt.";
-      } catch (e) { btn.disabled = false; msg("Det lykkedes ikke. Prøv igen om lidt."); }
+      } catch (e) { fejl(errType(e), "push slå til/gem"); btn.disabled = false; msg("Det lykkedes ikke. Prøv igen om lidt."); }
     };
     const on = $("#pushOn"); if (on) on.addEventListener("click", () => go(on, true));
     const sv = $("#pushSave"); if (sv) sv.addEventListener("click", () => go(sv, false));
@@ -1564,8 +1569,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
         if (!sub) { store("fs.push", null); msg("Push er ikke slået til længere. Slå det til igen."); return; }
         const r = await fetch(pushUrl() + "?a=test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).then((x) => x.json());
+        if (!r.ok) fejl(r.fejl === "for mange" ? "grænse" : "fejl", "push test");
         msg(r.ok ? "Sendt – beskeden kommer om få sekunder." : r.fejl === "for mange" ? "Højst 3 test i timen." : "Det lykkedes ikke at sende.");
-      } catch (e) { msg("Det lykkedes ikke at sende."); }
+      } catch (e) { fejl("fejl", "push test"); msg("Det lykkedes ikke at sende."); }
       ts.disabled = false;
     });
     const off = $("#pushOff"); if (off) off.addEventListener("click", async () => {
@@ -1628,6 +1634,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
+        fejl(errType(err), "mail-tilmelding");
         btn.disabled = false;
         msg.textContent = err && err.message === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke at sende. Prøv igen om lidt.";
       }
@@ -1701,6 +1708,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         $("#view").innerHTML = `<div class="prose"><h1>Tak for din feedback!</h1><p class="lead">Den hjælper os med at gøre FindSalt.dk bedre.${lod ? ` Du er med i de månedlige lodtrækninger til og med 1. maj 2027.` : ""}</p><p><a class="btn" href="#/">Til forsiden</a></p></div>`;
         window.scrollTo(0, 0);
       } catch (err) {
+        fejl(errType(err), "feedback");
         btn.disabled = false;
         msg.textContent = err && err.message === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke at sende. Prøv igen om lidt.";
       }
@@ -1759,9 +1767,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         try {
           const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "link", email }) });
           const j = await r.json().catch(() => ({}));
+          if (!(r.ok && j.ok)) fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send link");
           msg.textContent = r.ok && j.ok ? "Hvis du er tilmeldt, har vi sendt et link til din mail. Tjek evt. spam." : (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt.");
           track("Min side", "link", "");
-        } catch (err) { msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
+        } catch (err) { fejl("fejl", "send link"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
       return;
     }
@@ -1776,7 +1785,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         addAreasQuiet(j.omr || []);
         track("Min side", "vist", "");
         render();
-      } catch (e) { const m = $("#mineMsg"); if (m) m.textContent = "Vi kunne ikke hente dine varsler lige nu. Prøv igen om lidt."; }
+      } catch (e) { fejl("fejl", "Min side hent"); const m = $("#mineMsg"); if (m) m.textContent = "Vi kunne ikke hente dine varsler lige nu. Prøv igen om lidt."; }
       return;
     }
     const post = (body) => fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ t }, body)) }).then((r) => r.json().then((j) => ({ r, j })));
@@ -1794,7 +1803,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         MINE = Object.assign(MINE, { omr, saltes, glat, dage }); store("fs.varsel", { email: MINE.email, omr, saltes, glat, dage, ok: true });
         track("Varsel", "ændret", omr.join(", "));
         msg.textContent = "Gemt ✓";
-      } catch (err) { msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
+      } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
     $("#mineOut").addEventListener("click", () => { unstore("fs.vtok"); MINE = null; render(); });
     $("#mineDel").addEventListener("click", async () => {
@@ -1806,7 +1815,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         ["fs.vtok", "fs.varsel"].forEach((k) => unstore(k)); MINE = null;
         track("Varsel", "slettet", "");
         $("#view").innerHTML = `<h1>Du er slettet</h1><p class="lead">Vi har slettet din e-mail og dine varsler.</p><a class="btn" href="#/">Til forsiden</a>`;
-      } catch (err) { $("#mineMsg").textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
+      } catch (err) { fejl("fejl", "Min side slet"); $("#mineMsg").textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
     });
   }
 

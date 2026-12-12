@@ -26,19 +26,57 @@ if (!file_exists("$DIR/.htaccess")) file_put_contents("$DIR/.htaccess", "Require
 $SUBS  = "$DIR/varsler.json";
 $STATE = "$DIR/varsler-state.json";
 
-function hc($suffix = '') { if (getenv('FS_DATA_URL') || strpos(HC_VARSLER, 'https://') !== 0) return; @file_get_contents(HC_VARSLER . $suffix, false, stream_context_create(['http' => ['timeout' => 5]])); }
+// ---------- fejllog (data/fejl.jsonl: én JSON-linje pr. fejl; ingen persondata – kun type og kort detalje) ----------
+function flog($type, $detalje = '') { global $DIR; @file_put_contents("$DIR/fejl.jsonl", json_encode(['t' => date('c'), 'type' => $type, 'd' => mb_substr((string)$detalje, 0, 80)], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX); }
+function flog_laes($sekunder) {
+    global $DIR; $f = "$DIR/fejl.jsonl"; $ud = [];
+    if (!file_exists($f)) return $ud;
+    foreach (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if (is_array($r) && !empty($r['t']) && time() - strtotime($r['t']) <= $sekunder) $ud[] = $r; }
+    return $ud;
+}
+// Selvtest (lag 4): køres i hver tjek-kørsel (hvert 10. min.). Finder noget galt, får healthchecks.io '/fail' i stedet for 'jeg kører' → alarm.
+function selvtest() {
+    global $DIR, $SUBS;
+    $p = [];
+    if (!is_writable($DIR)) $p[] = 'datamappen kan ikke skrives';
+    foreach ([$SUBS, "$DIR/push.json"] as $f) if (file_exists($f) && filesize($f) > 2 && json_decode((string)file_get_contents($f), true) === null) $p[] = 'abonnentfil ødelagt: ' . basename($f);
+    foreach (['mail', 'curl_init', 'openssl_sign'] as $fn) if (!function_exists($fn)) $p[] = "mangler PHP-funktion $fn";
+    $sidste = flog_laes(3600);
+    $nm = count(array_filter($sidste, fn($r) => $r['type'] === 'mail')); if ($nm >= 1) $p[] = "$nm mail(s) kunne ikke sendes den seneste time";
+    $np = count(array_filter($sidste, fn($r) => $r['type'] === 'push')); if ($np >= 5) $p[] = "$np push fejlede den seneste time";
+    if ($p) { $GLOBALS['selvtest_fejl'] = true; if ((int)date('i') < 10) flog('selvtest', implode('; ', $p)); }
+    return $p;
+}
+// Daglig opsummering (lag 3): én mail til Thomas ca. kl. 7, kun hvis der var fejl det seneste døgn. Gamle linjer (>30 dage) ryddes.
+function fejl_opsummering() {
+    global $DIR; $sf = "$DIR/fejl-state.json"; $stt = jload($sf);
+    if ((int)date('H') < 7 || ($stt['opsummering'] ?? '') === date('Y-m-d')) return;
+    $stt['opsummering'] = date('Y-m-d'); jsave($sf, $stt);
+    $r = flog_laes(86400);
+    if ($r) {
+        $g = []; foreach ($r as $x) { $k = $x['type'] . ($x['d'] !== '' ? ': ' . $x['d'] : ''); $g[$k] = ($g[$k] ?? 0) + 1; }
+        arsort($g); $tx = ''; foreach ($g as $k => $n) $tx .= "$n × $k\n";
+        send(ADMIN, 'FindSalt.dk: ' . count($r) . ' fejl det seneste døgn', "Fejl det seneste døgn:\n\n$tx\nSe detaljer i admin: " . SELF_URL . "?a=admin&fane=fejl\n");
+    }
+    $f = "$DIR/fejl.jsonl";
+    if (file_exists($f) && filesize($f) > 100000) { $nye = array_filter(file($f), function ($l) { $x = json_decode($l, true); return is_array($x) && time() - strtotime($x['t'] ?? '') <= 30 * 86400; }); @file_put_contents($f, implode('', $nye), LOCK_EX); }
+}
+function hc($suffix = '') { if ($suffix === '' && !empty($GLOBALS['selvtest_fejl'])) $suffix = '/fail'; if (getenv('FS_DATA_URL') || strpos(HC_VARSLER, 'https://') !== 0) return; @file_get_contents(HC_VARSLER . $suffix, false, stream_context_create(['http' => ['timeout' => 5]])); }
 function jload($f) { return file_exists($f) ? (json_decode(file_get_contents($f), true) ?: []) : []; }
 function jsave($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
 function navn($k) { return trim(preg_replace('/\s+Kommune$/u', '', (string)$k)); }
 function rens($o) { return mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\(\)]/u', '', (string)$o), 0, 40); }
 function send($to, $subj, $body, $html = null) {
     $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\n";
-    if ($html === null) return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h . "Content-Type: text/plain; charset=utf-8\r\n");
+    $dom = substr(strrchr((string)$to, '@') ?: '@?', 1);   // kun domænet logges, aldrig hele adressen
+    if ($html === null) { $ok = @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h . "Content-Type: text/plain; charset=utf-8\r\n"); if (!$ok) flog('mail', $dom); return $ok; }
     // Både ren tekst og HTML – mail-appen viser den pæne udgave, ældre klienter teksten
     $b = 'fs' . bin2hex(random_bytes(8));
     $msg = "--$b\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body)) .
            "--$b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$b--\r\n";
-    return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $msg, $h . "Content-Type: multipart/alternative; boundary=\"$b\"\r\n");
+    $ok = @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $msg, $h . "Content-Type: multipart/alternative; boundary=\"$b\"\r\n");
+    if (!$ok) flog('mail', $dom);
+    return $ok;
 }
 // Fælles mail-skabelon med logo + slogan (samme lås som i appen). $punkter: [[tekst, 'salt'|'glat'|'info'], ...]
 function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
@@ -165,7 +203,9 @@ function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling 
     $rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
     $cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
     $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob]; jsave($rlFile, $rl);
-    return $cnt <= $max && $glob <= $max * 20;
+    $ok = $cnt <= $max && $glob <= $max * 20;
+    if (!$ok && $cnt == $max + 1) flog('grænse', $spand);   // logges første gang pr. bruger pr. time
+    return $ok;
 }
 
 // ---------- bekræft / afmeld ----------
@@ -194,6 +234,7 @@ if ($method === 'GET' && $a === 'tjek') {
     // Push-beskeder (push.php) tjekkes i samme kørsel – fejl her må aldrig stoppe mailene
     if (file_exists(__DIR__ . '/push.php')) { try { if (!defined('FS_PUSH_LIB')) define('FS_PUSH_LIB', 1); require_once __DIR__ . '/push.php'; $GLOBALS['push_res'] = push_tjek($P_SUBS, $P_STATE, $P_KEYS); } catch (Throwable $e) { error_log('push: ' . $e->getMessage()); } }
     header('Content-Type: application/json; charset=utf-8');
+    try { selvtest(); fejl_opsummering(); } catch (Throwable $e) { error_log('selvtest: ' . $e->getMessage()); }
     $st = jload($STATE);
     if (!empty($st['sidst']) && time() - $st['sidst'] < 110) { echo json_encode(['ok' => true, 'sprunget' => 'for tidligt']); exit; }
     $st['sidst'] = time();

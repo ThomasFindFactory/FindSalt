@@ -64,7 +64,19 @@ if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['slet'] ?? ''))) {
 
 // 4) feedback fra testbrugere: ?a=admin&fane=feedback (+ &csv=1 for download)
 $FB = "$DIR/feedback.jsonl";
-$nav = fn($akt) => "<p style='display:flex;gap:8px'>" . ($akt === 'v' ? "<b>Varsler</b>" : "<a href='?a=admin'>Varsler</a>") . " · " . ($akt === 'f' ? "<b>Feedback</b>" : "<a href='?a=admin&fane=feedback'>Feedback</a>") . "</p>";
+$nav = fn($akt) => "<p style='display:flex;gap:8px'>" . ($akt === 'v' ? "<b>Varsler</b>" : "<a href='?a=admin'>Varsler</a>") . " · " . ($akt === 'f' ? "<b>Feedback</b>" : "<a href='?a=admin&fane=feedback'>Feedback</a>") . " · " . ($akt === 'e' ? "<b>Fejl</b>" : "<a href='?a=admin&fane=fejl'>Fejl</a>") . "</p>";
+if (($_GET['fane'] ?? '') === 'fejl') {
+    $r7 = function_exists('flog_laes') ? flog_laes(7 * 86400) : [];
+    $g = []; foreach ($r7 as $x) { $k = $x['type'] . ($x['d'] !== '' ? ': ' . $x['d'] : ''); $g[$k] = ($g[$k] ?? 0) + 1; } arsort($g);
+    $rows = ''; foreach ($g as $k => $n) $rows .= '<tr><td>' . $h($k) . '</td><td>' . $n . '</td></tr>';
+    $sidste = ''; foreach (array_slice(array_reverse($r7), 0, 30) as $x) $sidste .= '<tr><td>' . $h(substr($x['t'], 0, 16)) . '</td><td>' . $h($x['type']) . '</td><td>' . $h($x['d']) . '</td></tr>';
+    $sp = function_exists('selvtest') ? selvtest() : [];
+    admin_side('Fejl', $nav('e') . "<h1>Fejl og drift</h1><div class=k><div><b>" . count($r7) . "</b>fejl seneste 7 dage</div><div><b>" . ($sp ? 'FEJL' : 'OK') . "</b>selvtest nu</div></div>"
+      . ($sp ? "<div class=n>" . $h(implode('; ', $sp)) . "</div>" : '')
+      . "<h2>Pr. type (7 dage)</h2>" . ($rows ? "<table><tr><th>Type</th><th>Antal</th></tr>$rows</table>" : '<p>Ingen fejl.</p>')
+      . "<h2>Seneste 30</h2>" . ($sidste ? "<table><tr><th>Tid</th><th>Type</th><th>Detalje</th></tr>$sidste</table>" : '<p>Ingen fejl.</p>')
+      . "<p><small>Typer: mail = mail kunne ikke afleveres til serverens mailsystem · grænse = en bruger ramte hastighedsgrænsen · push = push-tjeneste svarede med fejl · selvtest = selvtesten fandt noget (healthchecks.io giver alarm).</small></p>");
+}
 if (($_GET['fane'] ?? '') === 'feedback') {
     $fb = [];
     if (file_exists($FB)) foreach (file($FB, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if (is_array($r)) $fb[] = $r; }
