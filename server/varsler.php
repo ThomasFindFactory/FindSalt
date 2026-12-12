@@ -152,9 +152,9 @@ if (in_array($origin, $allowed, true)) {
 if ($method === 'OPTIONS') { http_response_code(204); exit; }
 function svar($code, $data) { header('Content-Type: application/json; charset=utf-8'); http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 function tok($v) { $t = preg_replace('/[^a-f0-9]/', '', (string)$v); return strlen($t) === 32 ? $t : null; }
-function rate_ok($DIR, $max = 5) {
+function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling ($spand), så fx feedback ikke bruger tilmeldingernes kvote
     $rlFile = "$DIR/rl.json"; $hour = date('YmdH');
-    $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $hour);
+    $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $spand . $hour);
     $rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
     $cnt = ($rl[$ipKey]['n'] ?? 0) + 1;
     $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; jsave($rlFile, $rl);
@@ -345,7 +345,7 @@ if ($handling === 'rapport') {
 // ---------- Feedback fra testbrugere (formularen #/feedback i appen) ----------
 if ($handling === 'feedback') {
     if (!empty($in['website'])) svar(200, ['ok' => true]);              // robot-fælde
-    if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!rate_ok($DIR, 30, 'feedback')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
     $tal = fn($k) => in_array((int)($in[$k] ?? 0), [1, 2, 3, 4, 5], true) ? (int)$in[$k] : null;
     $tekst = fn($k) => mb_substr(trim(strip_tags((string)($in[$k] ?? ''))), 0, 1500);
     $typer = array_values(array_intersect((array)($in['typer'] ?? []), ['mc', 'bil', 'cykel']));
@@ -398,7 +398,7 @@ if ($handling === 'gem' || $handling === 'slet') {
 
 // ---------- Min side: send login-link ----------
 if ($handling === 'link') {
-    if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!rate_ok($DIR, 8, 'link')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
     foreach (jload($SUBS) as $t => $s) if ($s['email'] === $email) {
@@ -421,7 +421,7 @@ $saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
 $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
 if (!$saltes && !$dage && !$glat) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
-if (!rate_ok($DIR)) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 5 pr. IP pr. time
+if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 10 pr. IP pr. time
 
 [$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail

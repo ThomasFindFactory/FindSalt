@@ -48,7 +48,7 @@ if (empty($adm['hash'])) {
 if (($_GET['ud'] ?? '') === '1') { $_SESSION = []; session_destroy(); header('Location: ?a=admin'); exit; }
 if (empty($_SESSION['ok'])) {
     if ($method === 'POST' && $csrf_ok()) {
-        if (!rate_ok($DIR, 10)) $msg = 'For mange forsøg. Prøv igen om en time.';
+        if (!rate_ok($DIR, 10, 'admin')) $msg = 'For mange forsøg. Prøv igen om en time.';
         elseif (password_verify((string)($_POST['p'] ?? ''), $adm['hash'])) { session_regenerate_id(true); $_SESSION['ok'] = 1; header('Location: ?a=admin'); exit; }
         else $msg = 'Forkert adgangskode.';
     }
