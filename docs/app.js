@@ -4,7 +4,9 @@
 
   const DATA = "data/";
   const FEED_STALE_H = 3;        // vores egen datafil (robotten) er for gammel
-  const SOURCE_STALE_H = 6;      // Vejdirektoratets rutefil er for gammel (kilden udgiver kun ved hændelser)
+  const SOURCE_STALE_H = 6;
+const FREE_AREAS = 2;   // gratis: så mange områder i push efter beta (Pro: ubegrænset)
+const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter      // Vejdirektoratets rutefil er for gammel (kilden udgiver kun ved hændelser)
   const STATION_STALE_MIN = 60;  // en stations måling er for gammel
   const REFRESH_MS = 5 * 60 * 1000;
   const TZ = "Europe/Copenhagen";
@@ -1400,7 +1402,7 @@
       ["Hvordan får jeg besked på telefonen?", "Gå til \"Få besked\", vælg dine områder og tryk \"Slå push til\". Du kan få besked, når kommunen melder glatføre, når der saltes, og et morgenvarsel kl. 05.30, hvis der er glatføre eller saltet i nat. Virker på både iPhone og Android – på iPhone skal FindSalt.dk først ligge på hjemmeskærmen."],
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
-      ["Hvad får jeg med Pro?", "Efter testperioden: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Pris: 49 kr. om året. Kort og status forbliver gratis for alle."],
+      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
@@ -1416,6 +1418,14 @@
   const SIGNUP_URL_DEFAULT = "https://findstel.dk/findsalt/tilmeld.php";
   const ALERT_URL_DEFAULT = "https://findstel.dk/findsalt/varsler.php";
   const BETA_END = "1. april 2027";
+  const timeOpts = (sel) => `<option value="">–</option>` + Array.from({ length: 36 }, (_, i) => { const m = 4 * 60 + i * 30; const t = String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + (m % 60 ? "30" : "00"); return `<option value="${t}"${t === sel ? " selected" : ""}>${t.replace(":", ".")}</option>`; }).join("");
+  const proBetaList = () => `<ul class="pro-list">
+        <li><b>Så mange områder du vil</b> – gratis: ${FREE_AREAS}</li>
+        <li><b>Op til ${PRO_TIMES} tidspunkter</b> du selv vælger til varsler – gratis: ét fast morgenvarsel kl. 5.30</li>
+        <li><b>Uden annoncer</b> <span class="small">(kommer)</span></li>
+        <li><b>Widget på hjemmeskærmen</b> <span class="small">(kommer med den rigtige app)</span></li>
+      </ul>`;
+  const betaProCard = () => `<section class="fb-card"><h2>⭐ Du kører Beta-Pro</h2><p class="small">Alle Pro-funktioner er gratis til ${BETA_END}. Bagefter er det gratis version med ${FREE_AREAS} områder og ét fast morgenvarsel – eller Pro for 49 kr. om året.</p>${proBetaList()}</section>`;
   function proTeaser() {
     const v = store("fs.varsel");
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
@@ -1459,12 +1469,8 @@
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
         <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
       </form></details>
-      <h2>Kommer senere: FindSalt.dk Pro</h2>
-      <ul class="pro-list">
-        <li><b>Så mange områder du vil</b> og status langs din faste tur</li>
-        <li><b>Vælg selv tidspunkt</b> for morgenvarslet</li>
-        <li><b>Uden annoncer</b></li>
-      </ul>`;
+      <h2>FindSalt.dk Pro – du har det gratis i beta</h2>
+      ${proBetaList()}`;
   }
   // ---------- Push på telefonen (egen server, ingen tredjepart) ----------
   const PUSH_URL_DEFAULT = "https://findstel.dk/findsalt/push.php";
@@ -1483,6 +1489,7 @@
     if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt.dk i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
     const t = userTypes();
     const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
+    const tider = (ps && ps.opt && ps.opt.tider) || [];
     const omr = ps ? ps.omr.filter((n) => myAreas().includes(n)) : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const all = ps ? myAreas() : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const chk = (id, on, txt) => `<label class="chk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> <span>${txt}</span></label>`;
@@ -1490,9 +1497,12 @@
       <div class="pro-form">
         <label>${ps ? "Hvilke af dine områder vil du have besked om?" : "Områder"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
-        ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
+        ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? ' <span class="pro-tag">Pro – gratis i beta</span>' : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
         <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
+        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
+        <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
+        <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(tider[i])}</select>`).join("")}</div>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
       </div></section>`;
@@ -1505,9 +1515,9 @@
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(k.key) });
     }
     const r = await fetch(pushUrl() + "?a=abonner", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen }) }).then((x) => x.json());
+      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [] }) }).then((x) => x.json());
     if (!r.ok) throw new Error(r.fejl || "fejl");
-    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen }, id: r.id });
+    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [] }, id: r.id });
     return sub;
   }
   function bindPush() {
@@ -1516,11 +1526,12 @@
     if (ps0 && myAreas().length) { const gone = (ps0.omr || []).filter((n) => !myAreas().includes(n)); if (gone.length) syncAlerts([], gone); }
     const msg = (t) => { const m = $("#pushMsg"); if (m) m.textContent = t; };
     const read = () => ({ omr: [...box.querySelectorAll('input[name="pomr"]:checked')].map((i) => i.value),
-      glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked });
+      glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked,
+      tider: [...new Set([...box.querySelectorAll(".ptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES) });
     const go = async (btn, first) => {
       const o = read();
       if (!o.omr.length) return msg("Vælg mindst ét område.");
-      if (!o.glat && !o.saltes && !o.morgen) return msg("Vælg mindst én slags besked.");
+      if (!o.glat && !o.saltes && !o.morgen && !o.tider.length) return msg("Vælg mindst én slags besked.");
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
         if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen."); }
@@ -1658,7 +1669,7 @@
       }
     });
   }
-  const fbCard = () => `<section class="fb-card"><h2>Hvad synes du om FindSalt.dk?</h2><p class="small">Giv os 1–2 minutters feedback – og vær med i den månedlige lodtrækning om et års gratis Pro.</p><a class="btn block" href="#/feedback">Giv feedback</a></section>`;
+  const fbCard = () => `<section class="fb-card gift"><p><b>🎁 Vind et års gratis Pro</b><br>Svar på 10 hurtige spørgsmål (2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p><a class="btn primary block" href="#/feedback">Ja, jeg vil være med</a></section>`;
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
@@ -1792,7 +1803,7 @@
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg) + pushBox() + typeBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg) + betaProCard() + pushBox() + typeBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;

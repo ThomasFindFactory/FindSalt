@@ -536,3 +536,9 @@ i.dia.no { background: #c4c8cd; }
   .m-ctl { bottom: 176px; }
   .m-legend { right: 68px; }
 }
+
+.pro-tag + .small, label .pro-tag { margin-left: 6px; }
+.chk .pro-tag { margin-left: 4px; font-size: 10px; }
+.ptid { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface,#fff); color: inherit; min-width: 88px; }
+.fb-card.gift { border: 1px solid #16181b; background: #fff; }
+.fb-card.gift p { margin: 0 0 10px; font-size: 15px; color: #16181b; }

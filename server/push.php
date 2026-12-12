@@ -113,11 +113,11 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
     $tz = new DateTimeZone('Europe/Copenhagen');
     $lokal = new DateTime('now', $tz);
     $idag = $lokal->format('Y-m-d');
-    $morgen_nu = $lokal->format('H:i') >= P_MORGEN && $lokal->format('H:i') < '07:00';
+    $nu_min = (int)$lokal->format('H') * 60 + (int)$lokal->format('i');
     $keys = p_keys($P_KEYS);
     $sendt = 0; $fjernet = 0;
 
-    p_laas($P_SUBS, function (&$d) use ($K, $nu, $forrige, $keys, $idag, $morgen_nu, &$sendt, &$fjernet) {
+    p_laas($P_SUBS, function (&$d) use ($K, $nu, $forrige, $keys, $idag, $nu_min, &$sendt, &$fjernet) {
         foreach ($d as $id => &$s) {
             if ($sendt >= P_MAX) break;
             $linjer = []; $titel = null; $haster = false;
@@ -149,7 +149,16 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                 }
             }
             // 3) morgenvarsel 05.30 – kun hvis der er glat eller er saltet i nat
-            if (!empty($s['morgen']) && $morgen_nu && ($s['morgen_sendt'] ?? '') !== $idag) {
+            // tider: 05.30 (gratis, fast) + op til 3 valgfrie (Pro, gratis i beta). Vindue 90 min pr. tidspunkt.
+            $tider = !empty($s['morgen']) ? [P_MORGEN] : [];
+            foreach ((array)($s['tider'] ?? []) as $tt) if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$tt) && !in_array($tt, $tider, true)) $tider[] = $tt;
+            $tider = array_slice($tider, 0, 4);
+            $aktuel = null;
+            foreach ($tider as $tt) {
+                $tm = (int)substr($tt, 0, 2) * 60 + (int)substr($tt, 3, 2);
+                if ($nu_min >= $tm && $nu_min < $tm + 90 && (($s['tider_sendt'][$tt] ?? '') !== $idag) && !(($tt === P_MORGEN) && ($s['morgen_sendt'] ?? '') === $idag)) { $aktuel = $tt; break; }
+            }
+            if ($aktuel !== null) {
                 $m_l = [];
                 foreach ($s['omr'] ?? [] as $o) {
                     $label = $o === 'Statsveje' ? 'statsvejene' : $o;
@@ -158,7 +167,7 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                     $t = $nu[$o]['seneste_saltning'] ?? null;
                     if ($t && time() - strtotime($t) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $m_l[] = "Saltet i nat i $label";   // ikke dublet af "Der saltes nu" sendt inden for 3 timer
                 }
-                $s['morgen_sendt'] = $idag;
+                $s['tider_sendt'][$aktuel] = $idag; if ($aktuel === P_MORGEN) $s['morgen_sendt'] = $idag;
                 if ($m_l) { array_unshift($linjer, implode(' · ', $m_l)); $titel = 'God morgen – tjek vejen, før du kører'; }
             }
             if (!$linjer) continue;
@@ -206,6 +215,8 @@ if ($method === 'POST' && $a === 'abonner') {
     p_laas($P_SUBS, function (&$d) use ($id, $ep, $omr, $b) {
         $old = $d[$id] ?? [];
         $d[$id] = ['endpoint' => $ep, 'omr' => $omr, 'glat' => !empty($b['glat']), 'saltes' => !empty($b['saltes']), 'morgen' => !empty($b['morgen']),
+                   'tider' => array_slice(array_values(array_unique(array_filter((array)($b['tider'] ?? []), fn($t) => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$t)))), 0, 3),
+                   'tider_sendt' => $old['tider_sendt'] ?? [],
                    'oprettet' => $old['oprettet'] ?? date('c'), 'opdateret' => date('c'), 'sendt' => $old['sendt'] ?? [], 'morgen_sendt' => $old['morgen_sendt'] ?? ''];
     });
     p_svar(200, ['ok' => true, 'id' => $id]);
