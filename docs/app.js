@@ -1064,7 +1064,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">+ Tilføj område</a><a class="btn" href="#/omraader">Sæson, varsler og deling</a></div>
       <p class="m-slogan">Tjek vejen, før du kører</p>
-      <p class="small" style="text-align:center"><a href="#/feedback">Giv feedback</a> · <a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a></p>
+      <p class="small" style="text-align:center"><a href="#/feedback">Giv feedback</a> · <a href="#/faq">Spørgsmål og svar</a> · <a href="#/om">Om data</a> · <a href="#/privatliv">Privatliv</a></p>
       <p class="small">FindSalt.dk drives af FindFactory · CVR 46911741 · <a href="mailto:thomas@findfactory.dk">thomas@findfactory.dk</a> · Data: <a href="https://www.vd.dk" target="_blank" rel="noopener">Vejdirektoratet</a></p></div>`;
   }
   function renderMapUI() {
@@ -1340,7 +1340,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
     return `<div class="prose"><h1>Om FindSalt.dk</h1>
       <p class="lead">FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet.</p>
-      <p><a class="btn" href="#/faq">Spørgsmål og svar</a> <a class="btn" href="#/feedback">Giv feedback</a></p>
+      <p><a class="btn" href="#/faq">Spørgsmål og svar</a> <a class="btn" href="#/feedback">Giv feedback</a> <a class="btn" href="#/privatliv">Privatliv</a></p>
       <h2>Hvad dækker FindSalt.dk?</h2>
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
@@ -1385,6 +1385,29 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="small">Kilde: Vejdirektoratet og kommunerne (CC BY 4.0). Kort og kommuneopslag: © OpenStreetMap.</p></div>`;
   }
 
+  // ---------- Privatliv ----------
+  function viewPrivatliv() {
+    return `<div class="prose"><h1>Privatliv</h1>
+      <p class="lead">Her kan du se, hvad FindSalt.dk gemmer om dig, og hvorfor.</p>
+      <h2>Hvem står bag?</h2>
+      <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
+      <h2>Hvad gemmer vi?</h2>
+      <ul>
+      <li><b>Besøgsstatistik:</b> anonymt og uden cookies (Matomo) – fx hvilke sider der besøges, hvor længe, og hvilke kommuner der vælges i Mine områder. Intet ID og ingen præcis placering, så det ikke kan føres tilbage til dig. Slå det fra under "Tæl ikke denne enhed" i <a href="#/om">Om data</a>.</li>
+      <li><b>Push-beskeder:</b> telefonens anonyme push-adresse samt de områder og tidspunkter, du har valgt – kun for at sende beskederne.</li>
+      <li><b>E-mail-varsler:</b> din e-mail, dine områder og dine indstillinger, gemt på vores eget webhotel i EU – kun for at sende varslerne. Ret eller slet på <a href="#/min-side">Min side</a>, eller brug "Afmeld" i hver mail.</li>
+      <li><b>Feedback:</b> dine svar på feedback-skemaet. E-mail er frivillig og bruges kun til den månedlige lodtrækning, medmindre du selv sætter hak i, at vi må skrive til dig om FindSalt.dk.</li>
+      <li><b>Placering:</b> bruger du "Brug min placering", sender vi kun en afrundet position (ca. 1 km) til OpenStreetMap for at finde din kommune. Vi gemmer den ikke.</li></ul>
+      <h2>Hvor længe gemmer vi det?</h2>
+      <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til testperioden er slut, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
+      <h2>Deler vi dine data?</h2>
+      <p>Nej. Vi sælger eller deler ikke dine oplysninger med andre. Alt ligger på vores eget webhotel i EU, og vi bruger ingen cookies til reklame eller sporing.</p>
+      <h2>Dine rettigheder</h2>
+      <p>Du kan altid bede om at se, rette eller slette dine oplysninger – skriv til <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk%20-%20mine%20oplysninger">thomas@findfactory.dk</a>. Du kan klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>, hvis du mener, vi behandler dine oplysninger forkert.</p>
+      <p class="small"><a href="#/om">Om data</a> · <a href="#/faq">Spørgsmål og svar</a></p>
+      <p class="small">Sidst opdateret: 12. december 2026.</p></div>`;
+  }
+
 
   // ---------- Spørgsmål og svar (FAQ) ----------
   const FAQ = [
@@ -1423,7 +1446,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return `<div class="prose"><h1>Spørgsmål og svar</h1>
       <p class="lead">Tjek vejen, før du kører – her er svarene på det, folk oftest spørger om.</p>
       ${FAQ.map(([h, qs]) => `<h2>${esc(h)}</h2><div class="faq">${qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`).join("")}
-      <p class="small"><a href="#/om">Om data</a> · <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">Skriv til os</a></p></div>`;
+      <p class="small"><a href="#/om">Om data</a> · <a href="#/privatliv">Privatliv</a> · <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">Skriv til os</a></p></div>`;
   }
 
   // ---------- varsler (gratis e-mail-beta) + Pro (kommer senere) ----------
@@ -1845,6 +1868,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
     else if (r.name === "om") { html = viewAbout(); tab = "om"; bind = () => { const c = $("#noTrack"); if (c) c.addEventListener("change", () => { store("fs.notrack", c.checked); if (c.checked) window._paq.push(["optUserOut"]); $("#noTrackSt").textContent = c.checked ? "Status: denne enhed tælles ikke." : "Status: denne enhed tælles med (fra næste besøg)."; }); }; }
     else if (r.name === "faq") { html = viewFaq(); tab = "om"; }
+    else if (r.name === "privatliv") { html = viewPrivatliv(); tab = "om"; }
     else if (r.name === "feedback") { html = viewFeedback(r.arg); bind = bindFeedback; tab = "min-side"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
