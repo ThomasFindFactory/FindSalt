@@ -3,7 +3,8 @@
   "use strict";
 
   const DATA = "data/";
-  const FEED_STALE_H = 3;        // hele datafilen er for gammel
+  const FEED_STALE_H = 3;        // vores egen datafil (robotten) er for gammel
+  const SOURCE_STALE_H = 6;      // Vejdirektoratets rutefil er for gammel (kilden udgiver kun ved hændelser)
   const STATION_STALE_MIN = 60;  // en stations måling er for gammel
   const REFRESH_MS = 5 * 60 * 1000;
   const TZ = "Europe/Copenhagen";
@@ -710,7 +711,7 @@
   function legendStatus() {
     return `<h2>Sådan læser du farverne</h2>
       <div class="legend">${["salter_nu", "saltet_12t", "saltet_48t", "ikke_for_nylig", "ingen_registrering"].map((s) => `<span class="pill st-${s}">${esc(LABEL[s])}</span>`).join("")}</div>
-      <p class="small">"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i flere dage.</p>`;
+      <p class="small">"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i flere dage. "Ingen glatføre meldt" betyder, at kommunen ikke har meldt glat – ikke at vejen er sikker.</p>`;
   }
 
   function viewPick() {
@@ -1331,7 +1332,7 @@
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
-      <p><b>Vigtigt:</b> FindSalt.dk er vejledende – tjek altid selv vejen. "Ingen saltning" betyder ikke, at vejen er fri for salt.</p>
+      <p><b>Vigtigt:</b> FindSalt.dk er vejledende – tjek altid selv vejen. "Ingen saltning" betyder ikke, at vejen er fri for salt, og "Ingen glatføre meldt" betyder ikke, at vejen er sikker.</p>
       <details class="more" id="omMore"><summary>Læs mere</summary>
       <h2>Målestationerne på kortet</h2>
       <p>De lilla ruder er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Fyldt rude = salt målt, hul rude = intet salt målt, grå = måler ikke. Vejene er de farvede streger. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
@@ -1351,10 +1352,11 @@
       <p>Øverst i appen står to tidspunkter:</p>
       <ul><li><b>App opdateret</b> – sidste gang FindSalt.dk har hentet og tjekket data. Det sker hvert 10. minut i vintersæsonen (oktober–april) og hver time om sommeren.</li>
       <li><b>Vejdirektoratet</b> – sidste gang Vejdirektoratet selv har opdateret sine saltdata. Kommunerne og Vejdirektoratet melder saltninger ind løbende, så der kan gå lidt tid, før en saltning dukker op. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen – så en saltning kan være op til en time om at vise sig.</li></ul>
-      <p>Er "App opdateret" frisk, men Vejdirektoratets tidspunkt lidt ældre, betyder det bare, at vi har tjekket – og at der ikke er kommet noget nyt siden. Er data mere end ${FEED_STALE_H} timer gamle, viser vi status som "ukendt" i stedet for at gætte.</p>
+      <p>Er "App opdateret" frisk, men Vejdirektoratets tidspunkt lidt ældre, betyder det bare, at vi har tjekket – og at der ikke er kommet noget nyt siden. Vejdirektoratet udgiver kun nye filer, når der sker noget, så der kan gå flere timer uden nyt – det er normalt og betyder ofte bare, at ingen har saltet. Er Vejdirektoratets seneste fil mere end ${SOURCE_STALE_H} timer gammel, eller har vi selv ikke kunnet hente data i over ${FEED_STALE_H} timer, viser vi status som "ukendt" i stedet for at gætte.</p>
       <h2>Vigtigt</h2>
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
-      <li>Hvis data ikke er opdateret i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
+      <li>Hvis Vejdirektoratets seneste fil er over ${SOURCE_STALE_H} timer gammel, eller vi selv ikke har kunnet hente data i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
+      <li>"Ingen glatføre meldt" betyder, at kommunen ikke har meldt glat – ikke at vejen er sikker. Kør efter forholdene.</li>
       <li>FindSalt.dk er vejledende – tjek altid selv vejen. FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
 
       <p>Vi måler anonymt og uden cookies, hvordan FindSalt.dk bruges: fx hvilke sider der besøges, hvor længe, og hvilke kommuner der er valgt i Mine områder. Det sker uden ID og uden din præcise placering, så det ikke kan føres tilbage til dig.</p>
@@ -1382,7 +1384,7 @@
     ]],
     ["Data", [
       ["Hvor kommer data fra?", "Fra den officielle vintertjeneste: kommunernes og Vejdirektoratets meldinger om saltning og føre og Vejdirektoratets målestationer (salt på vejen, vejtemperatur). FindSalt.dk samler det hele og giver dig ét svar for dit område."],
-      ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen, så en saltning kan være op til en time om at dukke op. Er data mere end 3 timer gamle, viser vi status som ukendt i stedet for at vise noget forkert."],
+      ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen, så en saltning kan være op til en time om at dukke op. Vejdirektoratet udgiver kun nye filer, når der sker noget, så der kan gå flere timer uden nyt – det er normalt. Er Vejdirektoratets seneste fil mere end 6 timer gammel, viser vi status som ukendt i stedet for at vise noget forkert."],
       ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. De fleste kommuner deler deres saltningstider – enten pr. rute (vises som streger på kortet) eller pr. vejklasse, fx hovedveje og villaveje. Statsvejene i din kommune er med under alle omstændigheder. Mangler vi saltningstider fra din kommune, skriver vi \"FindSalt.dk venter på saltningsdata\" – så du ved, at vi ikke ved det."],
       ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
     ]],
@@ -1391,7 +1393,7 @@
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
       ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
-      ["Hvad betyder \"Ingen glatføre meldt\" og \"Kommunen melder ikke føre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Kommunen melder ikke føre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is."],
+      ["Hvad betyder \"Ingen glatføre meldt\" og \"Kommunen melder ikke føre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Kommunen melder ikke føre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
       ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
     ]],
     ["Varsler, privatliv og app", [
@@ -1399,7 +1401,7 @@
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
       ["Hvad får jeg med Pro?", "Efter testperioden: push-beskeder om saltning og glatføre, så mange områder du vil, eget tidspunkt for morgenvarslet og ingen reklamer. Pris: 49 kr. om året. Kort og status forbliver gratis for alle."],
-      ["Hvorfor er det ikke en rigtig app?", "FindSalt.dk er en webapp: læg den på hjemmeskærmen, så åbner den som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan."],
+      ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
   ];

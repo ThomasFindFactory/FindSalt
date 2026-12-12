@@ -257,11 +257,11 @@ if ($method === 'GET' && $a === 'tjek') {
             $s['sendt'] = array_filter($s['sendt'] ?? [], fn($v) => time() - $v < 30 * 86400);
             $subj = count($emne) === 1 ? $emne[0] : $emne[0] . ' m.fl.';
             $body = "Hej\n\n" . implode("\n", $linjer) . "\n\nSe status: " . APP_URL . "\n\n" .
-                "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.\n" .
+                "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. \"Ingen glatføre meldt\" betyder ikke, at vejen er sikker.\n" .
                 "Vejledende – tjek altid selv vejen. Data: Vejdirektoratet (www.vd.dk). Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
                 "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
             $html = mail_html($subj, '', $pkt, ['Se status på kortet', APP_URL],
-                ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Kør efter forholdene. Vejledende – tjek altid selv vejen.',
+                ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. "Ingen glatføre meldt" betyder ikke, at vejen er sikker. Kør efter forholdene. Vejledende – tjek altid selv vejen.',
                  'Vejdata fra 85 kommuner og samtlige statsveje i Danmark – kilde: Vejdirektoratet (www.vd.dk). Gratis i testperioden til 1. april 2027.'],
                 [['Ret dine varsler', minside($tok)], ['Afmeld', SELF_URL . "?a=stop&t=$tok"]]);
             if (send($s['email'], $subj, $body, $html) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }

@@ -45,8 +45,10 @@ SALTING_NOW_MAX_H = 48      # Vejdirektoratet afslutter "aktiviteter" på Trafik
 RECENT_H = 12               # "saltet inden for 12 timer"
 WITHIN_H = 48               # "saltet inden for 48 timer"
 FEED_STALE_H = {            # hvor gammel en hel fil må være, før alt bliver "ukendt"
-    "vinterman_ruter_info": 3,
-    "skyhost_ruter_info": 3,
+    # Rutefilerne udgives kun, når der sker noget (set huller på op til 4,6 t om aftenen og 3,3 t om natten, 11.-12. dec. 2026),
+    # så en rolig kilde må ikke ligne en ødelagt. Robotten henter stadig hvert 10. min. og appen tjekker selv sin egen alder (3 t).
+    "vinterman_ruter_info": 6,
+    "skyhost_ruter_info": 6,
     "vejvejr_maalinger": 1,
 }
 STATION_STALE_MIN = 60      # en enkelt stations måling er for gammel efter 60 min

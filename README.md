@@ -41,7 +41,7 @@ Alle er CC BY 4.0. Kreditering i appen: "Data: Vejdirektoratet, CC BY 4.0". Vejd
 - **Der saltes nu**: "salter nu" + seneste saltning højst 48 t gammel (Vejdirektoratets egen grænse).
 - **Saltet inden for 12 / 48 timer**, **ingen saltning de seneste 48 timer**, **ingen saltning registreret**.
 - Vi skriver aldrig "saltfrit".
-- **Ukendt**: datafilen er > 3 t gammel (stationer > 1 t). Appen viser selv "ukendt", hvis kørslerne går i stå.
+- **Ukendt**: rutefilen er > 6 t gammel (kilden udgiver kun ved hændelser; set huller på 4,6 t), stationer > 1 t, vores egen fil > 3 t. Appen viser selv "ukendt", hvis kørslerne går i stå.
 - "Data opdateret" = Vejdirektoratets egne filtidspunkter.
 
 ## Login til Vejdirektoratet
