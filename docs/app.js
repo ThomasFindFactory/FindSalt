@@ -372,9 +372,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     el.title = "Vejdirektoratets data fra " + when(K.data_sidst_opdateret);
     // Kort form på mobil ("Opdateret 16.27"), lang form på pc ("App opdateret i dag kl. 16.27").
     const kort = (iso) => (iso && dayKey.format(new Date(iso)) === dayKey.format(new Date()) ? clock(iso) : when(iso));
+    const f1 = esc(kort(K.genereret)), f2 = esc(kort(K.data_sidst_opdateret));
     el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>"
-        : '<b><span class="lg">App opdateret ' + esc(when(K.genereret)) + '</span><span class="sh">Opdateret ' + esc(kort(K.genereret)) + "</span></b>")
-      + '<small><span class="lg">Vejdirektoratet: ' + esc(when(K.data_sidst_opdateret)) + '</span><span class="sh">Vejdirektoratet ' + esc(kort(K.data_sidst_opdateret)) + "</span></small></span>";
+        : '<b>Opdateret: FindSalt ' + f1 + '</b><span class="sep"> · </span><small>Vejdirektoratet ' + f2 + "</small>") + "</span>";
+    el.setAttribute("role", "button"); el.tabIndex = 0;
+    if (!el._info) {
+      el._info = 1;
+      const show = () => { let n = $("#freshInfo"); if (n) { n.remove(); return; } n = document.createElement("div"); n.id = "freshInfo"; n.className = "fresh-info"; n.textContent = "FindSalt tjekker data hvert 10. minut i vintersæsonen. Vejdirektoratet udgiver kun ny data, når der sker noget, så deres tid kan være flere timer gammel uden at være en fejl. Efter " + SOURCE_STALE_H + " timer uden nyt viser vi status som ukendt."; document.body.appendChild(n); setTimeout(() => n.remove(), 9000); };
+      el.addEventListener("click", show); el.addEventListener("keydown", (e) => { if (e.key === "Enter") show(); });
+    }
   }
 
   // ---------- annoncer ----------
@@ -1420,13 +1426,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const ALERT_URL_DEFAULT = "https://findstel.dk/findsalt/varsler.php";
   const BETA_END = "1. april 2027";
   const timeOpts = (sel) => `<option value="">–</option>` + Array.from({ length: 36 }, (_, i) => { const m = 4 * 60 + i * 30; const t = String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + (m % 60 ? "30" : "00"); return `<option value="${t}"${t === sel ? " selected" : ""}>${t.replace(":", ".")}</option>`; }).join("");
-  const proBetaList = () => `<ul class="pro-list">
-        <li><b>Så mange områder du vil</b> – gratis: ${FREE_AREAS}</li>
-        <li><b>Op til ${PRO_TIMES} tidspunkter</b> du selv vælger til varsler – gratis: ét fast morgenvarsel kl. 5.30</li>
-        <li><b>Uden annoncer</b> <span class="small">(kommer)</span></li>
-        <li><b>Widget på hjemmeskærmen</b> <span class="small">(kommer med den rigtige app)</span></li>
-      </ul>`;
-  const betaProCard = () => `<section class="fb-card"><h2>⭐ Du kører Beta-Pro</h2><p class="small">Alle Pro-funktioner er gratis til ${BETA_END}. Bagefter er det gratis version med ${FREE_AREAS} områder og ét fast morgenvarsel – eller Pro for 49 kr. om året.</p>${proBetaList()}</section>`;
+  const proBetaList = () => `<div class="cmp" role="table" aria-label="Gratis eller Pro">
+        <div class="cmp-h" role="row"><span></span><b>Gratis</b><b class="pro">⭐ Pro</b></div>
+        <div class="cmp-r" role="row"><span class="k">Områder</span><span>${FREE_AREAS}</span><span class="pro">Så mange du vil</span></div>
+        <div class="cmp-r" role="row"><span class="k">Tidspunkter for varsler</span><span>Ét fast kl. 5.30</span><span class="pro">Op til ${PRO_TIMES} du selv vælger</span></div>
+        <div class="cmp-r" role="row"><span class="k">Annoncer</span><span>Kan forekomme</span><span class="pro">Ingen <i class="soon">kommer</i></span></div>
+        <div class="cmp-r" role="row"><span class="k">Widget på hjemmeskærmen</span><span>–</span><span class="pro">Ja <i class="soon">med den rigtige app</i></span></div>
+      </div>`;
+  const betaProCard = () => `<section class="beta-card"><span class="pro-tag">Beta-Pro</span><h2>Du har alle Pro-funktioner gratis til ${BETA_END}</h2><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</section>`;
   function proTeaser() {
     const v = store("fs.varsel");
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
@@ -1564,6 +1571,26 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       } catch (e) { /* ignorer */ }
       store("fs.push", null); track("Push", "slået fra", "");
       const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
+    });
+  }
+  const resetBox = () => `<section class="reset-box" id="resetBox"><h2>Nulstil indstillinger</h2><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p><div class="row"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div></section>`;
+  function bindReset() {
+    const box = $("#resetBox"); if (!box) return;
+    const ask = $("#resetAsk");
+    ask.addEventListener("click", () => {
+      box.querySelector(".row").innerHTML = '<span class="small">Er du sikker?</span><button class="btn primary" id="resetYes" type="button">Ja, nulstil</button><button class="btn" id="resetNo" type="button">Annuller</button>';
+      $("#resetNo").addEventListener("click", () => { box.outerHTML = resetBox(); bindReset(); });
+      $("#resetYes").addEventListener("click", async () => {
+        try {
+          if ("serviceWorker" in navigator && "PushManager" in window) {
+            const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+            if (sub) { await fetch(pushUrl() + "?a=stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); }
+          }
+        } catch (e) { /* ignorer */ }
+        track("Indstillinger", "nulstillet", "");
+        try { Object.keys(localStorage).filter((k) => k.indexOf("fs.") === 0 && k !== "fs.notrack").forEach((k) => localStorage.removeItem(k)); sessionStorage.clear(); } catch (e) { /* privat tilstand */ }
+        location.hash = "#/"; location.reload();
+      });
     });
   }
   function bindPro() {
@@ -1807,7 +1834,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg) + betaProCard() + pushBox() + typeBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); }; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg) + betaProCard() + pushBox() + typeBox() + resetBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); bindReset(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;

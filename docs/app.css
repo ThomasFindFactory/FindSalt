@@ -228,6 +228,10 @@ dl.facts dd { margin: 0; }
 .legal { max-width: 640px; margin: 8px auto 24px; padding: 0 16px; font-size: 12px; color: var(--muted); text-align: center; }
 .legal a { color: inherit; }
 .fresh .fr { display: flex; flex-direction: column; line-height: 1.2; }
+.fresh { cursor: pointer; }
+.fresh .sep { display: none; }
+@media (min-width: 600px) { .fresh .fr { flex-direction: row; align-items: baseline; gap: 0; } .fresh .sep { display: inline; margin: 0 6px; color: var(--muted, #6b7077); } .fresh .fr small { font-size: 13px; } }
+.fresh-info { position: fixed; top: 64px; right: 12px; max-width: 320px; z-index: 3500; background: #fff; color: #16181b; border: 1px solid #16181b; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
 .fresh .fr b { font-weight: 500; color: var(--ink); }
 .fresh .fr small { font-size: 11px; }
 
@@ -542,3 +546,18 @@ i.dia.no { background: #c4c8cd; }
 .ptid { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface,#fff); color: inherit; min-width: 88px; }
 .fb-card.gift { border: 1px solid #16181b; background: #fff; }
 .fb-card.gift p { margin: 0 0 10px; font-size: 15px; color: #16181b; }
+
+.beta-card { margin: 24px 0 8px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface,#fff); }
+.beta-card h2 { margin: 8px 0 4px; font-size: 19px; line-height: 1.25; }
+.cmp { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; }
+.cmp-h, .cmp-r { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 8px; align-items: center; padding: 10px 12px; }
+.cmp-h { background: var(--bg); font-size: 13px; }
+.cmp-h .pro, .cmp-r .pro { background: rgba(224,184,74,.18); border-radius: 8px; padding: 6px 8px; font-weight: 600; }
+.cmp-r { border-top: 1px solid var(--line); }
+.cmp-r .k { font-weight: 600; }
+.cmp .soon { display: block; font-style: normal; font-weight: 500; font-size: 11.5px; opacity: .75; }
+.reset-box { margin: 24px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; }
+.reset-box h2 { margin: 0 0 4px; font-size: 18px; }
+.reset-box .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.beta-card h2, .reset-box h2 { text-transform: none; letter-spacing: 0; color: var(--ink); }
+.reset-box h2 { font-size: 17px; }
