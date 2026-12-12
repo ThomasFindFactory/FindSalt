@@ -152,13 +152,20 @@ if (in_array($origin, $allowed, true)) {
 if ($method === 'OPTIONS') { http_response_code(204); exit; }
 function svar($code, $data) { header('Content-Type: application/json; charset=utf-8'); http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 function tok($v) { $t = preg_replace('/[^a-f0-9]/', '', (string)$v); return strlen($t) === 32 ? $t : null; }
-function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling ($spand), så fx feedback ikke bruger tilmeldingernes kvote
+function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling ($spand). Pr. bruger (IP) + en fælles øvre grænse mod misbrug
     $rlFile = "$DIR/rl.json"; $hour = date('YmdH');
-    $ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $spand . $hour);
+    // Bag en proxy ser alle brugere ens ud i REMOTE_ADDR – brug da første adresse i X-Forwarded-For
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    foreach (['HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP'] as $k) {
+        $v = trim(explode(',', (string)($_SERVER[$k] ?? ''))[0]);
+        if ($v !== '' && filter_var($v, FILTER_VALIDATE_IP)) { $ip = $v; break; }
+    }
+    $ipKey = hash('sha256', $ip . '|' . $spand . '|' . $hour);
+    $globKey = hash('sha256', 'ALLE|' . $spand . '|' . $hour);
     $rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
-    $cnt = ($rl[$ipKey]['n'] ?? 0) + 1;
-    $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; jsave($rlFile, $rl);
-    return $cnt <= $max;
+    $cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
+    $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob]; jsave($rlFile, $rl);
+    return $cnt <= $max && $glob <= $max * 20;
 }
 
 // ---------- bekræft / afmeld ----------
