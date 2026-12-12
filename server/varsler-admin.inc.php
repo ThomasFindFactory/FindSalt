@@ -78,8 +78,15 @@ if (($_GET['fane'] ?? '') === 'fejl') {
       . "<p><small>Typer: mail = mail kunne ikke afleveres til serverens mailsystem · grænse = en bruger ramte hastighedsgrænsen · push = push-tjeneste svarede med fejl · selvtest = selvtesten fandt noget (healthchecks.io giver alarm).</small></p>");
 }
 if (($_GET['fane'] ?? '') === 'feedback') {
-    $fb = [];
-    if (file_exists($FB)) foreach (file($FB, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if (is_array($r)) $fb[] = $r; }
+    // slet ét feedback-svar (id = fingeraftryk af linjen i filen)
+    $msg = $msg ?? '';
+    if ($method === 'POST' && $csrf_ok() && !empty($_POST['fbslet']) && file_exists($FB)) {
+        $mål = (string)$_POST['fbslet']; $beh = []; $fundet = 0;
+        foreach (file($FB, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { if (!$fundet && substr(sha1($l), 0, 12) === $mål) { $fundet = 1; continue; } $beh[] = $l; }
+        if ($fundet) { file_put_contents($FB, $beh ? implode("\n", $beh) . "\n" : '', LOCK_EX); $msg = 'Svaret er slettet.'; }
+    }
+    $fb = []; $fbid = [];
+    if (file_exists($FB)) foreach (file($FB, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if (is_array($r)) { $fb[] = $r; $fbid[] = substr(sha1($l), 0, 12); } }
     $sp = ['samlet' => 'Samlet vurdering', 'varsler' => 'Værdi af varsler', 'fast_tjek' => 'Fast tjek før turen', 'anbefale' => 'Anbefale til en ven', 'betale' => 'Betale 49 kr./år for Pro'];
     if (($_GET['csv'] ?? '') === '1') {
         header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="findsalt-feedback-' . date('Y-m-d') . '.csv"');
@@ -125,6 +132,15 @@ if (($_GET['fane'] ?? '') === 'feedback') {
         $fri .= '<tr><td>' . $h(substr($r['tid'] ?? '', 0, 10)) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td>'
             . implode('<br>', array_map(fn($k, $v) => '<b>' . $h($k) . ':</b> ' . nl2br($h($v)), array_keys($tx), $tx)) . '</td></tr>';
     }
+    $alle = '';
+    $vis = fn($x) => $x === null || $x === '' ? '–' : (string)$x;
+    foreach (array_reverse(array_keys($fb)) as $i) {
+        $r = $fb[$i];
+        $tx = trim(implode(' | ', array_filter([$r['bedst'] ?? '', $r['bedre'] ?? '', $r['tilfoej'] ?? ''])));
+        $alle .= '<tr><td>' . $h(substr($r['tid'] ?? '', 0, 16)) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td><small>Samlet ' . $h($vis($r['samlet'] ?? null)) . ' · Varsler ' . $h($vis($r['varsler'] ?? null)) . ' · Tjek ' . $h($vis($r['fast_tjek'] ?? null)) . ' · Anbefale ' . $h($vis($r['anbefale'] ?? null)) . ' · Pro ' . $h($vis($r['betale'] ?? null)) . '</small>'
+            . ($tx !== '' ? '<br>' . $h(mb_substr($tx, 0, 160)) : '') . (!empty($r['email']) ? '<br><small>' . $h($r['email']) . '</small>' : '') . '</td>'
+            . "<td><form method=post class=i onsubmit=\"return confirm('Slet dette svar? Det kan ikke fortrydes.')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=fbslet value='{$fbid[$i]}'><button class=s>Slet</button></form></td></tr>";
+    }
     $konk = count($emails); $maa = count(array_filter($fb, fn($r) => !empty($r['maa_skrive'])));
     admin_side('Feedback', $nav('f') . "<h1>Feedback fra testbrugere</h1>" . ($msg ? "<div class=n>{$h($msg)}</div>" : '') . "
 <div class=k><div><b>" . count($fb) . "</b>svar i alt</div><div><b>$konk</b>med i lodtrækningen</div><div><b>$maa</b>må vi skrive til</div></div>
@@ -132,6 +148,7 @@ if (($_GET['fane'] ?? '') === 'feedback') {
 <h2>Pr. kilde</h2>" . $grp('kilde', $kilder) . "
 <h2>Pr. type</h2>" . $grp('typer', ['mc' => 'Motorcyklister', 'bil' => 'Bilister', 'cykel' => 'Cyklister']) . "
 <h2>Fritekst (nyeste først)</h2>" . ($fri ? "<table>$fri</table>" : '<p>Ingen fritekst endnu.</p>') . "
+<h2>Alle svar (slet test-svar her)</h2>" . ($alle ? "<table>$alle</table>" : '<p>Ingen svar.</p>') . "
 <h2>Download</h2><p><a href='?a=admin&fane=feedback&csv=1'>Hent alle svar som fil til Excel</a></p>
 <h2>Lodtrækning (31. januar 2027)</h2>" . (!empty($lod['vinder']) ? "<p>Vinder: <b>{$h($lod['vinder'])}</b> – trukket " . $h(substr($lod['tid'], 0, 16)) . " blandt {$h($lod['deltagere'])} deltagere.</p>" : '<p>Der er ikke trukket en vinder endnu.</p>') . "
 <form method=post onsubmit=\"return confirm('Træk en vinder blandt $konk deltagere?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=traek value=1><button" . ($konk ? '' : ' disabled') . ">" . (!empty($lod['vinder']) ? 'Træk igen' : 'Træk en vinder') . "</button></form>
