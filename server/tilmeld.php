@@ -31,16 +31,27 @@ $dir = __DIR__ . '/data';
 if (!is_dir($dir)) mkdir($dir, 0750, true);
 if (!file_exists("$dir/.htaccess")) file_put_contents("$dir/.htaccess", "Require all denied\n");
 
-// Simpel beskyttelse mod misbrug: højst 5 tilmeldinger pr. IP pr. time
-$ipKey = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . date('YmdH'));
-$rlFile = "$dir/rl.json";
-$rl = file_exists($rlFile) ? (json_decode(file_get_contents($rlFile), true) ?: []) : [];
+// Beskyttelse mod misbrug: højst 20 tilmeldinger pr. IP pr. time + en fælles øvre grænse (400 pr. time)
+// Bag en proxy ser alle brugere ens ud i REMOTE_ADDR – brug da første adresse i X-Forwarded-For (samme princip som varsler.php)
+$ip = $_SERVER['REMOTE_ADDR'] ?? '';
+foreach (['HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP'] as $k) {
+    $v = trim(explode(',', (string)($_SERVER[$k] ?? ''))[0]);
+    if ($v !== '' && filter_var($v, FILTER_VALIDATE_IP)) { $ip = $v; break; }
+}
 $hour = date('YmdH');
+$ipKey = hash('sha256', $ip . '|tilmeld|' . $hour);
+$globKey = hash('sha256', 'ALLE|tilmeld|' . $hour);
+$rlFile = "$dir/rl.json";
+$fh = fopen($rlFile, 'c+'); flock($fh, LOCK_EX);
+$rl = json_decode((string)stream_get_contents($fh), true) ?: [];
 $rl = array_filter($rl, fn($v) => ($v['h'] ?? '') === $hour);
-$cnt = ($rl[$ipKey]['n'] ?? 0) + 1;
-if ($cnt > 5) svar(429, ['ok' => false, 'fejl' => 'for mange']);
-$rl[$ipKey] = ['h' => $hour, 'n' => $cnt];
-file_put_contents($rlFile, json_encode($rl), LOCK_EX);
+$cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
+$rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob];
+ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($rl)); fflush($fh); flock($fh, LOCK_UN); fclose($fh);
+if ($cnt > 20 || $glob > 400) {
+    if ($cnt == 21 || $glob == 401) @file_put_contents("$dir/fejl.jsonl", json_encode(['t' => date('c'), 'type' => 'grænse', 'd' => 'tilmeld'], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+    svar(429, ['ok' => false, 'fejl' => 'for mange']);
+}
 
 $file = "$dir/pro-tilmeldinger.csv";
 $new = !file_exists($file);
