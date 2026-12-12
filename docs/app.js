@@ -1402,6 +1402,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvordan får jeg besked på telefonen?", "Gå til \"Få besked\", vælg dine områder og tryk \"Slå push til\". Du kan få besked, når kommunen melder glatføre, når der saltes, og et morgenvarsel kl. 05.30, hvis der er glatføre eller saltet i nat. Virker på både iPhone og Android – på iPhone skal FindSalt.dk først ligge på hjemmeskærmen."],
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
+      ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
       ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
@@ -1486,7 +1487,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         ? `<p>Få push-beskeder om saltning og glatføre direkte på din mobil – både på iPhone og Android. Læg FindSalt.dk på hjemmeskærmen, åbn den derfra, og slå push til.</p><a class="btn block" href="#/installer">Se her hvordan</a>`
         : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet.</p>`) + `</section>`;
     }
-    if (Notification.permission === "denied") return head + `<p>Du har blokeret beskeder fra FindSalt.dk i browseren. Slå dem til igen i browserens indstillinger for siden, og prøv igen.</p></section>`;
+    if (Notification.permission === "denied") { if (!window._pushDenTracked) { window._pushDenTracked = 1; track("Push", "blokeret", "browser"); } return head + `<p><b>Din browser blokerer beskeder fra FindSalt.dk.</b> Det er helt almindeligt, især på pc og Mac. Du kan i stedet få <a href="#/pro">besked på mail</a>, som virker uden tilladelser.</p>
+      <details class="more"><summary>Vil du hellere have push? Sådan slår du det til</summary>
+        <ol class="steps"><li>Tryk på låsen (eller ikonet) ved siden af adressen øverst i browseren.</li><li>Sæt <b>Beskeder</b> til <b>Tillad</b>, og genindlæs siden.</li><li>På Mac: åbn <b>Systemindstillinger → Notifikationer</b>, find din browser (fx Google Chrome), og tillad notifikationer. Tjek at Fokus (Forstyr ikke) ikke er slået til.</li></ol>
+      </details></section>`; }
     const t = userTypes();
     const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
     const tider = (ps && ps.opt && ps.opt.tider) || [];
@@ -1534,7 +1538,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (!o.glat && !o.saltes && !o.morgen && !o.tider.length) return msg("Vælg mindst én slags besked.");
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
-        if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen."); }
+        if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen, eller få besked på mail i stedet (se Foretrækker du mail?)."); }
         await pushRegister(o); addAreasQuiet(o.omr);
         track("Push", first ? "slået til" : "ændret", o.omr.join(", "));
         const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
