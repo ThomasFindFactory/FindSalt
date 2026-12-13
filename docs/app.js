@@ -1335,7 +1335,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.49";
+  const APP_VER = "v1.50";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1494,9 +1494,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
     if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     const ps = store("fs.push");
-    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
+    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Tilføj også mail</u> – så mister du ikke varsler.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
-      <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Vi giver besked på telefonen, når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
+      <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Få besked som push eller mail (eller begge), når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
   function viewPro(pre) {
     if (store("fs.vtok")) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
@@ -1508,8 +1508,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const dage = v ? v.dage : 7;
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
+      <div class="how-pick" aria-label="Vælg hvordan du vil have besked"><div><b>🔔 Push</b><span>Direkte på telefonen</span></div><div><b>✉️ Mail</b><span>Virker på alle telefoner</span></div><div><b>Begge dele</b><span>Mest sikkert</span></div></div>
+      <p class="small how-note">Vælg det ene, eller begge – du kan altid ændre det senere.</p>
       ${pushBox(pre)}
-      <details class="mail-more"${v ? " open" : ""}><summary>Foretrækker du mail i stedet?</summary>
+      <section class="mail-sec" id="mailSec"><h2>✉️ Besked på mail</h2>
+      <p class="small">Virker på alle telefoner og computere, også uden at installere noget. Mail er også dit sikkerhedsnet, hvis push bliver slået fra.</p>
+      ${store("fs.push") && !v ? `<div class="notice">Du har allerede push. <b>Tilføj også din mail herunder</b>, så får du besked, uanset hvad der sker med din telefon.</div>` : ""}
       ${v && !v.ok ? `<div class="notice">Vi har sendt en mail til ${esc(v.email)}. <b>Klik på linket i mailen</b> for at slå varslerne til eller gemme dine ændringer (tjek evt. spam).</div>` : ""}
       ${v && v.ok ? `<div class="notice">Dine varsler er gemt for ${esc(v.email)}. Du kan ændre dem herunder.</div>` : ""}
       <form class="pro-form" id="proForm" novalidate>
@@ -1527,12 +1531,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <input class="search" id="proEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${v ? esc(v.email) : ""}">
         <input type="text" name="website" id="proHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <label class="chk"><input type="checkbox" id="proOk"${v ? " checked" : ""}> <span>Ja, send mig varsler fra FindSalt. Hver mail har et link til at afmelde.</span></label>
+        <label class="chk"><input type="checkbox" id="proNyt"${v && v.nyt ? " checked" : ""}> <span>Skriv også til mig, når sæsonen starter, og når der kommer nyt i FindSalt.dk. Frivilligt – kun få gange om året, og du kan altid afmelde.</span></label>
         <label class="chk"><input type="checkbox" id="proLod"> <span>🎁 Vær også med i lodtrækningen om et års gratis Pro (hver måned til og med april). Frivilligt – vi bruger kun din e-mail til lodtrækningen.</span></label>
-        <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "Send mig varsler"}</button>
+        <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "✉️ Send mig varsler på mail"}</button>
         <p class="small" id="proMsg" role="status"></p>
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
         <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
-      </form></details>
+      </form></section>
       <h2>FindSalt.dk Pro – du har det gratis i beta</h2>
       ${proBetaList()}`;
   }
@@ -1548,7 +1553,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!pushSupported()) {
       return head + (isIOS() && !isStandalone()
         ? `<p>Få push-beskeder om saltning og glatføre direkte på din mobil – både på iPhone og Android. Læg FindSalt.dk på hjemmeskærmen, åbn den derfra, og slå push til.</p><a class="btn block" href="#/installer">Se her hvordan</a>`
-        : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet.</p>`) + `</section>`;
+        : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet – det virker på alle telefoner.</p>`) + `</section>`;
     }
     if (Notification.permission === "denied") { if (!window._pushDenTracked) { window._pushDenTracked = 1; track("Push", "blokeret", "browser"); } return head + `<p><b>Din browser blokerer beskeder fra FindSalt.dk.</b> Det er helt almindeligt, især på pc og Mac. Du kan i stedet få <a href="#/pro">besked på mail</a>, som virker uden tilladelser.</p>
       <details class="more"><summary>Vil du hellere have push? Sådan slår du det til</summary>
@@ -1575,6 +1580,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
+        ${ps && !store("fs.varsel") && !store("fs.vtok") ? `<div class="add-mail"><b>✉️ Tilføj også mail</b><span>Så får du besked, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj min mail</a></div>` : ""}
       </div></section>`;
   }
   async function pushRegister(opts) {
@@ -1605,7 +1611,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (o.daglig && !o.morgen && !o.tider.length) return msg("Daglig status sendes på morgenvarslet eller et af dine egne tidspunkter – vælg mindst ét tidspunkt.");
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
-        if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen, eller få besked på mail i stedet (se Foretrækker du mail?)."); }
+        if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen, eller få besked på mail i stedet (se Besked på mail)."); }
         await pushRegister(o); addAreasQuiet(o.omr);
         track("Push", first ? "slået til" : "ændret", o.omr.join(", "));
         const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
@@ -1677,11 +1683,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       try {
         const url = (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT;
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, glat, dage, lod: !!($("#proLod") && $("#proLod").checked), website: $("#proHp").value }) });
+          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, glat, dage, lod: !!($("#proLod") && $("#proLod").checked), nyt: !!($("#proNyt") && $("#proNyt").checked), website: $("#proHp").value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         const was = store("fs.varsel");
-        store("fs.varsel", { email, omr, saltes, glat, dage, ok: false }); addAreasQuiet(omr);
+        store("fs.varsel", { email, omr, saltes, glat, dage, nyt: !!($("#proNyt") && $("#proNyt").checked), ok: false }); addAreasQuiet(omr);
         track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
@@ -1835,8 +1841,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!t) {
       return `<div class="prose"><h1>Min side</h1></div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
-          <p>Få besked på telefonen, når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
-          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔 Tilmeld mig varsler</a></section>
+          <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
+          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
         <h2>2. Er du allerede tilmeldt?</h2>
         <p class="small">Skriv den e-mail, du tilmeldte dig med, så sender vi et link, hvor du kan se og ændre dine varsler – ingen adgangskode. <b>Er du ikke tilmeldt endnu, så brug knappen ovenfor først.</b></p>
         <form class="pro-form" id="mineLogin" novalidate>
@@ -1862,6 +1868,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, x]) => `<option value="${d}"${d === MINE.dage ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="chk"><input type="checkbox" id="mineNyt"${MINE.nyt ? " checked" : ""}> <span>Skriv også til mig, når sæsonen starter, og når der kommer nyt i FindSalt.dk. Frivilligt – kun få gange om året.</span></label>
         <button class="btn primary block" type="submit">Gem</button>
         <p class="small" id="mineMsg" role="status"></p>
       </form>
@@ -1893,7 +1900,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const j = await r.json();
         if (r.status === 404) { unstore("fs.vtok"); render(); return; }
         if (!j.ok) throw new Error();
-        MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, ok: true });
+        MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, nyt: j.nyt, ok: true });
         addAreasQuiet(j.omr || []);
         track("Min side", "vist", "");
         render();
@@ -1910,9 +1917,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (!saltes && !dage && !glat) { msg.textContent = "Vælg mindst én slags varsel – eller slet dig nederst."; return; }
       msg.textContent = "Gemmer …";
       try {
-        const { r, j } = await post({ handling: "gem", omraader: omr, saltes, glat, dage });
+        const { r, j } = await post({ handling: "gem", omraader: omr, saltes, glat, dage, nyt: $("#mineNyt").checked });
         if (!r.ok || !j.ok) throw new Error();
-        MINE = Object.assign(MINE, { omr, saltes, glat, dage }); store("fs.varsel", { email: MINE.email, omr, saltes, glat, dage, ok: true });
+        MINE = Object.assign(MINE, { omr, saltes, glat, dage, nyt: $("#mineNyt").checked }); store("fs.varsel", { email: MINE.email, omr, saltes, glat, dage, nyt: $("#mineNyt").checked, ok: true });
         track("Varsel", "ændret", omr.join(", "));
         msg.textContent = "Gemt ✓";
       } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }

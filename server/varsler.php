@@ -332,7 +332,7 @@ if ($method === 'GET' && $a === 'hent') {
     $d = jload($SUBS);
     if (!$t || !isset($d[$t])) svar(404, ['ok' => false, 'fejl' => 'ukendt']);
     $s = $d[$t];
-    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'bekraeftet' => !empty($s['bekraeftet'])]);
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet'])]);
 }
 if ($method !== 'POST') svar(405, ['ok' => false]);
 
@@ -449,10 +449,12 @@ if ($handling === 'gem' || $handling === 'slet') {
     $saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
     $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
     if ($handling === 'gem' && (!$omr || (!$saltes && !$dage && !$glat))) svar(400, ['ok' => false, 'fejl' => 'valg']);
-    $r = laes_med_laas($SUBS, function (&$d) use ($t, $handling, $omr, $saltes, $glat, $dage) {
+    $nytSat = array_key_exists('nyt', $in); $nyt = !empty($in['nyt']);
+    $r = laes_med_laas($SUBS, function (&$d) use ($t, $handling, $omr, $saltes, $glat, $dage, $nytSat, $nyt) {
         if (!isset($d[$t])) return false;
         if ($handling === 'slet') { unset($d[$t]); return true; }
         $d[$t]['omr'] = $omr; $d[$t]['saltes'] = $saltes; $d[$t]['glat'] = $glat; $d[$t]['dage'] = $dage; $d[$t]['opdateret'] = date('c');
+        if ($nytSat) { if ($nyt) $d[$t]['nyt'] = true; else unset($d[$t]['nyt']); }
         $d[$t]['bekraeftet'] = $d[$t]['bekraeftet'] ?? date('c');   // klik på link i mail = bekræftet
         unset($d[$t]['ny']);
         return true;
@@ -481,21 +483,22 @@ if (empty($in['samtykke'])) svar(400, ['ok' => false, 'fejl' => 'samtykke']);
 $omr = [];
 foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
 if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
-$saltes = !empty($in['saltes']); $glat = !empty($in['glat']); $lod = !empty($in['lod']);
+$saltes = !empty($in['saltes']); $glat = !empty($in['glat']); $lod = !empty($in['lod']); $nyt = !empty($in['nyt']);
 $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
 if (!$saltes && !$dage && !$glat) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
 if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 10 pr. IP pr. time
 
-[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage, $lod) {
+[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage, $lod, $nyt) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail
         if ($lod) $s['lod'] = true;
+        if ($nyt) $s['nyt'] = true;
         if (empty($s['bekraeftet'])) { $s['omr'] = $omr; $s['saltes'] = $saltes; $s['glat'] = $glat; $s['dage'] = $dage; }
         else $s['ny'] = ['omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage];
         return [$t, !empty($s['bekraeftet'])];
     }
     $t = bin2hex(random_bytes(16));
-    $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage, 'oprettet' => date('c'), 'sendt' => []] + ($lod ? ['lod' => true] : []);
+    $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage, 'oprettet' => date('c'), 'sendt' => []] + ($lod ? ['lod' => true] : []) + ($nyt ? ['nyt' => true] : []);
     return [$t, false];
 });
 
