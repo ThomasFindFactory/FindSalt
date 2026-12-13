@@ -204,8 +204,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function typeBox() {
     const t = store("fs.type") || [];
-    return `<section class="ut-box"><h2>Hvordan kommer du rundt?</h2><p class="small">Bestemmer, hvad FindSalt.dk viser øverst, og hvilke lag der er tændt.</p>
-      <div class="ut-opts">${typeChoices(t)}</div><button type="button" class="btn" id="utSave">Gem</button> <span class="small" id="utMsg" role="status"></span></section>`;
+    return `<details class="more ut-box"><summary>Hvordan kommer du rundt?</summary><p class="small">Bestemmer, hvad FindSalt.dk viser øverst, og hvilke lag der er tændt.</p>
+      <div class="ut-opts">${typeChoices(t)}</div><button type="button" class="btn" id="utSave">Gem</button> <span class="small" id="utMsg" role="status"></span></details>`;
   }
   function bindTypeBox() {
     const box = $(".ut-box"); if (!box) return;
@@ -1366,7 +1366,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.58";
+  const APP_VER = "v1.59";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1520,7 +1520,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="cmp-r" role="row"><span class="k">Annoncer</span><span>Kan forekomme</span><span class="pro">Ingen <i class="soon">kommer</i></span></div>
         <div class="cmp-r" role="row"><span class="k">Widget på hjemmeskærmen</span><span>–</span><span class="pro">Ja <i class="soon">med den rigtige app</i></span></div>
       </div>`;
-  const betaProCard = () => `<section class="beta-card"><span class="pro-tag">Beta-Pro</span><h2>Du har alle Pro-funktioner gratis til ${BETA_END}</h2><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</section>`;
+  const betaProCard = () => `<details class="more beta-card"><summary><span class="pro-tag">Beta-Pro</span> Du har alle Pro-funktioner gratis til ${BETA_END}</summary><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</details>`;
   function proTeaser() {
     const v = store("fs.varsel");
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
@@ -1551,7 +1551,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <form class="pro-form" id="proForm" novalidate>
         <label>Hvordan kommer du rundt?</label>
         <div class="ut-opts">${typeChoices(store("fs.type") || [])}</div>
-        <label>Områder</label>
+        <label>Områder du vil have mail for</label>
         ${list.length ? `<div class="chks">${opts}</div>${list.length > FREE_AREAS ? proAreaNote() : ""}` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
@@ -1603,7 +1603,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label for="pushEmail">Din e-mail</label>
         <p class="small follow">Så vi kan kontakte dig, hvis push holder op med at virke på din telefon.</p>
         <input class="search" id="pushEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${esc(pushEmail)}">
-        <label>${ps ? "Hvilke af dine områder vil du have besked om?" : "Områder"}</label>
+        <label>${ps ? "Hvilke af dine områder får du <b>push</b> om?" : "Områder du vil have push for"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
         ${all.length > FREE_AREAS ? proAreaNote() : ""}
         ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? ' <span class="pro-tag">Pro – gratis i beta</span>' : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
@@ -1678,7 +1678,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
     });
   }
-  const resetBox = () => `<section class="reset-box" id="resetBox"><h2>Nulstil indstillinger</h2><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p><div class="row"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div></section>`;
+  const resetBox = () => `<details class="more reset-box" id="resetBox"><summary>Nulstil indstillinger</summary><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p><div class="row"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div></details>`;
   function showFreshInfo() { let n = $("#freshInfo"); if (n) { n.remove(); return; } n = document.createElement("div"); n.id = "freshInfo"; n.className = "fresh-info"; n.textContent = "FindSalt tjekker data hvert 10. minut i vintersæsonen. Vejdirektoratet udgiver kun ny data, når der sker noget, så deres tid kan være flere timer gammel uden at være en fejl. Efter " + SOURCE_STALE_H + " timer uden nyt viser vi status som ukendt."; document.body.appendChild(n); setTimeout(() => n.remove(), 9000); }
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#mFresh")) showFreshInfo(); });
   function bindReset() {
@@ -1903,8 +1903,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="lead">Du er logget ind som <b>${esc(MINE.email)}</b>. Varsler sendes dertil.</p>
       <p><button class="btn" id="mineOut2" type="button">Log ud</button></p></div>
       <form class="pro-form" id="mineForm" novalidate>
-        <label>Hvilke af dine områder vil du have besked om?</label>
-        <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.</p>
+        <label>Hvilke af dine områder får du <b>mail</b> om?</label>
+        <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér. Push (hvis slået til) styres for sig selv nedenfor.</p>
         ${list.length > FREE_AREAS ? proAreaNote() : ""}
         <div class="chks">${opts}</div>
         <label>Hvornår vil du have en mail?</label>
