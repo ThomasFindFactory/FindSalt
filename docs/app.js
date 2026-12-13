@@ -742,6 +742,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ${sel.size ? `<h2 class="sel-h">Dine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
       <h2 class="sel-h">Tilføj flere</h2>` : `<p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>`}
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
+      <p class="small" id="noMatch" hidden>Ingen kommune matcher. Prøv kommunens navn.</p>
       ${sel.size > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
       <ul class="list" id="pick">${li}</ul>
       <div class="sticky-foot"><a class="btn primary block" id="pickGo" href="#/">Gem og vis status</a></div>`;
@@ -763,9 +764,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       setAreas(myAreas().filter((n) => n !== b.dataset.rm)); track("Område", "fjernet", b.dataset.rm); render();
     }));
     if (rs) rs.addEventListener("click", () => { setAreas([]); track("Område", "nulstillet", String(list.querySelectorAll("input:checked").length)); render(); });
+    const nm = $("#noMatch");
     q.addEventListener("input", () => {
       const v = q.value.trim().toLowerCase();
-      list.querySelectorAll("li").forEach((li) => { li.style.display = !v || li.dataset.n.includes(v) ? "" : "none"; });
+      let shown = 0;
+      list.querySelectorAll("li").forEach((li) => { const on = !v || li.dataset.n.includes(v); li.style.display = on ? "" : "none"; if (on) shown++; });
+      if (nm) nm.hidden = !v || shown > 0;
     });
     list.addEventListener("change", () => {
       const vals = [...list.querySelectorAll("input:checked")].map((i) => i.value);
@@ -779,6 +783,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
 
   function viewArea(name) {
     if (!K) return `<div class="skel"></div>`;
+    // Ukendt område (forkert/gammelt link): vis det tydeligt i stedet for at behandle det som en kommune uden data (fund 7).
+    if (name !== STATSVEJE && !ALL_KOMMUNER.some((k) => k.toLowerCase() === name.toLowerCase())) {
+      return `<h1>Området findes ikke</h1>
+        <p class="lead">Vi kender ikke "${esc(name)}". Det kan være et forkert eller gammelt link.</p>
+        <a class="btn primary block" href="#/vaelg">Vælg en kommune</a>`;
+    }
     const a = areaInfo(name);
     const mine = myAreas().includes(name);
     const toggle = mine ? `<a class="btn" href="#/vaelg">Rediger mine områder</a>` : `<button class="btn" id="toggleArea">Tilføj til mine områder</button>`;
@@ -1356,7 +1366,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.57";
+  const APP_VER = "v1.58";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
