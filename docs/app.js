@@ -926,6 +926,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
     map.attributionControl.setPrefix(false);   // ingen "Leaflet"-link – kun de påkrævede kilder
     if (DESK) map.zoomControl.setPosition("topright");
+    // Mobil: statuskortet (#mstatus) ligger ovenpå kortet øverst og kan ellers skjule en nyåbnet boks (fund 5). Zoom/pan automatisk, så boksen altid åbner under det.
+    if (!DESK && L.Popup) L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(16, 190), autoPanPaddingBottomRight: L.point(16, 120) });
     const lp = map.createPane("labels"); lp.style.zIndex = 380; lp.style.pointerEvents = "none";   // bynavne over vejene
     addBaseLayers(map);
     map.createPane("roads").style.zIndex = 350;   // vejene under målestationerne
@@ -1118,7 +1120,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       else if (dy > 30 && sh.classList.contains("open") && sh.scrollTop <= 0) setOpen(false);
     }, { passive: true });
     st.addEventListener("click", (e) => { if (e.target.closest("[data-act=loc],[data-act=me]")) { e.preventDefault(); FOCUS = null; renderMapUI(); locate(); track("Kort", "til min placering", "statuskort"); } });
-    window.addEventListener("hashchange", () => setOpen(false));
+    window.addEventListener("hashchange", () => { setOpen(false); if (map) map.closePopup(); });
   }
   // Lag på kortet: samme tre knapper på pc og mobil. Valget huskes på enheden.
   const LAYERS = ["lyrRoads", "lyrIce", "lyrSt"];
@@ -1354,7 +1356,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.56";
+  const APP_VER = "v1.57";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
