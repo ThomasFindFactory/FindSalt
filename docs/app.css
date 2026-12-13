@@ -299,13 +299,18 @@ dl.facts dd { margin: 0; }
 @media (max-width: 1099.98px) {
   body.mapmode { padding-bottom: 0; overflow: hidden; }
   body.mapmode .top, body.mapmode main, body.mapmode .legal { display: none; }
-  /* Thomas (skærmbillede, 13. dec. kl. 19.51): "Opdateret …" øverst, FindSalt.dk tydeligt større, slogan for sig – tre linjer i alt. */
-  body:not(.mapmode) .top { flex-direction: column; align-items: flex-start; gap: 4px; }
-  body:not(.mapmode) .fresh { order: -1; width: 100%; justify-content: flex-start; text-align: left; font-size: 11px; }
-  body:not(.mapmode) .fresh .fr { flex-direction: row; align-items: baseline; gap: 0; }
-  body:not(.mapmode) .fresh .sep { display: inline; margin: 0 6px; color: var(--muted); }
-  body:not(.mapmode) .fresh .fr small { font-size: 11px; }
-  body:not(.mapmode) .brand { font-size: 25px; }
+  /* Thomas (13. dec. kl. 20.37-20.40): "Opdateret" helt til højre, tre linjer, højrestillet – mindre på venstre (logo+navn), så højderne passer sammen. */
+  body:not(.mapmode) .top { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  body:not(.mapmode) .brand { font-size: 19px; gap: 6px; }
+  body:not(.mapmode) .brand img { width: 26px; height: 26px; }
+  body:not(.mapmode) .brand .slogan { font-size: 11px; margin-top: 1px; }
+  body:not(.mapmode) .fresh { order: 0; width: auto; flex: none; justify-content: flex-end; text-align: right; font-size: 12px; }
+  body:not(.mapmode) .fresh .dot { display: none; }
+  body:not(.mapmode) .fresh .fr { flex-direction: column; align-items: flex-end; gap: 0; white-space: nowrap; }
+  body:not(.mapmode) .fresh .fr-label { font-weight: 600; color: var(--ink); }
+  body:not(.mapmode) .fresh .fr-val { font-weight: 600; color: var(--ink); }
+  body:not(.mapmode) .fresh .sep { display: none; }
+  body:not(.mapmode) .fresh .fr small { font-size: 12px; font-weight: 400; }
   body.mapmode .desk { display: block; position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); background: #ebe9e2; }
   .desk .dm-layers, .desk .dm-legend, .desk .dm-locate { display: none; }
   body.mapmode .leaflet-bottom { bottom: 112px; }

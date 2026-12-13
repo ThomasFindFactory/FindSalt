@@ -379,7 +379,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const kort = (iso) => (iso && dayKey.format(new Date(iso)) === dayKey.format(new Date()) ? clock(iso) : when(iso));
     const f1 = esc(kort(K.genereret)), f2 = esc(kort(K.data_sidst_opdateret));
     el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>"
-        : '<b>Opdateret: FindSalt ' + f1 + '</b><span class="sep"> · </span><small>Vejdirektoratet ' + f2 + "</small>") + "</span>";
+        : '<b class="fr-label">Opdateret: </b><span class="fr-val">FindSalt ' + f1 + '</span><span class="sep"> · </span><small>Vejdirektoratet ' + f2 + "</small>") + "</span>";
     el.setAttribute("role", "button"); el.tabIndex = 0;
     if (!el._info) {
       el._info = 1;
@@ -1378,7 +1378,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.65";
+  const APP_VER = "v1.66";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
