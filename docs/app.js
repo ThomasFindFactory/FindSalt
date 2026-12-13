@@ -795,7 +795,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
             <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
           <dl class="facts quick">
             <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
-            <dt>Glatføre, cykelstier</dt><dd>${esc(glatTxt(fo.cykelstier))}</dd>
+            <dt>Glatføre, stier</dt><dd>${esc(glatTxt(fo.cykelstier))}</dd>
             ${statsvejDd(fo.pos)}
             <dt>Saltning</dt><dd>Kommunen deler ikke saltninger. Statsvejene er dækket.</dd>
           </dl>
@@ -842,12 +842,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         ${svcSection(name)}
         ${d.advarsel && !/14 dage/.test(d.advarsel) ? `<div class="notice">${esc(d.advarsel)}</div>` : ""}
         ${d.vejklasse ? `<h2>Seneste saltning pr. vejklasse</h2><dl class="facts">${Object.entries((fo && fo.veje && fo.veje.saltet_klasser) || {}).concat(Object.entries((fo && fo.cykelstier && fo.cykelstier.saltet_klasser) || {})).map(([k, v]) => `<dt>${esc((KLASSE[k] || k).replace(/^./, (c) => c.toUpperCase()))}</dt><dd>${esc(when(v))}</dd>`).join("")}</dl>
-        <p class="small">Kommunen sender saltninger pr. vejklasse, ikke pr. rute. Derfor vises de ikke som streger på kortet.</p>` : `<h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
+        <p class="small">Kommunen sender saltninger pr. vejklasse, ikke pr. rute. Derfor vises de ikke som streger på kortet. Oplysninger om stier gælder kommunen som helhed – ikke din egen sti.</p>` : `<h2>Ruter i ${name === STATSVEJE ? "statsvejnettet" : "kommunen"}</h2>
         <div class="dist">${dist}</div>`}
         <dl class="facts">
           ${daysWithout(a) != null ? `<dt>Dage uden saltning</dt><dd>${daysWithout(a)}</dd>` : ""}
           ${d.vejklasse ? "" : `<dt>Ruter</dt><dd>${total}</dd>`}
-          ${fo ? row("Føre, veje", fo.veje) + row("Føre, cykelstier", fo.cykelstier) : ""}
+          ${fo ? row("Føre, veje", fo.veje) + row("Føre, stier", fo.cykelstier) : ""}
           <dt>Kilde</dt><dd><a href="https://www.vd.dk" target="_blank" rel="noopener">Vejdirektoratet</a> (www.vd.dk)</dd>
           <dt>App opdateret</dt><dd>${esc(when(K.genereret))}</dd>
           <dt>Data fra Vejdirektoratet</dt><dd>${esc(when(K.data_sidst_opdateret))}</dd>
@@ -1175,7 +1175,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const f = m.foere && m.foere.veje;
       if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
       const name = norm(m.kommune);
-      const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Cykelstier: " + esc(m.foere.cykelstier.tekst) : "";
+      const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Kommunen har også meldt for stier: " + esc(m.foere.cykelstier.tekst) : "";
       // Stor isblå ring omkring kommunen – glatføre meldes for hele kommunen, ikke pr. vej
       // Stiplet ring + mærkat "Glat", så den ikke kan forveksles med "min position" (blå prik)
       L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 3, opacity: 0.95, dashArray: "10 7", fillColor: "#3b9ee6", fillOpacity: 0.07, interactive: false }).addTo(iceLayer);
