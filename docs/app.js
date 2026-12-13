@@ -1335,7 +1335,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.48";
+  const APP_VER = "v1.49";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1476,6 +1476,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const SIGNUP_URL_DEFAULT = "https://findstel.dk/findsalt/tilmeld.php";
   const ALERT_URL_DEFAULT = "https://findstel.dk/findsalt/varsler.php";
   const BETA_END = "1. april 2027";
+  const PRO_TAG = ' <span class="pro-tag">Pro – gratis i beta</span>';
+  // Forklaring: flere end FREE_AREAS områder hører fremover til Pro, men er gratis i beta
+  const proAreaNote = () => `<p class="small pro-note">ℹ️ Fremover får gratis-versionen ${FREE_AREAS} områder. Flere end ${FREE_AREAS} hører til Pro – men <b>alle områder er gratis i beta til ${BETA_END}</b>.</p>`;
   const timeOpts = (sel) => `<option value="">–</option>` + Array.from({ length: 36 }, (_, i) => { const m = 4 * 60 + i * 30; const t = String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + (m % 60 ? "30" : "00"); return `<option value="${t}"${t === sel ? " selected" : ""}>${t.replace(":", ".")}</option>`; }).join("");
   const proBetaList = () => `<div class="cmp" role="table" aria-label="Gratis eller Pro">
         <div class="cmp-h" role="row"><span></span><b>Gratis</b><b class="pro">⭐ Pro</b></div>
@@ -1501,7 +1504,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const chosen = new Set(v ? v.omr : myAreas());
     if (pre) chosen.add(pre);
     const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
-    const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
+    const opts = list.map((n, i) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("");
     const dage = v ? v.dage : 7;
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
@@ -1513,7 +1516,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label>Hvordan kommer du rundt?</label>
         <div class="ut-opts">${typeChoices(store("fs.type") || [])}</div>
         <label>Områder</label>
-        ${list.length ? `<div class="chks">${opts}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
+        ${list.length ? `<div class="chks">${opts}</div>${list.length > FREE_AREAS ? proAreaNote() : ""}` : `<p class="small">Du har ikke valgt nogen områder endnu.</p>`}
         <a class="small" href="#/vaelg">+ Vælg flere områder</a>
         <label>Hvornår vil du have en mail?</label>
         <label class="chk"><input type="checkbox" id="alGlat"${!v || v.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
@@ -1561,6 +1564,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <div class="pro-form">
         <label>${ps ? "Hvilke af dine områder vil du have besked om?" : "Områder"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
+        ${all.length > FREE_AREAS ? proAreaNote() : ""}
         ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? ' <span class="pro-tag">Pro – gratis i beta</span>' : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
         <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
@@ -1844,13 +1848,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = myAreas();
-    const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
+    const opts = list.map((n, i) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("");
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
       <p class="lead">Du er logget ind som <b>${esc(MINE.email)}</b>. Varsler sendes dertil.</p>
       <p><button class="btn" id="mineOut2" type="button">Log ud</button></p></div>
       <form class="pro-form" id="mineForm" novalidate>
         <label>Hvilke af dine områder vil du have besked om?</label>
         <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.</p>
+        ${list.length > FREE_AREAS ? proAreaNote() : ""}
         <div class="chks">${opts}</div>
         <label>Hvornår vil du have en mail?</label>
         <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
