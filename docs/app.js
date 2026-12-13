@@ -1205,7 +1205,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
       // Ringen må ikke nå ind i nabokommunen (ellers ser det ud, som om naboen også har glat): højst halvdelen af afstanden til nærmeste anden kommune
       let near = 20000; allPos.forEach((q) => { if (q === m.foere.pos) return; const d = map.distance(m.foere.pos, q); if (d > 500 && d < near) near = d; });
-      const rad = Math.max(2500, Math.min(10000, near * 0.5));
+      const rad = Math.max(4500, Math.min(10000, near * 0.5));
       const name = norm(m.kommune);
       const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Kommunen har også meldt for stier: " + esc(m.foere.cykelstier.tekst) : "";
       // Isblå ring omkring kommunens midte (kun et skøn – glatføre meldes for hele kommunen, ikke pr. vej)
@@ -1377,7 +1377,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.63";
+  const APP_VER = "v1.64";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
