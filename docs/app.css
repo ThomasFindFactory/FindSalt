@@ -580,3 +580,6 @@ i.dia.no { background: #c4c8cd; }
 .mail-sec .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 .add-mail { display: grid; gap: 6px; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius, 16px); border: 2px dashed var(--ink); }
 .add-mail span { font-size: 14px; }
+
+/* v1.63: sloganet brydes pænt ("Tjek vejen," / "før du kører"), ikke med "kører" alene */
+.brand .slogan { text-wrap: balance; }
