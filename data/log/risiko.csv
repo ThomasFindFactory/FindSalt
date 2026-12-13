@@ -29065,3 +29065,335 @@ tid,station_id,navn,lat,lon,vejtemp_c,vejbane,salt_g_m2,dugpunkt_c,frysepunkt_c,
 2026-12-13T22:00:45.274592+00:00,9909,Vestbroen V.,55.30604,10.884426,-1.88645,moist,,-2.28938,,hoej,våd vej under frysepunktet
 2026-12-13T22:00:45.274592+00:00,9910,Knudshoved,55.302166,10.828884,-1.99634,moist,,-3.9011,,hoej,våd vej under frysepunktet
 2026-12-13T22:00:45.274592+00:00,9911,Halsskov,55.34857,11.124129,-3.79121,moist|other,,-5.91575,-1.88645,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,ALLE,hoej=331 mulig=391 lav=4 ukendt=23,,,,,,,,kommuner_glat=15,Aalborg Kommune;Aarhus Kommune;Assens Kommune;Holstebro Kommune;Ikast-Brande Kommune;Kolding Kommune;Lolland Kommune;Odense Kommune;Odsherred Kommune;Randers Kommune;Ringkøbing-Skjern Kommune;Rudersdal Kommune;Statsveje;Svendborg Kommune;Vejle Kommune
+2026-12-13T23:00:49.160826+00:00,1001,Hundested,55.958218,11.92113,-6.2,moist|other,0.2,-6.9,-0.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1003,Gørløse,55.87288,12.19152,-5.9,moist|other,0.1,-7.0,-0.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1005,Fiskebæk,55.80534,12.380186,-6.7,moist|other,1.1,-5.7,-3.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1006,Mølleåbroen,55.80292,12.533508,-5.67662,dry|ice|rime,0.055,-7.56987,-0.257095,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1009,Skibby,55.73809,11.950189,-6.8,moist|other,0.5,,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1011,Borrevejle,55.648342,11.927539,-8.1,moist|other,0.7,-6.9,-2.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1012,Roskilde Øst,55.651096,12.151222,-5.5,moist|other,0.7,-6.0,-2.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1013,Fløng,55.65547,12.207269,-6.36823,ice|rime,0.0,-5.8977,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1014,Vestvolden,55.643414,12.426631,-7.0,moist|other,0.7,-5.7,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1017,Kalvebod,55.614113,12.510605,-4.8,moist|other,1.0,-5.8,-3.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1018,Tjærebyvej,55.59961,12.100911,-6.9,ice|moist|other|rime,0.4,-7.7,-1.5,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1021,Tolstrup,55.539345,11.92748,-4.92391,ice|rime,0.201,-6.68286,-0.963409,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1023,Tåstrup V,55.66304,12.237548,-5.3,moist|other,0.3,-6.3,-1.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1024,Rødovre,55.676304,12.424829,-4.53537,ice|rime,0.0,-5.89065,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1029,Vallensbæk,55.640697,12.351294,-4.85794,ice|rime,0.671,-6.05035,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1030,Ishøj,55.61299,12.324471,-3.8,ice|rime,,-6.02115,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1032,Risby,55.698135,12.384459,-5.6,moist|other,0.5,-6.6,-1.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1034,Albertslund,55.67572,12.32492,-4.99553,ice|rime,0.336,-7.16308,-1.515,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1038,Karlslunde-syd,55.55268,12.224669,-4.8,moist|other,0.1,-6.8,-0.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1039,Køge-Nord,55.50393,12.17599,-4.7,moist|other,0.3,-6.7,-1.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1040,KrPrMarysBro-Bromidt,55.81289,12.06012,-6.6,ice|moist|other|rime,0.1,-5.6,-0.3,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1041,Tørslev-Hage,55.809826,12.036704,-6.8,moist|other|wet,0.2,-7.0,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1045,Køge Vest Drænasfalt,55.47937,12.137339,-3.9,moist|wet,0.2,-5.4,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1046,Motorring 3 Drænasfalt 1,55.685287,12.429359,-4.4,moist|wet,0.1,-5.1,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1048,Motorring 3 Drænasfalt 3,55.66849,12.422248,-3.7,moist|wet,0.2,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1050,Jægersborgvej,55.76775,12.522417,-5.0,moist,,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1120,Hornbækvej,56.075806,12.447413,-7.1,moist|other,0.9,-6.4,-2.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1121,Nygård,56.046913,12.525261,-6.9,moist|other,0.2,-7.9,-0.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1123,"Esrumvej, Tikøb",56.04064,12.4557,-5.6,,,-5.56745,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,1124,"Esrumvej, Græsted",56.03909,12.40578,-6.0,,,-6.23825,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,1160,Nivå,55.9323,12.520994,-6.8,moist|other|wet,0.2,-8.5,-0.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1181,Prinsens Vænge,55.94619,12.342758,-5.4,moist|wet,,-7.0,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1184,Slangerupvej Hill.,55.88635,12.150092,-6.8,moist|other,0.0,-7.4,-0.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1222,Blovstrød,55.85938,12.398897,-7.1,moist|other|wet,0.3,-7.8,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1224,Kollerødvej Cast,55.862442,12.31135,-5.7,moist|wet,0.1,-6.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1225,Slangerupvej Cast,55.835167,12.25495,-5.6,moist|wet,0.1,-5.6,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1240,Rungstedvej,55.883106,12.519028,-3.9031,ice|rime,0.016,-6.1042,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1260,Rundforbivej,55.832535,12.549177,-7.4,moist|other|wet,0.2,-8.4,-0.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1261,Geelsbakke,55.808487,12.474091,-6.0,ice|moist|other|rime,0.3,-6.3,-1.2,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1262,Ravnsnæsvej,55.85317,12.449836,-6.5,moist|other,0.2,-7.1,-0.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1280,Fægyden,55.772106,12.387459,-5.7,moist|other,0.1,-6.3,-0.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1281,Slangerupvej,55.822193,12.36339,-6.6,moist|other,0.2,-7.0,-0.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1301,Svestrup,55.77897,12.121421,-5.18,ice|rime,0.0,-6.14179,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1361,Egebjergvej,55.750645,12.386541,-5.5,moist|other,0.3,-6.0,-1.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1380,Krebsdammen,55.748802,12.403677,-5.3,moist|other,0.2,-7.1,-0.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1381,Mileparken,55.716232,12.435854,-6.0,moist|other,1.2,-7.2,-4.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1420,Skovvej,55.76764,12.5470705,-5.6,moist|other|wet,,-4.7,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1421,Kystvejen Ø,55.75018,12.588959,-5.6,moist|other|wet,,-3.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1422,Ellegårdsvej,55.739586,12.525317,-5.4,moist|other|wet,,-5.9,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1440,Dyvelslyst,55.640575,11.840557,-6.0,moist|other|wet,0.3,-7.2,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1462,Frøgårds Allé,55.646965,12.249544,-5.1,moist|wet,0.1,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1463,Mølleholmen,55.638054,12.322508,-5.1,moist|wet,1.3,-5.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1464,Tingstedvej,55.630615,12.191492,-4.8,moist|wet,0.5,-5.1,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1521,Viemosevej,55.709805,12.446029,-6.7,moist|other,1.2,-7.5,-4.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1541,Nordhavn,55.710915,12.588575,-4.7,moist|other|wet,0.2,-6.3,-0.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1542,Ålekistevej,55.697285,12.479281,-5.9,moist|other,0.4,-7.1,-1.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1543,,,,-5.3,moist|other|wet,0.1,-5.2,-0.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1545,Vigerslevvej,55.643623,12.5002775,-5.8,moist|other|wet,0.9,-5.7,-1.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1547,Amager Boulevard,55.669415,12.580981,-5.5,ice|moist|other|rime,0.2,,-0.8,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1548,,,,-3.7,moist,,-5.0,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1549,Center Boulevard,55.62912,12.571196,-5.6,moist,,-6.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1551,Grønnemose Alle,55.72286,12.516491,-6.5,ice|rime|snow,0.0,-7.3,0.0,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1552,Nordhavnstunnelen SV,55.717293,12.56837,-4.0,moist,,-6.4,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1553,Nordhavnstunnelen NV,55.7175,12.568379,-3.3,moist,,-6.9,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1561,Bademosen Ud,55.722233,12.492383,-6.5,moist|wet,0.6,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1562,Orgelbyggervej V,55.719013,12.527635,-5.4,moist|wet,0.2,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1563,Vestmosevej N,55.71625,12.5004015,-6.2,moist|wet,0.0,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1564,Damhussøen N,55.680965,12.472551,-5.2,moist|wet,1.1,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1565,Damhussøen Ø,55.67699,12.486634,-5.6,moist|wet,0.8,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1566,Damhussøen S,55.672634,12.480271,-3.0,moist|wet,0.4,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1621,Ugandavej,55.60355,12.583182,-6.2,moist|other,0.1,-5.7,-0.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1700,Tune Parkvej,55.596622,12.182324,-5.5,moist,0.0,-6.6,0.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1701,Hundige Centervej,55.600136,12.308925,-8.1,moist|other,0.7,-6.9,-2.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1741,Marksvinget,55.44769,12.158063,-4.9,moist|other|wet,,-4.4,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1742,Lille Skensved,55.510365,12.150161,-5.29306,ice|rime,0.555,-6.8456,-0.823544,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1805,04R 1,55.609,12.63844,-5.94,moist|other|wet,0.3,-4.97,-0.89,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1806,B Syd,55.60967,12.63767,-5.73,ice|rime,0.0,-4.97,-0.06,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1807,A,55.61458,12.634511,-6.0,moist|other|wet,0.8,-5.51,-1.96,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1808,22R 1,55.61133,12.63307,-7.04,ice|rime,0.4,-5.51,-1.02,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1809,B4,55.61049,12.63986,-7.02,,,-5.75,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,1810,30,55.61505,12.66122,-6.18,moist|other|wet,0.8,-5.39,-1.94,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1811,B5,55.61716,12.65154,-6.0,ice|rime,0.0,-5.45,0.0,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1812,04R 2,55.617016,12.654311,-5.89,moist|other|wet,0.7,-5.45,-1.71,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1814,C,55.61955,12.646652,-5.7,ice|rime,0.0,-5.55,0.0,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1815,22L,55.6215,12.6651,-6.31,moist|other|wet,0.5,-5.3,-1.34,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1817,Z,55.6239,12.64342,-5.68,moist|other|wet,0.3,-5.52,-0.85,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1819,7 Stjernekrydset,55.622505,12.643681,-5.25,moist,0.0,-5.52,-0.02,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1820,K3,55.62543,12.64005,-5.42,moist|other|wet,1.0,-5.39,-2.47,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1822,04L 2,55.602497,12.619718,-6.73,snow,0.8,-5.42,-1.95,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1823,22R 2 (Tunnel),55.60294,12.6204,-6.86,snow,1.6,-5.42,-4.11,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1824,E4,55.60225,12.62245,-6.06,snow,0.0,-5.42,0.0,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,1826,Standplads D4,55.626133,12.652891,-4.9,moist|wet,0.8,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,1830,Roskilde Lufthavn,55.585087,12.126234,-6.56,ice|rime,0.0,-6.87,0.0,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2000,Lumsås,55.938145,11.520689,-4.1,moist|other,0.5,-4.8,-2.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2003,Viskinge,55.664516,11.272802,-4.7,moist,0.2,-6.8,-0.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2006,Kantenborg,55.49908,11.274379,-5.5,moist,0.0,-6.6,0.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2008,Kindertofte,55.430637,11.443252,-5.3,moist|other,0.2,-6.8,-0.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2009,Vemmelev,55.36352,11.238124,-4.1,moist|other,0.3,-5.8,-1.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2012,Fuglebjerg,55.291378,11.559857,-5.2,moist|other,0.0,,-0.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2013,Boserup,55.26091,11.933258,-4.2,moist|other,0.5,-6.3,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2014,Rønnede,55.22724,11.980722,-4.9,moist|other,0.3,-6.5,-1.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2015,Svingbroen,55.21396,11.732345,-7.9,moist|other,0.6,-6.3,-1.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2016,Bårse,55.12471,11.933767,-5.1,moist|other,0.2,-7.3,-0.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2017,Stensved,54.9968,12.010947,-3.57281,ice|rime,0.452,-6.30713,-1.28518,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2018,Farøbroen,54.968803,12.002234,-5.4,moist|other,1.0,-5.2,-3.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2020,Hillested,54.744896,11.451069,-3.20424,dry|ice|rime,1.057,-4.88035,-0.220265,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2022,Stavreby,54.6569,11.911089,-3.6,moist|other,0.5,-4.6,-1.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2025,Sakskøbing,54.792355,11.653342,-4.3,moist|other,1.0,-5.4,-4.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2026,Arnakke-N,55.668255,11.7570915,-6.0,moist|other|wet,0.3,-4.7,-0.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2027,Branderslev,54.86657,11.115396,-2.54299,ice|rime,0.493,-3.93354,-0.438649,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2030,Vig,55.846706,11.60178,-5.8,moist|other,0.1,-5.3,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2031,Kvanløse,55.658806,11.677908,-6.4,moist|other,1.3,-6.7,-5.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2032,Nykøbing Falster,54.75769,11.92081,-3.5441,ice|rime,0.052,-5.52167,-0.267863,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2033,Egeby,55.06607,15.006154,-1.6603,ice|rime,0.0,-4.43438,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2034,Næstved omfartsvej,55.25189,11.727824,-4.62106,dry|ice|rime,0.052,-6.22455,-0.244822,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2038,Sønder Jernløse,55.65733,11.647656,-6.9,moist|other,0.5,-8.0,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2109,Nykøbing-Slagelsevej v. nr. 17,55.85366,11.533656,-5.0,,,-5.30423,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,2114,Nykøbingvej 97,55.811966,11.5862875,-4.3,,,-4.11597,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,2115,"Egebjergvej, Atterup",55.803093,11.628555,-4.0,,,-4.47113,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,2116,Vindekilde Strandvej,55.800934,11.37778,-4.3,,,-4.21493,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,2140,Langerød,55.69646,11.679169,-5.8,moist|other,0.1,-6.3,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2141,Hvalsø,55.57962,11.837856,-6.6,moist|other,0.1,-5.5,-0.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2142,Ny Hagested,55.727413,11.577544,-6.1,moist|other,0.1,-7.4,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2143,Gl. Tølløse,55.607784,11.730434,-6.4,moist|other,0.5,-7.8,-1.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2144,Akselholm,55.6406,11.399709,-5.5,dry|moist,0.1,-7.5,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2160,Enemærket,55.536972,11.41299,-3.60806,moist|other,,-6.56133,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2161,Søskoven,55.441692,11.574521,-4.41392,moist,,-5.70818,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2200,Lundby,55.247738,11.377624,-4.43834,moist,,-6.1892,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2202,Korsør,55.32436,11.176394,-3.75503,ice|rime,1.311,-5.59902,-2.09294,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2222,Vester Egesborg,55.146606,11.817503,-4.4,moist|other,0.0,-6.9,0.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2240,Haslev,55.3279,11.9415,-3.19292,moist|other,,-6.51387,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2260,Klippinge,55.35893,12.313785,-4.9,moist|other,1.0,-6.9,-3.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2261,Vråby,55.346317,12.160025,-5.4,other|wet,0.2,-6.9,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2281,Magleby,54.986183,12.472114,-3.26573,ice|rime,2.031,-3.244,-0.243999,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2289,Hjertebjerg,54.9903,12.3797,-3.7,,,-3.57191,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,2300,Birket,54.90339,11.331904,-1.82877,ice|rime,6.592,-2.95818,-1.65561,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2301,Nakskov,54.812935,11.176482,-2.47911,ice|rime,4.854,-4.14684,-1.84504,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2303,Langøvej,54.795208,11.036022,-2.04905,ice|rime,0.674,-3.54056,,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2304,Nystedvej,54.70263,11.4966755,-3.34733,ice|rime,0.468,-5.058,-0.176723,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2322,Fuglsang,54.720085,11.792984,-3.7,moist|other|wet,,-4.8,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,2345,Travbanen,55.124947,14.925097,-1.29389,ice|rime,0.0,-5.49263,-0.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,2347,Zahrtmannsvej,55.094707,14.699066,-1.48352,moist,,-5.48809,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3000,Rands,55.625618,9.72827,-0.421245,moist,,-1.92044,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3001,Mølleåen,55.58873,9.6046,-1.64919,ice|rime,0.229,-2.36251,-0.529442,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3002,M60 Taulov,55.540485,9.662454,-0.657825,ice|moist|other|rime,0.568,-2.38735,-0.996898,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3009,Gelsbro,55.2985,8.90838,-0.261474,moist|other,0.159,-0.755066,-0.583754,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3013,Christiansdal Dalbro,55.232544,9.383897,-0.7,moist|other,0.3,-0.7,-1.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3014,Toftlund,55.17571,9.058494,-0.433455,moist|other,,-1.18204,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3017,Bovrup,54.98299,9.613308,-0.6,moist|other|wet,0.3,-1.7,-0.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3025,Odense S,55.353405,10.372171,-2.3,moist|other,0.3,-3.7,-2.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3029,Korinth,55.133408,10.301999,-1.9475,moist,,-2.87283,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3030,Bregninge,55.03262,10.61325,-2.5,moist|other,0.2,-2.5,-0.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3036,Ringe,55.281857,10.45347,-2.9,moist|other,0.6,-3.3,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3039,Gislev,55.20741,10.56793,-1.54114,moist|other,2.318,-4.3601,-1.6819,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3040,Hillerslev,55.19913,10.32438,-1.68443,ice|rime,0.758,-4.84843,-0.159173,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3041,Bøjden,55.109524,10.155631,-0.622025,ice|rime,0.108,-2.58989,-0.176025,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3102,Solbjerg,55.497585,8.572334,-1.2,moist|other,0.4,-2.2,-1.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3103,Gl. Vardevej,55.49035,8.437562,-0.2,moist|other|wet,,-0.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3106,Brammingborgvej,55.485405,8.698902,-0.088438,wet,0.431,-2.0097,-0.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3122,Bjøvlund,55.514015,8.866349,-1.6,other|wet,0.1,-2.4,-0.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3125,Langetved,55.394573,9.097391,-1.9,moist|other,0.6,-3.2,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3126,Klelund,55.597153,8.938469,-1.5,moist|wet,0.4,-2.5,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3127,Sønder Hygum,55.35579,8.993456,-1.0,moist|wet,0.2,-2.0,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3128,Skudstrup Ø,55.43456,9.212047,-1.7,moist|wet,0.2,-2.8,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3161,Erritsø,55.549454,9.703747,-1.41026,moist,,-3.44263,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3200,Ørsted,55.34522,9.264098,-1.36142,moist,,-1.92308,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3201,Åstrup,55.269585,9.539379,-0.457875,moist|other,,-1.71702,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3202,Abkær,55.166668,9.29479,-1.15385,moist|other,,-1.23539,-0.494505,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3224,Juvre 81,55.17431,8.557036,-0.2,,,0.0212568,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,3244,Bommerlund,54.889,9.3593,-0.8,moist|other,0.2,-0.5,-0.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3263,Holm,55.0542,9.708035,-0.1,moist|wet,0.1,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3264,Kegnæs,54.87493,9.927179,-0.1,moist|wet,0.7,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3265,Tørsbøl,54.91145,9.493496,-0.3,moist|wet,1.3,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3301,Særslev,55.5179,10.156855,-2.3138,moist|other,,-3.38334,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3340,Lumby,55.465714,10.386345,-2.48474,moist,,-3.40799,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3341,Agedrup,55.432747,10.479375,-3.55922,moist|other,,-3.5943,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3342,Bredbjerg,55.431034,10.245435,-2.14286,moist|other,,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3344,Odense C,55.400864,10.386201,-0.683905,ice|other|rime|wet,2.248,-3.63356,-0.903339,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3345,Falen,55.3746,10.333482,-0.946276,moist,,-2.96966,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3347,Odinsbro Svingbro Øst,55.422153,10.382382,-3.6,moist,,-5.3,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3350,Odinsbro Betonbro Vest,55.42276,10.375629,-3.8,moist|other,1.2,-2.6,-4.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3351,Byens Bro,55.402317,10.382826,-4.1,slushOnRoad,,-4.0,,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3352,Stavadgyden,55.43132,10.289853,-1.93756,ice|rime,0.405,-4.24782,-1.05623,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3353,Brændekildevej,55.345554,10.27969,-2.00909,ice|rime,1.507,-3.93467,-0.197492,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3354,Ørbækvej,55.33154,10.531472,-2.05927,ice|rime,1.752,-4.07717,-1.69173,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3355,Østre Ringvej / Kertemindevej,55.42571,10.461576,-1.9953,moist|other,1.319,-4.06707,-2.19732,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3360,Bellinge,55.31336,10.270273,-1.9475,moist,,-4.51969,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3361,Glamsbjerg,55.26926,10.096726,-1.99634,moist,,-3.79121,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3362,Haarby,55.213398,10.143213,-1.3317,ice|rime,0.203,-3.91997,-0.182072,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3420,Svindinge,55.18388,10.673481,-2.39927,surfaceWater,,-3.31502,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3422,Stenstrup,55.14058,10.49751,-2.17,ice|rime,0.0,-5.02416,-0.5,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3423,Bjergvej (Egense),55.047985,10.503083,-0.98,ice|rime,0.0,-4.21583,-0.5,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3425,Hesselsagergårdsvej / Stenmurevej (Lundeborg),55.142513,10.757287,-1.82,ice|rime,0.0,-3.82896,-0.75,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3426,Johannes Jørgensens Vej (Svendborg C),55.060246,10.598031,-0.6,ice|rime,3.0,-4.11163,-2.05,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,3440,Ærø,54.876106,10.349734,-1.04396,moist|other,,-2.41722,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3460,Lohals,55.116848,10.905729,-2.24054,moist|other,,-7.82514,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,3461,Humble,54.83432,10.702939,-1.19048,moist,,-2.83058,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4001,"Purhus, rampe 38",56.541332,9.902601,-3.0,moist|other,0.6,-4.3,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4002,Gudenå,56.458168,9.98952,-3.3,moist|other|slushOnRoad,1.3,-4.4,-4.4,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4004,Ramten vest,56.432854,10.602334,-1.37,ice|rime,0.0,-4.93471,-1.7,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4005,Enslev,56.427464,10.818267,-3.74511,ice|rime,0.135,,-0.239737,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4008,Tirstrup,56.293446,10.595855,-5.14652,moist,,-6.53627,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4011,Funder Bakke,56.151073,9.487543,-1.92461,ice|rime,0.26,-4.49874,-0.432522,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4013,Christianshede,56.093315,9.368386,-1.93,ice|rime,0.0,-4.22293,-0.8,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4014,Høskoven,56.132484,10.141903,-0.918831,ice|rime,0.285,-4.39583,-0.627967,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4015,Skanderborg Sø,56.016365,9.882677,-2.0,moist|other,0.4,-3.4,-1.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4020,Give,55.85987,9.262844,-2.9,moist|other,0.6,-3.7,-2.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4021,Lystrup,56.222923,10.226004,-2.02828,dry|ice|rime,0.0,-4.19942,-0.563191,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4023,Funder-Ådal-Broen,56.13849,9.40266,-3.2,moist|other|wet,1.0,-4.9,-3.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4025,Høje-Kjelstrup,56.1939,9.5615,-2.43,ice|rime,0.216,-3.16512,-0.614976,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4027,Bale,56.31285,10.39324,-3.5,moist|other,0.9,-4.7,-3.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4028,Gødding,55.706036,9.264902,-2.4,moist|other|wet,0.2,-3.3,-0.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4029,Svenstrup-Rute26,56.239887,9.80794,-3.3,moist|other,1.0,-4.9,-3.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4033,Randers N Drænasfalt,56.51151,9.968642,-2.6,moist|wet,0.8,-3.4,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4106,Tvede,56.54059,10.155802,-3.87,,,-3.93844,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,4120,Tranehuse,56.497395,10.638313,-2.98162,ice|rime,0.038,-3.71655,-0.209629,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4140,Frijsenborg,56.270275,9.872099,-3.0,moist|other,0.5,-4.3,-1.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4142,Foldby,56.244602,10.027629,-3.0,moist|other,0.2,-3.9,-0.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4144,Kongstrup,56.351864,9.95989,-3.9,moist|other,1.1,-4.2,-3.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4145,Clausholmvej,56.38964,10.168949,-3.68,,,-4.12925,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,4149,Vittenvej,56.29191,9.976956,-3.31,,,-3.76926,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,4160,Bugtrup,56.3606,10.566662,-4.5,moist|other,0.4,-5.8,-1.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4161,Pindstrup,56.380066,10.431437,-5.1,moist|other,0.2,-6.1,-0.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4180,Ans,56.309277,9.568519,-1.67888,moist,,-3.66503,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4182,Salten Syd,56.056114,9.581182,-2.4359,moist|other,,-3.21346,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4183,Serup Skov,56.24287,9.46452,-2.6,moist|other,0.6,-3.9,-2.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4250,Tvingstrup,55.915787,9.922313,-1.59,ice|rime,0.0,-4.17911,-3.6,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4251,Nim,55.924046,9.679498,-1.79,ice|rime,0.0,-3.9309,-2.5,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4261,Odder,55.959545,10.150904,-2.9,moist|other,0.4,-4.4,-1.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,4303,Glud,55.80604,9.985625,-1.41,ice|rime,0.0,-3.87522,-1.75,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4304,Klakring,55.70809,9.985907,-1.39,ice|rime,0.0,-2.82854,-1.45,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4305,"Hovedvejen, Løsning",55.800774,9.753481,-1.48,ice|rime,0.0,-3.51348,-2.05,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4306,Hyrup,55.71263,9.835699,-1.56,ice|rime,0.0,-4.21493,-2.1,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,4312,Brædstrupvej,55.90458,9.57727,-1.58,ice|rime,0.0,-3.92854,-0.95,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5000,Floulev,56.63792,8.508269,-0.666053,moist|other,1.418,-3.00181,-1.08724,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5002,Fiskbæk,56.512962,9.306367,-1.49476,ice|rime,0.66,-3.63934,-0.515977,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5003,Gudum,56.519356,8.463134,-1.30037,moist,,-2.28938,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5005,Sjørup,56.426006,9.080359,-1.11722,moist,,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5006,Rindsholm,56.41259,9.421468,-1.16,ice|rime,0.0,-3.47277,-2.25,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5007,Holstebro,56.345966,8.6318035,-1.41,ice|rime,0.0,-3.50812,-1.45,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5010,Præstbjerg,56.214638,8.590439,-2.9,moist|other,0.6,-4.1,-2.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5013,Barde,56.102497,8.718529,-1.75546,ice|rime,0.355,-2.82122,-0.585357,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5015,Velhusted,56.054417,8.888585,-0.48774,moist|other,0.195,-3.76135,-0.489365,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5018,Hoven,55.854958,8.740575,-1.99634,moist,,-2.69231,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5019,Simmelbæk,55.800674,8.916555,-1.4485,ice|rime,0.126,-2.96928,-0.323733,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5022,Starup,55.633915,8.780317,-0.766739,moist|other,1.435,-2.79364,-0.931017,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5025,Ikast Golf 2,56.12676,9.20555,-2.6,moist|other,0.6,-4.1,-2.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5029,Nyby,56.19687,8.8826,-2.6,moist|other,1.1,-5.3,-2.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5032,Haderup omfartsvej,56.405376,8.968165,-1.31751,dry|ice|rime,0.318,-4.15825,-0.349146,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5100,Roslev,56.70849,9.051337,-2.24054,moist|other,,-4.34085,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5108,Åbakken,56.647354,8.848606,-1.16,ice|rime,0.0,-3.45109,-1.55,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5161,Møldrup,56.622482,9.545323,-3.1,moist|other,0.9,-4.3,-3.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5166,Kongenshus,56.39064,9.149732,-2.8,moist|other,0.8,-4.9,-2.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5201,Vesterholmvej,56.152554,8.987697,-1.53,ice|rime,0.0,-4.46544,-3.85,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,5204,Gødstrup,56.150364,8.905423,-3.3,moist|other,0.9,-4.4,-3.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5205,Barslund,56.33459,9.034026,-2.9,moist|other,0.9,-5.2,-1.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5242,Krondal,55.947548,9.443515,-3.0,moist|other|surfaceWater,1.0,-4.2,-2.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5280,Ansager,55.723007,8.729293,-0.750242,moist|other,0.23,-2.64729,-0.842278,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,5284,Lønne,55.79146,8.237247,-1.2,moist|other,0.4,-3.4,-1.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6001,Skibsby,57.48264,10.036187,-3.8,moist|other,0.7,-3.8,-2.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6004,Langtved,57.36129,10.48161,-3.0,moist|other,0.4,-4.2,-1.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6005,Jonstrup,57.29139,9.693502,-1.72254,ice|rime,0.053,-4.20771,-0.218442,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,6007,Hvorup,57.094414,9.916961,-1.97136,ice|rime,0.427,-4.79245,-0.653038,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,6010,Gug Bakke,57.013496,9.938876,-1.42422,ice|rime,0.236,-4.90968,-0.792682,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,6012,Sallingsund,56.762802,8.832318,-1.55072,dry|moist|other,0.296,-4.08484,-0.948728,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6013,Haverslev,56.782738,9.697661,-3.3,moist|other,0.6,-5.1,-2.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6014,Hadsund Nord,56.72687,10.090041,-2.4772,ice|rime,0.226,-3.63477,-0.419968,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,6016,Ryå-bro,57.16897,9.716704,-3.6,moist|other|wet,0.8,-4.4,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6018,Brønderslev,57.232635,9.952227,-3.7,moist|other,1.0,-4.4,-3.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6020,Visby,56.783268,8.467194,-0.747617,ice|rime,0.506,-2.35231,-0.511293,hoej,"is, sne eller sjap målt på vejen"
+2026-12-13T23:00:49.160826+00:00,6021,Sindal-Øst,57.464615,10.278332,-4.2,moist|other,1.7,-4.9,-3.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6100,Kyllesbæk,57.606647,10.410721,-3.0,moist|other,0.8,-5.5,-2.7,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6102,Cloostårnet,57.4224,10.468651,-3.6,moist|other,0.5,-5.0,-1.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6104,Lyngså Nord,57.27866,10.502084,-3.3,moist|other,0.3,-4.5,-1.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6106,Skagen by,57.729397,10.548962,-2.3,moist,0.0,-4.5,0.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6107,Dybvad,57.2784,10.354232,-7.1,moist|other,1.3,-4.8,-2.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6109,Flauenskjoldvej,57.264004,10.235772,-3.7,moist|other,0.7,-5.0,-2.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6110,Voerså,57.209435,10.464084,-3.8,moist|other,0.6,-5.7,-2.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6121,Tversted,57.58126,10.20332,-3.0,moist|other,0.6,-4.7,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6122,Mosbjerg,57.502224,10.26757,-5.1,moist|other,1.4,-4.6,-2.6,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6123,Vennebjerg,57.45607,9.824703,-2.7,moist|other,0.3,-4.3,-1.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6140,Galgebakken,57.34238,9.979073,-3.9,moist|other,1.0,-4.2,-3.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6141,Hallundvej,57.24744,10.078796,-4.7,moist|other,0.3,-4.3,-1.2,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6146,Hellumvej Klokkerholm,57.216034,10.151687,-4.3,,,-3.93461,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6147,Mylund,57.31798,10.16498,-3.6,,,-3.59018,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6150,Skarvadvej Ryå,57.211735,10.027475,-4.5,,,-4.14673,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6154,Tolstrupvej Smalby,57.28807,9.936956,-3.7,,,-3.60936,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6155,Thise,57.295914,9.799727,-4.7,,,-4.58509,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6156,Nordre omfartsvej Ådalen Brønderslev,57.285534,9.957436,-3.7,,,-3.90845,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6158,Hjallerupvej Rundkørsel Dronninglund,57.163067,10.23658,-4.3,,,-4.70971,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6160,Læsø,57.269295,11.034536,-5.5,moist|other,0.9,-5.2,-3.4,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6180,Rødhusvej,57.18521,9.604971,-3.4,moist|other,1.0,-4.2,-3.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6181,Vester-Torup,57.109795,9.095024,-2.7,moist|other,0.5,-4.3,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6183,Nørhalne,57.148857,9.893394,-3.5,moist|other,1.1,-5.2,-3.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6185,Trekronervej,57.04498,9.364001,-2.9,moist|other,0.7,-5.2,-2.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6200,Hammervej,57.15342,10.003865,-4.2,moist|other,0.8,-5.5,-2.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6202,Nørholm Skov,57.038086,9.771647,-2.5,moist|other|wet,,-4.4,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6205,Sk. Clemens Vej,56.977184,9.844147,-3.5,moist|other|wet,,-4.7,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6208,Dokkedal Nord,56.914574,10.255479,-4.2,moist|other,0.8,-5.5,-2.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6209,Egnsplanvej,57.00335,9.92149,-3.4,moist|wet,0.9,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6210,Håndværkervej,57.030926,9.926267,-2.9,moist|wet,2.1,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6211,Håndværkervej permeable,57.030926,9.926267,-3.3,moist|wet,1.6,,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6220,Stenbjerg,56.91158,8.391812,-1.9,moist|other,1.2,-3.9,-2.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6222,Hurup,56.759075,8.429073,-1.4,moist,0.0,-3.0,0.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6223,Vesløs,57.041412,8.987108,-2.1,moist|other,0.4,-3.6,-1.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6226,Hanstholm,57.11037,8.58947,-1.3,moist|other|wet,0.2,-4.5,-0.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6240,Bjergby,56.866455,8.754023,-1.77656,moist|other,,-3.07064,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6241,Asselsvej,56.74995,8.76785,-2.1,moist|other,0.7,-3.6,-1.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6264,Vegger,56.88377,9.55995,-3.5,moist|other,1.0,-5.0,-4.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6280,Gravlev,56.857876,9.828572,-3.8,moist|other|wet,0.3,-5.1,-1.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6282,Tvoruphøjevej,56.84246,10.07385,-3.4,moist|other|wet,0.1,-5.2,-0.1,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6301,Glenstrup Sø,56.586838,9.808283,-3.4,moist|other,1.1,-5.2,-2.8,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6302,Villestrup Å,56.76225,9.955493,-3.8,moist|other,1.0,-5.5,-3.5,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6303,Vejhuse,56.75318,10.273386,-3.6,moist|other,0.8,-4.8,-2.9,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6304,Ø. Doense,56.711525,9.825049,-3.8,moist|other,0.6,-5.7,-2.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6305,Oue,56.68983,9.998869,-4.1,moist|other,1.1,-5.1,-4.0,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,6444,Dybvadvej- Skæve,57.28341,10.202337,-3.3,,,-3.78916,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6446,Sørå,57.163227,10.422658,-3.5,,,-3.49069,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6447,Dannerhøj,57.22972,10.229329,-4.5,,,-4.04714,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,6800,Flyvestation Aalborg,57.095165,9.855434,-3.7,moist|other,0.1,-4.5,-0.3,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9804,Högbron NV,55.577137,12.818969,-3.7,,,-3.9,,hoej,rim kan dannes
+2026-12-13T23:00:49.160826+00:00,9901,Østbro 1 Nord,55.34651,11.07081,-3.71795,moist|other,,-6.90476,-0.897436,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9902,Østbro 1 Syd,55.346348,11.070842,-3.71795,moist,,-6.90476,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9903,Østbro 2 Nord,55.341953,11.035643,-3.09524,moist,,-5.51282,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9904,Østbro 2 Syd,55.341885,11.035754,-3.31502,moist,,-5.51282,-0.824176,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9905,Østbro 3 Nord,55.336266,10.990724,-1.81319,moist,,-4.48718,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9906,Østbro 3 Syd,55.33627,10.990733,-1.30037,moist,,-4.48718,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9907,Sprogø,55.332214,10.9656315,-1.59341,moist|other,,-4.19414,-0.0549451,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9909,Vestbroen V.,55.30604,10.884426,-1.41026,moist,,-1.7033,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9910,Knudshoved,55.302166,10.828884,-1.59341,moist,,-3.79121,,hoej,våd vej under frysepunktet
+2026-12-13T23:00:49.160826+00:00,9911,Halsskov,55.34857,11.124129,-3.79121,moist,,-6.20879,-2.28938,hoej,våd vej under frysepunktet
