@@ -1301,12 +1301,17 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     items.sort((p, q) => order[p.code] - order[q.code]);
     items.forEach(({ id, lines, code, t }) => {
       const latlngs = lines.map((f) => { const out = []; for (let i = 0; i < f.length; i += 2) out.push([f[i + 1], f[i]]); return out; });
-      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: map.getZoom() < 12 ? (code === "u" || code === "d" ? 1 : 2) : (code === "u" || code === "d" ? 2 : 3) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
+      const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: map.getZoom() < 12 ? (code === "u" || code === "d" ? 2 : 3) : (code === "u" || code === "d" ? 3 : 4) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
       const when = t ? new Date(t * 60000).toISOString() : null;
       pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
-    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte." : (DESK ? "Tryk på en vej eller prik for detaljer." : "");
+    // På gadeniveau ligner en vej, der slet ikke er med i vores data, en vej uden salt – det er den ikke nødvendigvis, så forklar det her (fund 26)
+    const gade = map.getZoom() >= 12;
+    const grund = DESK ? "Tryk på en vej eller prik for detaljer." : "";
+    if (note) note.textContent = stale ? "Vejdata er for gamle lige nu – vejene vises som ukendte."
+      : gade ? "Kun udvalgte veje er med. Ingen farve betyder ikke usaltet." + (grund ? " " + grund : "")
+      : grund;
     if (meMarker) meMarker.bringToFront();
   }
   // Udzoomet: én prik pr. kommune i farven for kommunens seneste saltning (samme farver som vejene).
@@ -1344,7 +1349,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.54";
+  const APP_VER = "v1.55";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
