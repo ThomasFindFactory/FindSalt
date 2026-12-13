@@ -5,7 +5,12 @@ data/raw/
 *.tmp
 tests/vendor/
 tests/_site-copy/
+tests/_minside-site/
+tests/_route-site/
+tests/_dbg-site/
 tests/out/
+tests/out-minside/
+tests/out-routes/
 tests/vendor-build/
 tests/node_modules/
 tests/package.json

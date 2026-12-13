@@ -8,11 +8,14 @@ touch) mod en lokal kopi af `docs/`.
 
 ```
 cd tests
-./fetch-vendor.sh   # én gang (eller når Leaflet/MapLibre-versionen i index.html ændres)
-python3 mobiltest.py
+./fetch-vendor.sh      # én gang (eller når Leaflet/MapLibre-versionen i index.html ændres)
+python3 mobiltest.py       # fund 5/6/7/8/19, tryk-mål, konsolfejl – resultat i tests/out/
+python3 routecheck.py      # bredt tjek: alle hovedsider, vandret scroll + konsolfejl – tests/out-routes/
+python3 minside-review.py  # dybdetjek af "Min side" (ny bruger, login, logget ind, push) – tests/out-minside/
 ```
 
-Resultat og skærmbilleder lander i `tests/out/`.
+`minside-review.py` bruger `page.route()` til at simulere login og hentede varsler, så den
+viser den FULDE logget-ind-oplevelse uden at røre den rigtige server.
 
 ## Hvad det IKKE erstatter
 
