@@ -1035,9 +1035,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const here = HERE && HERE.kommune === name && !(FOCUS && FOCUS.manual);
     const label = name === STATSVEJE ? "Statsveje (motorveje m.m.)" : name;
     const glat = mcOnly() ? null : foere(a);
+    // Rene cyklister: vis kommunens glatføre-melding for cykelstier specifikt, men kun hvor vi faktisk har den
+    // (beslutning 13. dec.: vi reklamerer ikke med cykelstidata, vi ikke har – appen viser det kun, hvor det findes).
+    const cykelOnly = userTypes().length === 1 && userTypes()[0] === "cykel";
+    const glatSti = cykelOnly ? foere(a, "cykelstier") : null;
+    const eff = glatSti || glat;
     // Farver beskriver vejen, teksten svarer på spørgsmålet: melder kommunen glat, er det overskriften – saltningen står under.
     // Deler kommunen kun glatføre (ikke saltning), svarer vi på glatføre-spørgsmålet – undtagen for rene motorcyklister.
-    const onlyFoere = !glat && a.status === "nodata" && a.foere && !mcOnly();
+    const onlyFoere = !eff && a.status === "nodata" && a.foere && !mcOnly();
     if (onlyFoere) {
       const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
       return `<a class="m-card" href="#/omraade/${slug(name)}">
@@ -1045,13 +1050,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${a.foere.veje && a.foere.veje.status && a.foere.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre"}</b></div>
       <div class="m-sub">${esc(sub2)}</div>${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
     }
-    const head = glat ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${esc(glat.tekst)}</b></div>`
+    const head = eff ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${glatSti ? "Cykelstier: " : ""}${esc(eff.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
-    const sub = glat ? [klasser(glat) && "På " + klasser(glat), glat.tidspunkt && "Meldt " + when(glat.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
+    const sub = eff ? [klasser(eff) && "På " + klasser(eff), eff.tidspunkt && "Meldt " + when(eff.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
-      ${glat ? "" : foereLine(a, "foere m-foere")}
+      ${eff ? "" : foereLine(a, "foere m-foere")}
       ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
   }
   function mapSheetHTML() {
@@ -1349,7 +1354,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.55";
+  const APP_VER = "v1.56";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
