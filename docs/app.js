@@ -1335,6 +1335,24 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
+  const APP_VER = "v1.46";
+  const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
+  // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
+  async function bindUpdate() {
+    const b = $("#updNow"); if (!b) return;
+    b.addEventListener("click", async () => {
+      const m = $("#updMsg"); b.disabled = true; m.textContent = "Tjekker …";
+      try {
+        const html = await fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then((r) => r.text());
+        const live = (html.match(/app\.js\?v=(\d+)/) || [])[1];
+        if (live && live === buildNo()) { m.textContent = "Du har den nyeste version."; b.disabled = false; return; }
+        m.textContent = "Ny version fundet – opdaterer …";
+        if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
+        if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.update().catch(() => {}))); }
+        setTimeout(() => location.reload(), 600);
+      } catch (e) { m.textContent = "Kunne ikke tjekke lige nu. Prøv igen om lidt."; b.disabled = false; }
+    });
+  }
   function viewAbout() {
     const n = K ? Object.keys(K.kommuner).length - 1 : 55;
     const st = S && S.stationer ? S.stationer.length : "Ca. 740";
@@ -1346,6 +1364,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <p><b>Vigtigt:</b> FindSalt.dk er vejledende – tjek altid selv vejen. "Ingen saltning" betyder ikke, at vejen er fri for salt, og "Ingen glatføre meldt" betyder ikke, at vejen er sikker.</p>
+      <h2>Version</h2>
+      <p>Du kører <b>FindSalt.dk ${APP_VER}</b> (build ${buildNo()}).</p>
+      <p><button class="btn" id="updNow" type="button">Tjek efter opdatering</button></p>
+      <p class="small" id="updMsg" role="status">Appen opdaterer sig selv, men her kan du tvinge et tjek – fx hvis du har lagt FindSalt.dk på hjemmeskærmen.</p>
       <details class="more" id="omMore"><summary>Læs mere</summary>
       <h2>Målestationerne på kortet</h2>
       <p>De lilla ruder er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Fyldt rude = salt målt, hul rude = intet salt målt, grå = måler ikke. Vejene er de farvede streger. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
@@ -1929,7 +1951,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => { bindArea(r.arg); if (DESK) flyToArea(r.arg); }; }
     else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
-    else if (r.name === "om") { html = viewAbout(); tab = "om"; bind = () => { const c = $("#noTrack"); if (c) c.addEventListener("change", () => { store("fs.notrack", c.checked); if (c.checked) window._paq.push(["optUserOut"]); $("#noTrackSt").textContent = c.checked ? "Status: denne enhed tælles ikke." : "Status: denne enhed tælles med (fra næste besøg)."; }); }; }
+    else if (r.name === "om") { html = viewAbout(); tab = "om"; bind = () => { bindUpdate(); const c = $("#noTrack"); if (c) c.addEventListener("change", () => { store("fs.notrack", c.checked); if (c.checked) window._paq.push(["optUserOut"]); $("#noTrackSt").textContent = c.checked ? "Status: denne enhed tælles ikke." : "Status: denne enhed tælles med (fra næste besøg)."; }); }; }
     else if (r.name === "faq") { html = viewFaq(); tab = "om"; }
     else if (r.name === "privatliv") { html = viewPrivatliv(); tab = "om"; }
     else if (r.name === "feedback") { html = viewFeedback(r.arg); bind = bindFeedback; tab = "min-side"; }
