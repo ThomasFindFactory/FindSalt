@@ -1135,6 +1135,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   // Lag på kortet: samme tre knapper på pc og mobil. Valget huskes på enheden.
   const LAYERS = ["lyrRoads", "lyrIce", "lyrSt"];
   function layerOn(id) { const b = $("#" + id); return !b || b.getAttribute("aria-pressed") !== "false"; }
+  // POP 07.16: farvekoderne (vej- og stationsfarver) er svære at gennemskue uden forklaringen, hvis Glatføre (som ikke har farvekoder) er det eneste andet lag. Vis den så automatisk – kan stadig lukkes med "?".
+  function needsColorLegend() { return (layerOn("lyrRoads") || layerOn("lyrSt")) && !layerOn("lyrIce"); }
+  function autoShowLegend() {
+    if (!needsColorLegend()) return;
+    if (!LEG_OPEN) { LEG_OPEN = true; renderLegend(); }
+    const lg = $(".dm-legend"), mn = $("#dmMin");
+    if (lg && lg.classList.contains("min")) { lg.classList.remove("min"); if (mn) mn.setAttribute("aria-expanded", "true"); store("fs.legend", true); }
+  }
   (function restoreLayers() { const s = store("fs.layers") || {}; LAYERS.forEach((id) => { const b = $("#" + id); if (b && s[id] === false) b.setAttribute("aria-pressed", "false"); }); })();
   let LEG_OPEN = false;   // mobil: forklaringen er skjult fra start
   function renderLegend() {
@@ -1161,6 +1169,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       renderLegend();
       const layer = get[id](); if (layer && map) { if (on) layer.addTo(map); else layer.remove(); }
       iceOnlyZoom();
+      autoShowLegend();
       track("Kort", "lag", id + (on ? " til" : " fra"));
     }); });
     renderLegend();
@@ -1171,6 +1180,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       set(store("fs.legend") === true);   // pc: forklaringen er foldet sammen fra start
       mn.addEventListener("click", () => { const open = lg.classList.contains("min"); set(open); store("fs.legend", open); });
     }
+    autoShowLegend();   // også ved opstart, hvis det gemte lagvalg allerede kun er farvelag
   }
   function initDesk() {
     if (!DESK || typeof L === "undefined") return;
@@ -1366,7 +1376,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.60";
+  const APP_VER = "v1.61";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
