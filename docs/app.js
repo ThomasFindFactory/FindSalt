@@ -1688,7 +1688,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       "Find et sted, hvor der mangler oplysninger – og vurdér, hvad det betyder."] },
     "test-cykel": { type: "cykel", navn: "cyklist", opg: [
       "Se, om der er saltet i dit område.",
-      "Find ud af, om kommunen har meldt glatføre på cykelstier.",
+      "Find ud af, om der er meldt glatføre i dit område.",
       "Tjek et andet område, hvor du cykler.",
       "Find et sted, hvor der ikke er oplysninger – og vurdér, hvad det betyder.",
       "Brug siden til at afgøre: Ville du cykle nu?"] },
