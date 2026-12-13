@@ -3,7 +3,7 @@
 // Ligger på webhotellet: findstel.dk/findsalt/push.php. Data i ./data (lukket med .htaccess).
 //
 //   GET  ?a=key          offentlig VAPID-nøgle (laves automatisk første gang; den private nøgle forlader aldrig serveren)
-//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], glat, saltes, morgen, tider[], daglig}
+//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], email, glat, saltes, morgen, tider[], daglig}
 //   POST ?a=stop         {endpoint}
 //   GET  ?a=besked&ep=   seneste besked til denne telefon (service worker henter den, når der kommer et push)
 //   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
@@ -211,6 +211,7 @@ if ($method === 'OPTIONS') { http_response_code(204); exit; }
 function p_svar($code, $data) { header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 function p_body() { return json_decode(file_get_contents('php://input') ?: '', true) ?: []; }
 function p_ep_ok($ep) { return is_string($ep) && strlen($ep) < 1000 && preg_match('#^https://[a-z0-9.\-]+(:\d+)?/#i', $ep); }
+function p_email_ok($e) { return is_string($e) && strlen($e) < 190 && preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $e); }
 
 if ($a === 'key') p_svar(200, ['key' => p_keys($P_KEYS)['pub']]);
 
@@ -219,13 +220,15 @@ if ($a === 'tjek') p_svar(200, push_tjek($P_SUBS, $P_STATE, $P_KEYS));
 if ($method === 'POST' && $a === 'abonner') {
     $b = p_body(); $ep = $b['sub']['endpoint'] ?? '';
     if (!p_ep_ok($ep)) p_svar(400, ['ok' => false, 'fejl' => 'ugyldigt abonnement']);
+    $email = trim((string)($b['email'] ?? ''));
+    if (!p_email_ok($email)) p_svar(400, ['ok' => false, 'fejl' => 'ugyldig e-mail']);
     $omr = array_values(array_unique(array_filter(array_map(fn($o) => mb_substr(preg_replace('/[^\p{L}\p{N} \-\.]/u', '', (string)$o), 0, 40), (array)($b['omr'] ?? [])))));
     $omr = array_slice($omr, 0, 30);
     if (!$omr) p_svar(400, ['ok' => false, 'fejl' => 'vælg mindst ét område']);
     $id = p_id($ep);
-    p_laas($P_SUBS, function (&$d) use ($id, $ep, $omr, $b) {
+    p_laas($P_SUBS, function (&$d) use ($id, $ep, $omr, $email, $b) {
         $old = $d[$id] ?? [];
-        $d[$id] = ['endpoint' => $ep, 'omr' => $omr, 'glat' => !empty($b['glat']), 'saltes' => !empty($b['saltes']), 'morgen' => !empty($b['morgen']), 'daglig' => !empty($b['daglig']),
+        $d[$id] = ['endpoint' => $ep, 'omr' => $omr, 'email' => $email, 'glat' => !empty($b['glat']), 'saltes' => !empty($b['saltes']), 'morgen' => !empty($b['morgen']), 'daglig' => !empty($b['daglig']),
                    'tider' => array_slice(array_values(array_unique(array_filter((array)($b['tider'] ?? []), fn($t) => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$t)))), 0, 3),
                    'tider_sendt' => $old['tider_sendt'] ?? [],
                    'oprettet' => $old['oprettet'] ?? date('c'), 'opdateret' => date('c'), 'sendt' => $old['sendt'] ?? [], 'morgen_sendt' => $old['morgen_sendt'] ?? ''];

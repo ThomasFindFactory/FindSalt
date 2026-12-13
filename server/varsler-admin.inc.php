@@ -196,7 +196,7 @@ $push = jload("$DIR/push.json");
 uasort($push, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 $pushRows = '';
 foreach ($push as $p) {
-    $pushRows .= '<tr><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . (!empty($p['glat']) ? 'glat ' : '') . (!empty($p['saltes']) ? 'saltes nu ' : '') . (!empty($p['morgen']) ? 'morgen ' : '') . (!empty($p['daglig']) ? 'daglig' : '') . '</td></tr>';
+    $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . (!empty($p['glat']) ? 'glat ' : '') . (!empty($p['saltes']) ? 'saltes nu ' : '') . (!empty($p['morgen']) ? 'morgen ' : '') . (!empty($p['daglig']) ? 'daglig' : '') . '</td></tr>';
 }
 
 $rows = '';
@@ -212,6 +212,6 @@ admin_side('Overblik', $nav('v') . "<h1>Varsler – overblik</h1>" . ($msg ? "<d
 <div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? date('H:i', $st['sidst']) : '–') . "</b>sidste tjek</div></div>
 <h2>Områder (bekræftede)</h2><p>$omrHtml</p>
 <h2>Abonnenter</h2><table><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table>
-<h2>Push-tilmeldinger (anonyme – ingen mail)</h2><table><tr><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table>
+<h2>Push-tilmeldinger</h2><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table>
 <h2>Seneste sendte varsler</h2>$logHtml
 <p><a href='?a=admin&ud=1'>Log ud</a></p>");

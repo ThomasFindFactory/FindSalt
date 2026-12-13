@@ -1339,7 +1339,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.52";
+  const APP_VER = "v1.53";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1420,7 +1420,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <h2>Hvad gemmer vi?</h2>
       <ul>
       <li><b>Besøgsstatistik:</b> anonymt og uden cookies (Matomo) – fx hvilke sider der besøges, hvor længe, og hvilke kommuner der vælges i Mine områder. Intet ID og ingen præcis placering, så det ikke kan føres tilbage til dig. Slå det fra under "Tæl ikke denne enhed" i <a href="#/om">Om data</a>.</li>
-      <li><b>Push-beskeder:</b> telefonens anonyme push-adresse samt de områder og tidspunkter, du har valgt – kun for at sende beskederne.</li>
+      <li><b>Push-beskeder:</b> telefonens push-adresse, din e-mail samt de områder og tidspunkter, du har valgt. E-mailen bruger vi kun til at kontakte dig – fx hvis push stopper med at virke – og deler den ikke med andre.</li>
       <li><b>E-mail-varsler:</b> din e-mail, dine områder og dine indstillinger, gemt på vores eget webhotel i EU – kun for at sende varslerne. Ret eller slet på <a href="#/min-side">Min side</a>, eller brug "Afmeld" i hver mail.</li>
       <li><b>Feedback:</b> dine svar på feedback-skemaet. E-mail er frivillig og bruges kun til den månedlige lodtrækning, medmindre du selv sætter hak i, at vi må skrive til dig om FindSalt.dk.</li>
       <li><b>Kort og scripts:</b> kortet bruger kortfliser fra OpenFreeMap/OpenStreetMap og kortbibliotekerne Leaflet og MapLibre, som hentes fra unpkg.com. Når din browser henter dem, ser disse tjenester din IP-adresse og browsertype – det er sådan internettet virker. Vi sender ingen oplysninger om dig med.</li>
@@ -1429,6 +1429,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til testperioden er slut, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
       <h2>Deler vi dine data?</h2>
       <p>Vi sælger aldrig dine oplysninger og bruger ingen cookies til reklame eller sporing. Din e-mail, dine områder og din feedback ligger kun på vores eget webhotel i EU. Men for at siden virker, bruger vi nogle få eksterne tjenester: kortfliser (OpenFreeMap/OpenStreetMap), kortbiblioteker (unpkg.com), og – hvis du slår push til – Apples eller Googles push-tjeneste, som leverer beskeden til din telefon. De kan se din IP-adresse, når din enhed kontakter dem.</p>
+      <p>Hvorfor beder vi om e-mail, når du slår push til? Så vi kan nå dig, hvis push holder op med at virke på din telefon.</p>
       <h2>Dine rettigheder</h2>
       <p>Du kan altid bede om at se, rette eller slette dine oplysninger – skriv til <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk%20-%20mine%20oplysninger">thomas@findfactory.dk</a>. Du kan klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>, hvis du mener, vi behandler dine oplysninger forkert.</p>
       <p class="small"><a href="#/om">Om data</a> · <a href="#/faq">Spørgsmål og svar</a></p>
@@ -1462,7 +1463,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     ["Varsler, privatliv og app", [
       ["Hvordan får jeg besked på telefonen?", "Gå til \"Få besked\", vælg dine områder og tryk \"Slå push til\". Du kan få besked, når kommunen melder glatføre, når der saltes, og et morgenvarsel kl. 05.30, hvis der er glatføre eller saltet i nat. Virker på både iPhone og Android – på iPhone skal FindSalt.dk først ligge på hjemmeskærmen."],
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
-      ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi kun telefonens anonyme push-adresse og dine valg. Tilmelder du dig mail, gemmer vi kun din e-mail og dine områder – og du kan slette alt med ét klik."],
+      ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi telefonens push-adresse, din e-mail og dine valg – e-mailen bruges kun til at kontakte dig, hvis push stopper med at virke. Tilmelder du dig mail, gemmer vi din e-mail og dine områder. Du kan slette alt med ét klik."],
       ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
       ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, en daglig status også når der intet er sket, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
@@ -1569,8 +1570,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const omr = ps ? ps.omr.filter((n) => myAreas().includes(n)) : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const all = ps ? myAreas() : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const chk = (id, on, txt) => `<label class="chk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> <span>${txt}</span></label>`;
+    const pushEmail = (ps && ps.email) || (store("fs.varsel") && store("fs.varsel").email) || "";
     return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : "Gratis i testperioden. Virker på Android, pc og iPhone (fra hjemmeskærmen)."}</p>
       <div class="pro-form">
+        <label for="pushEmail">Din e-mail</label>
+        <p class="small follow">Så vi kan kontakte dig, hvis push holder op med at virke på din telefon.</p>
+        <input class="search" id="pushEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${esc(pushEmail)}">
         <label>${ps ? "Hvilke af dine områder vil du have besked om?" : "Områder"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
         ${all.length > FREE_AREAS ? proAreaNote() : ""}
@@ -1595,9 +1600,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(k.key) });
     }
     const r = await fetch(pushUrl() + "?a=abonner", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }) }).then((x) => x.json());
+      body: JSON.stringify({ sub: sub.toJSON(), omr: opts.omr, email: opts.email, glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }) }).then((x) => x.json());
     if (!r.ok) throw new Error(r.fejl || "fejl");
-    store("fs.push", { omr: opts.omr, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }, id: r.id });
+    store("fs.push", { omr: opts.omr, email: opts.email, opt: { glat: opts.glat, saltes: opts.saltes, morgen: opts.morgen, tider: opts.tider || [], daglig: !!opts.daglig }, id: r.id });
     return sub;
   }
   function bindPush() {
@@ -1607,9 +1612,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const msg = (t) => { const m = $("#pushMsg"); if (m) m.textContent = t; };
     const read = () => ({ omr: [...box.querySelectorAll('input[name="pomr"]:checked')].map((i) => i.value),
       glat: $("#pGlat").checked, saltes: $("#pSalt").checked, morgen: $("#pMorgen").checked, daglig: $("#pDaglig").checked,
+      email: (($("#pushEmail") || {}).value || "").trim(),
       tider: [...new Set([...box.querySelectorAll(".ptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES) });
     const go = async (btn, first) => {
       const o = read();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return msg("Skriv en gyldig e-mailadresse.");
       if (!o.omr.length) return msg("Vælg mindst ét område.");
       if (!o.glat && !o.saltes && !o.morgen && !o.tider.length) return msg("Vælg mindst én slags besked.");
       if (o.daglig && !o.morgen && !o.tider.length) return msg("Daglig status sendes på morgenvarslet eller et af dine egne tidspunkter – vælg mindst ét tidspunkt.");
