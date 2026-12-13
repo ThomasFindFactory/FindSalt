@@ -432,11 +432,33 @@ if ($handling === 'feedback') {
         "\nBetale for Pro: " . $v($f['betale']) . "\n" . $opgtxt . "\nMest tilfreds: " . ($f['bedst'] ?: '–') . "\nLaves bedre: " . ($f['bedre'] ?: '–') .
         "\nTilføjes: " . ($f['tilfoej'] ?: '–') . "\n\nKonkurrence: " . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : '') .
         "\nOmråder: " . (implode(', ', $f['omr']) ?: '–') . "\nEnhed: " . $f['enhed'] . " · v" . $f['version'] . "\n";
+    $TOPG = [
+        'test-mc' => ['MC', ['Find dit område, og se om der er saltet i dag', 'Tryk på en vej: hvornår sidst saltet', 'Er der meldt glatføre i dit område', 'Sted uden oplysninger: kan du stole på kortet', 'Ville du tage motorcyklen ud nu']],
+        'test-bil' => ['Bil', ['Vejforholdene omkring din bopæl', 'Tilføj et område, og se status', 'Er der meldt glatføre i dit område', 'Er de større veje saltet', 'Sted med manglende oplysninger: hvad betyder det']],
+        'test-cykel' => ['Cykel', ['Er der saltet i dit område', 'Er der meldt glatføre i dit område', 'Tjek et andet område', 'Sted uden oplysninger: hvad betyder det', 'Ville du cykle nu']],
+    ];
+    $kontakt = ['Konkurrence: ' . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : ''), 'Områder: ' . (implode(', ', $f['omr']) ?: '–') . ' · ' . $f['enhed'] . ' · v' . $f['version']];
+    if (!empty($f['opg']) && isset($TOPG[$f['kilde'] ?? ''])) {
+        // Testudgave: tydelig mail med svar pr. opgave (✅ Ja · 🟡 Delvist · ❌ Nej) og testerens egne ord
+        [$navn, $titler] = $TOPG[$f['kilde']];
+        $ikon = ['ja' => '✅ Ja', 'delvist' => '🟡 Delvist', 'nej' => '❌ Nej'];
+        $pk = []; $streg = '';
+        foreach ($f['opg'] as $i => $o) {
+            $streg .= ['ja' => '✅', 'delvist' => '🟡', 'nej' => '❌'][$o['s']] ?? '▫️';
+            $pk[] = [($i + 1) . '. ' . ($titler[$i] ?? 'Opgave') . ' – ' . ($ikon[$o['s']] ?? 'ikke besvaret') . ($o['k'] !== '' ? ' · „' . $o['k'] . '“' : ''), $o['s'] === 'nej' ? 'salt' : ($o['s'] === 'delvist' ? 'glat' : 'info')];
+        }
+        $vint = ['ja' => 'Ja', 'maaske' => 'Måske', 'nej' => 'Nej'][$f['vinter'] ?? ''] ?? '–';
+        $pk[] = ['Samlet: ' . $v($f['samlet']) . ' · Vil bruge i vinter: ' . $vint, 'info'];
+        if (!empty($f['svaer'])) $pk[] = ['Svært/uklart: ' . $f['svaer'], 'salt'];
+        if (!empty($f['savnet'])) $pk[] = ['Savnet: ' . $f['savnet'], 'glat'];
+        $emne = "Testsvar $navn: " . $v($f['samlet']) . " $streg";
+        send(ADMIN, $emne, $txt, mail_html("Testsvar – $navn", $streg . ' · Samlet ' . $v($f['samlet']), $pk, ['Åbn i admin', SELF_URL . '?a=admin&fane=feedback'], $kontakt));
+        svar(200, ['ok' => true]);
+    }
     $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Værdi af varsler ' . $v($f['varsler']), 'info']];
     foreach (['bedst' => 'Mest tilfreds', 'bedre' => 'Laves bedre', 'tilfoej' => 'Tilføjes'] as $k => $lbl) if ($f[$k]) $pk[] = ["$lbl: " . $f[$k], $k === 'bedst' ? 'salt' : 'glat'];
     send(ADMIN, 'FindSalt.dk feedback: ' . $v($f['samlet']) . ($f['kilde'] ? ' · ' . $f['kilde'] : ''), $txt,
-        mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null,
-            ['Konkurrence: ' . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : ''), 'Områder: ' . (implode(', ', $f['omr']) ?: '–') . ' · ' . $f['enhed'] . ' · v' . $f['version']]));
+        mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null, $kontakt));
     svar(200, ['ok' => true]);
 }
 

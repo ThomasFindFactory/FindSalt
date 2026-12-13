@@ -1171,14 +1171,18 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!off) iceLayer.addTo(map);
     if (!K || dataIsStale()) return;
     const fk = Object.entries(K.foere_kommuner || {}).map(([k, f]) => ({ kommune: k, foere: f }));
+    const allPos = Object.values(K.kommuner).concat(fk).filter((m) => m.foere && m.foere.pos && m.kommune !== STATSVEJE).map((m) => m.foere.pos);
     Object.values(K.kommuner).concat(fk).forEach((m) => {
       const f = m.foere && m.foere.veje;
       if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
+      // Ringen må ikke nå ind i nabokommunen (ellers ser det ud, som om naboen også har glat): højst halvdelen af afstanden til nærmeste anden kommune
+      let near = 20000; allPos.forEach((q) => { if (q === m.foere.pos) return; const d = map.distance(m.foere.pos, q); if (d > 500 && d < near) near = d; });
+      const rad = Math.max(2500, Math.min(10000, near * 0.5));
       const name = norm(m.kommune);
       const cyc = m.foere.cykelstier && m.foere.cykelstier.status === "glat" ? "<br>Kommunen har også meldt for stier: " + esc(m.foere.cykelstier.tekst) : "";
-      // Stor isblå ring omkring kommunen – glatføre meldes for hele kommunen, ikke pr. vej
+      // Isblå ring omkring kommunens midte (kun et skøn – glatføre meldes for hele kommunen, ikke pr. vej)
       // Stiplet ring + mærkat "Glat", så den ikke kan forveksles med "min position" (blå prik)
-      L.circle(m.foere.pos, { radius: 10000, color: "#3b9ee6", weight: 3, opacity: 0.95, dashArray: "10 7", fillColor: "#3b9ee6", fillOpacity: 0.07, interactive: false }).addTo(iceLayer);
+      L.circle(m.foere.pos, { radius: rad, color: "#3b9ee6", weight: 3, opacity: 0.95, dashArray: "10 7", fillColor: "#3b9ee6", fillOpacity: 0.07, interactive: false }).addTo(iceLayer);
       const wide = map.getZoom() >= 10;   // udzoomet: kun ❄, så mærkaterne ikke dækker hinanden
       L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin" + (wide ? "" : " sm"), html: wide ? "❄ Glat" : "❄", iconSize: wide ? [64, 26] : [26, 26], iconAnchor: wide ? [32, 13] : [13, 13] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
         .bindPopup(`<b>${esc(name)}</b><br>⚠ ${esc(f.tekst)}${f.klasser ? `<br><span style="color:#777">${esc(f.klasser.map((k) => KLASSE[k] || k).join(", "))}</span>` : ""}${cyc}${f.tidspunkt ? `<br><span style="color:#777">Meldt ${esc(when(f.tidspunkt))}</span>` : ""}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
@@ -1335,7 +1339,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.51";
+  const APP_VER = "v1.52";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
