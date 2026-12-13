@@ -568,7 +568,9 @@ i.dia.no { background: #c4c8cd; }
 
 /* v1.50: push og mail som to tydelige valg */
 .how-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }
-.how-pick div { display: grid; gap: 2px; padding: 10px 8px; text-align: center; border-radius: var(--radius, 16px); background: var(--surface); border: 2px solid var(--ink); }
+.how-pick button { display: grid; gap: 2px; padding: 10px 8px; text-align: center; border-radius: var(--radius, 16px); background: var(--surface); border: 2px solid var(--ink); }
+.how-pick button { font: inherit; color: inherit; cursor: pointer; }
+.how-pick button:active { background: var(--bg, #fff); }
 .how-pick b { font-size: 16px; }
 .how-pick span { font-size: 12px; color: var(--muted); }
 .how-note { margin: 0 0 6px; text-align: center; }

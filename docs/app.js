@@ -1335,7 +1335,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.50";
+  const APP_VER = "v1.51";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1508,8 +1508,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const dage = v ? v.dage : 7;
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
-      <div class="how-pick" aria-label="Vælg hvordan du vil have besked"><div><b>🔔 Push</b><span>Direkte på telefonen</span></div><div><b>✉️ Mail</b><span>Virker på alle telefoner</span></div><div><b>Begge dele</b><span>Mest sikkert</span></div></div>
-      <p class="small how-note">Vælg det ene, eller begge – du kan altid ændre det senere.</p>
+      <div class="how-pick" aria-label="Vælg hvordan du vil have besked"><button type="button" data-go="push"><b>🔔 Push</b><span>Direkte på telefonen</span></button><button type="button" data-go="mail"><b>✉️ Mail</b><span>Virker på alle telefoner</span></button><button type="button" data-go="begge"><b>Begge dele</b><span>Mest sikkert</span></button></div>
+      <p class="small how-note">Tryk på det, du vil have – eller begge. Du kan altid ændre det senere.</p>
       ${pushBox(pre)}
       <section class="mail-sec" id="mailSec"><h2>✉️ Besked på mail</h2>
       <p class="small">Virker på alle telefoner og computere, også uden at installere noget. Mail er også dit sikkerhedsnet, hvis push bliver slået fra.</p>
@@ -1665,6 +1665,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function bindPro() {
     track("Pro", "vist", route().arg || "side");
     bindPush();
+    document.querySelectorAll(".how-pick button").forEach((b) => b.addEventListener("click", () => {
+      const go = b.dataset.go, tgt = go === "mail" ? $("#mailSec") : $("#pushBox");
+      if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (go === "mail") setTimeout(() => { const e = $("#proEmail"); if (e) e.focus({ preventScroll: true }); }, 400);
+      if (go === "begge") { const n = $(".how-note"); if (n) n.textContent = "Slå først push til her – og tilføj så din mail længere nede."; }
+    }));
     const f = $("#proForm");
     if (!f) return;
     bindTypeButtons(f);
