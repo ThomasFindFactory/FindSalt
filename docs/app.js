@@ -1264,23 +1264,28 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return TILES.get(key);
   }
   let ROAD_SEQ = 0;   // kun den nyeste tegning må vinde (ellers kan en langsom, gammel visning overskrive den nye)
+  let ROAD_LOAD_TO = null;   // viser "Indlæser kort …", men kun hvis det rent faktisk tager tid (undgår flimmer ved hurtige, allerede-cachede opdateringer)
   async function drawRoads() {
     if (!map || !roadLayer) return;
     const seq = ++ROAD_SEQ;
     const note = $(DESK ? "#droadnote" : "#mnote");
-    if (map.getZoom() < ROAD_MIN_ZOOM) { roadLayer.clearLayers(); drawAreaDots(); if (note) note.textContent = DESK ? "Prik = kommunens seneste saltning. Zoom ind for at se vejene." : "Prikkerne viser kommunens seneste saltning. Zoom ind for at se vejene."; return; }
+    clearTimeout(ROAD_LOAD_TO);
+    ROAD_LOAD_TO = setTimeout(() => { if (note && seq === ROAD_SEQ) note.textContent = "Indlæser kort …"; }, 200);
+    const faerdig = () => clearTimeout(ROAD_LOAD_TO);
+    if (map.getZoom() < ROAD_MIN_ZOOM) { faerdig(); roadLayer.clearLayers(); drawAreaDots(); if (note) note.textContent = DESK ? "Prik = kommunens seneste saltning. Zoom ind for at se vejene." : "Prikkerne viser kommunens seneste saltning. Zoom ind for at se vejene."; return; }
     await roadData();
-    if (seq !== ROAD_SEQ) return;
-    if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
+    if (seq !== ROAD_SEQ) { faerdig(); return; }
+    if (!map || !ROADIDX || !ROADIDX.fliser || !ROADIDX.fliser.length) { faerdig(); if (note) note.textContent = "Vejkortet er ikke klar endnu."; return; }
     const stale = !RSTAT || hoursSince(RSTAT.g) > FEED_STALE_H;
     const b = map.getBounds(), tl = ROADIDX.tile_lon, ta = ROADIDX.tile_lat, have = new Set(ROADIDX.fliser);
     const keys = [];
     for (let x = Math.floor(b.getWest() / tl) - 1; x <= Math.floor(b.getEast() / tl); x++)
       for (let y = Math.floor(b.getSouth() / ta) - 1; y <= Math.floor(b.getNorth() / ta); y++)
         if (have.has(x + "_" + y)) keys.push(x + "_" + y);
-    if (keys.length > 90) { if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
+    if (keys.length > 90) { faerdig(); if (note) note.textContent = "Zoom lidt mere ind for at se vejene."; return; }
     const data = await Promise.all(keys.map(tile));
-    if (!map || seq !== ROAD_SEQ) return;
+    if (!map || seq !== ROAD_SEQ) { faerdig(); return; }
+    faerdig();
     roadCanvas = roadCanvas || L.canvas({ padding: 0.3, pane: "roads" });
     roadLayer.clearLayers();
     let n = 0;
@@ -1339,7 +1344,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.53";
+  const APP_VER = "v1.54";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1499,7 +1504,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
     if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     const ps = store("fs.push");
-    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Tilføj også mail</u> – så mister du ikke varsler.</span></a>`;
+    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Få beskederne på mail også</u> – virker selv hvis push stopper.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
       <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Få besked som push eller mail (eller begge), når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
@@ -1589,7 +1594,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
-        ${ps && !store("fs.varsel") && !store("fs.vtok") ? `<div class="add-mail"><b>✉️ Tilføj også mail</b><span>Så får du besked, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj min mail</a></div>` : ""}
+        ${ps && !store("fs.varsel") && !store("fs.vtok") ? `<div class="add-mail"><b>✉️ Få beskederne på mail også</b><span>Push virker kun på denne telefon. Mail er en ekstra kanal, der bliver ved med at virke, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj mail-varsler</a></div>` : ""}
       </div></section>`;
   }
   async function pushRegister(opts) {
