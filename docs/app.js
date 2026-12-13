@@ -1335,7 +1335,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.47";
+  const APP_VER = "v1.48";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1830,11 +1830,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const t = store("fs.vtok");
     if (!t) {
       return `<div class="prose"><h1>Min side</h1></div>
-        <section class="new-here"><h2>Ny her?</h2>
+        <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked på telefonen, når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
-          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔 Få besked om saltning og glatføre</a></section>
-        <h2>Allerede tilmeldt?</h2>
-        <p class="small">Se og ret dine varsler. Vi sender dig et link på mail – ingen adgangskode.</p>
+          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔 Tilmeld mig varsler</a></section>
+        <h2>2. Er du allerede tilmeldt?</h2>
+        <p class="small">Skriv den e-mail, du tilmeldte dig med, så sender vi et link, hvor du kan se og ændre dine varsler – ingen adgangskode. <b>Er du ikke tilmeldt endnu, så brug knappen ovenfor først.</b></p>
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
