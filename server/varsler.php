@@ -408,12 +408,28 @@ if ($handling === 'feedback') {
           'omr' => array_slice(array_map('rens', (array)($in['omr'] ?? [])), 0, 20),
           'enhed' => mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\/]/u', '', (string)($in['enhed'] ?? '')), 0, 60),
           'version' => mb_substr(preg_replace('/[^0-9a-z\.]/', '', (string)($in['version'] ?? '')), 0, 12)];
-    if (!$f['samlet'] && !$f['fast_tjek'] && !$f['anbefale'] && !$f['betale'] && !$f['bedst'] && !$f['bedre'] && !$f['tilfoej']) svar(400, ['ok' => false, 'fejl' => 'tom']);
+    // testudgave (kilde test-mc / test-bil / test-cykel): svar pr. opgave + 3 afsluttende spørgsmål
+    $opg = [];
+    foreach (array_slice((array)($in['opg'] ?? []), 0, 6) as $o) {
+        if (!is_array($o)) continue;
+        $st = in_array(($o['s'] ?? ''), ['ja', 'delvist', 'nej'], true) ? $o['s'] : '';
+        $kk = mb_substr(trim(strip_tags((string)($o['k'] ?? ''))), 0, 500);
+        $opg[] = ['s' => $st, 'k' => $kk];
+    }
+    if (array_filter($opg, fn($o) => $o['s'] !== '' || $o['k'] !== '')) {
+        $f['opg'] = $opg;
+        $f['svaer'] = $tekst('svaer'); $f['savnet'] = $tekst('savnet');
+        $f['vinter'] = in_array(($in['vinter'] ?? ''), ['ja', 'maaske', 'nej'], true) ? $in['vinter'] : '';
+    }
+    if (!$f['samlet'] && !$f['fast_tjek'] && !$f['anbefale'] && !$f['betale'] && !$f['bedst'] && !$f['bedre'] && !$f['tilfoej'] && empty($f['opg']) && empty($f['svaer']) && empty($f['savnet'])) svar(400, ['ok' => false, 'fejl' => 'tom']);
     file_put_contents("$DIR/feedback.jsonl", json_encode($f, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     $v = fn($x) => $x === null ? '–' : (is_int($x) ? "$x/5" : $x);
+    $opgtxt = '';
+    foreach (($f['opg'] ?? []) as $i => $o) $opgtxt .= "\nOpgave " . ($i + 1) . ": " . ($o['s'] ?: '–') . ($o['k'] !== '' ? ' – ' . $o['k'] : '');
+    if (!empty($f['opg'])) $opgtxt .= "\nSvært/uklart: " . ($f['svaer'] ?: '–') . "\nSavnet: " . ($f['savnet'] ?: '–') . "\nBruge i vinter: " . ($f['vinter'] ?: '–') . "\n";
     $txt = "Ny feedback (" . ($f['kilde'] ?: 'appen') . ")\n\nType: " . (implode(', ', $f['typer']) ?: '–') . "\nSamlet: " . $v($f['samlet']) .
         "\nVærdi af varsler: " . $v($f['varsler']) . "\nFast tjek før turen: " . $v($f['fast_tjek']) . "\nAnbefale: " . $v($f['anbefale']) .
-        "\nBetale for Pro: " . $v($f['betale']) . "\n\nMest tilfreds: " . ($f['bedst'] ?: '–') . "\nLaves bedre: " . ($f['bedre'] ?: '–') .
+        "\nBetale for Pro: " . $v($f['betale']) . "\n" . $opgtxt . "\nMest tilfreds: " . ($f['bedst'] ?: '–') . "\nLaves bedre: " . ($f['bedre'] ?: '–') .
         "\nTilføjes: " . ($f['tilfoej'] ?: '–') . "\n\nKonkurrence: " . ($f['email'] ?: 'nej') . ($f['maa_skrive'] ? ' (må skrive)' : '') .
         "\nOmråder: " . (implode(', ', $f['omr']) ?: '–') . "\nEnhed: " . $f['enhed'] . " · v" . $f['version'] . "\n";
     $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Værdi af varsler ' . $v($f['varsler']), 'info']];
@@ -465,20 +481,21 @@ if (empty($in['samtykke'])) svar(400, ['ok' => false, 'fejl' => 'samtykke']);
 $omr = [];
 foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
 if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
-$saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
+$saltes = !empty($in['saltes']); $glat = !empty($in['glat']); $lod = !empty($in['lod']);
 $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
 if (!$saltes && !$dage && !$glat) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
 if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 10 pr. IP pr. time
 
-[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage) {
+[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage, $lod) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail
+        if ($lod) $s['lod'] = true;
         if (empty($s['bekraeftet'])) { $s['omr'] = $omr; $s['saltes'] = $saltes; $s['glat'] = $glat; $s['dage'] = $dage; }
         else $s['ny'] = ['omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage];
         return [$t, !empty($s['bekraeftet'])];
     }
     $t = bin2hex(random_bytes(16));
-    $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage, 'oprettet' => date('c'), 'sendt' => []];
+    $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage, 'oprettet' => date('c'), 'sendt' => []] + ($lod ? ['lod' => true] : []);
     return [$t, false];
 });
 

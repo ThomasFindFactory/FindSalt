@@ -91,17 +91,42 @@ if (($_GET['fane'] ?? '') === 'feedback') {
     if (($_GET['csv'] ?? '') === '1') {
         header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="findsalt-feedback-' . date('Y-m-d') . '.csv"');
         $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF");
-        $kol = ['tid', 'kilde', 'typer', 'samlet', 'varsler', 'fast_tjek', 'anbefale', 'betale', 'bedst', 'bedre', 'tilfoej', 'email', 'maa_skrive', 'omr', 'enhed', 'version'];
+        $kol = ['tid', 'kilde', 'typer', 'samlet', 'varsler', 'fast_tjek', 'anbefale', 'betale', 'bedst', 'bedre', 'tilfoej', 'email', 'maa_skrive', 'omr', 'enhed', 'version', 'opg1', 'opg2', 'opg3', 'opg4', 'opg5', 'svaer', 'savnet', 'vinter'];
         fputcsv($o, $kol, ';');
-        foreach ($fb as $r) fputcsv($o, array_map(fn($k) => is_array($r[$k] ?? null) ? implode(', ', $r[$k]) : (is_bool($r[$k] ?? null) ? ($r[$k] ? 'ja' : 'nej') : (string)($r[$k] ?? '')), $kol), ';');
+        foreach ($fb as $r) { foreach ([1,2,3,4,5] as $n) { $x = $r['opg'][$n-1] ?? null; $r['opg'.$n] = $x ? trim($x['s'] . ' ' . $x['k']) : ''; } fputcsv($o, array_map(fn($k) => is_array($r[$k] ?? null) ? implode(', ', $r[$k]) : (is_bool($r[$k] ?? null) ? ($r[$k] ? 'ja' : 'nej') : (string)($r[$k] ?? '')), $kol), ';'); }
         exit;
     }
-    // lodtrækning blandt dem, der har skrevet e-mail
+    // månedlig lodtrækning (til og med 1. maj 2027): feedback med e-mail + varsel-tilmeldte med hak. Tidligere vindere trækkes ikke igen.
     $LOD = "$DIR/lodtraekning.json"; $lod = jload($LOD);
-    $emails = array_values(array_unique(array_filter(array_map(fn($r) => strtolower(trim($r['email'] ?? '')), $fb))));
+    if (!isset($lod['vindere'])) $lod = ['vindere' => !empty($lod['vinder']) ? [['email' => $lod['vinder'], 'tid' => $lod['tid'] ?? '', 'deltagere' => $lod['deltagere'] ?? 0]] : []];
+    $tidl = array_map(fn($v) => strtolower($v['email']), $lod['vindere']);
+    $alleMails = array_map(fn($r) => strtolower(trim($r['email'] ?? '')), $fb);
+    foreach (jload($SUBS) as $sb) if (!empty($sb['lod']) && !empty($sb['bekraeftet'])) $alleMails[] = strtolower(trim($sb['email'] ?? ''));
+    $emails = array_values(array_diff(array_unique(array_filter($alleMails)), $tidl));
     if ($method === 'POST' && $csrf_ok() && !empty($_POST['traek']) && $emails) {
-        $lod = ['vinder' => $emails[random_int(0, count($emails) - 1)], 'tid' => date('c'), 'deltagere' => count($emails)]; jsave($LOD, $lod);
+        $lod['vindere'][] = ['email' => $emails[random_int(0, count($emails) - 1)], 'tid' => date('c'), 'deltagere' => count($emails)]; jsave($LOD, $lod);
+        $emails = array_values(array_diff($emails, [strtolower($lod['vindere'][count($lod['vindere']) - 1]['email'])]));
         $msg = 'Der er trukket en vinder.';
+    }
+    $vl = '';
+    foreach (array_reverse($lod['vindere']) as $v) $vl .= '<tr><td>' . $h(substr($v['tid'], 0, 10)) . '</td><td><b>' . $h($v['email']) . '</b></td><td>' . $h($v['deltagere']) . ' deltagere</td></tr>';
+    // svar pr. opgave i testudgaven (kilde test-mc / test-bil / test-cykel)
+    $opgT = '';
+    foreach (['test-mc' => 'Motorcyklister', 'test-bil' => 'Bilister', 'test-cykel' => 'Cyklister'] as $kk => $lbl) {
+        $rs = array_values(array_filter($fb, fn($r) => ($r['kilde'] ?? '') === $kk && !empty($r['opg'])));
+        if (!$rs) continue;
+        $opgT .= '<h3>' . $h($lbl) . ' – ' . count($rs) . ' svar</h3><table><tr><th>Opgave</th><th>Ja</th><th>Delvist</th><th>Nej</th><th>Kommentarer</th></tr>';
+        for ($i = 0; $i < 6; $i++) {
+            $c = ['ja' => 0, 'delvist' => 0, 'nej' => 0]; $k = []; $har = false;
+            foreach ($rs as $r) { $o = $r['opg'][$i] ?? null; if (!$o) continue; $har = true; if (isset($c[$o['s']])) $c[$o['s']]++; if (($o['k'] ?? '') !== '') $k[] = $o['k'] . ($o['s'] ? ' (' . $o['s'] . ')' : ''); }
+            if (!$har) continue;
+            $opgT .= '<tr><td>' . ($i + 1) . '</td><td>' . $c['ja'] . '</td><td>' . $c['delvist'] . '</td><td>' . $c['nej'] . '</td><td><small>' . implode('<br>', array_map($h, $k)) . '</small></td></tr>';
+        }
+        $vn = ['ja' => 0, 'maaske' => 0, 'nej' => 0]; $sv = []; $sa = [];
+        foreach ($rs as $r) { if (isset($vn[$r['vinter'] ?? ''])) $vn[$r['vinter']]++; if (!empty($r['svaer'])) $sv[] = $r['svaer']; if (!empty($r['savnet'])) $sa[] = $r['savnet']; }
+        $opgT .= '</table><p><small>Ville bruge siden i vinter: ja ' . $vn['ja'] . ' · måske ' . $vn['maaske'] . ' · nej ' . $vn['nej'] . '</small></p>'
+            . ($sv ? '<p><b>Svært/uklart:</b><br>' . implode('<br>', array_map(fn($x) => nl2br($h($x)), $sv)) . '</p>' : '')
+            . ($sa ? '<p><b>Savnet:</b><br>' . implode('<br>', array_map(fn($x) => nl2br($h($x)), $sa)) . '</p>' : '');
     }
     $stat = function ($rows) use ($sp) {
         $out = [];
@@ -145,13 +170,15 @@ if (($_GET['fane'] ?? '') === 'feedback') {
     admin_side('Feedback', $nav('f') . "<h1>Feedback fra testbrugere</h1>" . ($msg ? "<div class=n>{$h($msg)}</div>" : '') . "
 <div class=k><div><b>" . count($fb) . "</b>svar i alt</div><div><b>$konk</b>med i lodtrækningen</div><div><b>$maa</b>må vi skrive til</div></div>
 <h2>Gennemsnit (1–5)</h2><div class=k>$kort</div>
+<h2>Svar pr. opgave (testudgaven)</h2>" . ($opgT ?: '<p>Ingen testsvar endnu.</p>') . "
 <h2>Pr. kilde</h2>" . $grp('kilde', $kilder) . "
 <h2>Pr. type</h2>" . $grp('typer', ['mc' => 'Motorcyklister', 'bil' => 'Bilister', 'cykel' => 'Cyklister']) . "
 <h2>Fritekst (nyeste først)</h2>" . ($fri ? "<table>$fri</table>" : '<p>Ingen fritekst endnu.</p>') . "
 <h2>Alle svar (slet test-svar her)</h2>" . ($alle ? "<table>$alle</table>" : '<p>Ingen svar.</p>') . "
 <h2>Download</h2><p><a href='?a=admin&fane=feedback&csv=1'>Hent alle svar som fil til Excel</a></p>
-<h2>Lodtrækning (31. januar 2027)</h2>" . (!empty($lod['vinder']) ? "<p>Vinder: <b>{$h($lod['vinder'])}</b> – trukket " . $h(substr($lod['tid'], 0, 16)) . " blandt {$h($lod['deltagere'])} deltagere.</p>" : '<p>Der er ikke trukket en vinder endnu.</p>') . "
-<form method=post onsubmit=\"return confirm('Træk en vinder blandt $konk deltagere?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=traek value=1><button" . ($konk ? '' : ' disabled') . ">" . (!empty($lod['vinder']) ? 'Træk igen' : 'Træk en vinder') . "</button></form>
+<h2>Lodtrækning (hver måned til og med 1. maj 2027)</h2>" . ($vl ? "<table>$vl</table>" : '<p>Der er ikke trukket en vinder endnu.</p>') . "
+<p><small>Med i puljen nu: $konk (feedback med e-mail + varsel-tilmeldte med hak). Tidligere vindere er ikke med.</small></p>
+<form method=post onsubmit=\"return confirm('Træk en vinder blandt $konk deltagere?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=traek value=1><button" . ($konk ? '' : ' disabled') . ">Træk en vinder</button></form>
 <p><a href='?a=admin&ud=1'>Log ud</a></p>");
 }
 

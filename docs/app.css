@@ -562,3 +562,6 @@ i.dia.no { background: #c4c8cd; }
 .beta-card h2, .reset-box h2 { text-transform: none; letter-spacing: 0; color: var(--ink); }
 .reset-box h2 { font-size: 17px; }
 .m-fresh { cursor: pointer; }
+.tst-opg { border: 1px solid var(--line, #e2e0da); border-radius: 12px; padding: 10px 12px 12px; margin: 14px 0 0; }
+.tst-opg legend { padding: 0 6px; font-size: 15px; line-height: 1.35; }
+.tst-opg .search { margin-top: 8px; }

@@ -1397,15 +1397,16 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <li><b>Push-beskeder:</b> telefonens anonyme push-adresse samt de områder og tidspunkter, du har valgt – kun for at sende beskederne.</li>
       <li><b>E-mail-varsler:</b> din e-mail, dine områder og dine indstillinger, gemt på vores eget webhotel i EU – kun for at sende varslerne. Ret eller slet på <a href="#/min-side">Min side</a>, eller brug "Afmeld" i hver mail.</li>
       <li><b>Feedback:</b> dine svar på feedback-skemaet. E-mail er frivillig og bruges kun til den månedlige lodtrækning, medmindre du selv sætter hak i, at vi må skrive til dig om FindSalt.dk.</li>
+      <li><b>Kort og scripts:</b> kortet bruger kortfliser fra OpenFreeMap/OpenStreetMap og kortbibliotekerne Leaflet og MapLibre, som hentes fra unpkg.com. Når din browser henter dem, ser disse tjenester din IP-adresse og browsertype – det er sådan internettet virker. Vi sender ingen oplysninger om dig med.</li>
       <li><b>Placering:</b> bruger du "Brug min placering", sender vi kun en afrundet position (ca. 1 km) til OpenStreetMap for at finde din kommune. Vi gemmer den ikke.</li></ul>
       <h2>Hvor længe gemmer vi det?</h2>
       <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til testperioden er slut, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
       <h2>Deler vi dine data?</h2>
-      <p>Nej. Vi sælger eller deler ikke dine oplysninger med andre. Alt ligger på vores eget webhotel i EU, og vi bruger ingen cookies til reklame eller sporing.</p>
+      <p>Vi sælger aldrig dine oplysninger og bruger ingen cookies til reklame eller sporing. Din e-mail, dine områder og din feedback ligger kun på vores eget webhotel i EU. Men for at siden virker, bruger vi nogle få eksterne tjenester: kortfliser (OpenFreeMap/OpenStreetMap), kortbiblioteker (unpkg.com), og – hvis du slår push til – Apples eller Googles push-tjeneste, som leverer beskeden til din telefon. De kan se din IP-adresse, når din enhed kontakter dem.</p>
       <h2>Dine rettigheder</h2>
       <p>Du kan altid bede om at se, rette eller slette dine oplysninger – skriv til <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk%20-%20mine%20oplysninger">thomas@findfactory.dk</a>. Du kan klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>, hvis du mener, vi behandler dine oplysninger forkert.</p>
       <p class="small"><a href="#/om">Om data</a> · <a href="#/faq">Spørgsmål og svar</a></p>
-      <p class="small">Sidst opdateret: 12. december 2026.</p></div>`;
+      <p class="small">Sidst opdateret: 13. december 2026.</p></div>`;
   }
 
 
@@ -1501,6 +1502,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <input class="search" id="proEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${v ? esc(v.email) : ""}">
         <input type="text" name="website" id="proHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <label class="chk"><input type="checkbox" id="proOk"${v ? " checked" : ""}> <span>Ja, send mig varsler fra FindSalt. Hver mail har et link til at afmelde.</span></label>
+        <label class="chk"><input type="checkbox" id="proLod"> <span>🎁 Vær også med i lodtrækningen om et års gratis Pro (hver måned til og med april). Frivilligt – vi bruger kun din e-mail til lodtrækningen.</span></label>
         <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "Send mig varsler"}</button>
         <p class="small" id="proMsg" role="status"></p>
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
@@ -1649,7 +1651,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       try {
         const url = (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT;
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, glat, dage, website: $("#proHp").value }) });
+          body: JSON.stringify({ email, samtykke: true, omraader: omr, saltes, glat, dage, lod: !!($("#proLod") && $("#proLod").checked), website: $("#proHp").value }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         const was = store("fs.varsel");
@@ -1670,11 +1672,63 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return `<div class="fb-scale" role="radiogroup">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${name}" value="${n}"><span>${n}</span></label>`).join("")}</div>
       <div class="fb-ends"><span>1 = ${lo}</span><span>5 = ${hi}</span></div>${extra || ""}`;
   }
+  // Testudgaven af feedback: #/feedback/test-mc, test-bil, test-cykel – svar pr. opgave (Ja / Delvist / Nej)
+  const TESTOPG = {
+    "test-mc": { type: "mc", navn: "motorcyklist", opg: [
+      "Find dit område, og se om der er saltet i dag.",
+      "Tryk på en vej, og find ud af, hvornår den sidst er saltet.",
+      "Find ud af, om kommunen har meldt glatføre i dit område.",
+      "Find et sted uden oplysninger om saltning – og vurdér, om du kan stole på kortet dér.",
+      "Brug siden til at afgøre: Ville du tage motorcyklen ud nu?"] },
+    "test-bil": { type: "bil", navn: "bilist", opg: [
+      "Se vejforholdene omkring din bopæl.",
+      "Tilføj et område, hvor du ofte kører, og se status dér.",
+      "Find ud af, om der er meldt glatføre i dit område.",
+      "Se, om de større veje (statsveje og motorveje) er saltet.",
+      "Find et sted, hvor der mangler oplysninger – og vurdér, hvad det betyder."] },
+    "test-cykel": { type: "cykel", navn: "cyklist", opg: [
+      "Se, om der er saltet i dit område.",
+      "Find ud af, om kommunen har meldt glatføre på cykelstier.",
+      "Tjek et andet område, hvor du cykler.",
+      "Find et sted, hvor der ikke er oplysninger – og vurdér, hvad det betyder.",
+      "Brug siden til at afgøre: Ville du cykle nu?"] },
+  };
+  function viewTestFeedback(kilde) {
+    const T = TESTOPG[kilde];
+    const lbl = (n) => ["Ja – det gik fint", "Delvist – det var lidt svært", "Nej – det lykkedes ikke"][n];
+    const opg = T.opg.map((x, i) => `<fieldset class="tst-opg"><legend><b>Opgave ${i + 1}.</b> ${esc(x)}</legend>
+        <div class="chks">${["ja", "delvist", "nej"].map((v, n) => `<label class="chk"><input type="radio" name="opg${i}" value="${v}"> <span>${lbl(n)}</span></label>`).join("")}</div>
+        <input class="search" id="opgK${i}" type="text" maxlength="500" placeholder="Kort kommentar (frivillig)" aria-label="Kommentar til opgave ${i + 1}"></fieldset>`).join("");
+    return `<div class="prose"><span class="pro-tag">Brugertest</span><h1>Tak fordi du tester FindSalt.dk</h1>
+      <p class="lead">Du har fået fem små opgaver som ${esc(T.navn)}. Prøv dem på siden, og svar her bagefter. Det tager ca. 5 minutter. Der er ingen forkerte svar – det er siden, der testes, ikke dig.</p></div>
+      <form class="pro-form fb-form" id="fbForm" novalidate>
+        <input type="hidden" id="fbTest" value="${esc(kilde)}">
+        ${opg}
+        <label for="fbSvaer">Hvad var svært eller uklart?</label><textarea class="search fb-txt" id="fbSvaer" rows="3" maxlength="1500"></textarea>
+        <label for="fbSavnet">Hvad savnede du?</label><textarea class="search fb-txt" id="fbSavnet" rows="3" maxlength="1500"></textarea>
+        <label>Ville du bruge siden i vinter?</label>
+        <div class="chks">${[["ja", "Ja"], ["maaske", "Måske"], ["nej", "Nej"]].map(([v, x]) => `<label class="chk"><input type="radio" name="vinter" value="${v}"> <span>${x}</span></label>`).join("")}</div>
+        <label>Din samlede vurdering af FindSalt.dk</label>${scale("samlet", "meget dårlig", "rigtig god")}
+        <label>Vil du være med i lodtrækningen om et års gratis Pro?</label>
+        <div class="chks"><label class="chk"><input type="radio" name="lod" value="ja"> <span>Ja tak</span></label><label class="chk"><input type="radio" name="lod" value="nej"> <span>Nej tak</span></label></div>
+        <div id="fbLod" hidden>
+          <label for="fbEmail">Din e-mail</label>
+          <input class="search" id="fbEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk">
+          <label class="chk"><input type="checkbox" id="fbMaa"> <span>Må vi også skrive til dig om FindSalt.dk? (frivilligt)</span></label>
+          <p class="small">Vi trækker lod hver måned til og med april – første gang 1. februar 2027 og sidste gang 1. maj 2027. Du er med i alle lodtrækningerne, til du vinder. Din e-mail bruges kun til lodtrækningen, medmindre du sætter hak ovenfor.</p>
+        </div>
+        <input type="text" id="fbHp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="hidden" id="fbKilde" value="${esc(kilde)}">
+        <button class="btn primary block" type="submit">Send mine svar</button>
+        <p class="small" id="fbMsg" role="status"></p>
+      </form>`;
+  }
   function viewFeedback(kilde) {
     if (store("fs.fbSent")) {
       setTimeout(() => { const x = $("#fbAgain"); if (x) x.addEventListener("click", () => { unstore("fs.fbSent"); render(); }); }, 0);
       return `<div class="prose"><h1>Tak for din feedback</h1><p class="lead">Vi har fået dit svar. Har du mere på hjerte, er du velkommen til at sende igen.</p><p><button class="btn" id="fbAgain" type="button">Send ny feedback</button> <a class="btn" href="#/">Til forsiden</a></p></div>`;
     }
+    if (TESTOPG[kilde]) return viewTestFeedback(kilde);
     const t = store("fs.type") || [];
     return `<div class="prose"><span class="pro-tag">Testperiode</span><h1>Hjælp os med at gøre FindSalt.dk bedre</h1>
       <p class="lead">Det tager 1–2 minutter. Alle spørgsmål er frivillige – og du kan være med i lodtrækningen om et års gratis FindSalt.dk Pro.</p></div>
@@ -1708,18 +1762,25 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function bindFeedback() {
     const f = $("#fbForm"); if (!f) return;
     track("Feedback", "vist", $("#fbKilde").value || "app");
-    bindTypeButtons(f);
+    const isTest = !!$("#fbTest");
+    if (!isTest) bindTypeButtons(f);
     f.querySelectorAll('input[name="lod"]').forEach((i) => i.addEventListener("change", () => { $("#fbLod").hidden = i.value !== "ja" || !i.checked; }));
     const val = (n) => { const i = f.querySelector(`input[name="${n}"]:checked`); return i ? i.value : null; };
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = $("#fbMsg"), lod = val("lod") === "ja", email = $("#fbEmail").value.trim();
       if (lod && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv din e-mail for at være med i lodtrækningen – eller vælg \"Nej tak\"."; return; }
-      const body = { handling: "feedback", typer: pickedTypes(f), samlet: val("samlet"), varsler: val("varsler"), fast_tjek: val("fast_tjek"),
-        anbefale: val("anbefale"), betale: val("betale"), bedst: $("#fbBedst").value, bedre: $("#fbBedre").value, tilfoej: $("#fbTilfoej").value,
+      const tk = isTest ? $("#fbTest").value : "";
+      const body = { handling: "feedback", typer: isTest ? [TESTOPG[tk].type] : pickedTypes(f), samlet: val("samlet"), varsler: val("varsler"), fast_tjek: val("fast_tjek"),
+        anbefale: val("anbefale"), betale: val("betale"), bedst: isTest ? "" : $("#fbBedst").value, bedre: isTest ? "" : $("#fbBedre").value, tilfoej: isTest ? "" : $("#fbTilfoej").value,
         email: lod ? email : "", maa_skrive: lod && $("#fbMaa").checked, kilde: $("#fbKilde").value, omr: myAreas(),
         enhed: (isIOS() ? "iPhone" : /Android/i.test(navigator.userAgent) ? "Android" : "pc") + (isStandalone() ? " app" : " browser"),
         version: ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, ""), website: $("#fbHp").value };
+      if (isTest) {
+        body.opg = TESTOPG[tk].opg.map((_, i) => ({ s: val("opg" + i) || "", k: $("#opgK" + i).value }));
+        body.svaer = $("#fbSvaer").value; body.savnet = $("#fbSavnet").value; body.vinter = val("vinter") || "";
+        if (!body.opg.some((o) => o.s || o.k.trim()) && !body.svaer.trim() && !body.savnet.trim()) { msg.textContent = "Svar gerne på mindst én opgave."; return; }
+      } else
       if (!body.samlet && !body.fast_tjek && !body.anbefale && !body.betale && !body.bedst.trim() && !body.bedre.trim() && !body.tilfoej.trim()) { msg.textContent = "Svar gerne på mindst ét spørgsmål."; return; }
       const btn = f.querySelector("button[type=submit]"); btn.disabled = true; msg.textContent = "Sender …";
       try {
@@ -1763,7 +1824,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const list = myAreas();
     const opts = list.map((n) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}</span></label>`).join("");
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
-      <p class="lead">Varsler sendes til <b>${esc(MINE.email)}</b>.</p></div>
+      <p class="lead">Du er logget ind som <b>${esc(MINE.email)}</b>. Varsler sendes dertil.</p>
+      <p><button class="btn" id="mineOut2" type="button">Log ud</button></p></div>
       <form class="pro-form" id="mineForm" novalidate>
         <label>Hvilke af dine områder vil du have besked om?</label>
         <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.</p>
@@ -1828,7 +1890,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         msg.textContent = "Gemt ✓";
       } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
-    $("#mineOut").addEventListener("click", () => { unstore("fs.vtok"); MINE = null; render(); });
+    const logUd = () => { unstore("fs.vtok"); MINE = null; render(); };
+    $("#mineOut").addEventListener("click", logUd); const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);
     $("#mineDel").addEventListener("click", async () => {
       const b = $("#mineDel");
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tryk igen for at slette"; return; }
