@@ -160,21 +160,25 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                 if ($nu_min >= $tm && $nu_min < $tm + 90 && (($s['tider_sendt'][$tt] ?? '') !== $idag) && !(($tt === P_MORGEN) && ($s['morgen_sendt'] ?? '') === $idag)) { $aktuel = $tt; break; }
             }
             if ($aktuel !== null) {
+                // Hilsen efter det valgte tidspunkt (ikke "God morgen" kl. 12): før 10 morgen, 10–17 hej, derefter aften
+                $timeA = (int)substr($aktuel, 0, 2);
+                $hils = $timeA < 10 ? 'God morgen' : ($timeA < 17 ? 'Hej' : 'God aften');
+                $nat = $timeA < 10 ? 'i nat' : 'i dag';
                 $m_l = [];
                 foreach ($s['omr'] ?? [] as $o) {
                     $label = $o === 'Statsveje' ? 'statsvejene' : $o;
                     $f = $o === 'Statsveje' ? ($nu[$o]['foere'] ?? null) : p_foere($K, $o);
                     if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { $m_l[] = "Glatføre i $label"; continue; }
                     $t = $nu[$o]['seneste_saltning'] ?? null;
-                    if ($t && time() - strtotime($t) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $m_l[] = "Saltet i nat i $label";   // ikke dublet af "Der saltes nu" sendt inden for 3 timer
+                    if ($t && time() - strtotime($t) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $m_l[] = "Saltet $nat i $label";   // ikke dublet af "Der saltes nu" sendt inden for 3 timer
                 }
                 $s['tider_sendt'][$aktuel] = $idag; if ($aktuel === P_MORGEN) $s['morgen_sendt'] = $idag;
-                if ($m_l) { array_unshift($linjer, implode(' · ', $m_l)); $titel = 'God morgen – tjek vejen, før du kører'; }
+                if ($m_l) { array_unshift($linjer, implode(' · ', $m_l)); $titel = $hils . ' – tjek vejen, før du kører'; }
                 elseif (!$linjer && !empty($s['daglig']) && !empty($s['omr'])) {   // Pro (gratis i beta): daglig status, også når der intet er sket
                     $navne = array_map(fn($o) => $o === 'Statsveje' ? 'statsvejene' : $o, array_values($s['omr']));
                     $sidste = array_pop($navne); $liste = $navne ? implode(', ', $navne) . ' og ' . $sidste : $sidste;
                     array_unshift($linjer, 'Intet nyt – ingen glatføre og ingen saltning i ' . $liste);
-                    $titel = 'God morgen – tjek vejen, før du kører';
+                    $titel = $hils . ' – tjek vejen, før du kører';
                 }
             }
             if (!$linjer) continue;
