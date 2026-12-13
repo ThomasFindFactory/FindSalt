@@ -602,7 +602,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (r === "hoej") return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> Høj risiko for glat · målt i nærheden</div>`;
     if (r === "mulig") return `<div class="${cls || "foere"} foere-mid"><span aria-hidden="true">❄</span> Mulig risiko for glat · målt i nærheden</div>`;
     if (r === "lav") return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Lav risiko for glat · målt i nærheden</div>`;
-    const txt = st && st !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre";
+    const txt = st && st !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre";
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
   }
   function card(a) {
@@ -626,6 +626,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <a class="btn ${HERE && HERE.kommune ? "" : "primary "}block" href="#/vaelg">Vælg de kommuner, du kører i</a>
         <ul class="why">
           <li><b>Seneste saltning</b> for din kommune og statsvejene</li>
+          <li><b>Glatføre</b> meldt af kommunerne – så du kan se, om der er varslet is eller sne</li>
           <li><b>Målt salt på vejen</b> fra Vejdirektoratets målestationer</li>
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
@@ -793,7 +794,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const mine = myAreas().includes(name);
     const toggle = mine ? `<a class="btn" href="#/vaelg">Rediger mine områder</a>` : `<button class="btn" id="toggleArea">Tilføj til mine områder</button>`;
     const title = name === STATSVEJE ? "Statsveje" : name + " Kommune";
-    const glatTxt = (f) => !f || f.status === "ukendt" ? "Kommunen melder ikke føre" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
+    const glatTxt = (f) => !f || f.status === "ukendt" ? "Ingen oplysninger om glatføre" : (f.status === "glat" ? "⚠ " : "") + f.tekst + (klasser(f) ? " · " + klasser(f) : "");
     const statsvejDd = (pos) => { const sv = stateRoadNear(pos); return sv && sv.status === "glat" ? `<dt>Statsveje i nærheden</dt><dd>${esc(glatTxt(sv))}${sv.tidspunkt ? `<br><small>Meldt ${esc(when(sv.tidspunkt))}</small>` : ""}</dd>` : ""; };
     if (a.status === "nodata") {
       const fo = a.foere;
@@ -801,7 +802,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const g = foere(a);
         return `<h1>${esc(title)}</h1>
           <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
-            <div class="status">${g ? "⚠ " + esc(g.tekst) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre")}</div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre")}</div>
             <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
           <dl class="facts quick">
             <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
@@ -831,7 +832,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
       if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
-    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Kommunen melder ikke føre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
+    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen oplysninger om glatføre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     return `<h1>${esc(title)}</h1>
       <div class="big st-${a.status}"><span class="sq"></span><div>
         <div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}
@@ -841,7 +842,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
       <dl class="facts quick">
         <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
-        <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Kommunen melder ikke føre")}</dd>
+        <dt>Glatføre</dt><dd>${esc(fo ? glatTxt(fo.veje) : "Ingen oplysninger om glatføre")}</dd>
         ${name !== STATSVEJE && fo ? statsvejDd(fo.pos) : ""}
         ${maalt ? `<dt>Målt salt</dt><dd>${maalt}</dd>` : ""}
       </dl>
@@ -1059,7 +1060,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
-      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${a.foere.veje && a.foere.veje.status && a.foere.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Kommunen melder ikke føre"}</b></div>
+      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${a.foere.veje && a.foere.veje.status && a.foere.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre"}</b></div>
       <div class="m-sub">${esc(sub2)}</div>${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
     }
     const head = eff ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${glatSti ? "Cykelstier: " : ""}${esc(eff.tekst)}</b></div>`
@@ -1376,7 +1377,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.61";
+  const APP_VER = "v1.62";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1415,7 +1416,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <h2>Sådan læser du glatføre</h2>
       <ul><li><b>⚠ Glat …</b> (isblå) – kommunen eller Vejdirektoratet melder is, sne eller glat på udsatte steder.</li>
       <li><b>Ingen glatføre meldt</b> – kommunen sender meldinger om føret, og der er ikke meldt glat lige nu.</li>
-      <li><b>Kommunen melder ikke føre</b> – kommunen sender ikke meldinger om føret, så vi kan ikke sige, om der er glat. Det betyder ikke, at vejen er fri for is.</li></ul>
+      <li><b>Ingen oplysninger om glatføre</b> – kommunen sender ikke meldinger om føret, så vi kan ikke sige, om der er glat. Det betyder ikke, at vejen er fri for is.</li></ul>
       ${RISK_TEST() ? `<h2>Risiko for glatføre – sådan regner vi (test)</h2>
       <p>Vejdirektoratets ca. 750 målestationer måler vejen hvert 10. minut. Vi bruger fire målinger fra selve vejbanen:</p>
       <ul><li><b>Vejtemperatur</b> – er vejen under eller tæt på 0 °C?</li>
@@ -1494,7 +1495,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
       ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
-      ["Hvad betyder \"Ingen glatføre meldt\" og \"Kommunen melder ikke føre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Kommunen melder ikke føre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
+      ["Hvad betyder \"Ingen glatføre meldt\" og \"Ingen oplysninger om glatføre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Ingen oplysninger om glatføre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
       ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
     ]],
     ["Varsler, privatliv og app", [
@@ -1893,7 +1894,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (arg && /^[a-f0-9]{32}$/.test(arg)) { store("fs.vtok", arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
     const t = store("fs.vtok");
     if (!t) {
-      return `<div class="prose"><h1>Min side</h1></div>
+      const regMail = ((store("fs.push") || {}).email) || ((store("fs.varsel") || {}).email) || "";
+      return `<div class="prose"><h1>Min side</h1>${regMail ? `<p class="lead">Registreret på denne telefon med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p>` : ""}</div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
           <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
