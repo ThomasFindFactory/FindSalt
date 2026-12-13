@@ -1335,7 +1335,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.46";
+  const APP_VER = "v1.47";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1875,7 +1875,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "link", email }) });
           const j = await r.json().catch(() => ({}));
           if (!(r.ok && j.ok)) fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send link");
-          msg.textContent = r.ok && j.ok ? "Hvis du er tilmeldt, har vi sendt et link til din mail. Tjek evt. spam." : (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt.");
+          if (r.ok && j.ok) msg.innerHTML = 'Hvis du er tilmeldt, har vi sendt et link til din mail. Tjek evt. spam. <b>Fik du ingen mail?</b> Så er adressen måske ikke tilmeldt endnu – <a href="#/pro">tilmeld dig her</a>.'; else msg.textContent = (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt.");
           track("Min side", "link", "");
         } catch (err) { fejl("fejl", "send link"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
