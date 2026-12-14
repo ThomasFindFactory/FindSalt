@@ -161,6 +161,31 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function setVtok(t) { store("fs.vtok", t); store("fs.vtok_exp", Date.now() + VTOK_DAGE * 86400000); }
   function clearVtok() { unstore("fs.vtok"); unstore("fs.vtok_exp"); }
+  // Thomas (14. dec. kl. 21.02, KLAR): "log alle brugere ud, så alle kan starte forfra inkl mig" – efter
+  // skiftet til e-mail+kode-login var der forvirring om, hvem der var logget ind hvor (pc vs. telefon).
+  // Kører ÉN gang pr. enhed/browser: glemmer login (vtok) og lokal push/mail-cache, og slår evt. aktiv
+  // push-abonnement fra (både her og på serveren). Rører IKKE selve mail-tilmeldingen i varsler.json på
+  // serveren – den afmeldes stadig kun via linket i mailen. "Mine områder" (anonymt, uden login) er heller
+  // ikke rørt. Efter dette skal alle (inkl. Thomas) logge ind igen med e-mail+kode for at se Min side, og
+  // slå push til igen på #/pro, hvis de vil have det.
+  function tvungenLogUdEnGangSync() {   // kører synkront, så selve første visning allerede viser "ikke logget ind"
+    if (store("fs.loginreset_v119")) return false;
+    clearVtok(); unstore("fs.push"); unstore("fs.varsel");
+    store("fs.loginreset_v119", true);
+    return true;
+  }
+  async function tvungenLogUdPushAfmeld() {   // afmelder evt. aktivt push-abonnement (lokalt + server), kører i baggrunden
+    try {
+      if ("serviceWorker" in navigator && "PushManager" in window) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const sub = reg && (await reg.pushManager.getSubscription());
+        if (sub) {
+          await fetch(pushUrl() + "?a=stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+          await sub.unsubscribe().catch(() => {});
+        }
+      }
+    } catch (e) { /* ignorer */ }
+  }
   function myAreas() { const a = store("fs.areas"); return Array.isArray(a) ? a : []; }
   // Brugertype: motorcyklist (mc), bilist (bil), cyklist (cykel). Ingen valg = alle.
   const TYPES = [["mc", "Motorcyklist", "Er saltet væk?"], ["bil", "Bilist", "Er der glat?"], ["cykel", "Cyklist", "Er der glat?"]];
@@ -1386,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.71";
+  const APP_VER = "v1.72";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2145,11 +2170,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq", "feedback"].includes(r.name)) render();
   }
 
+  const _loginReset = tvungenLogUdEnGangSync();
   render();
   initDesk();
   initMobile();
   countVisit();
   initTracking();
+  if (_loginReset) tvungenLogUdPushAfmeld();
   load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
   askTypeFirstVisit();
   setInterval(() => load().then(refreshView), REFRESH_MS);
