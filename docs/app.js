@@ -1386,7 +1386,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.70";
+  const APP_VER = "v1.71";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1923,7 +1923,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>`;
-      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne telefon med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p>` : ""}</div>
+      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p><p><button class="btn" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Er du allerede tilmeldt?".</p>` : ""}</div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
           <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
@@ -1976,6 +1976,19 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <div class="row"><button class="btn" id="mineOut" type="button">Log ud på denne enhed</button><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div>`;
   }
   async function bindMine() {
+    const outLocal = $("#mineOutLocal");
+    if (outLocal) outLocal.addEventListener("click", async () => {
+      outLocal.disabled = true;
+      try {
+        if ("serviceWorker" in navigator && "PushManager" in window) {
+          const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+          if (sub) { await fetch(pushUrl() + "?a=stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); }
+        }
+      } catch (e) { /* ignorer */ }
+      unstore("fs.push"); unstore("fs.varsel");
+      track("Min side", "logget ud lokalt", "");
+      render();
+    });
     const lf = $("#mineLogin");
     if (lf) {
       lf.addEventListener("submit", async (e) => {

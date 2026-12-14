@@ -229,10 +229,13 @@ dl.facts dd { margin: 0; }
 .fresh .fr { display: flex; flex-direction: column; line-height: 1.2; }
 .fresh { cursor: pointer; }
 .fresh .sep { display: none; }
+.fresh .fr b { font-weight: 500; color: var(--ink); }
+/* Thomas (14. dec. kl. 20.51, pc): "Vejdirektoratet" skal have samme skrift og størrelse som "FindSalt"-tiden.
+   Denne regel SKAL stå før @media (min-width:600px) nedenfor – ellers vinder den ved lige specificitet og
+   tvinger "Vejdirektoratet" ned på 11px på pc, uanset medie-reglens 13px (det var selve fejlen). */
+.fresh .fr small { font-size: 11px; }
 @media (min-width: 600px) { .fresh .fr { flex-direction: row; align-items: baseline; gap: 0; } .fresh .sep { display: inline; margin: 0 6px; color: var(--muted, #6b7077); } .fresh .fr small { font-size: 13px; } }
 .fresh-info { position: fixed; top: 64px; right: 12px; max-width: 320px; z-index: 3500; background: #fff; color: #16181b; border: 1px solid #16181b; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
-.fresh .fr b { font-weight: 500; color: var(--ink); }
-.fresh .fr small { font-size: 11px; }
 
 /* ---------- pc (≥ 1100 px): fast kort til højre, sidepanel til venstre ---------- */
 .desknav, .desk { display: none; }
