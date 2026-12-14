@@ -1378,7 +1378,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.68";
+  const APP_VER = "v1.69";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1912,6 +1912,28 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = myAreas();
     const opts = list.map((n, i) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("");
+    const p0 = (MINE.push && MINE.push[0]) || null;
+    // Thomas (14. dec., KLAR): push og mail var helt adskilt – åbnede man Min side-linket i en anden browser/app end den, hvor push var slået til, kunne man ikke se eller ændre sine push-tidspunkter. Nu hentes push-indstillinger via e-mailen fra serveren, så de kan ses og ændres her, uanset hvilken enhed man bruger. Selve "slå push til/fra" og "send en test" kræver stadig den rigtige enhed (pushBox nedenfor).
+    const pushSection = p0 ? `
+      <h2>📱 Dine push-indstillinger</h2>
+      <p class="small">Push er sat op med denne e-mail${MINE.push.length > 1 ? " på " + MINE.push.length + " enheder" : " – på en anden enhed/app end den, du bruger lige nu"}. Du kan se og ændre indstillingerne her. For at slå push helt til eller fra, eller sende en test, skal du gøre det på selve telefonen/appen, hvor push er aktiveret.</p>
+      <form class="pro-form" id="minePushForm" novalidate>
+        <label>Hvilke områder får du <b>push</b> om?</label>
+        <div class="chks">${list.map((n, i) => `<label class="chk"><input type="checkbox" name="pomr2" value="${esc(n)}"${p0.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("")}</div>
+        <label>Hvad vil du have besked om?</label>
+        <div class="chks">
+          <label class="chk"><input type="checkbox" id="mpGlat"${p0.glat ? " checked" : ""}> <span><b>Glatføre</b> – når kommunen melder is eller sne</span></label>
+          <label class="chk"><input type="checkbox" id="mpSalt"${p0.saltes ? " checked" : ""}> <span><b>Der saltes nu</b></span></label>
+          <label class="chk"><input type="checkbox" id="mpMorgen"${p0.morgen ? " checked" : ""}> <span><b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat</span></label>
+        </div>
+        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
+        <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
+        <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="mptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(p0.tider[i])}</select>`).join("")}</div>
+        <div class="chks"><label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span></span></label></div>
+        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
+        <button class="btn primary block" type="submit">Gem push-indstillinger</button>
+        <p class="small" id="minePushMsg" role="status"></p>
+      </form>` : "";
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
       <p class="lead">Du er logget ind som <b>${esc(MINE.email)}</b>. Varsler sendes dertil.</p>
       <p><button class="btn" id="mineOut2" type="button">Log ud</button></p></div>
@@ -1929,6 +1951,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <button class="btn primary block" type="submit">Gem</button>
         <p class="small" id="mineMsg" role="status"></p>
       </form>
+      ${pushSection}
       <h2>Andet</h2>
       <div class="row"><button class="btn" id="mineOut" type="button">Log ud på denne enhed</button><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div>`;
   }
@@ -1980,6 +2003,24 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         track("Varsel", "ændret", omr.join(", "));
         msg.textContent = "Gemt ✓";
       } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
+    });
+    const ppf = $("#minePushForm");
+    if (ppf) ppf.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $("#minePushMsg");
+      const omr = [...ppf.querySelectorAll('input[name="pomr2"]:checked')].map((i) => i.value);
+      const glat = $("#mpGlat").checked, saltes = $("#mpSalt").checked, morgen = $("#mpMorgen").checked, daglig = $("#mpDaglig").checked;
+      const tider = [...new Set([...ppf.querySelectorAll(".mptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES);
+      if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
+      if (!glat && !saltes && !morgen && !tider.length) { msg.textContent = "Vælg mindst én slags besked."; return; }
+      msg.textContent = "Gemmer …";
+      try {
+        const { r, j } = await post({ handling: "gem_push", omraader: omr, glat, saltes, morgen, daglig, tider });
+        if (!r.ok || !j.ok) throw new Error();
+        if (MINE.push && MINE.push[0]) MINE.push = MINE.push.map(() => ({ omr, glat, saltes, morgen, daglig, tider }));
+        track("Push", "ændret via min side", omr.join(", "));
+        msg.textContent = "Gemt ✓" + (j.opdateret > 1 ? " (opdateret på " + j.opdateret + " enheder)" : "");
+      } catch (err) { fejl("fejl", "min side gem push"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
     const logUd = () => { unstore("fs.vtok"); MINE = null; render(); };
     $("#mineOut").addEventListener("click", logUd); const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);

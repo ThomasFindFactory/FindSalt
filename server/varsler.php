@@ -333,7 +333,11 @@ if ($method === 'GET' && $a === 'hent') {
     $d = jload($SUBS);
     if (!$t || !isset($d[$t])) svar(404, ['ok' => false, 'fejl' => 'ukendt']);
     $s = $d[$t];
-    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet'])]);
+    $push = [];
+    foreach (jload(__DIR__ . '/data/push.json') as $p) {
+        if (($p['email'] ?? '') === $s['email']) $push[] = ['omr' => $p['omr'] ?? [], 'glat' => !empty($p['glat']), 'saltes' => !empty($p['saltes']), 'morgen' => !empty($p['morgen']), 'daglig' => !empty($p['daglig']), 'tider' => array_values($p['tider'] ?? [])];
+    }
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
 }
 if ($method !== 'POST') svar(405, ['ok' => false]);
 
@@ -483,6 +487,32 @@ if ($handling === 'gem' || $handling === 'slet') {
         return true;
     });
     svar($r ? 200 : 404, ['ok' => $r]);
+}
+
+// ---------- Min side: gem push-indstillinger (for push sat op med samme e-mail, evt. på en anden enhed) ----------
+if ($handling === 'gem_push') {
+    $t = tok($in['t'] ?? '');
+    if (!$t) svar(400, ['ok' => false, 'fejl' => 'noegle']);
+    $md = jload($SUBS);
+    if (!isset($md[$t])) svar(404, ['ok' => false, 'fejl' => 'ukendt']);
+    $email = $md[$t]['email'];
+    $omr = [];
+    foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
+    $glat = !empty($in['glat']); $saltes = !empty($in['saltes']); $morgen = !empty($in['morgen']); $daglig = !empty($in['daglig']);
+    $tider = array_slice(array_values(array_unique(array_filter((array)($in['tider'] ?? []), fn($x) => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$x)))), 0, 3);
+    if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
+    if (!$glat && !$saltes && !$morgen && !$tider) svar(400, ['ok' => false, 'fejl' => 'valg']);
+    $n = laes_med_laas(__DIR__ . '/data/push.json', function (&$d) use ($email, $omr, $glat, $saltes, $morgen, $daglig, $tider) {
+        $n = 0;
+        foreach ($d as $id => &$s) {
+            if (($s['email'] ?? '') !== $email) continue;
+            $s['omr'] = $omr; $s['glat'] = $glat; $s['saltes'] = $saltes; $s['morgen'] = $morgen; $s['daglig'] = $daglig; $s['tider'] = $tider; $s['opdateret'] = date('c');
+            $n++;
+        }
+        unset($s);
+        return $n;
+    });
+    svar($n > 0 ? 200 : 404, ['ok' => $n > 0, 'opdateret' => $n]);
 }
 
 // ---------- Min side: send login-link ----------
