@@ -313,7 +313,7 @@ dl.facts dd { margin: 0; }
   body:not(.mapmode) .fresh .fr-label { font-weight: 600; color: var(--ink); }
   body:not(.mapmode) .fresh .fr-val { font-weight: 600; color: var(--ink); }
   body:not(.mapmode) .fresh .sep { display: none; }
-  body:not(.mapmode) .fresh .fr small { font-size: 12px; font-weight: 400; color: var(--ink); }
+  body:not(.mapmode) .fresh .fr small { font-size: 12px; font-weight: 600; color: var(--ink); }
   body.mapmode .desk { display: block; position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); background: #ebe9e2; }
   .desk .dm-layers, .desk .dm-legend, .desk .dm-locate { display: none; }
   body.mapmode .leaflet-bottom { bottom: 112px; }
