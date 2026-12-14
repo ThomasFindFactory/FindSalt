@@ -153,6 +153,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
 
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
   function unstore(key) { try { localStorage.removeItem(key); } catch (e) { /* privat tilstand */ } }
+  const VTOK_DAGE = 90;   // Thomas (14. dec., KLAR): "husk mig" – log ind med kode, husk denne enhed i 90 dage
+  function vtok() {   // gyldigt login-token for DENNE enhed, eller null hvis der ingen er, eller det er over 90 dage gammelt
+    const t = store("fs.vtok"), exp = store("fs.vtok_exp");
+    if (t && exp && Date.now() > exp) { unstore("fs.vtok"); unstore("fs.vtok_exp"); return null; }
+    return t || null;
+  }
+  function setVtok(t) { store("fs.vtok", t); store("fs.vtok_exp", Date.now() + VTOK_DAGE * 86400000); }
+  function clearVtok() { unstore("fs.vtok"); unstore("fs.vtok_exp"); }
   function myAreas() { const a = store("fs.areas"); return Array.isArray(a) ? a : []; }
   // Brugertype: motorcyklist (mc), bilist (bil), cyklist (cykel). Ingen valg = alle.
   const TYPES = [["mc", "Motorcyklist", "Er saltet væk?"], ["bil", "Bilist", "Er der glat?"], ["cykel", "Cyklist", "Er der glat?"]];
@@ -217,7 +225,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const old = myAreas(); store("fs.areas", a); trackAreasWeekly();
     const removed = old.filter((n) => !a.includes(n)), added = a.filter((n) => !old.includes(n));
     if (removed.length) syncAlerts([], removed);
-    if (added.length && (store("fs.push") || store("fs.vtok"))) askAlert(added);
+    if (added.length && (store("fs.push") || vtok())) askAlert(added);
   }
   // Føj områder til Mine områder uden at spørge (fx når man tilmelder sig varsler for et område)
   function addAreasQuiet(list) { const a = myAreas(); const add = list.filter((n) => !a.includes(n)); if (add.length) { store("fs.areas", a.concat(add)); trackAreasWeekly(); } }
@@ -231,7 +239,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         try { await pushRegister(Object.assign({ omr }, ps.opt)); } catch (e) { /* prøver igen næste gang */ }
       }
     }
-    const t = store("fs.vtok");
+    const t = vtok();
     if (t) {
       try {
         const j = await fetch(alertUrl() + "?a=hent&t=" + t, { cache: "no-store" }).then((r) => r.json());
@@ -1029,7 +1037,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     renderMapUI();
   }
   // "Få besked"-knap lige under statuskortet – kun hvis man ikke allerede har varsler
-  const alertOff = () => !store("fs.push") && !store("fs.vtok") && !store("fs.varsel");
+  const alertOff = () => !store("fs.push") && !vtok() && !store("fs.varsel");
   const alertBtn = (name) => alertOff() ? `<a class="m-alert" href="#/pro/${slug(name)}" data-pro="statuskort">🔔 Få besked om ${esc(name === STATSVEJE ? "statsvejene" : name)}</a>` : "";
   function mapStatusHTML() {
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
@@ -1378,7 +1386,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.69";
+  const APP_VER = "v1.70";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1535,7 +1543,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const betaProCard = () => `<details class="more beta-card"><summary><span class="pro-tag">Beta-Pro</span> Du har alle Pro-funktioner gratis til ${BETA_END}</summary><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</details>`;
   function proTeaser() {
     const v = store("fs.varsel");
-    if (store("fs.vtok")) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
+    if (vtok()) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
     if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     const ps = store("fs.push");
     if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Få beskederne på mail også</u> – virker selv hvis push stopper.</span></a>`;
@@ -1543,7 +1551,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Få besked som push eller mail (eller begge), når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
   function viewPro(pre) {
-    if (store("fs.vtok")) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
+    if (vtok()) { setTimeout(() => { location.hash = "#/min-side"; }, 0); return `<div class="skel"></div>`; }
     const v = store("fs.varsel");
     const chosen = new Set(v ? v.omr : myAreas());
     if (pre) chosen.add(pre);
@@ -1628,7 +1636,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
-        ${ps && !store("fs.varsel") && !store("fs.vtok") ? `<div class="add-mail"><b>✉️ Få beskederne på mail også</b><span>Push virker kun på denne telefon. Mail er en ekstra kanal, der bliver ved med at virke, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj mail-varsler</a></div>` : ""}
+        ${ps && !store("fs.varsel") && !vtok() ? `<div class="add-mail"><b>✉️ Få beskederne på mail også</b><span>Push virker kun på denne telefon. Mail er en ekstra kanal, der bliver ved med at virke, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj mail-varsler</a></div>` : ""}
       </div></section>`;
   }
   async function pushRegister(opts) {
@@ -1890,24 +1898,36 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
+  let mineKodeTil = null;   // Thomas (14. dec., KLAR): e-mail vi venter på en 4-cifret kode til (login med kode i stedet for link – virker ens på pc/mobil/tablet)
   function alertUrl() { return (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT; }
   function viewMine(arg) {
-    if (arg && /^[a-f0-9]{32}$/.test(arg)) { store("fs.vtok", arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
-    const t = store("fs.vtok");
+    if (arg && /^[a-f0-9]{32}$/.test(arg)) { setVtok(arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
+    const t = vtok();
     if (!t) {
       const regMail = ((store("fs.push") || {}).email) || ((store("fs.varsel") || {}).email) || "";
-      return `<div class="prose"><h1>Min side</h1>${regMail ? `<p class="lead">Registreret på denne telefon med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p>` : ""}</div>
-        <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
-          <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
-          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
+      const indtast = mineKodeTil ? `
+        <h2>2. Skriv koden fra mailen</h2>
+        <p class="small">Vi har sendt en 4-cifret kode til <b>${esc(mineKodeTil)}</b>. Den virker i 10 minutter. Når du har skrevet den rigtigt, husker denne enhed dig i ${VTOK_DAGE} dage.</p>
+        <form class="pro-form" id="mineKode" novalidate>
+          <label for="mineKodeInput">4-cifret kode</label>
+          <input class="search" id="mineKodeInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="4" placeholder="1234">
+          <button class="btn primary block" type="submit">Log ind</button>
+          <p class="small" id="mineMsg" role="status"></p>
+          <p class="small"><button class="btn" id="mineKodeFortryd" type="button">Forkert e-mail? Start forfra</button></p>
+        </form>` : `
         <h2>2. Er du allerede tilmeldt?</h2>
-        <p class="small">Skriv den e-mail, du tilmeldte dig med, så sender vi et link, hvor du kan se og ændre dine varsler – ingen adgangskode. <b>Er du ikke tilmeldt endnu, så brug knappen ovenfor først.</b></p>
+        <p class="small">Skriv den e-mail, du tilmeldte dig med, så sender vi en 4-cifret kode, du kan logge ind med – ingen adgangskode at huske. <b>Er du ikke tilmeldt endnu, så brug knappen ovenfor først.</b></p>
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
-          <button class="btn primary block" type="submit">Send mig et link</button>
+          <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>`;
+      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne telefon med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p>` : ""}</div>
+        <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
+          <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
+          <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
+        ${indtast}`;
     }
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
     const list = myAreas();
@@ -1964,21 +1984,38 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv en gyldig e-mailadresse."; return; }
         msg.textContent = "Sender …";
         try {
-          const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "link", email }) });
+          const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "kode", email }) });
           const j = await r.json().catch(() => ({}));
-          if (!(r.ok && j.ok)) fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send link");
-          if (r.ok && j.ok) msg.innerHTML = 'Hvis du er tilmeldt, har vi sendt et link til din mail. Tjek evt. spam. <b>Fik du ingen mail?</b> Så er adressen måske ikke tilmeldt endnu – <a href="#/pro">tilmeld dig her</a>.'; else msg.textContent = (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt.");
-          track("Min side", "link", "");
-        } catch (err) { fejl("fejl", "send link"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
+          if (r.ok && j.ok) { mineKodeTil = email; track("Min side", "kode sendt", ""); render(); }
+          else { fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send kode"); msg.textContent = (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt."); }
+        } catch (err) { fejl("fejl", "send kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
       return;
     }
-    const t = store("fs.vtok"); if (!t) return;
+    const kf = $("#mineKode");
+    if (kf) {
+      kf.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const kode = $("#mineKodeInput").value.trim(), msg = $("#mineMsg");
+        if (!/^\d{4}$/.test(kode)) { msg.textContent = "Koden er 4 tal."; return; }
+        msg.textContent = "Tjekker …";
+        try {
+          const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "bekraeft_kode", email: mineKodeTil, kode }) });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && j.ok && j.t) { setVtok(j.t); mineKodeTil = null; MINE = null; track("Min side", "logget ind", ""); render(); }
+          else { const beskeder = { udlobet: "Koden er udløbet. Tryk \"Start forfra\" og prøv igen.", "for mange forsoeg": "For mange forkerte forsøg. Tryk \"Start forfra\" og prøv igen.", forkert: "Forkert kode. Tjek mailen og prøv igen.", ukendt: "Noget gik galt. Tryk \"Start forfra\" og prøv igen." }; msg.textContent = beskeder[j.fejl] || "Det lykkedes ikke. Prøv igen."; }
+        } catch (err) { fejl("fejl", "bekraeft kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
+      });
+      const fortryd = $("#mineKodeFortryd");
+      if (fortryd) fortryd.addEventListener("click", () => { mineKodeTil = null; render(); });
+      return;
+    }
+    const t = vtok(); if (!t) return;
     if (!MINE) {
       try {
         const r = await fetch(alertUrl() + "?a=hent&t=" + t, { cache: "no-store" });
         const j = await r.json();
-        if (r.status === 404) { unstore("fs.vtok"); render(); return; }
+        if (r.status === 404) { clearVtok(); render(); return; }
         if (!j.ok) throw new Error();
         MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, nyt: j.nyt, ok: true });
         addAreasQuiet(j.omr || []);
@@ -2022,7 +2059,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         msg.textContent = "Gemt ✓" + (j.opdateret > 1 ? " (opdateret på " + j.opdateret + " enheder)" : "");
       } catch (err) { fejl("fejl", "min side gem push"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
-    const logUd = () => { unstore("fs.vtok"); MINE = null; render(); };
+    const logUd = () => { clearVtok(); MINE = null; render(); };
     $("#mineOut").addEventListener("click", logUd); const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);
     $("#mineDel").addEventListener("click", async () => {
       const b = $("#mineDel");
@@ -2030,7 +2067,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       try {
         const { r, j } = await post({ handling: "slet" });
         if (!r.ok || !j.ok) throw new Error();
-        ["fs.vtok", "fs.varsel"].forEach((k) => unstore(k)); MINE = null;
+        clearVtok(); unstore("fs.varsel"); MINE = null;
         track("Varsel", "slettet", "");
         $("#view").innerHTML = `<h1>Du er slettet</h1><p class="lead">Vi har slettet din e-mail og dine varsler.</p><a class="btn" href="#/">Til forsiden</a>`;
       } catch (err) { fejl("fejl", "Min side slet"); $("#mineMsg").textContent = "Det lykkedes ikke. Prøv igen om lidt."; }

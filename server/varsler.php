@@ -527,6 +527,48 @@ if ($handling === 'link') {
     }
     svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
 }
+
+// ---------- Min side: login med 4-cifret kode (Thomas 14. dec., KLAR: login skal virke ens på pc/mobil/tablet – mail-linket åbner tit i "forkert" browser/app) ----------
+// Koden ligger på selve abonnent-posten i varsler.json (login_kode/login_udloeber/login_forsoeg) – ingen ny datafil.
+if ($handling === 'kode') {
+    if (!rate_ok($DIR, 6, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    $email = strtolower(trim((string)($in['email'] ?? '')));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
+    laes_med_laas($SUBS, function (&$d) use ($email) {
+        foreach ($d as $t => &$s) {
+            if (($s['email'] ?? '') !== $email) continue;
+            $kode = (string)random_int(1000, 9999);
+            $s['login_kode'] = password_hash($kode, PASSWORD_DEFAULT);
+            $s['login_udloeber'] = time() + 600;   // 10 min.
+            $s['login_forsoeg'] = 0;
+            send($email, 'Din kode til FindSalt.dk – ' . $kode, "Hej\n\nDin kode til Min side er: $kode\n\nDen virker i 10 minutter, på den enhed du skriver den ind på lige nu.\n\nBad du ikke selv om koden, kan du roligt ignorere denne mail.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+                mail_html("Din kode: $kode", 'Skriv koden i FindSalt.dk for at logge ind på Min side. Den virker i 10 minutter.', [], null, ['Bad du ikke selv om koden, kan du roligt ignorere denne mail.']));
+            break;
+        }
+        return null;
+    });
+    svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
+}
+if ($handling === 'bekraeft_kode') {
+    if (!rate_ok($DIR, 20, 'bekraeft_kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
+    $email = strtolower(trim((string)($in['email'] ?? '')));
+    $kode = preg_replace('/\D/', '', (string)($in['kode'] ?? ''));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($kode) !== 4) svar(400, ['ok' => false, 'fejl' => 'kode']);
+    $resultat = laes_med_laas($SUBS, function (&$d) use ($email, $kode) {
+        foreach ($d as $t => &$s) {
+            if (($s['email'] ?? '') !== $email) continue;
+            if (empty($s['login_kode']) || empty($s['login_udloeber'])) return ['fejl' => 'udlobet'];
+            if (time() > $s['login_udloeber']) { unset($s['login_kode'], $s['login_udloeber'], $s['login_forsoeg']); return ['fejl' => 'udlobet']; }
+            if (($s['login_forsoeg'] ?? 0) >= 5) { unset($s['login_kode'], $s['login_udloeber'], $s['login_forsoeg']); return ['fejl' => 'for mange forsoeg']; }
+            if (!password_verify($kode, $s['login_kode'])) { $s['login_forsoeg'] = ($s['login_forsoeg'] ?? 0) + 1; return ['fejl' => 'forkert']; }
+            unset($s['login_kode'], $s['login_udloeber'], $s['login_forsoeg']);
+            return ['t' => $t];
+        }
+        return ['fejl' => 'ukendt'];
+    });
+    if (!empty($resultat['t'])) svar(200, ['ok' => true, 't' => $resultat['t']]);
+    svar(400, ['ok' => false, 'fejl' => $resultat['fejl'] ?? 'forkert']);
+}
 if (date('Y-m-d') >= BETA_SLUT) svar(410, ['ok' => false, 'fejl' => 'beta slut']);
 
 if (!empty($in['website'])) svar(200, ['ok' => true]);              // honeypot
