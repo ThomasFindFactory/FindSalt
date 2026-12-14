@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.72";
+  const APP_VER = "v1.73";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2162,7 +2162,16 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   });
   // Android/Chrome melder selv, når appen er lagt på hjemmeskærmen (iPhone gør ikke)
   window.addEventListener("appinstalled", () => track("App", "Lagt på hjemmeskærm", "Android"));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { countVisit(); load().then(refreshView); } });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      countVisit(); load().then(refreshView);
+      // Thomas (14. dec. kl. 21.14): Min side holdt fast i det, den sidst hentede, selv når man bare skiftede
+      // væk fra og tilbage til fanen - fx hvis man havde ændret noget på en anden enhed i mellemtiden.
+      // Hent friskt igen, når man vender tilbage - men kun hvis man rent faktisk er logget ind og allerede
+      // ser den færdige side (ikke midt i login- eller kode-formularen, som det ville forstyrre).
+      if (route().name === "min-side" && vtok() && MINE) { MINE = null; render(); }
+    }
+  });
   function refreshView() {
     const r = route();
     if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
