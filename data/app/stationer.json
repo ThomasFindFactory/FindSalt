@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-14T00:50:33.367181+00:00",
+  "genereret": "2026-12-14T01:00:48.330369+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -755,7 +755,7 @@
       "navn": "Hornbækvej",
       "lat": 56.075806,
       "lon": 12.447413,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.9,
       "vejtemperatur_c": -8.0,
       "vejbane": [
@@ -765,8 +765,8 @@
       "maalt": "2026-12-13T23:51:00+00:00",
       "dugpunkt_c": -6.8,
       "frysepunkt_c": -3.0,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1121",
@@ -1864,7 +1864,7 @@
       "navn": "Langagervej",
       "lat": 55.67456,
       "lon": 12.410344,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 2.5,
       "vejtemperatur_c": -6.2,
       "vejbane": [
@@ -1875,8 +1875,8 @@
       "maalt": "2026-12-13T23:51:00+00:00",
       "dugpunkt_c": -6.3,
       "frysepunkt_c": -10.3,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -10.3 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1521",
@@ -2866,7 +2866,7 @@
       "navn": "Lumsås",
       "lat": 55.938145,
       "lon": 11.520689,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 1.4,
       "vejtemperatur_c": -4.9,
       "vejbane": [
@@ -2876,8 +2876,8 @@
       "maalt": "2026-12-13T23:51:00+00:00",
       "dugpunkt_c": -5.4,
       "frysepunkt_c": -5.5,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -5.5 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2003",
@@ -5852,7 +5852,7 @@
       "navn": "Odinsbro Betonbro Øst",
       "lat": 55.422108,
       "lon": 10.382366,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 7.6,
       "vejtemperatur_c": -3.5,
       "vejbane": [
@@ -5863,15 +5863,15 @@
       "maalt": "2026-12-13T23:51:00+00:00",
       "dugpunkt_c": -3.0,
       "frysepunkt_c": -16.7,
-      "risiko": "mulig",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -16.7 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3350",
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 0.8,
       "vejtemperatur_c": -3.5,
       "vejbane": [
@@ -5881,8 +5881,8 @@
       "maalt": "2026-12-13T23:51:00+00:00",
       "dugpunkt_c": -2.4,
       "frysepunkt_c": -2.6,
-      "risiko": "hoej",
-      "risiko_grund": "våd vej under frysepunktet"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
