@@ -223,9 +223,10 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     if ($r === null) side($a === 'stop' ? 'Du er afmeldt' : 'Linket er udløbet', $a === 'stop' ? 'Vi har ikke din e-mail længere.' : 'Tilmeld dig igen i FindSalt.');
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
     if ($r[2]) { $u = $r[1]; $vl = [];
-        if ($u['saltes']) $vl[] = ['Der saltes nu', 'salt']; if (!empty($u['glat'])) $vl[] = ['Glatføre', 'glat']; if ($u['dage']) $vl[] = [$u['dage'] . ' dage uden saltning', 'info'];
-        send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $u['email'] . "\nOmråder: " . implode(', ', $u['omr']) . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
-            mail_html('Ny bekræftet tilmelding', $u['email'] . ' · ' . implode(', ', $u['omr']), $vl, null, ['Kun til dig som admin.'])); }
+        if ($u['saltes']) $vl[] = ['🧂 Der saltes i området lige nu', 'salt']; if (!empty($u['glat'])) $vl[] = ['❄ Kommunen melder glatføre', 'glat']; if ($u['dage']) $vl[] = ['🕐 ' . $u['dage'] . ' dage siden sidste saltning', 'info'];
+        $intro = $u['email'] . ' har tilmeldt sig varsler for ' . implode(', ', $u['omr']) . '.' . (!$vl ? ' Ingen af områderne salter eller melder glat lige nu.' : '');
+        send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $intro . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
+            mail_html('Ny bekræftet tilmelding', $intro, $vl, null, ['Kun til dig som admin.'])); }
     side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler');
 }
 
