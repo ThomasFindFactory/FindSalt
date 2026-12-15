@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.78";
+  const APP_VER = "v1.79";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2181,7 +2181,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === "home"));
       return;
     }
-    if (r.name === "vaelg") { html = viewPick(); bind = bindPick; }
+    // Thomas (15. dec., "Start" vs. "Mine områder"): fanen "Mine områder" pegede før på #/omraader, som viste
+    // nøjagtig samme indhold som Start (viewHome()) - kun fanens markering var anderledes. Fanen peger nu på
+    // #/vaelg, den rigtige tilføj/fjern-side, så navnet faktisk passer med det, man lander på. #/omraader-routen
+    // beholdes uændret (viewHome(), samme som før) - den bruges stadig af "Sæson, varsler og deling"-linket i
+    // kort-visningens bundark (m-sheet), som skal vise status/sæson/deling, ikke selve tilføj/fjern-siden.
+    if (r.name === "vaelg") { html = viewPick(); bind = bindPick; tab = "omraader"; }
     else if (r.name === "omraade" && r.arg) { html = viewArea(r.arg); bind = () => { bindArea(r.arg); if (DESK) flyToArea(r.arg); }; }
     else if (r.name === "kort" && DESK) { html = viewHome(); bind = () => { bindHome(); if (r.arg) flyToArea(r.arg); else locate(); }; }
     else if (r.name === "omraader") { html = viewHome(); bind = bindHome; tab = "omraader"; }
@@ -2199,7 +2204,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (bind) bind();
     if (DESK && GO_FLY && r.name === "home") { const g = GO_FLY; GO_FLY = null; flyToArea(g); }   // pc: zoom ind efter "Gem og vis status"
     document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
-    document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name === "omraade" ? "omraader" : r.name)));
+    // "Mine områder" i desknav peger nu på #/vaelg (se ovenfor) - derfor skal både selve vaelg-siden og
+    // enkelt-områdesiden (omraade) nu matche href="#/vaelg", ikke det gamle "#/omraader".
+    document.querySelectorAll(".desknav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (r.name === "home" || r.name === "kort" ? "" : r.name === "omraade" ? "vaelg" : r.name)));
   }
 
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); trackPage(); });
