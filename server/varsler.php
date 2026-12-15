@@ -337,7 +337,7 @@ if ($method === 'GET' && $a === 'hent') {
     foreach (jload(__DIR__ . '/data/push.json') as $p) {
         if (($p['email'] ?? '') === $s['email']) $push[] = ['omr' => $p['omr'] ?? [], 'glat' => !empty($p['glat']), 'saltes' => !empty($p['saltes']), 'morgen' => !empty($p['morgen']), 'daglig' => !empty($p['daglig']), 'tider' => array_values($p['tider'] ?? [])];
     }
-    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'mine_omr' => array_values($s['mine_omr'] ?? []), 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
 }
 if ($method !== 'POST') svar(405, ['ok' => false]);
 
@@ -484,6 +484,22 @@ if ($handling === 'gem' || $handling === 'slet') {
         if ($nytSat) { if ($nyt) $d[$t]['nyt'] = true; else unset($d[$t]['nyt']); }
         $d[$t]['bekraeftet'] = $d[$t]['bekraeftet'] ?? date('c');   // klik på link i mail = bekræftet
         unset($d[$t]['ny']);
+        return true;
+    });
+    svar($r ? 200 : 404, ['ok' => $r]);
+}
+
+// ---------- Mine områder: gem/synk den fulde områdeliste på kontoen – uafhængigt af mail/push-varsler ----------
+// Thomas (15. dec., KLAR): "mine_omr" er kontoens egen liste til "Mine områder" på tværs af enheder.
+// Den rører hverken "omr" (mail-varsler), "bekraeftet" eller push - rent synkroniseringsfelt, ingen mail sendes.
+if ($handling === 'omr_gem') {
+    $t = tok($in['t'] ?? '');
+    if (!$t) svar(400, ['ok' => false, 'fejl' => 'noegle']);
+    $omr = [];
+    foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
+    $r = laes_med_laas($SUBS, function (&$d) use ($t, $omr) {
+        if (!isset($d[$t])) return false;
+        $d[$t]['mine_omr'] = $omr; $d[$t]['mine_omr_opdateret'] = date('c');
         return true;
     });
     svar($r ? 200 : 404, ['ok' => $r]);

@@ -251,6 +251,28 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const removed = old.filter((n) => !a.includes(n)), added = a.filter((n) => !old.includes(n));
     if (removed.length) syncAlerts([], removed);
     if (added.length && (store("fs.push") || vtok())) askAlert(added);
+    if (vtok()) gemMineOmr(a);   // logget ind: Mine områder følger kontoen på tværs af enheder
+  }
+  // Thomas (15. dec., KLAR): "Mine områder" synkroniseres via login, uafhængigt af mail/push-varsler
+  // (som har deres egen liste, "omr", styret via Min side). Kontoens felt hedder "mine_omr".
+  async function gemMineOmr(list) {
+    const t = vtok(); if (!t) return;
+    try { await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t, handling: "omr_gem", omraader: list }) }); }
+    catch (e) { /* ligger stadig lokalt - prøver igen ved næste ændring eller næste synk */ }
+  }
+  async function syncMineOmrFraKonto() {
+    const t = vtok(); if (!t) return;
+    try {
+      const j = await fetch(alertUrl() + "?a=hent&t=" + t, { cache: "no-store" }).then((r) => r.json());
+      if (!j || !j.ok) return;
+      const server = Array.isArray(j.mine_omr) ? j.mine_omr : [];
+      const lokal = myAreas();
+      if (server.length) {
+        if (server.join("|") !== lokal.join("|")) { store("fs.areas", server); trackAreasWeekly(); refreshView(); }
+      } else if (lokal.length) {
+        await gemMineOmr(lokal);   // første gang på kontoen: send denne enheds liste op, så den ikke går tabt
+      }
+    } catch (e) { /* prøver igen næste gang */ }
   }
   // Føj områder til Mine områder uden at spørge (fx når man tilmelder sig varsler for et område)
   function addAreasQuiet(list) { const a = myAreas(); const add = list.filter((n) => !a.includes(n)); if (add.length) { store("fs.areas", a.concat(add)); trackAreasWeekly(); } }
@@ -1411,7 +1433,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.82";
+  const APP_VER = "v1.83";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2091,7 +2113,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         try {
           const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "bekraeft_kode", email: mineKodeTil, kode }) });
           const j = await r.json().catch(() => ({}));
-          if (r.ok && j.ok && j.t) { setVtok(j.t); mineKodeTil = null; MINE = null; track("Min side", "logget ind", ""); render(); }
+          if (r.ok && j.ok && j.t) { setVtok(j.t); mineKodeTil = null; MINE = null; track("Min side", "logget ind", ""); render(); syncMineOmrFraKonto(); }
           else { const beskeder = { udlobet: "Koden er udløbet. Tryk \"Start forfra\" og prøv igen.", "for mange forsoeg": "For mange forkerte forsøg. Tryk \"Start forfra\" og prøv igen.", forkert: "Forkert kode. Tjek mailen og prøv igen.", ukendt: "Noget gik galt. Tryk \"Start forfra\" og prøv igen." }; msg.textContent = beskeder[j.fejl] || "Det lykkedes ikke. Prøv igen."; }
         } catch (err) { fejl("fejl", "bekraeft kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
@@ -2227,6 +2249,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       // Hent friskt igen, når man vender tilbage - men kun hvis man rent faktisk er logget ind og allerede
       // ser den færdige side (ikke midt i login- eller kode-formularen, som det ville forstyrre).
       if (route().name === "min-side" && vtok() && MINE) { MINE = null; render(); }
+      syncMineOmrFraKonto();   // Mine områder kan være ændret på en anden enhed, mens fanen var skjult
     }
   });
   function refreshView() {
@@ -2242,6 +2265,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   initMobile();
   countVisit();
   initTracking();
+  syncMineOmrFraKonto();
   if (_loginReset) tvungenLogUdPushAfmeld();
   load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
   askTypeFirstVisit();
