@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.75";
+  const APP_VER = "v1.76";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1636,18 +1636,34 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <details class="more"><summary>Vil du hellere have push? Sådan slår du det til</summary>
         <ol class="steps"><li>Tryk på låsen (eller ikonet) ved siden af adressen øverst i browseren.</li><li>Sæt <b>Beskeder</b> til <b>Tillad</b>, og genindlæs siden.</li><li>På Mac: åbn <b>Systemindstillinger → Notifikationer</b>, find din browser (fx Google Chrome), og tillad notifikationer. Tjek at Fokus (Forstyr ikke) ikke er slået til.</li></ol>
       </details></section>`; }
+    // Thomas (15. dec., "friske øjne" – polish-runde): når man allerede er logget ind, og kontoen allerede har
+    // push-indstillinger (valgt ovenfor under "Dine områder"/"Push-varsler"), skal denne boks IKKE spørge om
+    // e-mail eller områder/indstillinger igen – det var ren duplikering af den samme information to steder.
+    // Her er boksen kun selve til/fra/test-mekanikken for DENNE specifikke enhed.
+    const loggedP0 = (vtok() && MINE && MINE.push && MINE.push[0]) || null;
+    if (loggedP0) {
+      if (!ps) return head + `<p class="small">Push er sat op på <b>${esc(MINE.email)}</b>${MINE.push.length > 1 ? " på " + MINE.push.length + " andre enheder" : ""}. Slå det til her også – det bruger de samme områder og indstillinger, som du lige har valgt ovenfor.</p>
+        <div class="row"><button class="btn primary block" id="pushOnSame" type="button">Slå push til på denne enhed</button></div>
+        <p class="small" id="pushMsg" role="status"></p></section>`;
+      return head + `<p class="small">Push er slået til på denne enhed. Områder og indstillinger styres ovenfor under "Push-varsler".</p>
+        <div class="row"><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra her</button></div>
+        <p class="small" id="pushMsg" role="status"></p></section>`;
+    }
     const t = userTypes();
     const o = ps ? ps.opt : { glat: !mcOnly(), saltes: t.includes("mc"), morgen: true };
     const tider = (ps && ps.opt && ps.opt.tider) || [];
     const omr = ps ? ps.omr.filter((n) => myAreas().includes(n)) : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const all = ps ? myAreas() : [...new Set([...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const chk = (id, on, txt) => `<label class="chk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> <span>${txt}</span></label>`;
-    const pushEmail = (ps && ps.email) || (store("fs.varsel") && store("fs.varsel").email) || "";
+    // Kender vi allerede e-mailen (logget ind), spørger vi ikke om den igen – kun den anonyme push-først-vej beder om den.
+    const vMail = (vtok() && MINE) ? MINE.email : "";
+    const pushEmail = vMail || (ps && ps.email) || (store("fs.varsel") && store("fs.varsel").email) || "";
     return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : "Gratis i testperioden. Virker på Android, pc og iPhone (fra hjemmeskærmen)."}</p>
       <div class="pro-form">
+        ${vMail ? `<input type="hidden" id="pushEmail" value="${esc(vMail)}">` : `
         <label for="pushEmail">Din e-mail</label>
         <p class="small follow">Så vi kan kontakte dig, hvis push holder op med at virke på din telefon.</p>
-        <input class="search" id="pushEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${esc(pushEmail)}">
+        <input class="search" id="pushEmail" type="email" autocomplete="email" required placeholder="navn@eksempel.dk" value="${esc(pushEmail)}">`}
         <label>${ps ? "Hvilke af dine områder får du <b>push</b> om?" : "Områder du vil have push for"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
         ${all.length > FREE_AREAS ? proAreaNote() : ""}
@@ -1703,6 +1719,20 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     };
     const on = $("#pushOn"); if (on) on.addEventListener("click", () => go(on, true));
     const sv = $("#pushSave"); if (sv) sv.addEventListener("click", () => go(sv, false));
+    // Logget ind, kontoen har allerede push-indstillinger (valgt ovenfor) – slå push til på DENNE enhed med ét klik,
+    // uden at spørge om e-mail/områder/indstillinger igen (samme data som MINE.push[0]).
+    const same = $("#pushOnSame"); if (same) same.addEventListener("click", async () => {
+      const p0 = MINE && MINE.push && MINE.push[0]; if (!p0) return;
+      same.disabled = true; msg("Spørger om lov til beskeder …");
+      try {
+        if ((await Notification.requestPermission()) !== "granted") { same.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen."); }
+        const o = { omr: p0.omr, email: MINE.email, glat: p0.glat, saltes: p0.saltes, morgen: p0.morgen, daglig: p0.daglig, tider: p0.tider || [] };
+        await pushRegister(o);
+        track("Push", "slået til (samme konto)", o.omr.join(", "));
+        const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
+        const m2 = $("#pushMsg"); if (m2) m2.textContent = "Push er slået til på denne enhed.";
+      } catch (e) { fejl(errType(e), "push slå til (samme)"); same.disabled = false; msg("Det lykkedes ikke. Prøv igen om lidt."); }
+    });
     const ts = $("#pushTest"); if (ts) ts.addEventListener("click", async () => {
       ts.disabled = true; msg("Sender …");
       try {
@@ -1978,7 +2008,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="lead">Logget ind som <b>${esc(MINE.email)}</b> · <button class="btn-mini" id="mineOut2" type="button">Log ud</button></p></div>
       ${typeBox()}
       ${betaProCard()}
-      <form class="pro-form" id="mineForm" novalidate>
+      <form class="pro-form msec" id="mineForm" novalidate>
         <h2>Dine områder</h2>
         <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.${p0 ? " Vælg mail og/eller push pr. område." : ""}</p>
         ${list.length > FREE_AREAS ? proAreaNote() : ""}

@@ -463,6 +463,12 @@ details.more > summary::-webkit-details-marker { display: none; }
 .push-box .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .push-box .chk { display: flex; gap: 10px; align-items: center; font-weight: 400; }
 .push-box .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+
+/* Min side (15. dec.): Thomas pegede på, at "Besked direkte på telefonen"s sorte ramme "virker godt" og bad om
+   samme effekt hele vejen igennem. Samme ramme/radius/padding som .push-box bruges nu også om selve
+   indstillingsformularen, så de to vigtigste kort på siden ser ens ud i stedet for at blande stilarter. */
+.msec { margin: 18px 0 8px; padding: 16px 18px; border-radius: var(--radius, 16px); background: var(--surface); border: 2px solid var(--ink); }
+.msec h2:first-child { margin-top: 0; }
 .mail-h { margin-top: 28px; }
 .m-brand .dk, .ut-brand .dk { font-weight: 500; opacity: .55; color: inherit; }
 
