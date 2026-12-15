@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.76";
+  const APP_VER = "v1.77";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1753,15 +1753,20 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const v = $("#pushBox"); if (v) { v.outerHTML = pushBox(); bindPush(); }
     });
   }
-  const resetBox = () => `<details class="more reset-box" id="resetBox"><summary>Nulstil indstillinger</summary><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p><div class="row"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div></details>`;
+  // Thomas (15. dec.): "Avanceret" og "Nulstil indstillinger" var to separate, dobbelt-indlejrede "klap ud"-bokse
+  // lige efter hinanden (ikke ligetil). resetRow() er selve knap-rækken, genbrugt to steder:
+  // (1) standalone resetBox() til den anonyme/indlæsnings-visning (ingen konto at slette der), og
+  // (2) samlet INDE i "Avanceret" (kun én klap ud-boks i alt) når man er logget ind, se viewMine() nedenfor.
+  const resetRow = () => `<div class="row" id="resetRow"><button class="btn" id="resetAsk" type="button">Nulstil indstillinger</button></div>`;
+  const resetBox = () => `<details class="more reset-box" id="resetBox"><summary>Nulstil indstillinger</summary><p class="small">Fjerner dine områder, brugertype og valg på denne enhed og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p>${resetRow()}</details>`;
   function showFreshInfo() { let n = $("#freshInfo"); if (n) { n.remove(); return; } n = document.createElement("div"); n.id = "freshInfo"; n.className = "fresh-info"; n.textContent = "FindSalt tjekker data hvert 10. minut i vintersæsonen. Vejdirektoratet udgiver kun ny data, når der sker noget, så deres tid kan være flere timer gammel uden at være en fejl. Efter " + SOURCE_STALE_H + " timer uden nyt viser vi status som ukendt."; document.body.appendChild(n); setTimeout(() => n.remove(), 9000); }
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#mFresh")) showFreshInfo(); });
   function bindReset() {
-    const box = $("#resetBox"); if (!box) return;
+    const box = $("#resetRow"); if (!box) return;
     const ask = $("#resetAsk");
     ask.addEventListener("click", () => {
-      box.querySelector(".row").innerHTML = '<span class="small">Er du sikker?</span><button class="btn primary" id="resetYes" type="button">Ja, nulstil</button><button class="btn" id="resetNo" type="button">Annuller</button>';
-      $("#resetNo").addEventListener("click", () => { box.outerHTML = resetBox(); bindReset(); });
+      box.innerHTML = '<span class="small">Er du sikker?</span><button class="btn primary" id="resetYes" type="button">Ja, nulstil</button><button class="btn" id="resetNo" type="button">Annuller</button>';
+      $("#resetNo").addEventListener("click", () => { box.outerHTML = resetRow(); bindReset(); });
       $("#resetYes").addEventListener("click", async () => {
         try {
           if ("serviceWorker" in navigator && "PushManager" in window) {
@@ -2013,7 +2018,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.${p0 ? " Vælg mail og/eller push pr. område." : ""}</p>
         ${list.length > FREE_AREAS ? proAreaNote() : ""}
         ${list.length ? `<div class="chks area-chks">${areaRows}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu. <a href="#/vaelg">Vælg områder</a></p>`}
-        <h2>Mail-varsler</h2>
+        <h2>✉️ Mail-varsler</h2>
         <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
@@ -2034,8 +2039,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small" id="mineMsg" role="status"></p>
       </form>
       ${pushBox()}
-      <details class="more" id="mineAdvanced"><summary>Avanceret</summary><div class="row"><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div></details>
-      ${resetBox()}
+      <details class="more" id="mineAdvanced"><summary>Avanceret</summary>
+        <p class="small">Nulstiller dine områder, brugertype og valg på denne enhed, og slår push fra her. Mailtilmelding afmelder du med linket i mailen.</p>
+        ${resetRow()}
+        <p class="small" style="margin-top:16px">Sletter din konto og alle dine varsler helt – kan ikke fortrydes.</p>
+        <div class="row"><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div>
+      </details>
       ${fbCard()}`;
   }
   async function bindMine() {

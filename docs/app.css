@@ -222,11 +222,14 @@ dl.facts dd { margin: 0; }
 /* Min side (15. dec., "friske øjne"): rolig log ud-knap inline med login-linjen, og én fælles mail+push-områdeliste */
 .btn-mini { display: inline; background: none; border: 0; padding: 0; margin: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 0; }
 .area-chks.chks { display: flex; flex-direction: column; gap: 0; padding: 0; }
-.area-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+/* Thomas (15. dec., pc): med flex + flex-wrap hoppede "Mail"/"Push" rundt (landede forskelligt fra række til
+   række, alt efter om navnet var kort eller langt). Grid giver Mail/Push deres egen faste kolonne, så de altid
+   står lige under hinanden, uanset områdenavnets længde eller skærmbredden. */
+.area-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 18px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .area-row:last-child { border-bottom: 0; }
-.area-name { flex: 1 1 140px; font-weight: 600; }
-.chk.mini { gap: 6px; font-weight: 400; }
-.chk.mini input { width: 18px; height: 18px; }
+.area-name { font-weight: 600; min-width: 0; }
+.chk.mini { display: flex; gap: 6px; align-items: center; font-weight: 400; white-space: nowrap; }
+.chk.mini input { width: 18px; height: 18px; flex: none; }
 
 /* vejkort */
 .legend b { font-weight: 600; margin-right: 2px; }
@@ -468,6 +471,10 @@ details.more > summary::-webkit-details-marker { display: none; }
    samme effekt hele vejen igennem. Samme ramme/radius/padding som .push-box bruges nu også om selve
    indstillingsformularen, så de to vigtigste kort på siden ser ens ud i stedet for at blande stilarter. */
 .msec { margin: 18px 0 8px; padding: 16px 18px; border-radius: var(--radius, 16px); background: var(--surface); border: 2px solid var(--ink); }
+/* Thomas (15. dec.): "Dine områder"/"Mail-varsler"/"Push-varsler" var stadig grå/uppercase (standard h2), mens
+   "Besked direkte på telefonen" (samme slags sorte kort) var sort/normal tekst - uens brug af gråt vs. sort på
+   Min side. Nu matcher overskrifterne INDE i den sorte kant hinanden, ligesom i push-box/.new-here/.mail-sec. */
+.msec h2 { color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 800; font-size: 17px; margin: 22px 0 6px; }
 .msec h2:first-child { margin-top: 0; }
 .mail-h { margin-top: 28px; }
 .m-brand .dk, .ut-brand .dk { font-weight: 500; opacity: .55; color: inherit; }
@@ -575,8 +582,11 @@ i.dia.no { background: #c4c8cd; }
 
 .pro-tag + .small, label .pro-tag { margin-left: 6px; }
 .chk .pro-tag { margin-left: 4px; font-size: 10px; }
-.ptid { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface,#fff); color: inherit; min-width: 88px; }
-.fb-card.gift { border: 1px solid #16181b; background: #fff; }
+/* Thomas (15. dec., pc): tidspunkts-felterne var for små og "lidt usle" - gælder både pushBox()'s egne (.ptid)
+   og dem i "Min side"-formularens 📱 Push-varsler-sektion (.mptid), som slet ikke havde nogen styling før. */
+.ptid, .mptid { font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface,#fff); color: inherit; min-width: 96px; }
+/* Thomas (15. dec.): alle de sorte kort-kanter skal have samme streg-tykkelse (var(--ink), 2px) - denne var kun 1px. */
+.fb-card.gift { border: 2px solid var(--ink); background: #fff; }
 .fb-card.gift p { margin: 0 0 10px; font-size: 15px; color: #16181b; }
 
 .beta-card { margin: 24px 0 8px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface,#fff); }
