@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.74";
+  const APP_VER = "v1.75";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1925,6 +1925,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
   let mineKodeTil = null;   // Thomas (14. dec., KLAR): e-mail vi venter på en 4-cifret kode til (login med kode i stedet for link – virker ens på pc/mobil/tablet)
   function alertUrl() { return (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT; }
+  // Thomas (15. dec., POP 22.02 "friske øjne" – KLAR): Min side er omstruktureret efter hans eget spørgeskema-svar:
+  // (1) log ind/log ud: jeg vurderer selv placeringen (rolig linje, ikke en hel sektion) – de to tidligere log ud-knapper
+  //     ("Log ud" øverst og "Log ud på denne enhed" i "Andet") gjorde faktisk det samme (samme logUd-funktion), så de er
+  //     samlet til én. (2) mail- og push-områdelisten var to næsten ens lister – nu én fælles områdeliste med Mail/Push
+  //     pr. område, som stadig gemmes med de to eksisterende serverkald (gem/gem_push) bag kulissen. (3) Brugertype og
+  //     Pro-info (typeBox/betaProCard) er rykket op, lige efter login-linjen, så siden føles som en kort indstillingsside.
   function viewMine(arg) {
     if (arg && /^[a-f0-9]{32}$/.test(arg)) { setVtok(arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
     const t = vtok();
@@ -1948,57 +1954,59 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>`;
-      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""}.</p><p><button class="btn" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Er du allerede tilmeldt?".</p>` : ""}</div>
+      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""} · <button class="btn-mini" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Er du allerede tilmeldt?".</p>` : ""}</div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
           <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>
-        ${indtast}`;
+        ${indtast}
+        ${typeBox()}
+        ${betaProCard()}
+        ${pushBox()}
+        ${resetBox()}
+        ${fbCard()}`;
     }
-    if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>`;
+    if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>${typeBox()}${betaProCard()}${pushBox()}${resetBox()}${fbCard()}`;
     const list = myAreas();
-    const opts = list.map((n, i) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("");
+    const areaLabel = (n) => (n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n);
     const p0 = (MINE.push && MINE.push[0]) || null;
-    // Thomas (14. dec., KLAR): push og mail var helt adskilt – åbnede man Min side-linket i en anden browser/app end den, hvor push var slået til, kunne man ikke se eller ændre sine push-tidspunkter. Nu hentes push-indstillinger via e-mailen fra serveren, så de kan ses og ændres her, uanset hvilken enhed man bruger. Selve "slå push til/fra" og "send en test" kræver stadig den rigtige enhed (pushBox nedenfor).
-    const pushSection = p0 ? `
-      <h2>📱 Dine push-indstillinger</h2>
-      <p class="small">Push er sat op med denne e-mail${MINE.push.length > 1 ? " på " + MINE.push.length + " enheder" : " – på en anden enhed/app end den, du bruger lige nu"}. Du kan se og ændre indstillingerne her. For at slå push helt til eller fra, eller sende en test, skal du gøre det på selve telefonen/appen, hvor push er aktiveret.</p>
-      <form class="pro-form" id="minePushForm" novalidate>
-        <label>Hvilke områder får du <b>push</b> om?</label>
-        <div class="chks">${list.map((n, i) => `<label class="chk"><input type="checkbox" name="pomr2" value="${esc(n)}"${p0.omr.includes(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("")}</div>
-        <label>Hvad vil du have besked om?</label>
-        <div class="chks">
-          <label class="chk"><input type="checkbox" id="mpGlat"${p0.glat ? " checked" : ""}> <span><b>Glatføre</b> – når kommunen melder is eller sne</span></label>
-          <label class="chk"><input type="checkbox" id="mpSalt"${p0.saltes ? " checked" : ""}> <span><b>Der saltes nu</b></span></label>
-          <label class="chk"><input type="checkbox" id="mpMorgen"${p0.morgen ? " checked" : ""}> <span><b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat</span></label>
-        </div>
-        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
-        <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
-        <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="mptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(p0.tider[i])}</select>`).join("")}</div>
-        <div class="chks"><label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span></span></label></div>
-        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
-        <button class="btn primary block" type="submit">Gem push-indstillinger</button>
-        <p class="small" id="minePushMsg" role="status"></p>
-      </form>` : "";
+    const areaRows = list.map((n, i) => `
+        <div class="area-row"><span class="area-name">${esc(areaLabel(n))}${i >= FREE_AREAS ? PRO_TAG : ""}</span>
+          <label class="chk mini"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>Mail</span></label>
+          ${p0 ? `<label class="chk mini"><input type="checkbox" name="pomr2" value="${esc(n)}"${p0.omr.includes(n) ? " checked" : ""}> <span>Push</span></label>` : ""}
+        </div>`).join("");
     return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
-      <p class="lead">Du er logget ind som <b>${esc(MINE.email)}</b>. Varsler sendes dertil.</p>
-      <p><button class="btn" id="mineOut2" type="button">Log ud</button></p></div>
+      <p class="lead">Logget ind som <b>${esc(MINE.email)}</b> · <button class="btn-mini" id="mineOut2" type="button">Log ud</button></p></div>
+      ${typeBox()}
+      ${betaProCard()}
       <form class="pro-form" id="mineForm" novalidate>
-        <label>Hvilke af dine områder får du <b>mail</b> om?</label>
-        <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér. Push (hvis slået til) styres for sig selv nedenfor.</p>
+        <h2>Dine områder</h2>
+        <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.${p0 ? " Vælg mail og/eller push pr. område." : ""}</p>
         ${list.length > FREE_AREAS ? proAreaNote() : ""}
-        <div class="chks">${opts}</div>
-        <label>Hvornår vil du have en mail?</label>
+        ${list.length ? `<div class="chks area-chks">${areaRows}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu. <a href="#/vaelg">Vælg områder</a></p>`}
+        <h2>Mail-varsler</h2>
         <label class="chk"><input type="checkbox" id="alGlat"${MINE.glat ? " checked" : ""}> <span><b>Når kommunen melder glatføre</b> (is eller sne)</span></label>
         <label class="chk"><input type="checkbox" id="alSalt"${MINE.saltes ? " checked" : ""}> <span><b>Når der begynder at blive saltet</b></span></label>
         <label class="chk" for="alDage"><span style="flex:1"><b>Når der ikke er saltet i</b></span>
           <select id="alDage" class="sel">${[[0, "slået fra"], [3, "3 dage"], [7, "7 dage"], [14, "14 dage"]].map(([d, x]) => `<option value="${d}"${d === MINE.dage ? " selected" : ""}>${x}</option>`).join("")}</select></label>
         <label class="chk"><input type="checkbox" id="mineNyt"${MINE.nyt ? " checked" : ""}> <span>Skriv også til mig, når sæsonen starter, og når der kommer nyt i FindSalt.dk. Frivilligt – kun få gange om året.</span></label>
+        ${p0 ? `
+        <h2>📱 Push-varsler</h2>
+        <p class="small follow">Push er sat op med denne e-mail${MINE.push.length > 1 ? " på " + MINE.push.length + " enheder" : " – på en anden enhed/app end den, du bruger lige nu"}. For at slå push helt til eller fra, eller sende en test, se "Besked direkte på telefonen" nedenfor.</p>
+        <label class="chk"><input type="checkbox" id="mpGlat"${p0.glat ? " checked" : ""}> <span><b>Glatføre</b> – når kommunen melder is eller sne</span></label>
+        <label class="chk"><input type="checkbox" id="mpSalt"${p0.saltes ? " checked" : ""}> <span><b>Der saltes nu</b></span></label>
+        <label class="chk"><input type="checkbox" id="mpMorgen"${p0.morgen ? " checked" : ""}> <span><b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat</span></label>
+        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
+        <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
+        <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="mptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(p0.tider[i])}</select>`).join("")}</div>
+        <label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span></span></label>
+        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>` : ""}
         <button class="btn primary block" type="submit">Gem</button>
         <p class="small" id="mineMsg" role="status"></p>
       </form>
-      ${pushSection}
-      <h2>Andet</h2>
-      <div class="row"><button class="btn" id="mineOut" type="button">Log ud på denne enhed</button><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div>`;
+      ${pushBox()}
+      <details class="more" id="mineAdvanced"><summary>Avanceret</summary><div class="row"><button class="btn" id="mineDel" type="button">Slet mig og mine varsler</button></div></details>
+      ${resetBox()}
+      ${fbCard()}`;
   }
   async function bindMine() {
     const outLocal = $("#mineOutLocal");
@@ -2063,42 +2071,41 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       return;
     }
     const post = (body) => fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ t }, body)) }).then((r) => r.json().then((j) => ({ r, j })));
+    // Thomas (15. dec., POP 22.02): mail- og push-formularen er lagt sammen til én fælles "Gem"-handling, der stadig
+    // kalder de to uafhængige serverkald (gem/gem_push) bag kulissen – kun hvis push-felterne rent faktisk er på siden.
     $("#mineForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = e.target, msg = $("#mineMsg");
       const omr = [...f.querySelectorAll('input[name="omr"]:checked')].map((i) => i.value);
       const saltes = $("#alSalt").checked, glat = $("#alGlat").checked, dage = parseInt($("#alDage").value, 10) || 0;
-      if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
-      if (!saltes && !dage && !glat) { msg.textContent = "Vælg mindst én slags varsel – eller slet dig nederst."; return; }
+      if (!omr.length) { msg.textContent = "Vælg mindst ét område under mail."; return; }
+      if (!saltes && !dage && !glat) { msg.textContent = "Vælg mindst én slags mail-varsel – eller slet dig under Avanceret."; return; }
+      const harPush = !!$("#mpGlat");
+      let pOmr = [], pGlat = false, pSaltes = false, pMorgen = false, pDaglig = false, pTider = [];
+      if (harPush) {
+        pOmr = [...f.querySelectorAll('input[name="pomr2"]:checked')].map((i) => i.value);
+        pGlat = $("#mpGlat").checked; pSaltes = $("#mpSalt").checked; pMorgen = $("#mpMorgen").checked; pDaglig = $("#mpDaglig").checked;
+        pTider = [...new Set([...f.querySelectorAll(".mptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES);
+        if (!pOmr.length) { msg.textContent = "Vælg mindst ét område under push."; return; }
+        if (!pGlat && !pSaltes && !pMorgen && !pTider.length) { msg.textContent = "Vælg mindst én slags push-besked."; return; }
+      }
       msg.textContent = "Gemmer …";
       try {
         const { r, j } = await post({ handling: "gem", omraader: omr, saltes, glat, dage, nyt: $("#mineNyt").checked });
         if (!r.ok || !j.ok) throw new Error();
         MINE = Object.assign(MINE, { omr, saltes, glat, dage, nyt: $("#mineNyt").checked }); store("fs.varsel", { email: MINE.email, omr, saltes, glat, dage, nyt: $("#mineNyt").checked, ok: true });
         track("Varsel", "ændret", omr.join(", "));
+        if (harPush) {
+          const { r: r2, j: j2 } = await post({ handling: "gem_push", omraader: pOmr, glat: pGlat, saltes: pSaltes, morgen: pMorgen, daglig: pDaglig, tider: pTider });
+          if (!r2.ok || !j2.ok) throw new Error();
+          if (MINE.push && MINE.push[0]) MINE.push = MINE.push.map(() => ({ omr: pOmr, glat: pGlat, saltes: pSaltes, morgen: pMorgen, daglig: pDaglig, tider: pTider }));
+          track("Push", "ændret via min side", pOmr.join(", "));
+        }
         msg.textContent = "Gemt ✓";
       } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
-    const ppf = $("#minePushForm");
-    if (ppf) ppf.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = $("#minePushMsg");
-      const omr = [...ppf.querySelectorAll('input[name="pomr2"]:checked')].map((i) => i.value);
-      const glat = $("#mpGlat").checked, saltes = $("#mpSalt").checked, morgen = $("#mpMorgen").checked, daglig = $("#mpDaglig").checked;
-      const tider = [...new Set([...ppf.querySelectorAll(".mptid")].map((i) => i.value).filter(Boolean))].slice(0, PRO_TIMES);
-      if (!omr.length) { msg.textContent = "Vælg mindst ét område."; return; }
-      if (!glat && !saltes && !morgen && !tider.length) { msg.textContent = "Vælg mindst én slags besked."; return; }
-      msg.textContent = "Gemmer …";
-      try {
-        const { r, j } = await post({ handling: "gem_push", omraader: omr, glat, saltes, morgen, daglig, tider });
-        if (!r.ok || !j.ok) throw new Error();
-        if (MINE.push && MINE.push[0]) MINE.push = MINE.push.map(() => ({ omr, glat, saltes, morgen, daglig, tider }));
-        track("Push", "ændret via min side", omr.join(", "));
-        msg.textContent = "Gemt ✓" + (j.opdateret > 1 ? " (opdateret på " + j.opdateret + " enheder)" : "");
-      } catch (err) { fejl("fejl", "min side gem push"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
-    });
     const logUd = () => { clearVtok(); MINE = null; render(); };
-    $("#mineOut").addEventListener("click", logUd); const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);
+    const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);
     $("#mineDel").addEventListener("click", async () => {
       const b = $("#mineDel");
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tryk igen for at slette"; return; }
@@ -2143,7 +2150,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
-    else if (r.name === "min-side") { html = viewMine(r.arg) + betaProCard() + pushBox() + typeBox() + resetBox() + fbCard(); bind = () => { bindMine(); bindPush(); bindTypeBox(); bindReset(); }; tab = "min-side"; }
+    else if (r.name === "min-side") { html = viewMine(r.arg); bind = () => { bindMine(); bindPush(); bindTypeBox(); bindReset(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
     else { html = viewHome(); bind = bindHome; }
     v.innerHTML = html;

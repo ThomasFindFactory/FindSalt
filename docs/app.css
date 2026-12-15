@@ -219,6 +219,15 @@ dl.facts dd { margin: 0; }
 .sel { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; padding: 0 10px; }
 .pro-form .chk { align-items: center; }
 
+/* Min side (15. dec., "friske øjne"): rolig log ud-knap inline med login-linjen, og én fælles mail+push-områdeliste */
+.btn-mini { display: inline; background: none; border: 0; padding: 0; margin: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 0; }
+.area-chks.chks { display: flex; flex-direction: column; gap: 0; padding: 0; }
+.area-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.area-row:last-child { border-bottom: 0; }
+.area-name { flex: 1 1 140px; font-weight: 600; }
+.chk.mini { gap: 6px; font-weight: 400; }
+.chk.mini input { width: 18px; height: 18px; }
+
 /* vejkort */
 .legend b { font-weight: 600; margin-right: 2px; }
 .legend span.ln i { width: 18px; height: 5px; border-radius: 3px; border: 0; box-shadow: none; }
