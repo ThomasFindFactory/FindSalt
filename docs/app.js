@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.77";
+  const APP_VER = "v1.78";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1537,7 +1537,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi telefonens push-adresse, din e-mail og dine valg – e-mailen bruges kun til at kontakte dig, hvis push stopper med at virke. Tilmelder du dig mail, gemmer vi din e-mail og dine områder. Du kan slette alt med ét klik."],
       ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
-      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, en daglig status også når der intet er sket, ingen annoncer og senere widget i den rigtige app. Kort og status forbliver gratis for alle.`],
+      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, dagens status også uden nyt at melde og ingen annoncer. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
@@ -1561,9 +1561,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="cmp-h" role="row"><span></span><b>Gratis</b><b class="pro">⭐ Pro</b></div>
         <div class="cmp-r" role="row"><span class="k">Områder</span><span>${FREE_AREAS}</span><span class="pro">Så mange du vil</span></div>
         <div class="cmp-r" role="row"><span class="k">Tidspunkter for varsler</span><span>Ét fast kl. 5.30</span><span class="pro">Op til ${PRO_TIMES} du selv vælger</span></div>
-        <div class="cmp-r" role="row"><span class="k">Daglig status</span><span>–</span><span class="pro">Også når der intet er sket</span></div>
+        <div class="cmp-r" role="row"><span class="k">Dagens status</span><span>–</span><span class="pro">Også uden nyt at melde</span></div>
         <div class="cmp-r" role="row"><span class="k">Annoncer</span><span>Kan forekomme</span><span class="pro">Ingen <i class="soon">kommer</i></span></div>
-        <div class="cmp-r" role="row"><span class="k">Widget på hjemmeskærmen</span><span>–</span><span class="pro">Ja <i class="soon">med den rigtige app</i></span></div>
       </div>`;
   const betaProCard = () => `<details class="more beta-card"><summary><span class="pro-tag">Beta-Pro</span> Du har alle Pro-funktioner gratis til ${BETA_END}</summary><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</details>`;
   function proTeaser() {
@@ -1673,8 +1672,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(tider[i])}</select>`).join("")}</div>
-        <div class="chks">${chk("pDaglig", !!(ps && ps.opt && ps.opt.daglig), '<b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span>')}</div>
-        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>
+        <div class="chks">${chk("pDaglig", !!(ps && ps.opt && ps.opt.daglig), '<b>Dagens status</b> – du får besked hver dag, også uden nyt at melde <span class="pro-tag">Pro – gratis i beta</span>')}</div>
+        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag – med status, selv uden glatføre eller saltning (“Intet nyt”).</p>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
         ${ps && !store("fs.varsel") && !vtok() ? `<div class="add-mail"><b>✉️ Få beskederne på mail også</b><span>Push virker kun på denne telefon. Mail er en ekstra kanal, der bliver ved med at virke, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj mail-varsler</a></div>` : ""}
@@ -1707,7 +1706,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return msg("Skriv en gyldig e-mailadresse.");
       if (!o.omr.length) return msg("Vælg mindst ét område.");
       if (!o.glat && !o.saltes && !o.morgen && !o.tider.length) return msg("Vælg mindst én slags besked.");
-      if (o.daglig && !o.morgen && !o.tider.length) return msg("Daglig status sendes på morgenvarslet eller et af dine egne tidspunkter – vælg mindst ét tidspunkt.");
+      if (o.daglig && !o.morgen && !o.tider.length) return msg("Dagens status sendes på morgenvarslet eller et af dine egne tidspunkter – vælg mindst ét tidspunkt.");
       btn.disabled = true; msg(first ? "Spørger om lov til beskeder …" : "Gemmer …");
       try {
         if (first && (await Notification.requestPermission()) !== "granted") { btn.disabled = false; track("Push", "afvist", "browser"); return msg("Du sagde nej til beskeder. Du kan altid slå dem til igen, eller få besked på mail i stedet (se Besked på mail)."); }
@@ -2004,8 +2003,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const list = myAreas();
     const areaLabel = (n) => (n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n);
     const p0 = (MINE.push && MINE.push[0]) || null;
+    // Thomas (15. dec.): den lange "Pro – gratis i beta"-pille kunne ikke være på området med Mail/Push-kolonnerne
+    // ved siden af og knækkede om i to linjer. Her, hvor "alle områder er gratis i beta" allerede er forklaret lige
+    // ovenfor (proAreaNote), er et kort "PRO"-mærke nok - det fylder ikke og knækker ikke, uanset kolonnebredde.
+    const AREA_PRO_TAG = ' <span class="pro-tag">Pro</span>';
     const areaRows = list.map((n, i) => `
-        <div class="area-row"><span class="area-name">${esc(areaLabel(n))}${i >= FREE_AREAS ? PRO_TAG : ""}</span>
+        <div class="area-row"><span class="area-name">${esc(areaLabel(n))}${i >= FREE_AREAS ? AREA_PRO_TAG : ""}</span>
           <label class="chk mini"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>Mail</span></label>
           ${p0 ? `<label class="chk mini"><input type="checkbox" name="pomr2" value="${esc(n)}"${p0.omr.includes(n) ? " checked" : ""}> <span>Push</span></label>` : ""}
         </div>`).join("");
@@ -2033,8 +2036,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="mptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(p0.tider[i])}</select>`).join("")}</div>
-        <label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Daglig status</b> – også når der intet er sket <span class="pro-tag">Pro – gratis i beta</span></span></label>
-        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag, også hvis der ikke er glatføre eller saltet (“Intet nyt”).</p>` : ""}
+        <label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Dagens status</b> – du får besked hver dag, også uden nyt at melde <span class="pro-tag">Pro – gratis i beta</span></span></label>
+        <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag – med status, selv uden glatføre eller saltning (“Intet nyt”).</p>` : ""}
         <button class="btn primary block" type="submit">Gem</button>
         <p class="small" id="mineMsg" role="status"></p>
       </form>
