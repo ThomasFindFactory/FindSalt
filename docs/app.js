@@ -1092,7 +1092,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const stale = dataIsStale();
     // Rækkefølge/stil efter Thomas' illustration (15. dec. kl. 16.01, KLAR): logo+navn i venstre side, "Opdateret"-blokken
     // højrestillet i 3 linjer i højre side – samme opbygning som headeren på "Mine områder"/"Min side"/"Om data" (fr-label/fr-val/small).
-    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : '<b class="fr-label">Opdateret: </b><span class="fr-val">FindSalt ' + esc(clock(K.genereret)) + '</span><span class="sep"> · </span><small>Vejdirektoratet ' + esc(clock(K.data_sidst_opdateret)) + "</small>"}</span></div>`;
+    const times = `<div class="m-times m-lock">${lockup("md")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : '<b class="fr-label">Opdateret: </b><span class="fr-val">FindSalt ' + esc(clock(K.genereret)) + '</span><span class="sep"> · </span><small>Vejdirektoratet ' + esc(clock(K.data_sidst_opdateret)) + "</small>"}</span></div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -1434,7 +1434,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.86";
+  const APP_VER = "v1.87";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
