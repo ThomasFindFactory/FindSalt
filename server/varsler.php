@@ -136,7 +136,7 @@ function rapport_html($type, $titel, $d) {
     }
     $km = $d['km']; $kf = $d['kf']; $abo = $d['abo'];
     $navne = array_keys($km); foreach ($abo as $k => $v) if (!isset($km[$k])) $navne[] = $k;
-    $navne = array_slice($navne, 0, $type === 'dag' ? 10 : 200);
+    $navne = array_slice($navne, 0, 200);   // Thomas (15. dec.): vil se ALLE kommuner, ikke kun top 10 - 200 er rigeligt (DK har ca. 98 kommuner)
     if ($navne) {
         $tr = ''; $th = "padding:6px 4px;font-size:12px;color:#8a8f96;font-weight:600;border-bottom:1px solid #ecebe6";
         foreach ($navne as $k) { $v = (int)($km[$k] ?? 0); $c = $type === 'uge' ? $dl($v, (int)($kf[$k] ?? 0)) : '';
@@ -144,7 +144,7 @@ function rapport_html($type, $titel, $d) {
             $tr .= "<tr><td style='padding:7px 4px;font-size:14px;border-bottom:1px solid #f1f0ec'>" . $e($k) . "</td><td align=right style='padding:7px 4px;font-size:14px;font-weight:600;border-bottom:1px solid #f1f0ec'>$v</td>" .
                 ($type === 'uge' ? "<td align=right style='padding:7px 4px;font-size:13px;color:$cf;border-bottom:1px solid #f1f0ec'>" . $e($c) . "</td>" : '') .
                 "<td align=right style='padding:7px 4px;font-size:14px;border-bottom:1px solid #f1f0ec'>" . (int)($abo[$k] ?? 0) . "</td></tr>"; }
-        $o .= $h2($type === 'dag' ? 'Top 10 kommuner' : 'Kommuner') . "<tr><td style='padding:0 22px'><table role=presentation width='100%' cellpadding=0 cellspacing=0><tr><td style='$th'>Kommune</td><td align=right style='$th'>Enheder</td>" .
+        $o .= $h2('Kommuner') . "<tr><td style='padding:0 22px'><table role=presentation width='100%' cellpadding=0 cellspacing=0><tr><td style='$th'>Kommune</td><td align=right style='$th'>Enheder</td>" .
             ($type === 'uge' ? "<td align=right style='$th'>Ændring</td>" : '') . "<td align=right style='$th'>Abonn.</td></tr>$tr</table></td></tr>";
     }
     $o .= "<tr><td style='padding:18px 22px 0'><a href='" . $e(SELF_URL . '?a=admin') . "' style='display:inline-block;background:#16181b;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px'>Åbn admin</a></td></tr>" .
@@ -379,8 +379,8 @@ if ($handling === 'rapport') {
     $pk[] = ["Push: $nyP nye (i alt " . count($ps) . ") · Mail: $nyM nye (i alt " . count($ms) . ")", 'info'];
     $pk[] = ['Feedback: ' . count($fb) . ' nye' . ($snit !== null ? " (gns. $snit/5)" : ''), 'info'];
     if ($type === 'dag') {
-        $t = []; foreach (array_slice($km, 0, 10, true) as $k => $v) $t[] = "$k $v";
-        if ($t) $pk[] = ['Top 10 kommuner (enheder med kommunen i Mine områder, denne uge): ' . implode(' · ', $t), 'info'];
+        $t = []; foreach ($km as $k => $v) $t[] = "$k $v";
+        if ($t) $pk[] = ['Kommuner (enheder med kommunen i Mine områder, denne uge): ' . implode(' · ', $t), 'info'];
     } else {
         foreach ($km as $k => $v) { $d = $v - (int)($kf[$k] ?? 0); $pk[] = ["$k: $v enheder (" . ($d >= 0 ? '+' : '') . $d . " siden sidste uge) · abonnenter " . ($abo[$k] ?? 0), 'info']; }
         foreach ($abo as $k => $v) if (!isset($km[$k])) $pk[] = ["$k: 0 enheder · abonnenter $v", 'info'];
