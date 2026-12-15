@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.81";
+  const APP_VER = "v1.82";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1985,6 +1985,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
+          <input type="text" id="mineHp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>`;
@@ -2072,10 +2073,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Skriv en gyldig e-mailadresse."; return; }
         msg.textContent = "Sender …";
         try {
-          const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "kode", email }) });
+          const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "kode", email, website: $("#mineHp").value }) });
           const j = await r.json().catch(() => ({}));
           if (r.ok && j.ok) { mineKodeTil = email; track("Min side", "kode sendt", ""); render(); }
-          else { fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send kode"); msg.textContent = (j.fejl === "for mange" ? "For mange forsøg. Prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt."); }
+          else { fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send kode"); msg.textContent = (j.fejl === "for mange" ? "Du har allerede bedt om en kode flere gange for nylig. Tjek din indbakke (og evt. spam) – kommer den ikke om lidt, så prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt."); }
         } catch (err) { fejl("fejl", "send kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
       return;

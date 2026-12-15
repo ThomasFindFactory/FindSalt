@@ -534,32 +534,33 @@ if ($handling === 'link') {
 // En ny e-mail opretter en tom konto (ingen områder, ingen varsler sat) og får koden som alle andre. Kontoen er klar til
 // Min side med det samme; push/mail-varsler slås til bagefter, enten på Min side eller via #/pro. E-mailen er dermed
 // fanget, uanset om personen nogensinde slår en varsel til – det er selve login-mekanikken, der er "betalingsmuren".
+// Thomas (15. dec., KLAR – stramning): da enhver e-mail nu udløser en rigtig kode-mail (før blev ukendte stille
+// ignoreret), er der lagt tre ekstra spærringer på, så funktionen ikke kan bruges til at chikanere andres indbakke:
+// honeypot (samme trick som tilmeldingsformularen), IP-grænsen sænket fra 6 til 3/time, og en NY grænse på højst
+// 3 kode-mails pr. e-mail pr. time – uafhængigt af IP, så man ikke kan omgå den ved at skifte netværk/VPN.
 if ($handling === 'kode') {
-    if (!rate_ok($DIR, 6, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!rate_ok($DIR, 3, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!empty($in['website'])) svar(200, ['ok' => true]);   // honeypot – samme svar som normalt, afslører intet
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
-    laes_med_laas($SUBS, function (&$d) use ($email) {
+    $r = laes_med_laas($SUBS, function (&$d) use ($email) {
+        $t = null;
+        foreach ($d as $tok => $s) { if (($s['email'] ?? '') === $email) { $t = $tok; break; } }
+        if ($t === null) { $t = bin2hex(random_bytes(16)); $d[$t] = ['email' => $email, 'omr' => [], 'oprettet' => date('c'), 'sendt' => []]; }
+        $nu = time();
+        $d[$t]['kode_sendt'] = array_values(array_filter($d[$t]['kode_sendt'] ?? [], fn($x) => $nu - $x < 3600));
+        if (count($d[$t]['kode_sendt']) >= 3) return ['fejl' => 'for mange'];
         $kode = (string)random_int(1000, 9999);
-        $hash = password_hash($kode, PASSWORD_DEFAULT);
-        $fundet = false;
-        foreach ($d as $t => &$s) {
-            if (($s['email'] ?? '') !== $email) continue;
-            $s['login_kode'] = $hash;
-            $s['login_udloeber'] = time() + 600;   // 10 min.
-            $s['login_forsoeg'] = 0;
-            $fundet = true;
-            break;
-        }
-        unset($s);
-        if (!$fundet) {
-            $t = bin2hex(random_bytes(16));
-            $d[$t] = ['email' => $email, 'omr' => [], 'oprettet' => date('c'), 'sendt' => [],
-                'login_kode' => $hash, 'login_udloeber' => time() + 600, 'login_forsoeg' => 0];
-        }
-        send($email, 'Din kode til FindSalt.dk – ' . $kode, "Hej\n\nDin kode til Min side er: $kode\n\nDen virker i 10 minutter, på den enhed du skriver den ind på lige nu.\n\nBad du ikke selv om koden, kan du roligt ignorere denne mail.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
-            mail_html("Din kode: $kode", 'Skriv koden i FindSalt.dk for at logge ind på Min side. Den virker i 10 minutter.', [], null, ['Bad du ikke selv om koden, kan du roligt ignorere denne mail.']));
-        return null;
+        $d[$t]['kode_sendt'][] = $nu;
+        $d[$t]['login_kode'] = password_hash($kode, PASSWORD_DEFAULT);
+        $d[$t]['login_udloeber'] = $nu + 600;   // 10 min.
+        $d[$t]['login_forsoeg'] = 0;
+        return ['kode' => $kode];
     });
+    if (!empty($r['fejl'])) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    $kode = $r['kode'];
+    send($email, 'Din kode til FindSalt.dk – ' . $kode, "Hej\n\nDin kode til Min side er: $kode\n\nDen virker i 10 minutter, på den enhed du skriver den ind på lige nu.\n\nBad du ikke selv om koden, kan du roligt ignorere denne mail.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+        mail_html("Din kode: $kode", 'Skriv koden i FindSalt.dk for at logge ind på Min side. Den virker i 10 minutter.', [], null, ['Bad du ikke selv om koden, kan du roligt ignorere denne mail.']));
     svar(200, ['ok' => true]);
 }
 if ($handling === 'bekraeft_kode') {
