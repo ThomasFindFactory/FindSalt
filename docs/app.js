@@ -1090,8 +1090,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    // Rækkefølge efter Thomas' ønske (13. dec. kl. 19.51): "Opdateret …" øverst, så logo/navn, så sloganet – tre linjer i alt.
-    const times = `<div class="m-times m-lock"><span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret: FindSalt " + esc(clock(K.genereret)) + "<span class=\"sep\"> · </span>Vejdirektoratet " + esc(clock(K.data_sidst_opdateret))}</span>${lockup("sm")}</div>`;
+    // Rækkefølge efter Thomas' ønske (15. dec., KLAR – ændret fra 13. dec.): logo/navn skal stå øverst, ligesom i toppen
+    // af appen andre steder (fx Min side) – "Opdateret …" står nu under logoet, ikke over.
+    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret: FindSalt " + esc(clock(K.genereret)) + "<span class=\"sep\"> · </span>Vejdirektoratet " + esc(clock(K.data_sidst_opdateret))}</span></div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -1433,7 +1434,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.83";
+  const APP_VER = "v1.84";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
