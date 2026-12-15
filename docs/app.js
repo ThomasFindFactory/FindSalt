@@ -1090,9 +1090,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
     const stale = dataIsStale();
-    // Rækkefølge efter Thomas' ønske (15. dec., KLAR – ændret fra 13. dec.): logo/navn skal stå øverst, ligesom i toppen
-    // af appen andre steder (fx Min side) – "Opdateret …" står nu under logoet, ikke over.
-    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : "Opdateret: FindSalt " + esc(clock(K.genereret)) + "<span class=\"sep\"> · </span>Vejdirektoratet " + esc(clock(K.data_sidst_opdateret))}</span></div>`;
+    // Rækkefølge/stil efter Thomas' illustration (15. dec. kl. 16.01, KLAR): logo+navn i venstre side, "Opdateret"-blokken
+    // højrestillet i 3 linjer i højre side – samme opbygning som headeren på "Mine områder"/"Min side"/"Om data" (fr-label/fr-val/small).
+    const times = `<div class="m-times m-lock">${lockup("sm")}<span class="m-fresh" id="mFresh" role="button" tabindex="0">${stale ? "<b>Data ikke opdateret</b>" : '<b class="fr-label">Opdateret: </b><span class="fr-val">FindSalt ' + esc(clock(K.genereret)) + '</span><span class="sep"> · </span><small>Vejdirektoratet ' + esc(clock(K.data_sidst_opdateret)) + "</small>"}</span></div>`;
     const name = focusName();
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
@@ -1434,7 +1434,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.85";
+  const APP_VER = "v1.86";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
