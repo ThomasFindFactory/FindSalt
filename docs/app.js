@@ -1411,7 +1411,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.80";
+  const APP_VER = "v1.81";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -1980,15 +1980,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <p class="small" id="mineMsg" role="status"></p>
           <p class="small"><button class="btn" id="mineKodeFortryd" type="button">Forkert e-mail? Start forfra</button></p>
         </form>` : `
-        <h2>2. Er du allerede tilmeldt?</h2>
-        <p class="small">Skriv den e-mail, du tilmeldte dig med, så sender vi en 4-cifret kode, du kan logge ind med – ingen adgangskode at huske. <b>Er du ikke tilmeldt endnu, så brug knappen ovenfor først.</b></p>
+        <h2>2. Log ind</h2>
+        <p class="small">Skriv din e-mail, så sender vi en 4-cifret kode, du kan logge ind med – ingen adgangskode at huske. Har du ikke en konto her endnu, opretter vi en til dig med det samme – uden at slå nogen varsler til. Det vælger du bagefter på Min side.</p>
         <form class="pro-form" id="mineLogin" novalidate>
           <label for="mineEmail">Din e-mail</label>
           <input class="search" id="mineEmail" type="email" autocomplete="email" placeholder="navn@eksempel.dk" value="${esc((store("fs.varsel") || {}).email || "")}">
           <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
         </form>`;
-      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""} · <button class="btn-mini" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Er du allerede tilmeldt?".</p>` : ""}</div>
+      return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""} · <button class="btn-mini" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Log ind".</p>` : ""}</div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
           <a class="btn primary block" href="#/pro" data-pro="min-side">🔔✉️ Tilmeld mig varsler</a></section>

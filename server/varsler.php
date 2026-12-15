@@ -530,24 +530,37 @@ if ($handling === 'link') {
 
 // ---------- Min side: login med 4-cifret kode (Thomas 14. dec., KLAR: login skal virke ens på pc/mobil/tablet – mail-linket åbner tit i "forkert" browser/app) ----------
 // Koden ligger på selve abonnent-posten i varsler.json (login_kode/login_udloeber/login_forsoeg) – ingen ny datafil.
+// Thomas (15. dec., KLAR): login er nu også selve indgangen til at OPRETTE en konto – ikke kun for "allerede tilmeldt".
+// En ny e-mail opretter en tom konto (ingen områder, ingen varsler sat) og får koden som alle andre. Kontoen er klar til
+// Min side med det samme; push/mail-varsler slås til bagefter, enten på Min side eller via #/pro. E-mailen er dermed
+// fanget, uanset om personen nogensinde slår en varsel til – det er selve login-mekanikken, der er "betalingsmuren".
 if ($handling === 'kode') {
     if (!rate_ok($DIR, 6, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
     laes_med_laas($SUBS, function (&$d) use ($email) {
+        $kode = (string)random_int(1000, 9999);
+        $hash = password_hash($kode, PASSWORD_DEFAULT);
+        $fundet = false;
         foreach ($d as $t => &$s) {
             if (($s['email'] ?? '') !== $email) continue;
-            $kode = (string)random_int(1000, 9999);
-            $s['login_kode'] = password_hash($kode, PASSWORD_DEFAULT);
+            $s['login_kode'] = $hash;
             $s['login_udloeber'] = time() + 600;   // 10 min.
             $s['login_forsoeg'] = 0;
-            send($email, 'Din kode til FindSalt.dk – ' . $kode, "Hej\n\nDin kode til Min side er: $kode\n\nDen virker i 10 minutter, på den enhed du skriver den ind på lige nu.\n\nBad du ikke selv om koden, kan du roligt ignorere denne mail.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
-                mail_html("Din kode: $kode", 'Skriv koden i FindSalt.dk for at logge ind på Min side. Den virker i 10 minutter.', [], null, ['Bad du ikke selv om koden, kan du roligt ignorere denne mail.']));
+            $fundet = true;
             break;
         }
+        unset($s);
+        if (!$fundet) {
+            $t = bin2hex(random_bytes(16));
+            $d[$t] = ['email' => $email, 'omr' => [], 'oprettet' => date('c'), 'sendt' => [],
+                'login_kode' => $hash, 'login_udloeber' => time() + 600, 'login_forsoeg' => 0];
+        }
+        send($email, 'Din kode til FindSalt.dk – ' . $kode, "Hej\n\nDin kode til Min side er: $kode\n\nDen virker i 10 minutter, på den enhed du skriver den ind på lige nu.\n\nBad du ikke selv om koden, kan du roligt ignorere denne mail.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+            mail_html("Din kode: $kode", 'Skriv koden i FindSalt.dk for at logge ind på Min side. Den virker i 10 minutter.', [], null, ['Bad du ikke selv om koden, kan du roligt ignorere denne mail.']));
         return null;
     });
-    svar(200, ['ok' => true]);   // samme svar, uanset om e-mailen findes
+    svar(200, ['ok' => true]);
 }
 if ($handling === 'bekraeft_kode') {
     if (!rate_ok($DIR, 20, 'bekraeft_kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
