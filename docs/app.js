@@ -987,7 +987,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     try { sessionStorage.setItem("fs.iabSeen", "1"); } catch (e) {}
     const b = document.createElement("div");
     b.className = "iab-banner";
-    b.innerHTML = `<span>👉 FindSalt virker bedst i Safari/Chrome. Tryk på <b>⋯</b> eller <b>⋮</b> øverst og vælg "Åbn i browser".</span><button type="button" aria-label="Luk">✕</button>`;
+    b.innerHTML = `<span>👉 Push-beskeder virker ikke her. Tryk på <b>⋯</b> eller <b>⋮</b> øverst og vælg "Åbn i browser" for den fulde oplevelse (Safari/Chrome).</span><button type="button" aria-label="Luk">✕</button>`;
     b.querySelector("button").addEventListener("click", () => b.remove());
     document.body.prepend(b);
   }
@@ -1474,7 +1474,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.88";
+  const APP_VER = "v1.89";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
