@@ -506,7 +506,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function getPos() {
     return new Promise((res, rej) => {
       if (!navigator.geolocation) return rej(new Error("ingen"));
-      navigator.geolocation.getCurrentPosition((p) => res({ lat: p.coords.latitude, lon: p.coords.longitude }), rej,
+      // Se kommentar ved locate(): nogle indbyggede browsere (Messenger/Instagram) kalder aldrig
+      // tilbage, heller ikke med fejl – vores eget vagt-tjek sikrer, at løftet altid afgøres.
+      let done = false;
+      const watchdog = setTimeout(() => { if (done) return; done = true; rej(new Error("timeout")); }, 14000);
+      navigator.geolocation.getCurrentPosition((p) => {
+        if (done) return; done = true; clearTimeout(watchdog);
+        res({ lat: p.coords.latitude, lon: p.coords.longitude });
+      }, (e) => { if (done) return; done = true; clearTimeout(watchdog); rej(e); },
         { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
     });
   }
@@ -965,6 +972,25 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const DESK = !!(DESK_MQ && DESK_MQ.matches);
   if (DESK_MQ && DESK_MQ.addEventListener) DESK_MQ.addEventListener("change", () => location.reload());
   function mapNote(txt) { const n = $(DESK ? "#droadnote" : "#mnote"); if (n) n.textContent = txt; }
+
+  // Messengers/Instagrams indbyggede browser (åbnet fra et link i FB-grupper) kan ikke altid finde
+  // placering ordentligt, og "Find mig" kan virke som om den "låser" (admin-feedback 16. dec. 2026).
+  // Vis en kort banner, der opfordrer til at åbne i Safari/Chrome i stedet. Kun én gang pr. session.
+  function inAppBrowser() {
+    const ua = navigator.userAgent || "";
+    if (/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua)) return true;
+    if (/; wv\)/.test(ua)) return true;   // generisk Android "WebView"-markør
+    return false;
+  }
+  function showInAppBanner() {
+    if (!inAppBrowser() || sessionStorage.getItem("fs.iabSeen")) return;
+    try { sessionStorage.setItem("fs.iabSeen", "1"); } catch (e) {}
+    const b = document.createElement("div");
+    b.className = "iab-banner";
+    b.innerHTML = `<span>👉 FindSalt virker bedst i Safari/Chrome. Tryk på <b>⋯</b> eller <b>⋮</b> øverst og vælg "Åbn i browser".</span><button type="button" aria-label="Luk">✕</button>`;
+    b.querySelector("button").addEventListener("click", () => b.remove());
+    document.body.prepend(b);
+  }
   // Baggrundskort: OpenFreeMap (gratis, kommerciel brug ok, ingen nøgle) via MapLibre.
   // Reserve: OpenStreetMaps egne fliser, hvis MapLibre/WebGL ikke virker på telefonen. Skift kilde her ét sted.
   const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -1419,7 +1445,18 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!navigator.geolocation) { if (!DESK) noPos(); return; }
     if (!auto) mapNote("Finder din position …");
     if (!DESK && !(HERE && HERE.kommune)) { LOCATING = true; renderMapUI(); }
+    // Nogle indbyggede browsere (fx Messenger/Instagram, admin-feedback 16. dec. 2026) kalder hverken
+    // succes- eller fejl-funktionen, selv med "timeout" sat – appen ville ellers "låse" for evigt i
+    // "Finder din placering …". Vores eget vagt-tjek sikrer, at vi altid kommer videre.
+    let done = false;
+    const giveUp = () => {
+      if (done) return; done = true;
+      if (!auto) mapNote("Det tog for lang tid at finde din position. Zoom selv ind på kortet.");
+      if (!DESK) noPos();
+    };
+    const watchdog = setTimeout(giveUp, 14000);
     navigator.geolocation.getCurrentPosition((p) => {
+      if (done) return; done = true; clearTimeout(watchdog);
       const ll = [p.coords.latitude, p.coords.longitude];
       store("fs.pos", { lat: ll[0], lon: ll[1] });
       track("Kort", "position", auto ? "auto" : "knap");
@@ -1431,10 +1468,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       drawStations();
       if (!auto) mapNote("");
       if (!DESK) { LOCATING = false; hereFrom(ll[0], ll[1]); }
-    }, () => { if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+    }, () => {
+      if (done) return; done = true; clearTimeout(watchdog);
+      if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos();
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.87";
+  const APP_VER = "v1.88";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2260,6 +2300,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq", "feedback"].includes(r.name)) render();
   }
 
+  showInAppBanner();
   const _loginReset = tvungenLogUdEnGangSync();
   render();
   initDesk();
