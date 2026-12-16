@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-16T00:50:21.619951+00:00",
+  "genereret": "2026-12-16T00:51:50.694731+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -7155,7 +7155,7 @@
       "navn": "Vejlefjord N",
       "lat": 55.70822,
       "lon": 9.576028,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": [
@@ -8695,7 +8695,7 @@
       "navn": "Flyndersø",
       "lat": 56.51391,
       "lon": 8.952422,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 6.2,
       "vejbane": [
@@ -8706,8 +8706,8 @@
       "maalt": "2026-12-15T23:51:00+00:00",
       "dugpunkt_c": 8.3,
       "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5005",
@@ -11695,7 +11695,7 @@
       "navn": "Veggerbyvej",
       "lat": 56.88435,
       "lon": 9.63929,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 4.6,
       "vejbane": [
@@ -11704,8 +11704,8 @@
       "maalt": "2026-12-15T23:51:00+00:00",
       "dugpunkt_c": 7.2,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6282",
@@ -12032,7 +12032,7 @@
       "navn": "Flyvestation Aalborg",
       "lat": 57.095165,
       "lon": 9.855434,
-      "status": "salt_paa_vejen",
+      "status": "ukendt",
       "salt_g_m2": 5.7,
       "vejtemperatur_c": 5.3,
       "vejbane": [
@@ -12044,8 +12044,8 @@
       "maalt": "2026-12-15T23:51:00+00:00",
       "dugpunkt_c": 7.2,
       "frysepunkt_c": -32.8,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -32.8 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "6900",
