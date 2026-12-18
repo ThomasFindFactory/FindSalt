@@ -1298,7 +1298,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       // Stiplet ring + mærkat "Glat", så den ikke kan forveksles med "min position" (blå prik)
       L.circle(m.foere.pos, { radius: rad, color: "#3b9ee6", weight: 3, opacity: 0.95, dashArray: "10 7", fillColor: "#3b9ee6", fillOpacity: 0.07, interactive: false }).addTo(iceLayer);
       const wide = map.getZoom() >= 10;   // udzoomet: kun ❄, så mærkaterne ikke dækker hinanden
-      L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin" + (wide ? "" : " sm"), html: wide ? "❄ Glat" : "❄", iconSize: wide ? [64, 26] : [26, 26], iconAnchor: wide ? [32, 13] : [13, 13] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
+      // Fund 14: klikområdet (iconSize) er 44px, men selve badgen (.ice-pin-pill) ser ud som før.
+      const pill = `<span class="ice-pin-pill${wide ? "" : " sm"}">${wide ? "❄ Glat" : "❄"}</span>`;
+      L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin" + (wide ? "" : " sm"), html: pill, iconSize: wide ? [64, 44] : [44, 44], iconAnchor: wide ? [32, 22] : [22, 22] }), title: name + ": " + f.tekst, zIndexOffset: 500 })
         .bindPopup(`<b>${esc(name)}</b><br>⚠ ${esc(f.tekst)}${f.klasser ? `<br><span style="color:#777">${esc(f.klasser.map((k) => KLASSE[k] || k).join(", "))}</span>` : ""}${cyc}${f.tidspunkt ? `<br><span style="color:#777">Meldt ${esc(when(f.tidspunkt))}</span>` : ""}<br><a href="#/omraade/${slug(name)}">Se ${esc(name)}</a>`)
         .addTo(iceLayer);
     });

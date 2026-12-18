@@ -408,9 +408,13 @@ dl.facts dd { margin: 0; }
 .m-status.mini .m-foere { display: none; }
 
 /* laget "Is og sneglat" */
-.ice-pin { display: flex !important; align-items: center; justify-content: center; width: 64px; height: 26px; border-radius: 999px;
+/* Fund 14 (crashtest): selve mærket er kun 26px højt (under de anbefalede 44px tryk-mål). .ice-pin er nu kun
+   det usynlige, 44px store tryk-/klikområde; .ice-pin-pill er den synlige, uændrede badge inden i. */
+.ice-pin { display: flex !important; align-items: center; justify-content: center; width: 64px; height: 44px; }
+.ice-pin.sm { width: 44px; height: 44px; }
+.ice-pin-pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 26px; border-radius: 999px;
   background: #3b9ee6; color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(22,24,27,.35); white-space: nowrap; }
-.ice-pin.sm { width: 26px; height: 26px; font-size: 14px; }
+.ice-pin-pill.sm { width: 26px; height: 26px; font-size: 14px; }
 .leaflet-tooltip.me-tip { background: #fff; color: #16181b; border: 1.5px solid #2b6fd6; border-radius: 999px; padding: 2px 8px; font-weight: 600; font-size: 12px; box-shadow: 0 1px 4px rgba(22,24,27,.3); }
 .leaflet-tooltip.me-tip::before { display: none; }
 .dm-ice { display: flex; align-items: center; gap: 6px; }
