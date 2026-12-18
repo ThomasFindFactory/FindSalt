@@ -41,6 +41,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const SURFACE = { dry: "tør", moist: "fugtig", wet: "våd", ice: "is", snow: "sne", frost: "rim", slush: "sjap", streamingWater: "vand på vejen", chemicallyWet: "kemisk våd", dew: "dug", rime: "rim", slushOnRoad: "sjap", surfaceWater: "vand på vejen" };
 
   let K = null, S = null, ADS = null, CFG = null, loadError = null, map = null, mapLayer = null, meMarker = null;
+  const BOOT_T = Date.now();   // fund 23: bruges til at undgå en dobbelt datahentning lige ved opstart (se visibilitychange nedenfor)
 
   // ---------- trafikmåling (Matomo, cookiefri) ----------
   // Slås til i config.json: { "matomo": { "url": "https://.../", "siteId": "1" } }. Tomt = ingen måling.
@@ -2302,7 +2303,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   window.addEventListener("appinstalled", () => track("App", "Lagt på hjemmeskærm", "Android"));
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
-      countVisit(); load().then(refreshView);
+      // Fund 23: på nogle mobiler (bl.a. når appen åbnes fra hjemmeskærmen) affyrer browseren "visibilitychange"
+      // allerede ved selve den første visning af siden - lige efter opstartskoden nedenfor allerede har kaldt
+      // load() én gang. Det gav dobbelt-hentning af kommuner.json/stationer.json ved hver eneste åbning af appen.
+      // Spring derfor denne håndtering over, hvis siden stadig er helt ny (under 2 sek. gammel).
+      if (Date.now() - BOOT_T > 2000) { countVisit(); load().then(refreshView); }
       // Thomas (14. dec. kl. 21.14): Min side holdt fast i det, den sidst hentede, selv når man bare skiftede
       // væk fra og tilbage til fanen - fx hvis man havde ændret noget på en anden enhed i mellemtiden.
       // Hent friskt igen, når man vender tilbage - men kun hvis man rent faktisk er logget ind og allerede
