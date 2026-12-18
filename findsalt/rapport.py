@@ -31,13 +31,20 @@ def api(method, token, **p):
 
 def kommuner(token, dato):
     """Antal enheder pr. kommune i ugen: eventet 'Kommune i brug' sendes højst én gang pr. enhed, kommune og uge.
-    OBS: segment-værdien må IKKE url-quotes her - api() sender hele data-dict'en gennem urlencode() én gang,
-    så en ekstra quote() her giver dobbelt-encoding (mellemrum bliver til %2520 i stedet for %20). Matomo kan
-    så ikke matche segmentet mod noget som helst, og falder tilbage til at returnere top-navne for ALLE
-    eventkategorier (fx "1. besøg", "bil", "lyrRoads til") i stedet for kun "Kommune i brug" - det var "de
-    sjove kommuner" i dagsrapporten (15. dec.)."""
-    seg = "eventCategory==Kommune i brug"
-    rows = api("Events.getName", token, period="week", date=dato, segment=seg, filter_limit="-1")
+    OBS (18. dec.): segment=eventCategory==... på Events.getName er kendt upålideligt i Matomo - den
+    matcher nogle dage forkert/slet ikke og falder tilbage til navne fra ALLE eventkategorier (fx
+    "1. besøg", "bil", "lyrRoads til", "Event Name not defined" - "de sjove kommuner", både 15. og 18.
+    dec., selvom dobbelt-encoding blev rettet 15. dec. i 7646457). I stedet slår vi kategorien "Kommune
+    i brug" op med Events.getCategory og henter navnene via dens idsubdatatable (Events.getNameFromCategoryId)
+    - det er et strukturelt opslag, ikke en segment-strengmatch, og rammer derfor altid rigtigt."""
+    cats = api("Events.getCategory", token, period="week", date=dato, filter_limit="-1")
+    cat = next((c for c in cats if c.get("label") == "Kommune i brug"), None)
+    if not cat:
+        return {}
+    sub_id = cat.get("idsubdatatable") or cat.get("idSubtable")
+    if not sub_id:
+        return {}
+    rows = api("Events.getNameFromCategoryId", token, period="week", date=dato, idSubtable=sub_id, filter_limit="-1")
     return {r["label"]: int(r.get("nb_events", 0)) for r in rows}
 
 
