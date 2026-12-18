@@ -698,7 +698,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const items = areas.map(areaInfo).filter(Boolean);
     let warn = "";
     if (dataIsStale()) warn = `<div class="notice bad">Saltdata er ikke blevet opdateret i over ${FEED_STALE_H} timer. Statusserne nedenfor kan være forældede, og vi viser dem derfor som ukendte.</div>`;
-    return `${warn}${hereSection()}
+    // Skjult H1 (fund 9): "Dine områder" er kun en h2, så forsiden manglede en rigtig overskrift for søgemaskiner
+    // og skærmlæsere, når man allerede har valgt områder. Ændrer intet visuelt (Thomas har allerede godkendt
+    // denne visning).
+    return `<h1 class="sr-only">FindSalt.dk – Tjek vejen, før du kører</h1>${warn}${hereSection()}
       <h2>Mine områder</h2>
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Kort</a></div>
@@ -2232,8 +2235,20 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const parts = h.split("/").filter(Boolean);
     return { name: parts[0] || "home", arg: parts[1] ? decodeURIComponent(parts[1]) : null };
   }
+  // Egen titel pr. side (fund 9): før hed browserfanen altid bare "FindSalt.dk", uanset hvilken side man var på.
+  const TITLES = {
+    vaelg: "Vælg områder", om: "Om data", faq: "Spørgsmål og svar", privatliv: "Privatliv",
+    feedback: "Feedback", pro: "Få besked om saltning og glatføre", installer: "Læg på hjemmeskærmen",
+    annoncer: "Annoncér", "min-side": "Min side", "ikke-mig": "Denne enhed tælles ikke",
+  };
+  function pageTitle(r) {
+    if (r.name === "omraade" && r.arg) return (r.arg === STATSVEJE ? "Statsveje" : r.arg) + " – FindSalt.dk"; // document.title er ren tekst, ikke HTML – skal ikke esc()'es
+    const t = TITLES[r.name];
+    return t ? t + " – FindSalt.dk" : "FindSalt.dk – Tjek vejen, før du kører";
+  }
   function render() {
     const r = route();
+    document.title = pageTitle(r);
     const v = $("#view");
     let html = "", bind = null, tab = "home";
     document.body.classList.toggle("mapmode", isMapRoute(r));
