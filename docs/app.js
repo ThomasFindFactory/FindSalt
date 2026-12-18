@@ -1501,6 +1501,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <h2>Hvad dækker FindSalt.dk?</h2>
       <p>Data opdateres løbende og dækker:</p>
       <ul><li><b>Vejdata fra ${KOMMUNER_MED_DATA} kommuner og samtlige statsveje i Danmark.</b></li><li>Saltning og glatføre på statsvejene (motorveje og større landeveje) og kommunevejene – saltningstider fra ${coverage().salt} kommuner</li><li>${st} målestationer, der måler salt på vejen</li></ul>
+      <p class="small">De to tal om kommuner kan afvige lidt: ${KOMMUNER_MED_DATA} er det samlede antal, vi har vejdata fra, mens tallet for saltningstider tælles løbende og kan svinge, hvis en kommune midlertidigt holder op med at dele data.</p>
       <p>De øvrige kommuner udveksler pt. ikke data. Der kan være saltet, uden at det vises i FindSalt.</p>
       <p><b>Vigtigt:</b> FindSalt.dk er vejledende – tjek altid selv vejen. "Ingen saltning" betyder ikke, at vejen er fri for salt, og "Ingen glatføre meldt" betyder ikke, at vejen er sikker.</p>
       <h2>Version</h2>
