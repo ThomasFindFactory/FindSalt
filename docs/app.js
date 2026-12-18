@@ -591,7 +591,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function shortStatus(a) {
     const d = a.data, t = d && d.seneste_saltning;
     if (a.msg) return a.msg;
-    if (a.status === "salter_nu") return t && hoursSince(t) >= 1 ? "Saltet " + when(t) : "Saltes nu";   // "Saltes nu" og "for 6 t siden" må ikke stå sammen
+    if (a.status === "salter_nu") return "Saltes nu";   // følger VD's egen status i hele det 48-timers vindue, de selv sætter – ingen egen fortolkning oveni
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
