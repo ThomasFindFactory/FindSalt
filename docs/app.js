@@ -619,6 +619,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!t) return "";
     const vk = a.vejklasse ? " · pr. vejklasse" : "";
     if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t) + vk;
+    // "Saltes nu" (overskrift, nutid) må ikke efterfølges af "For X t siden" (datid) – det modsiger sig selv,
+    // selvom tidspunktet er korrekt (status gælder op til 48 t efter seneste registrerede saltning, jf. VD).
+    if (a.status === "salter_nu") return "Senest registreret saltning " + when(t) + vk;
     return ago(t).replace(/^for /, "For ") + vk;
   }
   function subText(a) {
@@ -1480,7 +1483,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.91";
+  const APP_VER = "v1.92";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
