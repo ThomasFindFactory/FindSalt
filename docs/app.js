@@ -671,8 +671,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (r === "hoej") return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> Høj risiko for glat · målt i nærheden</div>`;
     if (r === "mulig") return `<div class="${cls || "foere"} foere-mid"><span aria-hidden="true">❄</span> Mulig risiko for glat · målt i nærheden</div>`;
     if (r === "lav") return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Lav risiko for glat · målt i nærheden</div>`;
-    const txt = st && st !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre";
-    return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> ${txt}</div>`;
+    // Kommunen melder slet ikke glatføre: det er ikke en status, bare et "vi ved ikke" – vises diskret uden ikon,
+    // så den ikke fylder som en rigtig melding, når den (identisk) gentages på hvert kort.
+    if (!st || st === "ukendt") return `<div class="${cls || "foere"} foere-nodata">Ingen oplysninger om glatføre</div>`;
+    return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Ingen glatføre meldt lige nu</div>`;
   }
   function card(a) {
     const sub = shortSub(a);
@@ -1487,7 +1489,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.94";
+  const APP_VER = "v1.95";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
