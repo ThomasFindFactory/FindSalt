@@ -254,19 +254,24 @@ if ($method === 'GET' && $a === 'tjek') {
     foreach ($K['kommuner'] as $m) $nu[navn($m['kommune'])] = $m;
     $forrige = $st['status'] ?? null;               // status ved sidste tjek
     $st['status'] = array_map(fn($m) => $m['status'], $nu);
+    // "Der saltes nu" skal udløses af VD's eget live-signal (mindst én rute er salter_nu lige nu) – ikke af
+    // kommunens samlede status (sedlen), som nu kræver en bredere andel af ruterne for at vise "Saltes nu"
+    // (19. dec. 2026). Ellers ville en reel, aktiv saltning i fx 1 ud af 31 ruter aldrig udløse et varsel.
+    $forrige_salt = $st['salter_nu_ruter'] ?? null;
+    $st['salter_nu_ruter'] = array_map(fn($m) => !empty($m['fordeling']['salter_nu']), $nu);
     if ($forrige === null) { jsave($STATE, $st); hc(); echo json_encode(['ok' => true, 'init' => true]); exit; }  // første kørsel: send intet
 
     $sendt = 0; $log = [];
     $fk = []; foreach (($K['foere_kommuner'] ?? []) as $k => $f) $fk[navn($k)] = $f;   // kommuner, der kun melder glat
-    laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige, &$sendt, &$log) {
+    laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige, $forrige_salt, &$sendt, &$log) {
         foreach ($d as $tok => &$s) {
             if (empty($s['bekraeftet']) || $sendt >= MAX_MAILS) continue;
             $linjer = []; $emne = []; $pkt = [];
             foreach ($s['omr'] as $o) {
                 if (!isset($nu[$o]) && !isset($fk[$o])) continue;
                 $m = $nu[$o] ?? ['status' => '', 'kommune' => $o]; $label = $o === 'Statsveje' ? 'statsvejene' : $o;
-                // 1) der saltes nu – kun ved skift til "salter_nu"
-                if (!empty($s['saltes']) && $m['status'] === 'salter_nu' && ($forrige[$o] ?? '') !== 'salter_nu') {
+                // 1) der saltes nu – kun ved skift til mindst én rute salter_nu
+                if (!empty($s['saltes']) && !empty($m['fordeling']['salter_nu']) && empty($forrige_salt[$o])) {
                     $k = "$o|salt";
                     if (time() - ($s['sendt'][$k] ?? 0) > SALT_PAUSE_H * 3600) {
                         $linjer[] = "• Der saltes nu i $label."; $pkt[] = ["Der saltes nu i $label", 'salt'];

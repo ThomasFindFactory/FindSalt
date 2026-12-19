@@ -109,6 +109,11 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
     $nu = []; foreach ($K['kommuner'] as $m) $nu[p_navn($m['kommune'])] = $m;
     $forrige = $st['status'] ?? null;
     $st['status'] = array_map(fn($m) => $m['status'], $nu);
+    // "Der saltes nu" skal udløses af VD's eget live-signal (mindst én rute er salter_nu lige nu) – ikke af
+    // kommunens samlede status (sedlen), som nu kræver en bredere andel af ruterne for at vise "Saltes nu"
+    // (19. dec. 2026). Ellers ville en reel, aktiv saltning i fx 1 ud af 31 ruter aldrig udløse et varsel.
+    $forrige_salt = $st['salter_nu_ruter'] ?? null;
+    $st['salter_nu_ruter'] = array_map(fn($m) => !empty($m['fordeling']['salter_nu']), $nu);
     if ($forrige === null) { p_jsave($P_STATE, $st); return ['init' => true]; }
 
     $tz = new DateTimeZone('Europe/Copenhagen');
@@ -118,7 +123,7 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
     $keys = p_keys($P_KEYS);
     $sendt = 0; $fjernet = 0;
 
-    p_laas($P_SUBS, function (&$d) use ($K, $nu, $forrige, $keys, $idag, $nu_min, &$sendt, &$fjernet) {
+    p_laas($P_SUBS, function (&$d) use ($K, $nu, $forrige, $forrige_salt, $keys, $idag, $nu_min, &$sendt, &$fjernet) {
         foreach ($d as $id => &$s) {
             if ($sendt >= P_MAX) break;
             $linjer = []; $titel = null; $haster = false;
@@ -139,8 +144,8 @@ function push_tjek($P_SUBS, $P_STATE, $P_KEYS, $K = null) {
                         break;
                     }
                 }
-                // 2) der saltes nu – ved skift til salter_nu, højst hver 12. time
-                if (!empty($s['saltes']) && $m && $m['status'] === 'salter_nu' && ($forrige[$o] ?? '') !== 'salter_nu') {
+                // 2) der saltes nu – ved skift til mindst én rute salter_nu, højst hver 12. time
+                if (!empty($s['saltes']) && $m && !empty($m['fordeling']['salter_nu']) && empty($forrige_salt[$o])) {
                     $k = "$o|salt";
                     if (time() - ($s['sendt'][$k] ?? 0) > P_SALT_PAUSE_H * 3600) {
                         $s['sendt'][$k] = time();
