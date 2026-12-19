@@ -460,7 +460,14 @@ if ($handling === 'feedback') {
         send(ADMIN, $emne, $txt, mail_html("Testsvar – $navn", $streg . ' · Samlet ' . $v($f['samlet']), $pk, ['Åbn i admin', SELF_URL . '?a=admin&fane=feedback'], $kontakt));
         svar(200, ['ok' => true]);
     }
-    $pk = [['Samlet ' . $v($f['samlet']) . ' · Fast tjek ' . $v($f['fast_tjek']), 'info'], ['Anbefale ' . $v($f['anbefale']) . ' · Betale ' . $v($f['betale']) . ' · Værdi af varsler ' . $v($f['varsler']), 'info']];
+    // Én score pr. linje (ikke flere tal klemt sammen med "·") - nemmere at læse i mailen (Thomas, 19. dec.)
+    $pk = [
+        ['Samlet: ' . $v($f['samlet']), 'info'],
+        ['Fast tjek før turen: ' . $v($f['fast_tjek']), 'info'],
+        ['Anbefale: ' . $v($f['anbefale']), 'info'],
+        ['Betale for Pro: ' . $v($f['betale']), 'info'],
+        ['Værdi af varsler: ' . $v($f['varsler']), 'info'],
+    ];
     foreach (['bedst' => 'Mest tilfreds', 'bedre' => 'Laves bedre', 'tilfoej' => 'Tilføjes'] as $k => $lbl) if ($f[$k]) $pk[] = ["$lbl: " . $f[$k], $k === 'bedst' ? 'salt' : 'glat'];
     send(ADMIN, 'FindSalt.dk feedback: ' . $v($f['samlet']) . ($f['kilde'] ? ' · ' . $f['kilde'] : ''), $txt,
         mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null, $kontakt));
