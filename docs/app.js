@@ -622,6 +622,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // "Saltes nu" (overskrift, nutid) må ikke efterfølges af "For X t siden" (datid) – det modsiger sig selv,
     // selvom tidspunktet er korrekt (status gælder op til 48 t efter seneste registrerede saltning, jf. VD).
     if (a.status === "salter_nu") return "Senest registreret saltning " + when(t) + vk;
+    // Den relative "For X t siden"-formulering er kun præcis/nyttig inden for det første døgn;
+    // over 24 t kan den give et vagt indtryk af "for nylig", selvom det nærmer sig to døgn – så vis intet i stedet (Thomas, 19. dec.).
+    if (hoursSince(t) > 24) return "";
     return ago(t).replace(/^for /, "For ") + vk;
   }
   function subText(a) {
@@ -1484,7 +1487,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.93";
+  const APP_VER = "v1.94";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {

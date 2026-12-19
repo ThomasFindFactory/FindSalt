@@ -70,7 +70,12 @@ def summarize_municipalities(routes, now):
         if counts["ukendt"] == n:
             overall = "ukendt"
         else:
-            overall = next(k for k in ORDER if counts[k] > 0)
+            # Den mest akutte status "vinder" kun, hvis den dækker en meningsfuld andel af kommunens ruter –
+            # én enkelt rute ud af mange må ikke give hele kommunen fx "Saltes nu", når resten er ældre (fund 19. dec.).
+            threshold = min(n, max(config.MUN_STATUS_MIN_COUNT, round(n * config.MUN_STATUS_MIN_SHARE)))
+            overall = next((k for k in ORDER if counts[k] >= threshold), None)
+            if overall is None:   # ingen status når tærsklen (fx meget få ruter, jævnt fordelt) – brug den hyppigste
+                overall = max((k for k in ORDER if counts[k] > 0), key=lambda k: counts[k])
         out[mun] = {
             "kommune": mun,
             "kilder": sorted({r["source"] for r in rs}),

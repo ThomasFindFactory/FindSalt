@@ -44,6 +44,13 @@ SUMMER_MIN_INTERVAL_MIN = 55
 SALTING_NOW_MAX_H = 48      # Vejdirektoratet afslutter "aktiviteter" på Trafikkortet efter 48 timer
 RECENT_H = 12               # "saltet inden for 12 timer"
 WITHIN_H = 48               # "saltet inden for 48 timer"
+
+# Kommunens samlede status (sedlen) skal afspejle en meningsfuld andel af dens ruter, ikke bare én enkelt
+# rute ud af mange – ellers kan sedlen vise "Saltes nu" (rødt), mens næsten alle veje på kortet er gule.
+# En status skal dække mindst denne andel (og mindst dette antal ruter) for at blive kommunens samlede status;
+# ellers falder vi videre til næste, mindre akutte status i ORDER. 19. dec. 2026 (Thomas: sedlen og vejene skal stemme overens).
+MUN_STATUS_MIN_SHARE = 0.10
+MUN_STATUS_MIN_COUNT = 2
 FEED_STALE_H = {            # hvor gammel en hel fil må være, før alt bliver "ukendt"
     # Rutefilerne udgives kun, når der sker noget (set huller på op til 4,6 t om aftenen og 3,3 t om natten, 11.-12. dec. 2026),
     # så en rolig kilde må ikke ligne en ødelagt. Robotten henter stadig hvert 10. min. og appen tjekker selv sin egen alder (3 t).
