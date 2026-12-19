@@ -762,7 +762,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const SEASON_GOAL = 14; // dage – bjælken er fuld efter 14 dage uden saltning
   function daysWithout(a) {
     if (!a || !a.data || a.status === "ukendt" || a.status === "nodata") return null;
-    if (a.status === "salter_nu") return 0;
+    // Bygger kun på den faktiske seneste_saltning, ikke VD's status "Saltes nu" (der kan gælde op til 48 t) –
+    // ellers kan tælleren vise "0 dage/saltet i dag", selvom statuskortet viser en saltning fra i går.
     if (!a.data.seneste_saltning) return null;
     return Math.max(0, Math.floor(hoursSince(a.data.seneste_saltning) / 24));
   }
@@ -1483,7 +1484,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.92";
+  const APP_VER = "v1.93";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
