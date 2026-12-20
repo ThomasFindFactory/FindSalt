@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-20T19:00:43.005262+00:00",
+  "genereret": "2026-12-20T19:10:22.877738+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -141,24 +141,6 @@
       "frysepunkt_c": 0.0,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
-    },
-    {
-      "station_id": "1011",
-      "navn": "Borrevejle",
-      "lat": 55.648342,
-      "lon": 11.927539,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 1.4,
-      "vejtemperatur_c": 4.7,
-      "vejbane": [
-        "moist",
-        "surfaceWater"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": -0.7,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.7 °C)"
     },
     {
       "station_id": "1012",
@@ -582,42 +564,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.5 °C)"
     },
     {
-      "station_id": "1045",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.4,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 5.0,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1046",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 5.3,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 5.3,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "1048",
       "navn": "Motorring 3 Drænasfalt 3",
       "lat": 55.66849,
@@ -772,21 +718,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -1.1 °C)"
     },
     {
-      "station_id": "1122",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 4.56541,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "1123",
       "navn": null,
       "lat": null,
@@ -797,36 +728,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 4.85645,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1124",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:31:00+00:00",
-      "dugpunkt_c": 4.91118,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1126",
-      "navn": "Gurrevej",
-      "lat": 56.01916,
-      "lon": 12.50347,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:31:00+00:00",
-      "dugpunkt_c": 4.36841,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -847,21 +748,6 @@
       "frysepunkt_c": -0.3,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.3 °C)"
-    },
-    {
-      "station_id": "1161",
-      "navn": "Endrupvej",
-      "lat": 55.997765,
-      "lon": 12.407879,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 4.26893,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
     },
     {
       "station_id": "1162",
@@ -889,36 +775,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:47:00+00:00",
       "dugpunkt_c": 4.41786,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1164",
-      "navn": "Grønholtvej",
-      "lat": 55.94045,
-      "lon": 12.36899,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.7,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.51201,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1166",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.7,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 4.95635,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -1079,24 +935,6 @@
       ],
       "maalt": "2026-12-20T18:50:00+00:00",
       "dugpunkt_c": 5.1,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1225",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 4.8,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -1765,24 +1603,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "1464",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 4.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.7,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "1480",
       "navn": "Trippendalsvej",
       "lat": 55.67481,
@@ -2137,24 +1957,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "1566",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 6.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "1580",
       "navn": "Park Allé / Avedøre Havnevej",
       "lat": 55.657776,
@@ -2197,21 +1999,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:49:00+00:00",
       "dugpunkt_c": 4.27845,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "1612",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.68,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 3.78813,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -2312,24 +2099,6 @@
       "frysepunkt_c": -0.1,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
-    },
-    {
-      "station_id": "1701",
-      "navn": "Hundige Centervej",
-      "lat": 55.600136,
-      "lon": 12.308925,
-      "status": "salt_paa_vejen",
-      "salt_g_m2": 1.4,
-      "vejtemperatur_c": 4.7,
-      "vejbane": [
-        "moist",
-        "surfaceWater"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": -0.7,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.7 °C)"
     },
     {
       "station_id": "1741",
@@ -2755,24 +2524,6 @@
       "frysepunkt_c": -0.06,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
-    },
-    {
-      "station_id": "1826",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 4.9,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
     },
     {
       "station_id": "1830",
@@ -3347,21 +3098,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "2103",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.8,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 4.8,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "2104",
       "navn": null,
       "lat": null,
@@ -3492,21 +3228,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:43:00+00:00",
       "dugpunkt_c": 3.77155,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2113",
-      "navn": "Vindekilde Strandvej v. Ordrup",
-      "lat": 55.821423,
-      "lon": 11.400361,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.7,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:39:00+00:00",
-      "dugpunkt_c": 4.75656,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -3893,36 +3614,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "2283",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:34:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2284",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.3,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:34:00+00:00",
-      "dugpunkt_c": 5.1,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "2285",
       "navn": null,
       "lat": null,
@@ -3938,36 +3629,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "2286",
-      "navn": "Rasteplads Kalvehave",
-      "lat": 55.01358,
-      "lon": 12.11667,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 4.6118,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2287",
-      "navn": "Bogø Grønsundvej",
-      "lat": 54.91337,
-      "lon": 12.05369,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 4.41669,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "2289",
       "navn": null,
       "lat": null,
@@ -3978,66 +3639,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:48:00+00:00",
       "dugpunkt_c": 5.25604,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2290",
-      "navn": "Næstvedvej Faksinge",
-      "lat": 55.117126,
-      "lon": 12.000271,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.9,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 4.31828,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2291",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.8,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2292",
-      "navn": "Køng Næstvedvej",
-      "lat": 55.1268,
-      "lon": 11.81916,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.7,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.61703,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "2293",
-      "navn": "Næstvedvej v/Pumpehus",
-      "lat": 55.07429,
-      "lon": 11.83676,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.6651,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -5112,23 +4713,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
     },
     {
-      "station_id": "3105",
-      "navn": "Roagervej",
-      "lat": 55.262745,
-      "lon": 8.819126,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.39193,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 5.09649,
-      "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
-    },
-    {
       "station_id": "3106",
       "navn": "Brammingborgvej",
       "lat": 55.485405,
@@ -5231,42 +4815,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
     },
     {
-      "station_id": "3126",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 5.4,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3127",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.2,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.5,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3128",
       "navn": "Skudstrup Ø",
       "lat": 55.43456,
@@ -5336,23 +4884,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "3202",
-      "navn": "Abkær",
-      "lat": 55.166668,
-      "lon": 9.29479,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.6337,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 5.40293,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3203",
       "navn": "Sdr.Vilstrup",
       "lat": 55.1938,
@@ -5385,21 +4916,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "3211",
-      "navn": "Tingvadvej ved Elkær bæk",
-      "lat": 55.28386,
-      "lon": 9.2148,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.9,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 4.11912,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3213",
       "navn": "Toftlundvej",
       "lat": 55.239563,
@@ -5425,36 +4941,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:41:00+00:00",
       "dugpunkt_c": 4.8,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3216",
-      "navn": "Langvej ved Biogas, Bevtoft",
-      "lat": 55.22592,
-      "lon": 9.204821,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.3,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 4.51201,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3218",
-      "navn": "Vejkryds ved skibelundbjergvej og Jonsbrovej.",
-      "lat": 55.265926,
-      "lon": 9.11334,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:39:00+00:00",
-      "dugpunkt_c": 4.41222,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -5661,24 +5147,6 @@
       "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
-      "station_id": "3263",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 4.9,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3264",
       "navn": "Kegnæs",
       "lat": 54.87493,
@@ -5691,24 +5159,6 @@
         "wet"
       ],
       "maalt": "2026-12-20T18:45:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3265",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.1,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
       "dugpunkt_c": null,
       "frysepunkt_c": null,
       "risiko": "lav",
@@ -6162,21 +5612,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "3367",
-      "navn": "Lergyden",
-      "lat": 55.37924,
-      "lon": 10.106245,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3369",
       "navn": null,
       "lat": null,
@@ -6292,21 +5727,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 4.8,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3378",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.4,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -6500,23 +5920,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.5 °C)"
     },
     {
-      "station_id": "3424",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.08,
-      "vejbane": [
-        "dry"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.71494,
-      "frysepunkt_c": -0.5,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.5 °C)"
-    },
-    {
       "station_id": "3425",
       "navn": "Hesselsagergårdsvej / Stenmurevej (Lundeborg)",
       "lat": 55.142513,
@@ -6549,23 +5952,6 @@
       "frysepunkt_c": -0.5,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.5 °C)"
-    },
-    {
-      "station_id": "3440",
-      "navn": "Ærø",
-      "lat": 54.876106,
-      "lon": 10.349734,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.76801,
-      "vejbane": [
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.83072,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
     },
     {
       "station_id": "3460",
@@ -6602,21 +5988,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "3500",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.0,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 5.1,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "3502",
       "navn": null,
       "lat": null,
@@ -6642,21 +6013,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:41:00+00:00",
       "dugpunkt_c": 5.05625,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "3504",
-      "navn": "Hoptrup",
-      "lat": 55.192192,
-      "lon": 9.467654,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.4,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 4.6118,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -7187,24 +6543,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
     },
     {
-      "station_id": "4033",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 5.3,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.9,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "4101",
       "navn": "Gimming",
       "lat": 56.492867,
@@ -7560,21 +6898,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "4149",
-      "navn": "Vittenvej",
-      "lat": 56.29191,
-      "lon": 9.976956,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.04941,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "4160",
       "navn": "Bugtrup",
       "lat": 56.3606,
@@ -7768,21 +7091,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
     },
     {
-      "station_id": "4184",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.9,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:34:00+00:00",
-      "dugpunkt_c": 4.6,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "4185",
       "navn": null,
       "lat": null,
@@ -7853,36 +7161,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:48:00+00:00",
       "dugpunkt_c": 4.25707,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "4191",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.6,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "4192",
-      "navn": "Gjessøvej, Silkeborg",
-      "lat": 56.121506,
-      "lon": 9.492962,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.0,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 4.15717,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -8018,21 +7296,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "4225",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.4,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 4.2,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "4227",
       "navn": null,
       "lat": null,
@@ -8133,21 +7396,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 4.2187,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "4235",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.8,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 3.62175,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -8413,24 +7661,6 @@
       ],
       "maalt": "2026-12-20T18:43:00+00:00",
       "dugpunkt_c": 4.76149,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "4304",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.98,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.68504,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -9055,23 +8285,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
     },
     {
-      "station_id": "5026",
-      "navn": "Søby",
-      "lat": 56.059807,
-      "lon": 8.998297,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.2,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.5,
-      "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
-    },
-    {
       "station_id": "5027",
       "navn": "M. Petersens Plantage",
       "lat": 56.083508,
@@ -9416,21 +8629,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "5148",
-      "navn": "Remmerstrandvej",
-      "lat": 56.54113,
-      "lon": 8.508224,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:39:00+00:00",
-      "dugpunkt_c": 5.5,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "5149",
       "navn": null,
       "lat": null,
@@ -9441,21 +8639,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:49:00+00:00",
       "dugpunkt_c": 5.21161,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "5150",
-      "navn": "Torsmindevej/Fjaltring",
-      "lat": 56.49068,
-      "lon": 8.17142,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 5.76166,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -10329,40 +9512,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
     },
     {
-      "station_id": "6100",
-      "navn": "Kyllesbæk",
-      "lat": 57.606647,
-      "lon": 10.410721,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 5.0,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.6,
-      "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
-    },
-    {
-      "station_id": "6102",
-      "navn": "Cloostårnet",
-      "lat": 57.4224,
-      "lon": 10.468651,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 4.4,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.4,
-      "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
-    },
-    {
       "station_id": "6104",
       "navn": null,
       "lat": null,
@@ -10430,23 +9579,6 @@
       "frysepunkt_c": 0.0,
       "risiko": "lav",
       "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
-    },
-    {
-      "station_id": "6108",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 4.8,
-      "vejbane": [
-        "moist"
-      ],
-      "maalt": "2026-12-20T18:40:00+00:00",
-      "dugpunkt_c": 4.5,
-      "frysepunkt_c": -0.4,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.4 °C)"
     },
     {
       "station_id": "6109",
@@ -10786,21 +9918,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "6156",
-      "navn": "Nordre omfartsvej Ådalen Brønderslev",
-      "lat": 57.285534,
-      "lon": 9.957436,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 5.5,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6157",
       "navn": "Asåvej Åkjærvej",
       "lat": 57.15361,
@@ -10950,21 +10067,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
     },
     {
-      "station_id": "6187",
-      "navn": "Holtebakkevej",
-      "lat": 57.16281,
-      "lon": 9.863531,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.1,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 5.2,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6189",
       "navn": "Hjortdalvej",
       "lat": 57.11169,
@@ -10975,36 +10077,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:47:00+00:00",
       "dugpunkt_c": 4.91118,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6190",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.0,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 5.05625,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6191",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.1,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 4.71661,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -11148,42 +10220,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
     },
     {
-      "station_id": "6209",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.1,
-      "vejtemperatur_c": 5.5,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:39:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6210",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "intet_salt_maalt",
-      "salt_g_m2": 0.0,
-      "vejtemperatur_c": 5.4,
-      "vejbane": [
-        "moist",
-        "wet"
-      ],
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": null,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6211",
       "navn": "Håndværkervej permeable",
       "lat": 57.030926,
@@ -11322,21 +10358,6 @@
       "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
     },
     {
-      "station_id": "6227",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.9,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:35:00+00:00",
-      "dugpunkt_c": 5.3,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6228",
       "navn": null,
       "lat": null,
@@ -11362,36 +10383,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 5.35594,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6231",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:37:00+00:00",
-      "dugpunkt_c": 5.21056,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6232",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.5,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 4.61542,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -11442,21 +10433,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "6237",
-      "navn": "Amtoftvej",
-      "lat": 57.01006,
-      "lon": 8.95731,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.2,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 5.3,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6238",
       "navn": null,
       "lat": null,
@@ -11467,21 +10443,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 5.31035,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6239",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:36:00+00:00",
-      "dugpunkt_c": 4.91577,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
@@ -11944,21 +10905,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "6447",
-      "navn": "Dannerhøj",
-      "lat": 57.22972,
-      "lon": 10.229329,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.6,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:39:00+00:00",
-      "dugpunkt_c": 5.1,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6448",
       "navn": "Voergaardsvej",
       "lat": 57.23727,
@@ -11989,21 +10935,6 @@
       "risiko_grund": ""
     },
     {
-      "station_id": "6450",
-      "navn": null,
-      "lat": null,
-      "lon": null,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 4.8,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 5.11077,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
       "station_id": "6451",
       "navn": "Tylstrupvej",
       "lat": 57.1901,
@@ -12029,21 +10960,6 @@
       "vejbane": null,
       "maalt": "2026-12-20T18:45:00+00:00",
       "dugpunkt_c": 5.01098,
-      "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
-    },
-    {
-      "station_id": "6520",
-      "navn": "Skyumvej",
-      "lat": 56.87028,
-      "lon": 8.62242,
-      "status": "maaler_ikke_salt",
-      "salt_g_m2": null,
-      "vejtemperatur_c": 5.4,
-      "vejbane": null,
-      "maalt": "2026-12-20T18:38:00+00:00",
-      "dugpunkt_c": 4.6118,
       "frysepunkt_c": null,
       "risiko": "lav",
       "risiko_grund": ""
