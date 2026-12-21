@@ -1060,6 +1060,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (state === "granted") { locate(true); return; }
     if (DESK) return;
     if (state === "denied" || !(store("fs.type") || store("fs.typeAsked"))) { noPos(); return; }   // telefon: vent med at spørge, til brugertypen er valgt
+    // Browseren siger ikke klart "granted" (fx iPhone med "Spørg hver gang" slået til under Indstillinger):
+    // spørg så kun automatisk denne ene gang nogensinde, ellers popper telefonens tilladelsesboks op ved hvert
+    // besøg (Thomas, 21. dec. – "den spørger ofte"). Herefter må brugeren selv trykke "Find mig".
+    if (store("fs.autoLocTried")) { noPos(); return; }
+    store("fs.autoLocTried", true);
     locate(true);
   }
   // ---------- mobil/app: kortet først ----------
@@ -1490,7 +1495,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.96";
+  const APP_VER = "v1.97";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
