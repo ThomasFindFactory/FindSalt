@@ -501,10 +501,10 @@ details.more > summary::-webkit-details-marker { display: none; }
 @media (max-width: 599px) { .fresh .lg { display: none; } .fresh .sh { display: inline; } .fresh { align-items: flex-start; } .fresh .dot { margin-top: 5px; } }
 /* Neutral glatføre-linje (intet glat meldt) – grå, så kun glat lyser isblåt */
 .card .foere.foere-ok, .big .foere.foere-ok { background: #eef0f1; color: #5d636b; font-weight: 500; }
-/* "Ingen oplysninger om glatføre": ikke en status, bare manglende data – vises diskret uden badge/ikon,
-   da den ellers gentages ordret på hvert kort (19. dec: finjustering ønsket af Thomas). */
-.card .foere.foere-nodata, .big .foere.foere-nodata, .m-foere.foere-nodata { display: block; background: none; padding: 0; margin-top: 2px;
-  color: var(--muted); font-size: 12px; font-weight: 400; }
+/* "Ingen oplysninger om glatføre": isblå badge som selve glatføre-funktionen (ikke grå), så det er tydeligt,
+   at FindSalt også tjekker/dækker denne information (21. dec., Thomas bad om den gamle isblå farve tilbage –
+   erstatter den diskrete grå tekst-variant fra 19. dec.). */
+.card .foere.foere-nodata, .big .foere.foere-nodata, .m-foere.foere-nodata { background: #eef6fd; color: #134e7c; font-weight: 500; }
 /* Rediger mine områder: valgte områder øverst med ✕ */
 .sel-h { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5d636b; margin: 18px 0 8px; }
 .sel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
