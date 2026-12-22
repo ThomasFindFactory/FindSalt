@@ -12,7 +12,7 @@ crons = ["2,12,22,32,42,52 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "findsalt-push"
-database_id = "SÆTTES_EFTER_OPRETTELSE"
+database_id = "d6449850-50fe-4491-92ff-711817501fe5"
 
 # Hemmeligheder sættes IKKE her, men med `wrangler secret put <navn>`:
 #   PUSH_VAPID_PRIVATE_JWK  – den eksisterende private VAPID-nøgle fra one.com, som JWK (se migrate/README.md)
