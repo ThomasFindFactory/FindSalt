@@ -7,7 +7,7 @@
 //   POST ?a=stop         {endpoint}
 //   GET  ?a=besked&ep=   seneste besked til denne telefon (service worker henter den, når der kommer et push)
 //   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
-//   GET  ?a=tjek         kaldes fra varsler.php?a=tjek (cron hvert 10. min.)
+//   GET  ?a=tjek         LUKKET 22. dec. 2026 – flyttet til Cloudflare Worker (findsalt-push), svarer 410
 //
 // Beskeden sendes uden indhold: telefonen får et "prik" og henter selv teksten her. Så skal vi ikke kryptere indhold.
 
@@ -220,7 +220,12 @@ function p_email_ok($e) { return is_string($e) && strlen($e) < 190 && preg_match
 
 if ($a === 'key') p_svar(200, ['key' => p_keys($P_KEYS)['pub']]);
 
-if ($a === 'tjek') p_svar(200, push_tjek($P_SUBS, $P_STATE, $P_KEYS));
+// Lukket 22. dec. 2026 (teknisk audit): push-afsendelse er flyttet til Cloudflare Workeren
+// (findsalt-push), og varsler.php kalder bevidst ikke længere denne rute (se varsler.php).
+// Ruten stod åben uden hemmelighed, selvom intet legitimt længere kaldte den – lukket helt
+// i stedet for at tilføje en hemmelighed, da den er overflødig. push_tjek()-funktionen og
+// push.json/push-state.json/push-vapid.json rører vi ikke (se note ved varsler.php?a=tjek).
+if ($a === 'tjek') p_svar(410, ['ok' => false, 'fejl' => 'flyttet til Cloudflare Worker']);
 
 if ($method === 'POST' && $a === 'abonner') {
     $b = p_body(); $ep = $b['sub']['endpoint'] ?? '';

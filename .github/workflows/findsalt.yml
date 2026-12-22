@@ -74,4 +74,4 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "Cloudflare-secrets mangler – springer udgivelse over"; exit 0
           fi
-          npx --yes wrangler@3 pages deploy docs --project-name=findsalt --branch=main --commit-dirty=true || echo "Cloudflare-udgivelse fejlede (ikke kritisk, prøver igen om 10 min)"
+          npx --yes wrangler@3.114.17 pages deploy docs --project-name=findsalt --branch=main --commit-dirty=true || echo "Cloudflare-udgivelse fejlede (ikke kritisk, prøver igen om 10 min)"

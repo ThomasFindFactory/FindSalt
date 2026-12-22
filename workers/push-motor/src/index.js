@@ -7,7 +7,10 @@
 //   POST ?a=stop         {endpoint}
 //   GET  ?a=besked&ep=   seneste besked til denne telefon
 //   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
-//   GET  ?a=tjek         manuelt tjek (normalt kører det på cron-triggeren nedenfor, ikke denne rute)
+//   GET  ?a=tjek&n=...   manuelt tjek (normalt kører det på cron-triggeren nedenfor, ikke denne rute) –
+//                        kræver hemmeligheden i TJEK_SECRET (wrangler secret put), ellers 403. Tilføjet
+//                        22. dec. 2026 efter teknisk audit: uden dette kunne hvem som helst udefra kalde
+//                        ruten (dog uden effekt oftere end hvert 110. sekund pga. køletiden i pushTjek).
 //
 // VIGTIGT ved migrering: VAPID-nøglerne skal være DE SAMME som på one.com (PUSH_VAPID_PRIVATE_JWK/
 // PUSH_VAPID_PUBLIC_B64U, sat som secrets) – ellers mister alle eksisterende abonnenter deres push og skal
@@ -260,7 +263,10 @@ export default {
 
     if (a === "key") return svar(req, 200, { key: env.PUSH_VAPID_PUBLIC_B64U });
 
-    if (a === "tjek") return svar(req, 200, await pushTjek(env));
+    if (a === "tjek") {
+      if (!env.TJEK_SECRET || url.searchParams.get("n") !== env.TJEK_SECRET) return svar(req, 403, { ok: false });
+      return svar(req, 200, await pushTjek(env));
+    }
 
     if (req.method === "POST" && a === "abonner") {
       const b = await req.json().catch(() => ({}));
