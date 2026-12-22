@@ -130,7 +130,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (a.times >= FB_ASK_AT.length || (v.n || 0) < FB_ASK_AT[a.times]) return;
       if (location.hash.indexOf("feedback") >= 0 || document.querySelector(".ut-back, #askAlert, #fbAsk")) return;
       const el = document.createElement("div"); el.id = "fbAsk"; el.className = "ask-alert"; el.setAttribute("role", "dialog");
-      el.innerHTML = `<p><b>🎁 Vind et års gratis Pro</b><br>Svar på 10 hurtige spørgsmål (2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p>
+      el.innerHTML = `<p><b>💬 Giv feedback – vind et års gratis Pro</b><br>Svar på vores feedback-formular (10 hurtige spørgsmål, 2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p>
         <div class="row"><button class="btn primary" type="button" data-fb="ja">Ja, jeg vil være med</button><button class="btn" type="button" data-fb="senere">Ikke nu</button><button class="btn" type="button" data-fb="nej">Nej tak</button></div>`;
       document.body.appendChild(el);
       track("Feedback", "spurgt", String(a.times + 1));
@@ -2039,7 +2039,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       }
     });
   }
-  const fbCard = () => `<section class="fb-card gift"><p><b>🎁 Vind et års gratis Pro</b><br>Svar på 10 hurtige spørgsmål (2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p><a class="btn primary block" href="#/feedback">Ja, jeg vil være med</a></section>`;
+  const fbCard = () => `<section class="fb-card gift"><p><b>💬 Giv feedback – vind et års gratis Pro</b><br>Svar på vores feedback-formular (10 hurtige spørgsmål, 2 min) og vær med i lodtrækningen – vi trækker lod hver måned til og med april. Din mening former appen.</p><a class="btn primary block" href="#/feedback">Ja, jeg vil være med</a></section>`;
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
