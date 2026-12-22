@@ -232,8 +232,9 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
 
 // ---------- tjek og send ----------
 if ($method === 'GET' && $a === 'tjek') {
-    // Push-beskeder (push.php) tjekkes i samme kørsel – fejl her må aldrig stoppe mailene
-    if (file_exists(__DIR__ . '/push.php')) { try { if (!defined('FS_PUSH_LIB')) define('FS_PUSH_LIB', 1); require_once __DIR__ . '/push.php'; $GLOBALS['push_res'] = push_tjek($P_SUBS, $P_STATE, $P_KEYS); } catch (Throwable $e) { error_log('push: ' . $e->getMessage()); } }
+    // Push-beskeder sendes IKKE længere herfra – flyttet til Cloudflare Worker (findsalt-push) i fase 2 trin 2,
+    // 22. dec. 2026. push.json/push-state.json/push-vapid.json ligger stadig i ./data som backup (rør dem ikke),
+    // men push.php kaldes bevidst ikke mere, så der ikke sendes dobbelt. Se workers/push-motor/migrate/README.md.
     header('Content-Type: application/json; charset=utf-8');
     try { selvtest(); fejl_opsummering(); } catch (Throwable $e) { error_log('selvtest: ' . $e->getMessage()); }
     $st = jload($STATE);

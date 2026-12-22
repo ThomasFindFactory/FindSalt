@@ -1704,7 +1704,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ${proBetaList()}`;
   }
   // ---------- Push på telefonen (egen server, ingen tredjepart) ----------
-  const PUSH_URL_DEFAULT = "https://findstel.dk/findsalt/push.php";
+  const PUSH_URL_DEFAULT = "https://findsalt-push.thomas-ff0.workers.dev";
   const pushUrl = () => (CFG && CFG.push && CFG.push.url) || PUSH_URL_DEFAULT;
   const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

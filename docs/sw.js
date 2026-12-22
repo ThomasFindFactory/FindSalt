@@ -1,5 +1,5 @@
 // FindSalt service worker: appen virker offline, men data hentes altid friskt først.
-const CACHE = "findsalt-v150";
+const CACHE = "findsalt-v151";
 const SHELL = ["./", "index.html", "app.css", "app.js", "icon.svg", "manifest.json", "ads.json", "config.json"];
 // Ny version: hent altid friske filer (forbi browserens egen cache) og tag over med det samme.
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
 });
 
 // Push: beskeden kommer uden indhold – hent teksten fra FindSalts server og vis den.
-const PUSH_URL = "https://findstel.dk/findsalt/push.php";
+const PUSH_URL = "https://findsalt-push.thomas-ff0.workers.dev";
 self.addEventListener("push", (e) => {
   e.waitUntil(
     self.registration.pushManager.getSubscription()
