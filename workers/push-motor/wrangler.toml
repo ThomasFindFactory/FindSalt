@@ -1,0 +1,19 @@
+name = "findsalt-push"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Kører på egen klokke i stedet for cron-job.org/varsler.php: tjekker kommuner.json og sender push
+# hvert 10. minut (minut-tallene spredt over timen, så den ikke rammer præcis samme sekund som
+# varslerens eget mail-tjek på one.com – ikke at det gør noget, de to systemer er uafhængige af hinanden).
+[triggers]
+crons = ["2,12,22,32,42,52 * * * *"]
+
+# Udfyldes, når D1-databasen er oprettet (wrangler d1 create findsalt-push).
+[[d1_databases]]
+binding = "DB"
+database_name = "findsalt-push"
+database_id = "SÆTTES_EFTER_OPRETTELSE"
+
+# Hemmeligheder sættes IKKE her, men med `wrangler secret put <navn>`:
+#   PUSH_VAPID_PRIVATE_JWK  – den eksisterende private VAPID-nøgle fra one.com, som JWK (se migrate/README.md)
+#   PUSH_VAPID_PUBLIC_B64U  – den eksisterende offentlige VAPID-nøgle, base64url (samme som i dag, uændret)

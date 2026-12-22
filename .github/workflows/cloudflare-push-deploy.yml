@@ -1,0 +1,35 @@
+# Udgiver push-motoren (Cloudflare Worker) automatisk, når noget under workers/push-motor/ ændres på main.
+# Rører IKKE secrets eller D1-databasens indhold - kun selve Worker-koden.
+# Kræver CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, D1: Edit) og CLOUDFLARE_ACCOUNT_ID som GitHub-secrets.
+name: Cloudflare push-motor (deploy)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/push-motor/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  udgiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/push-motor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Udgiv Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          npx --yes wrangler@3 deploy

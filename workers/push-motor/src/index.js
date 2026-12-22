@@ -1,0 +1,284 @@
+// FindSalt – push-motor på Cloudflare Workers (afløser server/push.php på one.com, fase 2 trin 2).
+// Samme HTTP-kontrakt som push.php, så docs/app.js og docs/sw.js kun skal ændre URL (config.json "push.url"),
+// ikke selve koden. Web Push med VAPID, uden payload – nøjagtig samme model som før.
+//
+//   GET  ?a=key          offentlig VAPID-nøgle
+//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], email, glat, saltes, morgen, tider[], daglig}
+//   POST ?a=stop         {endpoint}
+//   GET  ?a=besked&ep=   seneste besked til denne telefon
+//   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
+//   GET  ?a=tjek         manuelt tjek (normalt kører det på cron-triggeren nedenfor, ikke denne rute)
+//
+// VIGTIGT ved migrering: VAPID-nøglerne skal være DE SAMME som på one.com (PUSH_VAPID_PRIVATE_JWK/
+// PUSH_VAPID_PUBLIC_B64U, sat som secrets) – ellers mister alle eksisterende abonnenter deres push og skal
+// tilmelde sig igen (se migrate/README.md).
+
+const APP_URL = "https://findsalt.dk/";
+const DATA_URLS = ["https://findsalt.dk/data/kommuner.json", "https://thomasfindfactory.github.io/FindSalt/data/kommuner.json"];
+const CONTACT = "mailto:info@findfactory.dk";
+const STALE_H = 3;
+const SALT_PAUSE_H = 12;
+const MORGEN = "05:30";
+const MAX_PR_KOERSEL = 500; // ikke længere en hård grænse fra webhotellet, men holdt som fornuftigt loft pr. kørsel
+const ALLOWED_ORIGINS = ["https://findsalt.dk", "https://www.findsalt.dk", "https://thomasfindfactory.github.io", "https://findsalt.pages.dev"];
+
+// ---------- hjælpefunktioner ----------
+function b64u(buf) {
+  const bytes = buf instanceof ArrayBuffer ? new Uint8Array(buf) : buf;
+  let s = ""; for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64uToBytes(s) {
+  const p = "=".repeat((4 - (s.length % 4)) % 4);
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + p);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+async function sha256Hex(s) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function subId(endpoint) { return (await sha256Hex(String(endpoint))).slice(0, 32); }
+function navn(k) { return String(k ?? "").replace(/\s+Kommune$/u, "").trim(); }
+function epOk(ep) { return typeof ep === "string" && ep.length < 1000 && /^https:\/\/[a-z0-9.\-]+(:\d+)?\//i.test(ep); }
+function emailOk(e) { return typeof e === "string" && e.length < 190 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+function j(v, fallback) { try { return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
+
+function corsHeaders(req) {
+  const origin = req.headers.get("Origin") || "";
+  const h = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  if (ALLOWED_ORIGINS.includes(origin)) { h.set("Access-Control-Allow-Origin", origin); h.set("Vary", "Origin"); h.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS"); h.set("Access-Control-Allow-Headers", "Content-Type"); }
+  return h;
+}
+function svar(req, code, data) { return new Response(JSON.stringify(data), { status: code, headers: corsHeaders(req) }); }
+
+// ---------- VAPID (nøglerne importeres fra secrets, genereres IKKE her – se migrate/README.md) ----------
+async function vapidPrivateKey(env) {
+  return crypto.subtle.importKey("jwk", JSON.parse(env.PUSH_VAPID_PRIVATE_JWK), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+}
+// WebCrypto's ECDSA-signatur for P-256 er allerede rå r||s (64 byte, IEEE P1363) – ingen DER-konvertering nødvendig,
+// modsat PHP's openssl (deraf p_der2raw() i push.php, som vi IKKE skal bruge her).
+async function vapidJwt(aud, privateKey) {
+  const h = b64u(new TextEncoder().encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const c = b64u(new TextEncoder().encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: CONTACT })));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, privateKey, new TextEncoder().encode(`${h}.${c}`));
+  return `${h}.${c}.${b64u(sig)}`;
+}
+// Send et tomt push. Returnerer HTTP-status (201 = ok, 404/410 = abonnementet findes ikke mere).
+async function sendPush(endpoint, env, urgency = "normal") {
+  let u; try { u = new URL(endpoint); } catch (e) { return 0; }
+  if (u.protocol !== "https:") return 0;
+  const aud = `${u.protocol}//${u.host}`;
+  const privateKey = await vapidPrivateKey(env);
+  const jwt = await vapidJwt(aud, privateKey);
+  try {
+    const r = await fetch(endpoint, { method: "POST", headers: { TTL: "21600", Urgency: urgency, "Content-Length": "0", Authorization: `vapid t=${jwt}, k=${env.PUSH_VAPID_PUBLIC_B64U}` } });
+    if (!r.ok && r.status !== 404 && r.status !== 410) console.error(`push HTTP ${r.status} ${u.host}`);
+    return r.status;
+  } catch (e) { console.error(`push fejl ${u.host}: ${e.message}`); return 0; }
+}
+
+// ---------- tjek: kommuner.json → beskeder → afsendelse (svarer til push_tjek() i push.php) ----------
+function foereFor(K, omrNavn) {
+  for (const src of [K.kommuner || {}, K.foere_kommuner || {}]) {
+    for (const [k, v] of Object.entries(src)) {
+      const f = v && typeof v === "object" && "kommune" in v ? v.foere ?? null : v;
+      if (navn(k) === omrNavn && f) return f;
+    }
+  }
+  return null;
+}
+async function getState(db) {
+  const row = await db.prepare("SELECT value FROM kv_state WHERE key = 'push'").first();
+  return row ? j(row.value, {}) : {};
+}
+async function saveState(db, st) {
+  await db.prepare("INSERT INTO kv_state (key, value) VALUES ('push', ?1) ON CONFLICT(key) DO UPDATE SET value = ?1").bind(JSON.stringify(st)).run();
+}
+async function fetchKommuner(env) {
+  for (const url of [env.FS_DATA_URL || null, ...DATA_URLS].filter(Boolean)) {
+    try {
+      const r = await fetch(`${url}?t=${Date.now()}`, { cf: { cacheTtl: 0 } });
+      if (!r.ok) continue;
+      const data = await r.json();
+      if (data && data.kommuner) return data;
+    } catch (e) { /* prøv næste kilde */ }
+  }
+  return null;
+}
+async function pushTjek(env, { force } = {}) {
+  const db = env.DB;
+  const st = await getState(db);
+  if (!force && st.sidst && Date.now() / 1000 - st.sidst < 110) return { sprunget: "for tidligt" };
+  st.sidst = Date.now() / 1000;
+
+  const K = await fetchKommuner(env);
+  if (!K) { await saveState(db, st); return { fejl: "ingen data" }; }
+  if ((Date.now() - new Date(K.genereret).getTime()) / 3600000 > STALE_H) { await saveState(db, st); return { fejl: "data for gamle" }; }
+
+  const nu = {}; for (const m of K.kommuner) nu[navn(m.kommune)] = m;
+  const forrige = st.status || null;
+  st.status = Object.fromEntries(Object.entries(nu).map(([o, m]) => [o, m.status]));
+  // "Der saltes nu" skal udløses af VD's eget live-signal (mindst én rute er salter_nu lige nu) – ikke af
+  // kommunens samlede status (sedlen), som kræver en bredere andel af ruterne for at vise "Saltes nu"
+  // (samme regel som push.php fik 19. dec. 2026 – se claude/FindSalt-push-morgen.md).
+  const forrigeSalt = st.salter_nu_ruter || null;
+  st.salter_nu_ruter = Object.fromEntries(Object.entries(nu).map(([o, m]) => [o, !!(m.fordeling && m.fordeling.salter_nu)]));
+  if (forrige === null) { await saveState(db, st); return { init: true }; }
+
+  // Lokal tid (Europe/Copenhagen) bygges manuelt af Date-komponenter, ikke en UTC ISO-streng,
+  // så "idag"/"nuMin" matcher dansk tid uanset Workerens egen UTC-klokke.
+  const lokal = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Copenhagen" }));
+  const pad = (n) => String(n).padStart(2, "0");
+  const idagStr = `${lokal.getFullYear()}-${pad(lokal.getMonth() + 1)}-${pad(lokal.getDate())}`;
+  const nuMin = lokal.getHours() * 60 + lokal.getMinutes();
+
+  const { results: subs } = await db.prepare("SELECT * FROM subs").all();
+  let sendt = 0, fjernet = 0;
+  const opdateringer = [], sletninger = [];
+
+  for (const row of subs) {
+    if (sendt >= MAX_PR_KOERSEL) break;
+    const s = { ...row, omr: j(row.omr, []), tider: j(row.tider, []), tider_sendt: j(row.tider_sendt, {}), sendtMap: j(row.sendt, {}) };
+    let linjer = [], titel = null, haster = false;
+
+    for (const o of s.omr) {
+      const label = o === "Statsveje" ? "statsvejene" : o;
+      const m = nu[o] || null;
+      // 1) glat – ny melding fra kommunen
+      if (s.glat) {
+        const f = o === "Statsveje" ? (m && m.foere) || null : foereFor(K, o);
+        for (const x of [f && f.veje, f && f.cykelstier]) {
+          if (!x || x.status !== "glat") continue;
+          const key = `${o}|glat|${x.tidspunkt || ""}`;
+          if (s.sendtMap[key]) continue;
+          s.sendtMap[key] = Date.now() / 1000;
+          linjer.push(`Glatføre i ${label}: ${x.tekst || "vinterføre"}`);
+          titel = titel || `⚠ Glatføre i ${label}`; haster = true;
+          break;
+        }
+      }
+      // 2) der saltes nu – ved skift til mindst én rute salter_nu, højst hver 12. time
+      if (s.saltes && m && m.fordeling && m.fordeling.salter_nu && !(forrigeSalt && forrigeSalt[o])) {
+        const key = `${o}|salt`;
+        if (Date.now() / 1000 - (s.sendtMap[key] || 0) > SALT_PAUSE_H * 3600) {
+          s.sendtMap[key] = Date.now() / 1000;
+          linjer.push(`Der saltes nu i ${label}.`);
+          titel = titel || `Der saltes nu i ${label}`;
+        }
+      }
+    }
+    // 3) morgenvarsel/egne tidspunkter – vindue 90 min pr. tidspunkt
+    let tider = s.morgen ? [MORGEN] : [];
+    for (const tt of s.tider) if (/^([01]\d|2[0-3]):[0-5]\d$/.test(tt) && !tider.includes(tt)) tider.push(tt);
+    tider = tider.slice(0, 4);
+    let aktuel = null;
+    for (const tt of tider) {
+      const tm = parseInt(tt.slice(0, 2), 10) * 60 + parseInt(tt.slice(3, 5), 10);
+      if (nuMin >= tm && nuMin < tm + 90 && (s.tider_sendt[tt] || "") !== idagStr && !(tt === MORGEN && s.morgen_sendt === idagStr)) { aktuel = tt; break; }
+    }
+    if (aktuel !== null) {
+      const timeA = parseInt(aktuel.slice(0, 2), 10);
+      const hils = timeA < 10 ? "God morgen" : timeA < 17 ? "Hej" : "God aften";
+      const nat = timeA < 10 ? "i nat" : "i dag";
+      const mL = [];
+      for (const o of s.omr) {
+        const label = o === "Statsveje" ? "statsvejene" : o;
+        const f = o === "Statsveje" ? (nu[o] && nu[o].foere) || null : foereFor(K, o);
+        if ((f && f.veje && f.veje.status) === "glat" || (f && f.cykelstier && f.cykelstier.status) === "glat") { mL.push(`Glatføre i ${label}`); continue; }
+        const t = nu[o] && nu[o].seneste_saltning;
+        if (t && Date.now() - new Date(t).getTime() < 12 * 3600000 && Date.now() / 1000 - (s.sendtMap[`${o}|salt`] || 0) > 3 * 3600) mL.push(`Saltet ${nat} i ${label}`);
+      }
+      s.tider_sendt[aktuel] = idagStr; if (aktuel === MORGEN) s.morgen_sendt = idagStr;
+      if (mL.length) { linjer.unshift(mL.join(" · ")); titel = `${hils} – tjek vejen, før du kører`; }
+      else if (!linjer.length && s.daglig && s.omr.length) {
+        const navne = s.omr.map((o) => (o === "Statsveje" ? "statsvejene" : o));
+        const sidste = navne.pop();
+        linjer.unshift(`Intet nyt – ingen glatføre og ingen saltning i ${navne.length ? navne.join(", ") + " og " + sidste : sidste}`);
+        titel = `${hils} – tjek vejen, før du kører`;
+      }
+    }
+    if (!linjer.length) continue;
+    s.sendtMap = Object.fromEntries(Object.entries(s.sendtMap).filter(([, v]) => Date.now() / 1000 - v < 30 * 86400));
+    const besked = { titel, tekst: linjer.join("\n"), tid: new Date().toISOString(), url: APP_URL };
+    const code = await sendPush(s.endpoint, env, haster ? "high" : "normal");
+    if (code === 404 || code === 410) { sletninger.push(s.id); fjernet++; continue; }
+    if (code >= 200 && code < 300) sendt++;
+    opdateringer.push({ id: s.id, tider_sendt: s.tider_sendt, morgen_sendt: s.morgen_sendt, sendt: s.sendtMap, besked });
+  }
+
+  const stmts = [];
+  for (const o of opdateringer) stmts.push(db.prepare("UPDATE subs SET tider_sendt=?1, morgen_sendt=?2, sendt=?3, besked=?4, opdateret=?5 WHERE id=?6")
+    .bind(JSON.stringify(o.tider_sendt), o.morgen_sendt, JSON.stringify(o.sendt), JSON.stringify(o.besked), new Date().toISOString(), o.id));
+  for (const id of sletninger) stmts.push(db.prepare("DELETE FROM subs WHERE id=?1").bind(id));
+  if (stmts.length) await db.batch(stmts);
+  await saveState(db, st);
+  return { sendt, fjernet };
+}
+
+// ---------- HTTP ----------
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const a = url.searchParams.get("a") || "";
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) });
+
+    if (a === "key") return svar(req, 200, { key: env.PUSH_VAPID_PUBLIC_B64U });
+
+    if (a === "tjek") return svar(req, 200, await pushTjek(env));
+
+    if (req.method === "POST" && a === "abonner") {
+      const b = await req.json().catch(() => ({}));
+      const ep = (b.sub && b.sub.endpoint) || "";
+      if (!epOk(ep)) return svar(req, 400, { ok: false, fejl: "ugyldigt abonnement" });
+      const email = String(b.email || "").trim();
+      if (!emailOk(email)) return svar(req, 400, { ok: false, fejl: "ugyldig e-mail" });
+      const omr = [...new Set((b.omr || []).map((o) => String(o).replace(/[^\p{L}\p{N} \-.]/gu, "").slice(0, 40)).filter(Boolean))].slice(0, 30);
+      if (!omr.length) return svar(req, 400, { ok: false, fejl: "vælg mindst ét område" });
+      const id = await subId(ep);
+      const old = await env.DB.prepare("SELECT tider_sendt, sendt, oprettet, morgen_sendt FROM subs WHERE id=?1").bind(id).first();
+      const tider = [...new Set((b.tider || []).filter((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t))))].slice(0, 3);
+      const now = new Date().toISOString();
+      await env.DB.prepare(`INSERT INTO subs (id, endpoint, omr, email, glat, saltes, morgen, daglig, tider, tider_sendt, morgen_sendt, sendt, oprettet, opdateret)
+        VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?13)
+        ON CONFLICT(id) DO UPDATE SET endpoint=?2, omr=?3, email=?4, glat=?5, saltes=?6, morgen=?7, daglig=?8, tider=?9, opdateret=?13`)
+        .bind(id, ep, JSON.stringify(omr), email, b.glat ? 1 : 0, b.saltes ? 1 : 0, b.morgen ? 1 : 0, b.daglig ? 1 : 0, JSON.stringify(tider),
+          old ? old.tider_sendt : "{}", old ? old.morgen_sendt : "", old ? old.sendt : "{}", now).run();
+      return svar(req, 200, { ok: true, id });
+    }
+
+    if (req.method === "POST" && a === "stop") {
+      const b = await req.json().catch(() => ({}));
+      await env.DB.prepare("DELETE FROM subs WHERE id=?1").bind(await subId(b.endpoint || "")).run();
+      return svar(req, 200, { ok: true });
+    }
+
+    if (a === "besked") {
+      const id = await subId(url.searchParams.get("ep") || "");
+      const row = await env.DB.prepare("SELECT besked FROM subs WHERE id=?1").bind(id).first();
+      const bsk = row && j(row.besked, null);
+      return svar(req, 200, bsk ? { titel: bsk.titel, tekst: bsk.tekst, url: bsk.url } : { titel: "FindSalt.dk", tekst: "Tjek vejen, før du kører.", url: APP_URL });
+    }
+
+    if (req.method === "POST" && a === "test") {
+      const b = await req.json().catch(() => ({}));
+      const id = await subId(b.endpoint || "");
+      const row = await env.DB.prepare("SELECT test_sendt FROM subs WHERE id=?1").bind(id).first();
+      if (!row) return svar(req, 404, { ok: false, fejl: "ukendt" });
+      const t = j(row.test_sendt, []).filter((v) => Date.now() / 1000 - v < 3600);
+      if (t.length >= 3) return svar(req, 429, { ok: false, fejl: "for mange" });
+      t.push(Date.now() / 1000);
+      const besked = { titel: "Push virker 👍", tekst: "Sådan ser en besked fra FindSalt.dk ud. Tjek vejen, før du kører.", tid: new Date().toISOString(), url: APP_URL };
+      await env.DB.prepare("UPDATE subs SET test_sendt=?1, besked=?2 WHERE id=?3").bind(JSON.stringify(t), JSON.stringify(besked), id).run();
+      const code = await sendPush(b.endpoint || "", env, "high");
+      if (code === 404 || code === 410) { await env.DB.prepare("DELETE FROM subs WHERE id=?1").bind(id).run(); return svar(req, 410, { ok: false, fejl: "abonnement udløbet" }); }
+      return svar(req, code >= 200 && code < 300 ? 200 : 502, { ok: code >= 200 && code < 300, http: code });
+    }
+
+    return svar(req, 404, { ok: false });
+  },
+  // Kører hvert 10. minut i stedet for cron-job.org → varsler.php?a=tjek (push-delen). Mail (varsler.php) kører
+  // videre på one.com, uafhængigt af denne Worker, indtil fase 2 trin 3 (Brevo) er på plads.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pushTjek(env, { force: true }));
+  },
+};
