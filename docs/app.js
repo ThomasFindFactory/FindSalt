@@ -1029,8 +1029,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
-    // Fund 8 (zoom-tuning, 18. dec.): aldrig zoome længere ud end hele Danmark i ét billede.
-    map = L.map(el, { zoomControl: DESK, attributionControl: true, minZoom: 7 }).setView([56.1, 10.4], 7);
+    map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
     map.attributionControl.setPrefix(false);   // ingen "Leaflet"-link – kun de påkrævede kilder
     if (DESK) map.zoomControl.setPosition("topright");
     // Mobil: statuskortet (#mstatus) ligger ovenpå kortet øverst og kan ellers skjule en nyåbnet boks (fund 5). Zoom/pan automatisk, så boksen altid åbner under det.
@@ -1496,7 +1495,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.98";
+  const APP_VER = "v1.99";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
