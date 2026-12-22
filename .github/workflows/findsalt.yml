@@ -57,3 +57,21 @@ jobs:
           git add data/app data/log data/state docs/data || true
           git diff --cached --quiet || git commit -m "Data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push || true
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: "20"
+      - name: Udgiv docs til Cloudflare Pages
+        # Bottens eget commit herover udløser ikke cloudflare-deploy.yml's "push"-hændelse
+        # (GitHub kører ikke andre workflows af et GITHUB_TOKEN-commit), så vi udgiver selv her.
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare-secrets mangler – springer udgivelse over"; exit 0
+          fi
+          npx --yes wrangler@3 pages deploy docs --project-name=findsalt --branch=main --commit-dirty=true || echo "Cloudflare-udgivelse fejlede (ikke kritisk, prøver igen om 10 min)"

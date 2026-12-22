@@ -1,9 +1,16 @@
-# Test af udgivelse til Cloudflare Pages (Direct Upload). Kører kun, når du trykker "Run workflow".
-# Ændrer IKKE findsalt.dk – siden havner på en testadresse (findsalt.pages.dev), indtil vi selv flytter domænet.
+# Udgiver docs/ til Cloudflare Pages (Direct Upload) – automatisk ved hvert push til main,
+# og kan også køres manuelt. Direct Upload tæller ikke mod Cloudflares build-grænse (500/md),
+# så den kan trygt køre hver gang der kommer nyt kode. Selve datarobotten (findsalt.yml) kører
+# sit eget udgivelsestrin bagefter, fordi dens bot-commits ikke udløser denne "push"-hændelse.
+# Udgiver til findsalt.pages.dev (og findsalt.dk, når domænet er sat op som custom domain).
 # Kræver to secrets i GitHub: CLOUDFLARE_API_TOKEN og CLOUDFLARE_ACCOUNT_ID.
-name: Cloudflare test (manuel)
+name: Cloudflare udgivelse
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
   workflow_dispatch: {}
 
 permissions:
