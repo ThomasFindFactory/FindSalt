@@ -1577,21 +1577,28 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <h2>Hvad gemmer vi?</h2>
       <ul>
       <li><b>Besøgsstatistik:</b> anonymt og uden cookies (Matomo) – fx hvilke sider der besøges, hvor længe, og hvilke kommuner der vælges i Mine områder. Intet ID og ingen præcis placering, så det ikke kan føres tilbage til dig. Slå det fra under "Tæl ikke denne enhed" i <a href="#/om">Om data</a>.</li>
-      <li><b>Push-beskeder:</b> telefonens push-adresse, din e-mail samt de områder og tidspunkter, du har valgt. E-mailen bruger vi kun til at kontakte dig – fx hvis push stopper med at virke – og deler den ikke med andre.</li>
-      <li><b>E-mail-varsler:</b> din e-mail, dine områder og dine indstillinger, gemt på vores eget webhotel i EU – kun for at sende varslerne. Ret eller slet på <a href="#/min-side">Min side</a>, eller brug "Afmeld" i hver mail.</li>
+      <li><b>Push-beskeder:</b> telefonens push-adresse, din e-mail samt de områder og tidspunkter, du har valgt. Oplysningerne ligger hos Cloudflare (se "Hvor ligger dine data?" nedenfor). E-mailen bruger vi kun til at kontakte dig – fx hvis push stopper med at virke – og deler den ikke med andre.</li>
+      <li><b>E-mail-varsler:</b> din e-mail, dine områder og dine indstillinger – kun for at sende varslerne. Selve afsendelsen sker via Brevo (en europæisk udbyder af transaktionsmails); lykkes det ikke, sendes mailen i stedet direkte fra vores eget webhotel. Ret eller slet på <a href="#/min-side">Min side</a>, eller brug "Afmeld" i hver mail.</li>
       <li><b>Feedback:</b> dine svar på feedback-skemaet. E-mail er frivillig og bruges kun til den månedlige lodtrækning, medmindre du selv sætter hak i, at vi må skrive til dig om FindSalt.dk.</li>
       <li><b>Kort og scripts:</b> kortet bruger kortfliser fra OpenFreeMap/OpenStreetMap og kortbibliotekerne Leaflet og MapLibre, som hentes fra unpkg.com. Når din browser henter dem, ser disse tjenester din IP-adresse og browsertype – det er sådan internettet virker. Vi sender ingen oplysninger om dig med.</li>
       <li><b>Placering:</b> bruger du "Brug min placering", sender vi kun en afrundet position (ca. 1 km) til OpenStreetMap for at finde din kommune. Vi gemmer den ikke.</li></ul>
       <p>Uanset om du har tilmeldt dig push eller mail-varsler, kan vi også bruge din e-mail til højst 2-3 mails om året – fx ved sæsonstart eller ved vigtige ændringer i FindSalt.dk. Ikke andet, og du kan altid afmelde dig.</p>
+      <h2>Hvor ligger dine data?</h2>
+      <p>FindSalt.dk er vokset ud af ét enkelt webhotel. I dag ligger data og drift fordelt på nogle få, udvalgte leverandører, som alle kun bruges til at drive tjenesten – ingen af dem bruger dine data til deres egne formål:</p>
+      <ul>
+      <li><b>Cloudflare</b> (hosting af selve siden samt push-beskeder og push-abonnenter).</li>
+      <li><b>Brevo</b> (afsendelse af e-mail-varsler) – fransk/europæisk udbyder af transaktionsmails.</li>
+      <li><b>Eget webhotel i EU</b> (mail-abonnenter, reserve for e-mail-afsendelse, feedback og statistik).</li></ul>
+      <p>Alle tre er underlagt GDPR og har egne standard-databehandleraftaler, som er en del af deres almindelige vilkår.</p>
       <h2>Hvor længe gemmer vi det?</h2>
       <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til testperioden er slut, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
       <h2>Deler vi dine data?</h2>
-      <p>Vi sælger aldrig dine oplysninger og bruger ingen cookies til reklame eller sporing. Din e-mail, dine områder og din feedback ligger kun på vores eget webhotel i EU. Men for at siden virker, bruger vi nogle få eksterne tjenester: kortfliser (OpenFreeMap/OpenStreetMap), kortbiblioteker (unpkg.com), og – hvis du slår push til – Apples eller Googles push-tjeneste, som leverer beskeden til din telefon. De kan se din IP-adresse, når din enhed kontakter dem.</p>
+      <p>Vi sælger aldrig dine oplysninger og bruger ingen cookies til reklame eller sporing. Leverandørerne nævnt ovenfor behandler udelukkende data på vores vegne for at drive tjenesten – de er databehandlere, ikke selvstændige modtagere. Derudover bruger vi nogle få eksterne tjenester for at siden virker: kortfliser (OpenFreeMap/OpenStreetMap), kortbiblioteker (unpkg.com), og – hvis du slår push til – Apples eller Googles push-tjeneste, som leverer beskeden til din telefon. De kan se din IP-adresse, når din enhed kontakter dem.</p>
       <p>Hvorfor beder vi om e-mail, når du slår push til? Så vi kan nå dig, hvis push holder op med at virke på din telefon.</p>
       <h2>Dine rettigheder</h2>
       <p>Du kan altid bede om at se, rette eller slette dine oplysninger – skriv til <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk%20-%20mine%20oplysninger">thomas@findfactory.dk</a>. Du kan klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>, hvis du mener, vi behandler dine oplysninger forkert.</p>
       <p class="small"><a href="#/om">Om data</a> · <a href="#/faq">Spørgsmål og svar</a></p>
-      <p class="small">Sidst opdateret: 19. december 2026.</p></div>`;
+      <p class="small">Sidst opdateret: 22. december 2026.</p></div>`;
   }
 
 
