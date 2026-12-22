@@ -115,7 +115,11 @@ async function pushTjek(env, { force } = {}) {
   if (!K) { await saveState(db, st); return { fejl: "ingen data" }; }
   if ((Date.now() - new Date(K.genereret).getTime()) / 3600000 > STALE_H) { await saveState(db, st); return { fejl: "data for gamle" }; }
 
-  const nu = {}; for (const m of K.kommuner) nu[navn(m.kommune)] = m;
+  // RETTET 22. dec. 2026: K.kommuner er et JSON-objekt (navn → data), ikke et array (modsat hvad et array-literal
+  // ellers kunne antyde) – "for...of" på et almindeligt objekt kaster i JS (modsat PHP's foreach, som push.php brugte).
+  // Denne linje fejlede derfor med "K.kommuner is not iterable" ved HVER kørsel siden fase 2 trin 2 gik live –
+  // fundet under forberedelse af belastningstesten (ingen push er sendt via denne Worker før nu).
+  const nu = {}; for (const m of Object.values(K.kommuner)) nu[navn(m.kommune)] = m;
   const forrige = st.status || null;
   st.status = Object.fromEntries(Object.entries(nu).map(([o, m]) => [o, m.status]));
   // "Der saltes nu" skal udløses af VD's eget live-signal (mindst én rute er salter_nu lige nu) – ikke af
