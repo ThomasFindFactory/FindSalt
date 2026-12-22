@@ -1029,7 +1029,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
-    map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
+    // Fund 8 (zoom-tuning, 18. dec.): aldrig zoome længere ud end hele Danmark i ét billede.
+    map = L.map(el, { zoomControl: DESK, attributionControl: true, minZoom: 7 }).setView([56.1, 10.4], 7);
     map.attributionControl.setPrefix(false);   // ingen "Leaflet"-link – kun de påkrævede kilder
     if (DESK) map.zoomControl.setPosition("topright");
     // Mobil: statuskortet (#mstatus) ligger ovenpå kortet øverst og kan ellers skjule en nyåbnet boks (fund 5). Zoom/pan automatisk, så boksen altid åbner under det.
@@ -1088,7 +1089,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   async function flyToArea(name) {
     if (!map) return;
-    if (name === STATSVEJE) { map.setView([56.1, 10.4], 7); return; }
+    if (name === STATSVEJE) { map.flyTo([56.1, 10.4], 7, { duration: 0.6 }); return; }
     const c = store("fs.kpos") || {};
     // Først vores eget kommunepunkt (fra føre-data), så gemt punkt, til sidst den faste liste (KCENTER)
     const own = K && Object.values(K.kommuner).find((m) => norm(m.kommune) === name && m.foere && m.foere.pos);
@@ -1098,20 +1099,20 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Hele kommunen i billedet: tidligere gemt omrids bruges stadig; ellers fast zoom fra listen (10–12)
     const bx = store("fs.kbox2") || {};
     const box = bx[name];
-    if (!box) { if (ll && map && (!FOCUS || FOCUS.name === name)) map.setView(ll, kc ? kc[2] : 11); return; }
-    if (ll && map) map.setView(ll, 11);
+    if (!box) { if (ll && map && (!FOCUS || FOCUS.name === name)) map.flyTo(ll, kc ? kc[2] : 11, { duration: 0.6 }); return; }
+    if (ll && map) map.flyTo(ll, 11, { duration: 0.6 });
     if (box && map && (!FOCUS || FOCUS.name === name)) {
       // Zoom så kommunen fylder billedet – men aldrig længere ud end zoom 10 (ellers ser man halve landsdele)
       // og aldrig tættere på end 12. Et urimeligt stort omrids (forkert opslag) ignoreres.
       // Omridset skal indeholde kommunens eget punkt – ellers har opslaget ramt noget forkert (fx en vej i en anden by)
       const inside = !ll || (ll[0] >= box[0][0] - 0.02 && ll[0] <= box[1][0] + 0.02 && ll[1] >= box[0][1] - 0.02 && ll[1] <= box[1][1] + 0.02);
-      if (!inside) { delete bx[name]; store("fs.kbox2", bx); if (ll) map.setView(ll, 10); return; }
+      if (!inside) { delete bx[name]; store("fs.kbox2", bx); if (ll) map.flyTo(ll, 10, { duration: 0.6 }); return; }
       const big = km(box[0][0], box[0][1], box[1][0], box[1][1]) > 90;
       const mob = window.innerWidth < 900;
       const pad = mob ? [L.point(10, 230), L.point(10, 230)] : [L.point(30, 30), L.point(30, 30)];
       const z = big ? 10 : Math.max(10, Math.min(12, map.getBoundsZoom(box, false, pad[0].add(pad[1]))));
       const c = big && ll ? L.latLng(ll) : L.latLngBounds(box).getCenter();
-      map.setView(c, z);
+      map.flyTo(c, z, { duration: 0.6 });
     }
   }
   async function hereFrom(lat, lon) {
@@ -1327,7 +1328,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const pos = [];
     if (K && !dataIsStale()) Object.values(K.kommuner).concat(Object.values(K.foere_kommuner || {}).map((f) => ({ foere: f }))).forEach((m) => {
       const f = m.foere && m.foere.veje; if (f && f.status === "glat" && m.foere.pos && m.kommune !== STATSVEJE) pos.push(m.foere.pos); });
-    if (pos.length) map.fitBounds(L.latLngBounds(pos), { maxZoom: 9, paddingTopLeft: [30, DESK ? 30 : 230], paddingBottomRight: [30, DESK ? 30 : 260] }); else map.setView([56.1, 10.4], 7);
+    if (pos.length) map.fitBounds(L.latLngBounds(pos), { maxZoom: 9, paddingTopLeft: [30, DESK ? 30 : 230], paddingBottomRight: [30, DESK ? 30 : 260] }); else map.flyTo([56.1, 10.4], 7, { duration: 0.6 });
   }
   // Skjult testvisning af "risiko for glatføre": åbn appen med ?risiko=1 (slå fra med ?risiko=0). Kun for os.
   try { const q = location.search.match(/risiko=([01])/); if (q) store("fs.risiko", q[1] === "1"); } catch (e) { /* */ }
@@ -1482,7 +1483,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       store("fs.pos", { lat: ll[0], lon: ll[1] });
       track("Kort", "position", auto ? "auto" : "knap");
       if (!map) return;
-      if (!(auto && FOCUS && FOCUS.manual)) map.setView(ll, 12);   // et område, man selv har valgt, må den automatiske placering ikke overstyre
+      if (!(auto && FOCUS && FOCUS.manual)) map.flyTo(ll, 12, { duration: 0.6 });   // et område, man selv har valgt, må den automatiske placering ikke overstyre
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#2b6fd6", fillOpacity: 1 }).addTo(map)
         .bindTooltip("Du er her", { permanent: true, direction: "right", offset: [8, 0], className: "me-tip" });
@@ -1495,7 +1496,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.97";
+  const APP_VER = "v1.98";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
