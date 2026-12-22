@@ -20,6 +20,11 @@ const SALT_PAUSE_H = 12;  // højst ét "der saltes nu" pr. område pr. abonnent
 const MAX_MAILS = 300;    // pr. kørsel
 const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
 
+// Brevo API-nøgle m.m. – ligger IKKE i git (se server/secrets.example.php), uploades direkte til webhotellet
+// som server/secrets.local.php. Uden den falder send() automatisk tilbage til PHP's mail() som i dag.
+@include __DIR__ . '/secrets.local.php';
+if (!defined('BREVO_API_KEY')) define('BREVO_API_KEY', '');
+
 $DIR = __DIR__ . '/data';
 if (!is_dir($DIR)) mkdir($DIR, 0750, true);
 if (!file_exists("$DIR/.htaccess")) file_put_contents("$DIR/.htaccess", "Require all denied\n");
@@ -66,9 +71,31 @@ function jload($f) { return file_exists($f) ? (json_decode(file_get_contents($f)
 function jsave($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
 function navn($k) { return trim(preg_replace('/\s+Kommune$/u', '', (string)$k)); }
 function rens($o) { return mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\(\)]/u', '', (string)$o), 0, 40); }
+function fra_dele() { preg_match('/^(.*)<(.+)>$/', FROM, $m); return [trim($m[1] ?? ''), trim($m[2] ?? FROM)]; }
+// Afsendelse via Brevo's transactional-email-API (findstel.dk er domæneautentificeret dér, 22. dec. 2026).
+// Returnerer true/false – fejler stille, så send() kan falde tilbage til PHP's mail().
+function send_brevo($to, $subj, $body, $html = null) {
+    if (!function_exists('curl_init')) return false;
+    [$fra_navn, $fra_mail] = fra_dele();
+    $data = ['sender' => ['name' => $fra_navn, 'email' => $fra_mail], 'to' => [['email' => $to]],
+             'replyTo' => ['email' => ADMIN], 'subject' => $subj, 'textContent' => $body];
+    if ($html !== null) $data['htmlContent'] = $html;
+    $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+        CURLOPT_HTTPHEADER => ['accept: application/json', 'content-type: application/json', 'api-key: ' . BREVO_API_KEY],
+        CURLOPT_POSTFIELDS => json_encode($data, JSON_UNESCAPED_UNICODE),
+    ]);
+    $res = curl_exec($ch); $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    return $res !== false && $kode >= 200 && $kode < 300;
+}
 function send($to, $subj, $body, $html = null) {
-    $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\n";
     $dom = substr(strrchr((string)$to, '@') ?: '@?', 1);   // kun domænet logges, aldrig hele adressen
+    if (BREVO_API_KEY !== '') {
+        if (send_brevo($to, $subj, $body, $html)) return true;
+        flog('mail_brevo', $dom);   // Brevo-kaldet fejlede – prøv PHP's mail() som sikkerhedsnet herunder
+    }
+    $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\n";
     if ($html === null) { $ok = @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h . "Content-Type: text/plain; charset=utf-8\r\n"); if (!$ok) flog('mail', $dom); return $ok; }
     // Både ren tekst og HTML – mail-appen viser den pæne udgave, ældre klienter teksten
     $b = 'fs' . bin2hex(random_bytes(8));
