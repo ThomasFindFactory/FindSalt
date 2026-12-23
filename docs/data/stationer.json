@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-23T00:50:26.009878+00:00",
+  "genereret": "2026-12-23T00:57:51.719061+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -5014,7 +5014,7 @@
       "navn": "Kalvslund",
       "lat": 55.387817,
       "lon": 8.869082,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 4.5,
       "vejbane": [
@@ -5023,8 +5023,8 @@
       "maalt": "2026-12-22T23:51:00+00:00",
       "dugpunkt_c": 4.1,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3105",
@@ -5893,7 +5893,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 4.1,
       "vejbane": [
@@ -5902,8 +5902,8 @@
       "maalt": "2026-12-22T23:51:00+00:00",
       "dugpunkt_c": 3.9,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
@@ -7163,7 +7163,7 @@
       "navn": null,
       "lat": null,
       "lon": null,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": [
@@ -8645,7 +8645,7 @@
       "navn": "Floulev",
       "lat": 56.63792,
       "lon": 8.508269,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.57093,
       "vejbane": [
@@ -8654,8 +8654,8 @@
       "maalt": "2026-12-22T23:51:00+00:00",
       "dugpunkt_c": 4.63245,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5001",
