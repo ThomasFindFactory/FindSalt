@@ -1495,7 +1495,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v1.99";
+  const APP_VER = "v2.00";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2096,7 +2096,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!MINE) return `<h1>Min side</h1><div class="skel"></div><p class="small" id="mineMsg"></p>${typeBox()}${betaProCard()}${pushBox()}${resetBox()}${fbCard()}`;
     const list = myAreas();
     const areaLabel = (n) => (n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n);
-    const p0 = (MINE.push && MINE.push[0]) || null;
+    const p0raw = (MINE.push && MINE.push[0]) || null;
+    const p0 = p0raw ? Object.assign({}, p0raw, { omr: Array.isArray(p0raw.omr) ? p0raw.omr : [] }) : null;
     // Thomas (15. dec.): den lange "Pro – gratis i beta"-pille kunne ikke være på området med Mail/Push-kolonnerne
     // ved siden af og knækkede om i to linjer. Her, hvor "alle områder er gratis i beta" allerede er forklaret lige
     // ovenfor (proAreaNote), er et kort "PRO"-mærke nok - det fylder ikke og knækker ikke, uanset kolonnebredde.
@@ -2199,8 +2200,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const j = await r.json();
         if (r.status === 404) { clearVtok(); render(); return; }
         if (!j.ok) throw new Error();
-        MINE = j; store("fs.varsel", { email: j.email, omr: j.omr, saltes: j.saltes, glat: j.glat, dage: j.dage, nyt: j.nyt, ok: true });
-        addAreasQuiet(j.omr || []);
+        // Sikkerhedsnet (24. dec.): et uventet svar uden "omr" som liste må aldrig vælte resten af siden.
+        MINE = Object.assign({}, j, { omr: Array.isArray(j.omr) ? j.omr : [] });
+        store("fs.varsel", { email: MINE.email, omr: MINE.omr, saltes: MINE.saltes, glat: MINE.glat, dage: MINE.dage, nyt: MINE.nyt, ok: true });
+        addAreasQuiet(MINE.omr);
         track("Min side", "vist", "");
         render();
       } catch (e) { fejl("fejl", "Min side hent"); const m = $("#mineMsg"); if (m) m.textContent = "Vi kunne ikke hente dine varsler lige nu. Prøv igen om lidt."; }

@@ -370,7 +370,7 @@ if ($method === 'GET' && $a === 'hent') {
     foreach (jload(__DIR__ . '/data/push.json') as $p) {
         if (($p['email'] ?? '') === $s['email']) $push[] = ['omr' => $p['omr'] ?? [], 'glat' => !empty($p['glat']), 'saltes' => !empty($p['saltes']), 'morgen' => !empty($p['morgen']), 'daglig' => !empty($p['daglig']), 'tider' => array_values($p['tider'] ?? [])];
     }
-    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => $s['omr'], 'mine_omr' => array_values($s['mine_omr'] ?? []), 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => array_values($s['omr'] ?? []), 'mine_omr' => array_values($s['mine_omr'] ?? []), 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
 }
 if ($method !== 'POST') svar(405, ['ok' => false]);
 
