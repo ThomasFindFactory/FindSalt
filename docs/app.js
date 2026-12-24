@@ -293,7 +293,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const j = await fetch(alertUrl() + "?a=hent&t=" + t, { cache: "no-store" }).then((r) => r.json());
         if (j && j.ok) {
           const omr = fix(j.omr || []);
-          if (omr.length && omr.join("|") !== j.omr.join("|")) {
+          // Sikkerhedsnet (24. dec.): samme slags hul som "Min side"-crashet – j.omr skal aldrig tilgås direkte uden fallback.
+          if (omr.length && omr.join("|") !== (j.omr || []).join("|")) {
             const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ t, handling: "gem", omraader: omr, saltes: j.saltes, glat: j.glat, dage: j.dage }) }).then((x) => x.json());
             if (r.ok) { if (MINE) MINE.omr = omr; store("fs.varsel", { email: j.email, omr, saltes: j.saltes, glat: j.glat, dage: j.dage, ok: true }); }
@@ -1495,7 +1496,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v2.00";
+  const APP_VER = "v2.01";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
