@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-25T00:50:24.246497+00:00",
+  "genereret": "2026-12-25T01:00:48.562219+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -5941,7 +5941,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 4.7,
       "vejbane": [
@@ -5950,8 +5950,8 @@
       "maalt": "2026-12-24T23:51:00+00:00",
       "dugpunkt_c": 5.7,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
@@ -7195,7 +7195,7 @@
       "navn": "Vejlefjord N",
       "lat": 55.70822,
       "lon": 9.576028,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": null,
       "vejbane": [
