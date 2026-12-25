@@ -537,9 +537,12 @@ details.more > summary::-webkit-details-marker { display: none; }
 .lk-sm img { width: 28px; height: 28px; } .lk-sm .lk-name { font-size: 19px; } .lk-sm small { font-size: 12px; margin-top: 3px; }
 .lk-md img { width: 34px; height: 34px; } .lk-md .lk-name { font-size: 20px; } .lk-md small { font-size: 13px; }
 .m-lock { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-/* Størrelser matcher den rigtige header (.brand/.fresh på "Mine områder"/"Min side"/"Om data"), så logo og tekstblok får samme højde (Thomas, 15. dec., røde linjer) */
-.m-lock .lockup .lk-name { font-size: 23px; }
-.m-lock .lockup small { font-size: 12px; margin-top: 3px; }
+/* Størrelser matcher den rigtige header (.brand/.fresh på "Mine områder"/"Min side"/"Om data"), så logo og tekstblok får samme højde (Thomas, 15. dec., røde linjer).
+   25. dec.: logoet her var stadig kun 34px (lk-md's standardstørrelse), mens den rigtige header på mobil er 44px – balancen mellem logo og tekst
+   så derfor anderledes på kortets kort end på "Rediger mine områder" m.fl. (Thomas, 25. dec., side-om-side screenshot). Sat op til samme 44px/29px. */
+.m-lock .lockup img { width: 44px; height: 44px; }
+.m-lock .lockup .lk-name { font-size: 29px; }
+.m-lock .lockup small { font-size: 13px; margin-top: 2px; }
 .m-fresh { display: flex; flex-direction: column; align-items: flex-end; gap: 0; text-align: right; font-size: 12px; line-height: 1.2; white-space: nowrap; }
 .m-fresh .fr-label, .m-fresh .fr-val, .m-fresh small { font-weight: 600; color: var(--ink); font-size: 12px; }
 .m-fresh .sep { display: none; }
