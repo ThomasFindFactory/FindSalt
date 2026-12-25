@@ -622,7 +622,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     if (!t) return "";
-    const vk = a.vejklasse ? " · pr. vejklasse" : "";
+    // 25. dec.: "· pr. vejklasse" var indforstået fagsprog for en almindelig bruger. Nuancen (data gælder vejtype,
+    // ikke den enkelte vej) står allerede forklaret i FAQ'en, så vi dropper tilføjelsen her (Thomas, 25. dec.).
+    const vk = "";
     if (a.status === "ikke_for_nylig") return "Sidst saltet " + when(t) + vk;
     // "Saltes nu" (overskrift, nutid) må ikke efterfølges af "For X t siden" (datid) – det modsiger sig selv,
     // selvom tidspunktet er korrekt (status gælder op til 48 t efter seneste registrerede saltning, jf. VD).
