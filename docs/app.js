@@ -428,14 +428,18 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function renderFresh() {
     const el = $("#fresh");
     if (!K) { el.innerHTML = loadError ? '<span class="dot"></span>Kunne ikke hente data' : ""; el.classList.toggle("stale", !!loadError); return; }
-    const stale = dataIsStale() || Object.values(K.kilder || {}).some((f) => f && f.frisk === false);
+    // Fund 25. dec. (pkt. 12): en baggrundsopdatering, der fejler (fx datakilden midlertidigt nede), satte før ikke
+    // noget synligt – appen viste bare de gamle data videre, som om alt var friskt, helt indtil den normale
+    // "for gammel"-grænse (FEED_STALE_H) ramtes efter flere timer. loadError er sat, når seneste forsøg fejlede,
+    // men ryddes igen, så snart et forsøg lykkes – vi smider aldrig de gamle, stadig brugbare data væk undervejs.
+    const stale = dataIsStale() || Object.values(K.kilder || {}).some((f) => f && f.frisk === false) || !!loadError;
     el.classList.toggle("stale", stale);
     // "Tjekket" = vores seneste kørsel (hvert 10. min. i sæsonen). Vejdirektoratets eget tidspunkt står i værktøjstip og på kommunesiderne.
-    el.title = "Vejdirektoratets data fra " + when(K.data_sidst_opdateret);
+    el.title = loadError ? "Sidste forsøg på at hente nye data fejlede – viser seneste kendte data fra " + when(K.data_sidst_opdateret) : "Vejdirektoratets data fra " + when(K.data_sidst_opdateret);
     // Kort form på mobil ("Opdateret 16.27"), lang form på pc ("App opdateret i dag kl. 16.27").
     const kort = (iso) => (iso && dayKey.format(new Date(iso)) === dayKey.format(new Date()) ? clock(iso) : when(iso));
     const f1 = esc(kort(K.genereret)), f2 = esc(kort(K.data_sidst_opdateret));
-    el.innerHTML = '<span class="dot"></span><span class="fr">' + (stale ? "<b>Data ikke opdateret</b>"
+    el.innerHTML = '<span class="dot"></span><span class="fr">' + (loadError ? "<b>Kunne ikke opdatere – viser seneste kendte data</b>" : stale ? "<b>Data ikke opdateret</b>"
         : '<b class="fr-label">Opdateret: </b><span class="fr-val">FindSalt ' + f1 + '</span><span class="sep"> · </span><small>Vejdirektoratet ' + f2 + "</small>") + "</span>";
     el.setAttribute("role", "button"); el.tabIndex = 0;
     if (!el._info) {
@@ -1496,7 +1500,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v2.03";
+  const APP_VER = "v2.04";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
