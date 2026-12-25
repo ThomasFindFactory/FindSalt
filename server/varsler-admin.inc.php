@@ -26,7 +26,7 @@ h1{font-size:24px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05e
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e0da;border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:8px 10px;border-top:1px solid #e2e0da;vertical-align:top}th{background:#faf9f6;border-top:0}
 input{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:10px;width:100%;max-width:320px;box-sizing:border-box}button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #16181b;background:#16181b;color:#fff;cursor:pointer}
 button.s{background:#fff;color:#b3261e;border-color:#e2b4b0;padding:5px 10px}button.i2{background:#fff;color:#16181b;border-color:#ccc;padding:5px 10px}.n{background:#fff;border-left:4px solid #d9a520;padding:10px 14px;border-radius:8px;margin:12px 0}form.i{display:inline}
-.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts form{margin:0}table.subs td:last-child{min-width:235px}.tw{overflow-x:auto;border-radius:12px}.tw table{border-radius:0}</style>
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts form{margin:0}table.subs td:last-child{min-width:235px}.tw{overflow-x:auto;border-radius:12px}.tw table{border-radius:0}.gi{font-size:12px;color:#888;margin-top:3px}</style>
 <main><p>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span> · admin</p>$body</main></html>";
     exit;
 }
@@ -67,6 +67,7 @@ if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['gensend'] ?? ''))) {
     $d = jload($SUBS);
     if (isset($d[$t]) && empty($d[$t]['bekraeftet'])) {
         send_bekraeft_mail($d[$t]['email'], $t, $d[$t]['omr'] ?? [], !empty($d[$t]['saltes']), !empty($d[$t]['glat']), (int)($d[$t]['dage'] ?? 0), false);
+        laes_med_laas($SUBS, function (&$dd) use ($t) { if (isset($dd[$t])) $dd[$t]['gensendt'] = date('c'); });
         $msg = 'Bekræftelsesmailen er sendt igen til ' . $d[$t]['email'] . '.';
     } else $msg = 'Kunne ikke gensende – abonnenten findes ikke eller er allerede bekræftet.';
 }
@@ -238,7 +239,8 @@ $rows = '';
 uasort($subs, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 foreach ($subs as $t => $s) {
     $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h(str_replace('T', ' ', substr($s['bekraeftet'], 0, 16))) : '<i>nej</i>';
-    $gensendBtn = empty($s['bekraeftet']) ? "<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form>" : '';
+    $gensendtTxt = !empty($s['gensendt']) ? '<div class=gi>Sidst gensendt: ' . $h(str_replace('T', ' ', substr($s['gensendt'], 0, 16))) . '</div>' : '';
+    $gensendBtn = empty($s['bekraeftet']) ? "<div><form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form>$gensendtTxt</div>" : '';
     $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['glat']) ? 'glat ' : '') . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '') . (!empty($s['nyt']) ? ' · sæsonnyt' : '')
         . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
         . "<td><div class=acts>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></div></td></tr>";
