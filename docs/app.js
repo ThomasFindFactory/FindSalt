@@ -618,7 +618,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (a.name === STATSVEJE) return "";
       const st = stationHint(a);
       if (a.foere) return st || "Glatføre meldes stadig";
-      return st || "Kun statsvejene er dækket her";
+      return st || "Her dækker data motorveje og hovedveje";
     }
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     if (!t) return "";
