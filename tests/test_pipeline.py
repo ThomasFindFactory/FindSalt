@@ -82,5 +82,31 @@ class Tests(unittest.TestCase):
         self.assertEqual(eventlog.record_new_events(rs, pub, self.now, state, log), 0)  # ingen dubletter
 
 
+# Beslutning 25. dec. 2026 (lanceringstjekliste, pkt. 5): ansvarsfraskrivelsen må aldrig forsvinde ved en kommende
+# kodeændring, uden at nogen bemærker det. Disse sætninger skal findes ordret i docs/app.js. Hvis en fremtidig
+# tekstændring med vilje omformulerer en af dem, SKAL denne test opdateres i samme ombæring – det er meningen,
+# at det kræver et bevidst valg, ikke at man ved et uheld sletter en linje og aldrig opdager det.
+APP_JS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "app.js")
+
+REQUIRED_DISCLAIMER_PHRASES = [
+    "Vejledende – tjek altid selv vejen.",
+    "FindSalt.dk er vejledende – tjek altid selv vejen.",
+    "\"Ingen saltning\" betyder ikke, at vejen er fri for salt",
+    "\"Ingen glatføre meldt\" betyder ikke, at vejen er sikker",
+]
+
+
+class DisclaimerTests(unittest.TestCase):
+    def test_safety_disclaimer_present_in_app_js(self):
+        with open(APP_JS, encoding="utf-8") as f:
+            js = f.read()
+        for phrase in REQUIRED_DISCLAIMER_PHRASES:
+            self.assertIn(
+                phrase, js,
+                "Ansvarsfraskrivelsen mangler eller er ændret i docs/app.js: '%s' blev ikke fundet. "
+                "Hvis teksten er ændret med vilje, så opdatér REQUIRED_DISCLAIMER_PHRASES i denne test." % phrase,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
