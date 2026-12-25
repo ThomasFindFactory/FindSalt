@@ -1500,7 +1500,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v2.04";
+  const APP_VER = "v2.05";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2290,6 +2290,18 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const r = route();
     document.title = pageTitle(r);
     const v = $("#view");
+    // Fail-safe (25. dec.): total datanedbrud - vi har ALDRIG fået data, og seneste forsøg fejlede (loadError
+    // sat, K stadig null). Adskilt fra den almindelige "viser gamle data"-besked i #fresh (den bruges når vi
+    // HAR data at falde tilbage på); her har vi intet at vise, så vi viser en tydelig besked frem for en
+    // blank/halvt indlæst side, uanset hvilken side man er på vej ind på (fund fra Thomas, 25. dec.).
+    if (loadError && !K) {
+      document.body.classList.remove("mapmode");
+      v.innerHTML = `<div class="notice bad"><h1 style="margin-top:0">FindSalt opdateres</h1>
+        <p>Vi kan ikke hente data lige nu. Det plejer at løse sig selv i løbet af kort tid.</p></div>
+        <button class="btn primary block" onclick="location.reload()">Prøv igen</button>`;
+      document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", false));
+      return;
+    }
     let html = "", bind = null, tab = "home";
     document.body.classList.toggle("mapmode", isMapRoute(r));
     if (r.name !== "vaelg") PICK_KEEP = false;
