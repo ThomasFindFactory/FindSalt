@@ -95,8 +95,18 @@ if (($_GET['fane'] ?? '') === 'fejl') {
     $rows = ''; foreach ($g as $k => $n) $rows .= '<tr><td>' . $h($k) . '</td><td>' . $n . '</td></tr>';
     $sidste = ''; foreach (array_slice(array_reverse($r7), 0, 30) as $x) $sidste .= '<tr><td>' . $h(substr($x['t'], 0, 16)) . '</td><td>' . $h($x['type']) . '</td><td>' . $h($x['d']) . '</td></tr>';
     $sp = function_exists('selvtest') ? selvtest() : [];
-    admin_side('Fejl', $nav('e') . "<h1>Fejl og drift</h1><div class=k><div><b>" . count($r7) . "</b>fejl seneste 7 dage</div><div><b>" . ($sp ? 'FEJL' : 'OK') . "</b>selvtest nu</div></div>"
+    // Drift-overblik (25. dec., opgave 13): robottens seneste kørsel + VD-data-alder, samme tal som ?a=helbred
+    // bruger til UptimeRobot-alarmen – her vist læsbart til Thomas i stedet for som rå JSON.
+    $st = function_exists('jload') && isset($STATE) ? jload($STATE) : [];
+    date_default_timezone_set('Europe/Copenhagen');
+    $robotTxt = empty($st['sidst']) ? 'har aldrig kørt' : date('H:i', $st['sidst']) . ' (' . round((time() - $st['sidst']) / 60) . ' min. siden)';
+    $robotFejl = empty($st['sidst']) || time() - $st['sidst'] > 20 * 60;
+    $dataAlderTxt = empty($st['data_genereret']) ? 'ukendt' : round((time() - strtotime($st['data_genereret'])) / 3600, 1) . ' t';
+    $dataFejl = !empty($st['data_genereret']) && (time() - strtotime($st['data_genereret'])) / 3600 > STALE_H;
+    admin_side('Fejl', $nav('e') . "<h1>Fejl og drift</h1><div class=k><div><b>" . count($r7) . "</b>fejl seneste 7 dage</div><div><b>" . ($sp ? 'FEJL' : 'OK') . "</b>selvtest nu</div>"
+      . "<div><b>" . $h($robotTxt) . "</b>robot sidst kørt</div><div><b>" . $h($dataAlderTxt) . "</b>vejdata-alder</div></div>"
       . ($sp ? "<div class=n>" . $h(implode('; ', $sp)) . "</div>" : '')
+      . (($robotFejl || $dataFejl) ? "<div class=n>" . ($robotFejl ? 'Robotten har ikke kørt de seneste 20 minutter. ' : '') . ($dataFejl ? 'Vejdata er over ' . STALE_H . ' timer gamle.' : '') . "</div>" : '')
       . "<h2>Pr. type (7 dage)</h2>" . ($rows ? "<table><tr><th>Type</th><th>Antal</th></tr>$rows</table>" : '<p>Ingen fejl.</p>')
       . "<h2>Seneste 30</h2>" . ($sidste ? "<table><tr><th>Tid</th><th>Type</th><th>Detalje</th></tr>$sidste</table>" : '<p>Ingen fejl.</p>')
       . "<p><small>Typer: mail = mail kunne ikke afleveres til serverens mailsystem · grænse = en bruger ramte hastighedsgrænsen · push = push-tjeneste svarede med fejl · selvtest = selvtesten fandt noget (healthchecks.io giver alarm).</small></p>");
