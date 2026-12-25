@@ -25,7 +25,8 @@ h1{font-size:24px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05e
 .k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:12px 16px;min-width:140px}.k b{display:block;font-size:26px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e0da;border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:8px 10px;border-top:1px solid #e2e0da;vertical-align:top}th{background:#faf9f6;border-top:0}
 input{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:10px;width:100%;max-width:320px;box-sizing:border-box}button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #16181b;background:#16181b;color:#fff;cursor:pointer}
-button.s{background:#fff;color:#b3261e;border-color:#e2b4b0;padding:5px 10px}button.i2{background:#fff;color:#16181b;border-color:#ccc;padding:5px 10px}.n{background:#fff;border-left:4px solid #d9a520;padding:10px 14px;border-radius:8px;margin:12px 0}form.i{display:inline}</style>
+button.s{background:#fff;color:#b3261e;border-color:#e2b4b0;padding:5px 10px}button.i2{background:#fff;color:#16181b;border-color:#ccc;padding:5px 10px}.n{background:#fff;border-left:4px solid #d9a520;padding:10px 14px;border-radius:8px;margin:12px 0}form.i{display:inline}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts form{margin:0}table.subs td:last-child{min-width:235px}.tw{overflow-x:auto;border-radius:12px}.tw table{border-radius:0}</style>
 <main><p>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span> · admin</p>$body</main></html>";
     exit;
 }
@@ -237,17 +238,17 @@ $rows = '';
 uasort($subs, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 foreach ($subs as $t => $s) {
     $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h(str_replace('T', ' ', substr($s['bekraeftet'], 0, 16))) : '<i>nej</i>';
-    $gensendBtn = empty($s['bekraeftet']) ? "<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form> " : '';
+    $gensendBtn = empty($s['bekraeftet']) ? "<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form>" : '';
     $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['glat']) ? 'glat ' : '') . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '') . (!empty($s['nyt']) ? ' · sæsonnyt' : '')
         . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
-        . "<td>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form> <form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></td></tr>";
+        . "<td><div class=acts>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></div></td></tr>";
 }
 $omrHtml = $omrCount ? implode(', ', array_map(fn($k, $v) => $h($k) . " ($v)", array_keys($omrCount), $omrCount)) : '–';
 $logHtml = $logRows ? '<pre style="white-space:pre-wrap;font-size:13px">' . $h(implode('', $logRows)) . '</pre>' : '<p>Ingen varsler sendt endnu.</p>';
 admin_side('Overblik', $nav('v') . "<h1>Varsler – overblik</h1>" . ($msg ? "<div class=n>{$h($msg)}</div>" : '') . "
 <div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? date('H:i', $st['sidst']) : '–') . "</b>sidste tjek</div></div>
 <h2>Områder (bekræftede)</h2><p>$omrHtml</p>
-<h2>Abonnenter</h2><table><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table>
-<h2>Push-tilmeldinger</h2><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table>
+<h2>Abonnenter</h2><div class=tw><table class=subs><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table></div>
+<h2>Push-tilmeldinger</h2><div class=tw><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table></div>
 <h2>Seneste sendte varsler</h2>$logHtml
 <p><a href='?a=admin&ud=1'>Log ud</a></p>");
