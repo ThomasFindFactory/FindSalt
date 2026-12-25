@@ -25,7 +25,7 @@ h1{font-size:24px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05e
 .k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:12px 16px;min-width:140px}.k b{display:block;font-size:26px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e0da;border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:8px 10px;border-top:1px solid #e2e0da;vertical-align:top}th{background:#faf9f6;border-top:0}
 input{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:10px;width:100%;max-width:320px;box-sizing:border-box}button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #16181b;background:#16181b;color:#fff;cursor:pointer}
-button.s{background:#fff;color:#b3261e;border-color:#e2b4b0;padding:5px 10px}.n{background:#fff;border-left:4px solid #d9a520;padding:10px 14px;border-radius:8px;margin:12px 0}form.i{display:inline}</style>
+button.s{background:#fff;color:#b3261e;border-color:#e2b4b0;padding:5px 10px}button.i2{background:#fff;color:#16181b;border-color:#ccc;padding:5px 10px}.n{background:#fff;border-left:4px solid #d9a520;padding:10px 14px;border-radius:8px;margin:12px 0}form.i{display:inline}</style>
 <main><p>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span> · admin</p>$body</main></html>";
     exit;
 }
@@ -60,6 +60,30 @@ if (empty($_SESSION['ok'])) {
 if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['slet'] ?? ''))) {
     laes_med_laas($SUBS, function (&$d) use ($t) { unset($d[$t]); });
     $msg = 'Abonnenten er slettet.';
+}
+// Gensend bekræftelse: kun relevant for en ubekræftet abonnent – bruger samme mail som ved tilmelding.
+if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['gensend'] ?? ''))) {
+    $d = jload($SUBS);
+    if (isset($d[$t]) && empty($d[$t]['bekraeftet'])) {
+        send_bekraeft_mail($d[$t]['email'], $t, $d[$t]['omr'] ?? [], !empty($d[$t]['saltes']), !empty($d[$t]['glat']), (int)($d[$t]['dage'] ?? 0), false);
+        $msg = 'Bekræftelsesmailen er sendt igen til ' . $d[$t]['email'] . '.';
+    } else $msg = 'Kunne ikke gensende – abonnenten findes ikke eller er allerede bekræftet.';
+}
+// Send testvarsel: en rigtig mail til support-brug, så man kan tjekke at opsætningen virker – rører ikke "sendt"-tjek.
+if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['testvarsel'] ?? ''))) {
+    $d = jload($SUBS);
+    if (isset($d[$t])) {
+        $s = $d[$t];
+        $valg = []; if (!empty($s['glat'])) $valg[] = 'når kommunen melder glatføre'; if (!empty($s['saltes'])) $valg[] = 'når der saltes'; if (!empty($s['dage'])) $valg[] = 'når der ikke er saltet i ' . (int)$s['dage'] . ' dage';
+        $pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
+        $omrTxt = implode(', ', $s['omr'] ?? []);
+        send($s['email'], 'Test: sådan ser dine FindSalt.dk-varsler ud',
+            "Hej\n\nDette er en testbesked fra FindSalt.dk-admin (ikke en rigtig saltnings- eller glatføremelding) – sendt for at tjekke, at din opsætning virker.\n\n" .
+            "Din opsætning lige nu:\nOmråder: $omrTxt\nFår besked " . ($valg ? implode(' og ', $valg) : '(ingen valgt)') . "\n\nSe status: " . APP_URL . "\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+            mail_html('Test af dine varsler', 'Dette er en testbesked (ikke en rigtig melding) – sendt for at tjekke din opsætning.', $pk,
+                ['Se status på kortet', APP_URL], ["Områder: $omrTxt", 'Sendt manuelt fra admin til ' . $s['email'] . '.']));
+        $msg = 'Testvarsel sendt til ' . $s['email'] . '.';
+    } else $msg = 'Kunne ikke sende testvarsel – abonnenten findes ikke.';
 }
 
 // 4) feedback fra testbrugere: ?a=admin&fane=feedback (+ &csv=1 for download)
@@ -202,9 +226,11 @@ foreach ($push as $p) {
 $rows = '';
 uasort($subs, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 foreach ($subs as $t => $s) {
+    $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h(str_replace('T', ' ', substr($s['bekraeftet'], 0, 16))) : '<i>nej</i>';
+    $gensendBtn = empty($s['bekraeftet']) ? "<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form> " : '';
     $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['glat']) ? 'glat ' : '') . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '') . (!empty($s['nyt']) ? ' · sæsonnyt' : '')
-        . '</td><td>' . (!empty($s['bekraeftet']) ? 'ja' : '<i>nej</i>') . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
-        . "<td><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></td></tr>";
+        . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
+        . "<td>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form> <form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></td></tr>";
 }
 $omrHtml = $omrCount ? implode(', ', array_map(fn($k, $v) => $h($k) . " ($v)", array_keys($omrCount), $omrCount)) : '–';
 $logHtml = $logRows ? '<pre style="white-space:pre-wrap;font-size:13px">' . $h(implode('', $logRows)) . '</pre>' : '<p>Ingen varsler sendt endnu.</p>';

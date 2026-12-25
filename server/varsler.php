@@ -18,6 +18,8 @@ const BETA_SLUT = '2027-04-01';
 const STALE_H   = 3;      // data ældre end dette: send intet
 const SALT_PAUSE_H = 12;  // højst ét "der saltes nu" pr. område pr. abonnent pr. 12 t
 const MAX_MAILS = 300;    // pr. kørsel
+const MAX_PAAMINDELSER = 50;         // "husk at bekræfte"-mails pr. tjek-kørsel
+const PAAMIND_TRIN = [6, 24, 48];    // send påmindelse ved disse alderstrin (timer siden tilmelding), én gang pr. trin
 const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
 
 // Brevo API-nøgle m.m. – ligger IKKE i git (se server/secrets.example.php), uploades direkte til webhotellet
@@ -128,6 +130,41 @@ function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
     $sm . "</td></tr><tr><td style='padding:14px 22px 20px;border-top:1px solid #ecebe6;font-size:12px;color:#8a8f96'>" .
     ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 4691&#8203;1741 · <a href='mailto:thomas@findfactory.dk' style='color:#8a8f96'>thomas@findfactory.dk</a></td></tr></table>
 </td></tr></table></body></html>";
+}
+// Send (eller gensend) bekræftelsesmail til en abonnent – bruges ved tilmelding, ved ændring og af admin ("Gensend").
+function send_bekraeft_mail($email, $tok, $omr, $saltes, $glat, $dage, $bekraeftet) {
+    $valg = []; if ($glat) $valg[] = 'når kommunen melder glatføre'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
+    $pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
+    return send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt.dk-varsler' : 'Bekræft dine FindSalt.dk-varsler',
+        "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
+        SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .
+        "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+        mail_html($bekraeftet ? 'Bekræft ændringen af dine varsler' : 'Bekræft dine varsler', 'Du får besked i ' . implode(', ', $omr) . ':', $pk,
+            ['Ja, bekræft', SELF_URL . "?a=bekraeft&t=$tok"],
+            ['Varslerne er gratis i testperioden til 1. april 2027.', 'Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.']));
+}
+// "Husk at bekræfte"-mail: kaldes ved hver rigtig tjek-kørsel. Sender bekræftelsesmailen igen til ubekræftede
+// tilmeldinger ved hvert alderstrin i PAAMIND_TRIN (6, 24 og 48 timer efter tilmelding) – højst én mail pr. trin
+// pr. abonnent, talt i $s['paamindet']. To trin, så selve mail-afsendelsen ikke sker mens abonnentfilen er låst
+// (undgår at blokere nye tilmeldinger i mellemtiden).
+function send_bekraeft_paamindelser($SUBS) {
+    $trin = PAAMIND_TRIN;
+    $kandidater = laes_med_laas($SUBS, function (&$d) use ($trin) {
+        $ud = [];
+        foreach ($d as $t => &$s) {
+            if (!empty($s['bekraeftet']) || count($ud) >= MAX_PAAMINDELSER) continue;
+            $sendte = (int)($s['paamindet'] ?? 0);
+            if ($sendte >= count($trin)) continue;
+            $alder = (time() - strtotime($s['oprettet'] ?? 'now')) / 3600;
+            if ($alder < $trin[$sendte]) continue;   // næste trin endnu ikke nået
+            $s['paamindet'] = $sendte + 1;
+            $ud[] = [$t, $s['email'], $s['omr'], !empty($s['saltes']), !empty($s['glat']), (int)($s['dage'] ?? 0)];
+        }
+        unset($s);
+        return $ud;
+    });
+    foreach ($kandidater as [$t, $email, $omr, $saltes, $glat, $dage]) send_bekraeft_mail($email, $t, $omr, $saltes, $glat, $dage, false);
+    return count($kandidater);
 }
 // Rapport-mail til Thomas: overskuelig tabel-layout (nøgletal, kilder, abonnenter, feedback, kommuner)
 function rapport_html($type, $titel, $d) {
@@ -351,9 +388,10 @@ if ($method === 'GET' && $a === 'tjek') {
         unset($s);
     });
     if ($log) { $fp = fopen(__DIR__ . '/data/varsler-log.csv', 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
+    $paamindet = send_bekraeft_paamindelser($SUBS);
     jsave($STATE, $st);
     hc();
-    echo json_encode(['ok' => true, 'sendt' => $sendt]);
+    echo json_encode(['ok' => true, 'sendt' => $sendt, 'paamindet' => $paamindet]);
     exit;
 }
 
@@ -667,13 +705,5 @@ if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mang
     return [$t, false];
 });
 
-$valg = []; if ($glat) $valg[] = 'når kommunen melder glatføre'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
-$pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
-send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt.dk-varsler' : 'Bekræft dine FindSalt.dk-varsler',
-    "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
-    SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .
-    "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
-    mail_html($bekraeftet ? 'Bekræft ændringen af dine varsler' : 'Bekræft dine varsler', 'Du får besked i ' . implode(', ', $omr) . ':', $pk,
-        ['Ja, bekræft', SELF_URL . "?a=bekraeft&t=$tok"],
-        ['Varslerne er gratis i testperioden til 1. april 2027.', 'Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.']));
+send_bekraeft_mail($email, $tok, $omr, $saltes, $glat, $dage, $bekraeftet);
 svar(200, ['ok' => true, 'bekraeft' => true]);
