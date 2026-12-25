@@ -689,11 +689,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Ingen glatføre meldt lige nu</div>`;
   }
   function card(a) {
-    const sub = shortSub(a);
+    // 25. dec.: samme regel som kortet og kommune-siden – melder kommunen aktivt glat, er DET overskriften
+    // og farven (isblå), ikke saltstatussens farve (fx grøn). Før beholdt "Mine områder"-listen altid
+    // saltstatussens farve, selv med en aktiv glatføre-advarsel.
+    const eff = foere(a);
+    const sub = eff ? [klasser(eff) && "På " + klasser(eff), eff.tidspunkt && "Meldt " + when(eff.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
-    return `<a class="card st-${a.status}${a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
+    return `<a class="card ${eff ? "st-glat" : "st-" + a.status}${!eff && a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
       <span class="bar"></span>
-      <span><div class="name">${esc(label)}</div><div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
+      <span><div class="name">${esc(label)}</div><div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
       <span class="chev" aria-hidden="true">›</span></a>`;
   }
 
