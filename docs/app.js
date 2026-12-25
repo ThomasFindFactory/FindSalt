@@ -609,7 +609,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const pos = (a && a.foere && a.foere.pos) || (HERE && HERE.kommune === (a && a.name) && [HERE.lat, HERE.lon]);
     if (!pos || !S) return "";
     const n = nearStations(pos[0], pos[1], 1)[0];
-    return n && n.st !== "ukendt" ? "Målt salt i nærheden: " + ST_LABEL[n.st].toLowerCase() : "";
+    return n && n.st !== "ukendt" ? "Nærmeste målestation: " + ST_LABEL[n.st].toLowerCase() : "";
   }
   function shortSub(a) {
     const d = a.data, t = d && d.seneste_saltning;
