@@ -359,6 +359,10 @@ dl.facts dd { margin: 0; }
   .m-status.mini .m-back { display: none; }
   .m-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .m-acts .btn { margin: 0; }
+  /* 25. dec.: "Få besked" (m-alert) og "Til min placering" (m-back) står nu i en fælles .m-acts-række, så de
+     kan ligge side om side og kortet fylder mindre. De beholder deres egen margin-top, når de står alene uden
+     for .m-acts (fx "Til min placering" alene andre steder), men mister den inde i rækken, hvor gap styrer afstanden. */
+  .m-acts .m-alert, .m-acts .m-back { margin-top: 0; }
   .m-status.mini { right: 12px; left: 12px; width: max-content; max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 999px; }
   .m-status.mini .m-top, .m-status.mini .m-sub, .m-status.mini .m-times, .m-status.mini .m-acts { display: none; }
   .m-nm { display: none; }

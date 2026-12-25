@@ -1156,7 +1156,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   // "Få besked"-knap lige under statuskortet – kun hvis man ikke allerede har varsler
   const alertOff = () => !store("fs.push") && !vtok() && !store("fs.varsel");
-  const alertBtn = (name) => alertOff() ? `<a class="m-alert" href="#/pro/${slug(name)}" data-pro="statuskort">🔔 Få besked om ${esc(name === STATSVEJE ? "statsvejene" : name)}</a>` : "";
+  // 25. dec.: droppet kommunenavnet i selve knapteksten – det står allerede øverst på kortet ("m-top") – så
+  // knappen fylder mindre og kan stå side om side med "Til min placering" i stedet for at stable kortet højt (Thomas, 25. dec.).
+  const alertBtn = (name) => alertOff() ? `<a class="m-alert" href="#/pro/${slug(name)}" data-pro="statuskort">🔔 Få besked</a>` : "";
   function mapStatusHTML() {
     if (!K) return loadError ? `<div class="m-big"><b>Vi kunne ikke hente saltdata</b></div><div class="m-sub">Prøv igen om lidt.</div>`
       : `<div class="m-top">Henter saltdata …</div><div class="skel"></div>`;
@@ -1184,6 +1186,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Farver beskriver vejen, teksten svarer på spørgsmålet: melder kommunen glat, er det overskriften – saltningen står under.
     // Deler kommunen kun glatføre (ikke saltning), svarer vi på glatføre-spørgsmålet – undtagen for rene motorcyklister.
     const onlyFoere = !eff && a.status === "nodata" && a.foere && !mcOnly();
+    // 25. dec.: de to knapper stod stablet ovenpå hinanden og fyldte meget af skærmen, så der var lidt plads tilbage
+    // til selve kortet. Pakket i den eksisterende "m-acts"-række (samme klasse som "Vælg områder"-knapperne), så de
+    // står side om side, når der er plads (Thomas, 25. dec.).
+    const back = FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : "";
+    const acts = (alertBtn(name) || back) ? `<div class="m-acts">${alertBtn(name)}${back}</div>` : "";
     if (onlyFoere) {
       // Saltdata (eller mangel på samme) skal altid stå øverst som overskrift, glatføre som linje/badge nedenunder –
       // samme rækkefølge som på de øvrige kommunekort. Før stod glatføre-teksten øverst her, hvilket gjorde
@@ -1193,7 +1200,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${esc(shortStatus(a))}</b></div>
       ${foereLine(a, "foere m-foere")}
-      ${sub2 ? `<div class="m-sub">${esc(sub2)}</div>` : ""}${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      ${sub2 ? `<div class="m-sub">${esc(sub2)}</div>` : ""}${times}</a>${acts}`;
     }
     const head = eff ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${glatSti ? "Cykelstier: " : ""}${esc(eff.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
@@ -1202,7 +1209,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
       ${eff ? "" : foereLine(a, "foere m-foere")}
-      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${acts}`;
   }
   function mapSheetHTML() {
     const areas = myAreas();
