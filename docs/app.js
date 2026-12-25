@@ -618,7 +618,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (a.name === STATSVEJE) return "";
       const st = stationHint(a);
       if (a.foere) return st || "Glatføre meldes stadig";
-      return st || "Statsvejene i området er stadig dækket";
+      return st || "Kun statsvejene er dækket her";
     }
     if (a.status === "ingen_registrering") return "Kommunen registrerer ikke saltninger i data";
     if (!t) return "";
@@ -920,10 +920,16 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
     const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen oplysninger om glatføre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
+    // 25. dec. (Thomas bad om tjek for konsistens): kortets bundkort skifter farve/overskrift til den isblå glatføre-advarsel,
+    // når kommunen aktuelt melder glat – men denne side beholdt altid saltstatussens farve (fx grøn), selv med en aktiv
+    // glatføre-advarsel inde i boksen. Samme regel som på kortet (mapStatusHTML): melder kommunen glat, er DET overskriften
+    // og farven – saltningen flyttes ned som undertekst.
+    const eff = foere(a);
+    const topSub = eff ? [klasser(eff) && "På " + klasser(eff), eff.tidspunkt && "Meldt " + when(eff.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     return `<h1>${esc(title)}</h1>
-      <div class="big st-${a.status}"><span class="sq"></span><div>
-        <div class="status">${esc(shortStatus(a))}</div>${foereLine(a)}
-        ${shortSub(a) ? `<div class="when">${esc(shortSub(a))}</div>` : ""}
+      <div class="big ${eff ? "st-glat" : "st-" + a.status}"><span class="sq"></span><div>
+        <div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}
+        ${topSub ? `<div class="when">${esc(topSub)}</div>` : ""}
       </div></div>
       ${a.msg ? `<div class="notice bad">${esc(a.note)}</div>` : ""}
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
