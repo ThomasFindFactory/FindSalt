@@ -291,8 +291,8 @@ dl.facts dd { margin: 0; }
   .desk { display: block; position: fixed; left: var(--side); top: 0; right: 0; bottom: 0; background: #ebe9e2; }
   #dmap { position: absolute; inset: 0; }
   .dm-layers { position: absolute; z-index: 500; top: 16px; left: 16px; display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; box-shadow: 0 2px 10px rgba(22,24,27,.14); }
-  .dm-layers button { border: 0; font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-  .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .dm-layers button { border: 1.5px solid var(--line); font: inherit; font-size: 14px; padding: 7px 15px; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: background .12s, color .12s, border-color .12s; }
+  .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
   .dm-locate { position: absolute; z-index: 500; top: 96px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--surface); box-shadow: 0 2px 10px rgba(22,24,27,.14); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .dm-locate svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
   .leaflet-top.leaflet-right { top: 6px; }
@@ -440,8 +440,8 @@ dl.facts dd { margin: 0; }
 @media (max-width: 1099.98px) {
   .desk .dm-layers { display: flex; position: absolute; z-index: 600; left: 12px; bottom: 162px; gap: 2px; padding: 3px; background: var(--surface);
     border-radius: 999px; box-shadow: 0 2px 10px rgba(22,24,27,.16); }
-  .desk .dm-layers button { border: 0; font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-  .desk .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .desk .dm-layers button { border: 1.5px solid var(--line); font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+  .desk .dm-layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
   .desk .dm-layers { bottom: calc(130px + var(--mleg, 30px)); }
   .m-note { bottom: calc(176px + var(--mleg, 30px)); }
   .m-ctl { bottom: calc(176px + var(--mleg, 30px)); }

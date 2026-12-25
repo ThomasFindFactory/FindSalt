@@ -1496,7 +1496,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  const APP_VER = "v2.01";
+  const APP_VER = "v2.02";
   const buildNo = () => ((document.querySelector('script[src*="app.js"]') || {}).src || "").replace(/.*v=/, "") || "?";
   // Tjek om serveren har en nyere build; ryd gemte filer og genindlæs (push-tilmelding røres ikke).
   async function bindUpdate() {
@@ -2051,7 +2051,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
-  let mineKodeTil = null;   // Thomas (14. dec., KLAR): e-mail vi venter på en 4-cifret kode til (login med kode i stedet for link – virker ens på pc/mobil/tablet)
+  // Crashtest 24. dec. (pkt. 5): skift fra desktop- til mobilbredde midt i login genindlæser siden (DESK_MQ-skiftet,
+  // se ovenfor) og ryddede tidligere "venter på kode"-trinnet, selvom e-mailen allerede havde fået tilsendt en kode.
+  // Gemmes nu i sessionStorage (ikke localStorage – koden er alligevel kun gyldig 10 min.), så et resize/genindlæsning
+  // midt i flowet ikke tvinger brugeren til at starte forfra.
+  let mineKodeTil = (() => { try { return sessionStorage.getItem("fs.mineKodeTil") || null; } catch (e) { return null; } })();
+  function setMineKodeTil(v) { mineKodeTil = v; try { if (v) sessionStorage.setItem("fs.mineKodeTil", v); else sessionStorage.removeItem("fs.mineKodeTil"); } catch (e) {} }
   function alertUrl() { return (CFG && CFG.varsler && CFG.varsler.url) || ALERT_URL_DEFAULT; }
   // Thomas (15. dec., POP 22.02 "friske øjne" – KLAR): Min side er omstruktureret efter hans eget spørgeskema-svar:
   // (1) log ind/log ud: jeg vurderer selv placeringen (rolig linje, ikke en hel sektion) – de to tidligere log ud-knapper
@@ -2170,7 +2175,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         try {
           const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "kode", email, website: $("#mineHp").value }) });
           const j = await r.json().catch(() => ({}));
-          if (r.ok && j.ok) { mineKodeTil = email; track("Min side", "kode sendt", ""); render(); }
+          if (r.ok && j.ok) { setMineKodeTil(email); track("Min side", "kode sendt", ""); render(); }
           else { fejl(j.fejl === "for mange" ? "grænse" : "fejl", "send kode"); msg.textContent = (j.fejl === "for mange" ? "Du har allerede bedt om en kode flere gange for nylig. Tjek din indbakke (og evt. spam) – kommer den ikke om lidt, så prøv igen om en time." : "Det lykkedes ikke. Prøv igen om lidt."); }
         } catch (err) { fejl("fejl", "send kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
@@ -2186,12 +2191,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         try {
           const r = await fetch(alertUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handling: "bekraeft_kode", email: mineKodeTil, kode }) });
           const j = await r.json().catch(() => ({}));
-          if (r.ok && j.ok && j.t) { setVtok(j.t); mineKodeTil = null; MINE = null; track("Min side", "logget ind", ""); render(); syncMineOmrFraKonto(); }
+          if (r.ok && j.ok && j.t) { setVtok(j.t); setMineKodeTil(null); MINE = null; track("Min side", "logget ind", ""); render(); syncMineOmrFraKonto(); }
           else { const beskeder = { udlobet: "Koden er udløbet. Tryk \"Start forfra\" og prøv igen.", "for mange forsoeg": "For mange forkerte forsøg. Tryk \"Start forfra\" og prøv igen.", forkert: "Forkert kode. Tjek mailen og prøv igen.", ukendt: "Noget gik galt. Tryk \"Start forfra\" og prøv igen." }; msg.textContent = beskeder[j.fejl] || "Det lykkedes ikke. Prøv igen."; }
         } catch (err) { fejl("fejl", "bekraeft kode"); msg.textContent = "Det lykkedes ikke. Prøv igen om lidt."; }
       });
       const fortryd = $("#mineKodeFortryd");
-      if (fortryd) fortryd.addEventListener("click", () => { mineKodeTil = null; render(); });
+      if (fortryd) fortryd.addEventListener("click", () => { setMineKodeTil(null); render(); });
       return;
     }
     const t = vtok(); if (!t) return;
