@@ -382,7 +382,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           return { name, status: "ukendt", data: hit, msg: "Kommunen har ikke sendt data siden " + dayTxt(last), msg2: "Vi kan ikke sige, om vejene er saltet",
             note: "Kommunens system har ikke sendt nye saltninger siden " + dayTxt(last) + " – det kan være en fejl hos kommunen. Vi viser derfor ikke en saltningsstatus." };
         }
-        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Sidst saltet " + dayTxt(last) : "Kommunen registrerer næsten ingen saltninger",
+        // 25. dec.: brugte dayTxt (uden klokkeslæt) her, mens "Sidst saltet ..." alle andre steder i appen vises med
+        // klokkeslæt (when()) – så "Sidst saltet 2. mar." stak ud og så anderledes ud end fx "Sidst saltet 17. dec.
+        // kl. 22.15" på andre kort (Thomas, 25. dec.).
+        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Sidst saltet " + when(last) : "Kommunen registrerer næsten ingen saltninger",
           note: "Kommunen registrerer kun få saltninger i data" + (last ? " (den seneste er fra " + dayTxt(last) + ")" : "") + ". Vi viser derfor ikke en saltningsstatus. Se på vejen og skilte." };
       }
     }
