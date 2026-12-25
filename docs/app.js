@@ -1164,11 +1164,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Deler kommunen kun glatføre (ikke saltning), svarer vi på glatføre-spørgsmålet – undtagen for rene motorcyklister.
     const onlyFoere = !eff && a.status === "nodata" && a.foere && !mcOnly();
     if (onlyFoere) {
-      const sub2 = ["FindSalt.dk venter på saltningsdata", stationHint(a)].filter(Boolean).join(" · ");
+      // Saltdata (eller mangel på samme) skal altid stå øverst som overskrift, glatføre som linje/badge nedenunder –
+      // samme rækkefølge som på de øvrige kommunekort. Før stod glatføre-teksten øverst her, hvilket gjorde
+      // "ingen saltdata"-kommuner (fx Favrskov) til at fremstå som om siden kun handlede om glatføre (Thomas, 25. dec.).
+      const sub2 = stationHint(a);
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
-      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${a.foere.veje && a.foere.veje.status && a.foere.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre"}</b></div>
-      <div class="m-sub">${esc(sub2)}</div>${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
+      <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${esc(shortStatus(a))}</b></div>
+      ${foereLine(a, "foere m-foere")}
+      ${sub2 ? `<div class="m-sub">${esc(sub2)}</div>` : ""}${times}</a>${alertBtn(name)}${FOCUS && FOCUS.manual && navigator.geolocation ? `<button class="m-back" data-act="me">← Til min placering</button>` : ""}`;
     }
     const head = eff ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${glatSti ? "Cykelstier: " : ""}${esc(eff.tekst)}</b></div>`
       : `<div class="m-big st-${a.status}"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>${esc(shortStatus(a))}</b></div>`;
