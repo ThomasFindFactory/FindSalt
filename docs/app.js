@@ -382,7 +382,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           return { name, status: "ukendt", data: hit, msg: "Kommunen har ikke sendt data siden " + dayTxt(last), msg2: "Vi kan ikke sige, om vejene er saltet",
             note: "Kommunens system har ikke sendt nye saltninger siden " + dayTxt(last) + " – det kan være en fejl hos kommunen. Vi viser derfor ikke en saltningsstatus." };
         }
-        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Seneste registrerede saltning: " + dayTxt(last) : "Kommunen registrerer næsten ingen saltninger",
+        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Sidst saltet " + dayTxt(last) : "Kommunen registrerer næsten ingen saltninger",
           note: "Kommunen registrerer kun få saltninger i data" + (last ? " (den seneste er fra " + dayTxt(last) + ")" : "") + ". Vi viser derfor ikke en saltningsstatus. Se på vejen og skilte." };
       }
     }
@@ -668,7 +668,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function foereLine(a, cls) {
     const f = foere(a);
     if (f) return `<div class="${cls || "foere"}"><span aria-hidden="true">⚠</span> ${esc(f.tekst)}${klasser(f) ? " · " + esc(klasser(f)) : ""}${f.tidspunkt ? " · meldt " + esc(when(f.tidspunkt)) : ""}</div>`;
-    if (dataIsStale() || (a && a.msg)) return "";
+    // Bemærk (25. dec., Thomas bad om simulering af alle 98 kommuner): "a.msg" (kommunens egne saltningsdata er for
+    // gamle/upålidelige, fx Egedal/Fredericia/Guldborgsund/Lejre) udelod tidligere badgen helt, i modstrid med reglen
+    // "glatføre vises altid" ovenfor – de 4 kommuner var de eneste af 98 helt uden badge. a.msg fjernet herfra;
+    // funktionen falder allerede korrekt tilbage til den neutrale isblå "Ingen oplysninger om glatføre"-badge, når der
+    // ingen glatføre-data er, så ingen kommune springes nu over. Kun global dataIsStale() (FindSalts eget datasæt er
+    // forsinket) skjuler stadig badgen helt.
+    if (dataIsStale()) return "";
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     const st = src && src.veje && src.veje.status;
     // Test: risiko for glatføre fra målestationerne i nærheden (?risiko=1). Kommunens egen glat-melding går altid forud.
