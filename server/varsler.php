@@ -313,6 +313,7 @@ if ($method === 'GET' && $a === 'tjek') {
     }
     if (!$K) { jsave($STATE, $st); hc('/fail'); echo json_encode(['ok' => false, 'fejl' => 'ingen data']); exit; }
     $alder = (time() - strtotime($K['genereret'])) / 3600;
+    $st['data_genereret'] = $K['genereret'];   // gemmes så ?a=helbred kan se data-alder uden selv at hente VD-data igen
     if ($alder > STALE_H) { jsave($STATE, $st); hc('/log'); echo json_encode(['ok' => false, 'fejl' => 'data for gamle', 'timer' => round($alder, 1)]); exit; }
 
     $nu = [];
@@ -392,6 +393,23 @@ if ($method === 'GET' && $a === 'tjek') {
     jsave($STATE, $st);
     hc();
     echo json_encode(['ok' => true, 'sendt' => $sendt, 'paamindet' => $paamindet]);
+    exit;
+}
+
+// ---------- helbredstjek (til UptimeRobot keyword-overvågning + driftsstatus-siden) ----------
+// Ufarlig at kalde så ofte man vil – laver intet, henter ikke data udefra, kun læser gemte filer.
+if ($method === 'GET' && $a === 'helbred') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $st = jload($STATE);
+    $p = [];
+    if (empty($st['sidst']) || time() - $st['sidst'] > 20 * 60) $p[] = 'Robotten (datahentning) har ikke kørt de seneste 20 minutter';
+    $data_alder = !empty($st['data_genereret']) ? round((time() - strtotime($st['data_genereret'])) / 3600, 1) : null;
+    if ($data_alder !== null && $data_alder > STALE_H) $p[] = "Vejdata er $data_alder timer gamle (grænsen er " . STALE_H . ")";
+    try { $p = array_merge($p, selvtest()); } catch (Throwable $e) { $p[] = 'Selvtest fejlede: ' . $e->getMessage(); }
+    $graense = count(array_filter(flog_laes(3600), fn($r) => ($r['type'] ?? '') === 'grænse'));
+    echo json_encode(['status' => $p ? 'FEJL' : 'OK', 'problemer' => $p, 'data_alder_timer' => $data_alder,
+        'rate_graense_seneste_time' => $graense, 'tid' => date('c')], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
