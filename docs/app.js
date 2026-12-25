@@ -221,7 +221,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (store("fs.type") || store("fs.typeAsked")) return;
     const d = document.createElement("div");
     d.className = "ut-back";
-    d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH">
+    d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH" tabindex="-1">
       <div class="ut-brand">${lockup("md")}</div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
       <p>Tryk på det, der passer bedst – så viser vi det, der betyder noget for dig.</p>
@@ -234,7 +234,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Ét tryk: et valg lukker spørgsmålet med det samme
     d.querySelectorAll(".ut-opt").forEach((b) => b.addEventListener("click", () => close([b.dataset.ut])));
     $("#utAll").addEventListener("click", () => close(["mc", "bil", "cykel"]));
-    setTimeout(() => { const f = d.querySelector(".ut-opt"); if (f) f.focus(); }, 50);
+    // 25. dec.: fokus lå før på selve "Motorcyklist"-knappen, som så ud til at være forvalgt (sort kant), selvom intet
+    // var valgt – forvirrende for nye brugere, der bare skimmer skærmen. Fokus går nu på selve dialogboksen (korrekt
+    // tilgængelighedsmønster for en modal), ikke på det første svar, så ingen af de tre muligheder ser forvalgt ud (Thomas, 25. dec.).
+    setTimeout(() => { d.querySelector(".ut-sheet").focus(); }, 50);
   }
   function typeBox() {
     const t = store("fs.type") || [];
@@ -926,7 +929,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     let maalt = "";
     if (fo && fo.pos) {
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
-      if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vej " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
+      if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vejtemperatur " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
     const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen oplysninger om glatføre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     // 25. dec. (Thomas bad om tjek for konsistens): kortets bundkort skifter farve/overskrift til den isblå glatføre-advarsel,
@@ -1289,7 +1292,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const leg = $(".dm-legend"); if (leg) LAYERS.forEach((id) => leg.classList.toggle("off-" + id, !layerOn(id)));
     const m = $(".m-legend"); if (!m) return;
     let h = "";
-    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet (veje)</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt;12 t</span><span><i style="background:#f2c230"></i>&lt;48 t</span><span><i style="background:#4f8a6b"></i>&gt;48 t</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
+    // 25. dec.: "t" var en forkortelse for "timer" uden forklaring – skriver det fuldt ud, der er plads i forklaringsboksen (Thomas, 25. dec.).
+    if (layerOn("lyrRoads")) h += `<span class="g"><b>Saltet (veje)</b><span><i style="background:#b3141d"></i>nu</span><span><i style="background:#f07c12"></i>&lt; 12 timer</span><span><i style="background:#f2c230"></i>&lt; 48 timer</span><span><i style="background:#4f8a6b"></i>&gt; 48 timer</span><span><i style="background:#8a9098"></i>ingen tid</span></span>`;
     if (layerOn("lyrIce")) h += `<span class="g"><span><i class="ring"></i>Glatføre</span></span>`;
     if (layerOn("lyrSt")) h += `<span class="g"><b>Salt målt (stationer)</b><span><i class="dia on"></i>Salt målt</span><span><i class="dia off"></i>Intet salt målt</span><span><i class="dia no"></i>Måler ikke</span></span>`;
     m.innerHTML = h; m.hidden = !h || !LEG_OPEN;   // forklaringen ligger bag knappen "?" og vises kun, når man beder om den
