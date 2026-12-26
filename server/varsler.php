@@ -229,7 +229,8 @@ function rapport_html($type, $titel, $d) {
             $o .= $h2('Hvor kommer de fra') . "<tr><td style='padding:0 22px'><table role=presentation width='100%' cellpadding=0 cellspacing=0>$r</table></td></tr>";
         }
     }
-    $o .= $h2('Abonnenter i alt') . "<tr><td style='padding:0 22px;font-size:15px'><b>" . (int)$d['tot_p'] . "</b> push &nbsp;·&nbsp; <b>" . (int)$d['tot_m'] . "</b> mail</td></tr>";
+    $o .= $h2('Abonnenter i alt') . "<tr><td style='padding:0 22px;font-size:15px'><b>" . (int)$d['tot_p'] . "</b> push &nbsp;·&nbsp; <b>" . (int)$d['tot_m'] . "</b> mail</td></tr>" .
+        "<tr><td style='padding:4px 22px 0;font-size:13px;color:#5d636b'><b>" . (int)($d['ubek'] ?? 0) . "</b> mail-konti ikke bekræftet &nbsp;·&nbsp; <b>" . (int)($d['mangler'] ?? 0) . "</b> mangler områder/varsler</td></tr>";
     $fbn = count($d['fb']);
     $o .= $h2('Nyt feedback') . "<tr><td style='padding:0 22px;font-size:15px'>" . ($fbn ? "<b>$fbn</b> nye" . ($d['snit'] !== null ? ' · gns. ' . $e($d['snit']) . '/5' : '') : "<span style='color:#5d636b'>Ingen nye</span>") . "</td></tr>";
     foreach (array_slice($d['fb'], 0, 3) as $f) {
@@ -485,7 +486,9 @@ if ($handling === 'rapport') {
     if (time() - ($rs['sidst_' . $type] ?? 0) < 3600) svar(429, ['ok' => false, 'fejl' => 'højst én pr. time']);
     if (empty($in['test']) && ($rs['sendt_' . $type] ?? '') === $nk) svar(200, ['ok' => true, 'sprunget' => 'allerede sendt']);
     $fra = time() - ($type === 'dag' ? 1 : 7) * 86400;
-    $ps = jload(__DIR__ . '/data/push.json'); $ms = array_filter(jload($SUBS), fn($s) => !empty($s['bekraeftet']));
+    $ps = jload(__DIR__ . '/data/push.json'); $alleM = jload($SUBS); $ms = array_filter($alleM, fn($s) => !empty($s['bekraeftet']));
+    $ubek = count($alleM) - count($ms);
+    $mangler = count(array_filter($alleM, fn($s) => empty($s['omr']) && empty($s['saltes']) && empty($s['glat']) && empty($s['dage'])));
     $nyP = count(array_filter($ps, fn($p) => strtotime($p['oprettet'] ?? '') >= $fra));
     $nyM = count(array_filter($ms, fn($s) => strtotime($s['bekraeftet']) >= $fra));
     $fb = []; $ff = __DIR__ . '/data/feedback.jsonl';
@@ -505,6 +508,7 @@ if ($handling === 'rapport') {
         if (!empty($m['kilder'])) { $t = []; foreach ($m['kilder'] as $k => $v) $t[] = "$k $v"; $pk[] = ['Kilder: ' . implode(' · ', $t), 'info']; }
     }
     $pk[] = ["Push: $nyP nye (i alt " . count($ps) . ") · Mail: $nyM nye (i alt " . count($ms) . ")", 'info'];
+    $pk[] = ["Mail-konti: $ubek ikke bekræftet · $mangler mangler områder/varsler", 'info'];
     $pk[] = ['Feedback: ' . count($fb) . ' nye' . ($snit !== null ? " (gns. $snit/5)" : ''), 'info'];
     if ($type === 'dag') {
         $t = []; foreach ($km as $k => $v) $t[] = "$k $v";
@@ -517,7 +521,7 @@ if ($handling === 'rapport') {
     $txt = $subj . "\n\n" . implode("\n", array_map(fn($x) => '• ' . $x[0], $pk)) . "\n\nAdmin: " . SELF_URL . "?a=admin\n";
     $dato = $type === 'dag' ? date('j/n', time() - 86400) : 'uge ' . date('W', time() - 86400);
     $html = rapport_html($type, ($type === 'dag' ? 'Dagsrapport · ' : 'Ugerapport · ') . $dato,
-        $m + ['nye_p' => $nyP, 'nye_m' => $nyM, 'tot_p' => count($ps), 'tot_m' => count($ms), 'fb' => $fb, 'snit' => $snit, 'km' => $km, 'kf' => $kf, 'abo' => $abo]);
+        $m + ['nye_p' => $nyP, 'nye_m' => $nyM, 'tot_p' => count($ps), 'tot_m' => count($ms), 'ubek' => $ubek, 'mangler' => $mangler, 'fb' => $fb, 'snit' => $snit, 'km' => $km, 'kf' => $kf, 'abo' => $abo]);
     send(ADMIN, $subj, $txt, $html);
     $rs['sidst_' . $type] = time(); if (empty($in['test'])) $rs['sendt_' . $type] = $nk; jsave($RS, $rs);
     svar(200, ['ok' => true, 'sendt' => $type]);
