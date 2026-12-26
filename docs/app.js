@@ -1977,7 +1977,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         if (!r.ok || !j.ok) throw new Error(j.fejl || r.status);
         const was = store("fs.varsel");
         store("fs.varsel", { email, omr, saltes, glat, dage, nyt: !!($("#proNyt") && $("#proNyt").checked), ok: false }); addAreasQuiet(omr);
-        track("Varsel", was ? "ændret" : "tilmeldt", omr.join(", "));
+        // "tilmeldt" sendes IKKE herfra længere (26. dec. 2026): denne hændelse skete ved selve
+        // formular-afsendelsen, før e-mailen er bekræftet, og blev ofte slugt af ad-blockere (matomo.js er
+        // en af de mest almindelige ting de blokerer) – nogle rigtige, bekræftede tilmeldinger manglede
+        // derfor helt i Matomo/widgetten. "Varsel → tilmeldt" sendes nu i stedet fra serveren
+        // (server/varsler.php, ?a=bekraeft), netop når linket i mailen rent faktisk bekræftes. Et rent
+        // formular-tryk tælles her som "formular sendt", til funnel-indsigt, uden at blande sig med tallet.
+        track("Varsel", was ? "ændret" : "formular sendt", omr.join(", "));
         render(); window.scrollTo(0, 0);
       } catch (err) {
         fejl(errType(err), "mail-tilmelding");

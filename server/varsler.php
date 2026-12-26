@@ -23,6 +23,8 @@ const OPSAET_FRIST = 24;             // timer efter oprettelse, før "vælg dine
 const MAX_OPSAET = 50;               // "vælg dine områder"-mails pr. tjek-kørsel
 const PAAMIND_TRIN = [6, 24, 48];    // send påmindelse ved disse alderstrin (timer siden tilmelding), én gang pr. trin
 const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
+const MATOMO_URL  = 'https://findstel.dk/stats/matomo.php';   // samme Matomo som docs/config.json (cookiefri, offentlig)
+const MATOMO_SITE = '1';                                      // FindSalt i Matomo (FindCykel er site 2)
 
 // Brevo API-nøgle m.m. – ligger IKKE i git (se server/secrets.example.php), uploades direkte til webhotellet
 // som server/secrets.local.php. Uden den falder send() automatisk tilbage til PHP's mail() som i dag.
@@ -73,6 +75,21 @@ function fejl_opsummering() {
 function hc($suffix = '') { if ($suffix === '' && !empty($GLOBALS['selvtest_fejl'])) $suffix = '/fail'; if (getenv('FS_DATA_URL') || strpos(HC_VARSLER, 'https://') !== 0) return; @file_get_contents(HC_VARSLER . $suffix, false, stream_context_create(['http' => ['timeout' => 5]])); }
 function jload($f) { return file_exists($f) ? (json_decode(file_get_contents($f), true) ?: []) : []; }
 function jsave($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
+// Matomo-event sendt FRA SERVEREN (26. dec. 2026): det gamle klient-event "Varsel → tilmeldt" (docs/app.js) blev
+// sendt ved selve formular-afsendelsen, før e-mailen var bekræftet, og blev ofte blokeret af ad-blockere
+// (matomo.js er noget af det mest almindelige de filtrerer) – rigtige, bekræftede tilmeldinger manglede derfor
+// i Matomo og dermed i FindFactory-widgetten. Kaldes nu herfra, netop når linket i mailen bekræftes (upåvirket
+// af klientens ad-blockere). Må aldrig forsinke eller vælte bekræftelsessiden – fejler helt stille.
+function matomo_track($cat, $action, $navn = '') {
+    if (!function_exists('curl_init')) return;
+    $q = http_build_query(['idsite' => MATOMO_SITE, 'rec' => 1, 'apiv' => 1, 'url' => APP_URL,
+        'action_name' => 'Server: ' . $action, 'e_c' => $cat, 'e_a' => $action, 'e_n' => $navn,
+        '_id' => bin2hex(random_bytes(8)), 'rand' => mt_rand()]);
+    $ch = curl_init(MATOMO_URL . '?' . $q);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3, CURLOPT_CONNECTTIMEOUT => 2,
+        CURLOPT_USERAGENT => 'FindSalt.dk-server/1.0']);
+    @curl_exec($ch); curl_close($ch);
+}
 function navn($k) { return trim(preg_replace('/\s+Kommune$/u', '', (string)$k)); }
 function rens($o) { return mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\(\)]/u', '', (string)$o), 0, 40); }
 function fra_dele() { preg_match('/^(.*)<(.+)>$/', FROM, $m); return [trim($m[1] ?? ''), trim($m[2] ?? FROM)]; }
@@ -326,6 +343,7 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     if ($r === null) side($a === 'stop' ? 'Du er afmeldt' : 'Linket er udløbet', $a === 'stop' ? 'Vi har ikke din e-mail længere.' : 'Tilmeld dig igen i FindSalt.');
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
     if ($r[2]) { $u = $r[1]; $vl = [];
+        matomo_track('Varsel', 'tilmeldt', implode(', ', $u['omr']));
         if ($u['saltes']) $vl[] = ['🧂 Der saltes i området lige nu', 'salt']; if (!empty($u['glat'])) $vl[] = ['❄ Kommunen melder glatføre', 'glat']; if ($u['dage']) $vl[] = ['🕐 ' . $u['dage'] . ' dage siden sidste saltning', 'info'];
         $intro = $u['email'] . ' har tilmeldt sig varsler for ' . implode(', ', $u['omr']) . '.' . (!$vl ? ' Ingen af områderne salter eller melder glat lige nu.' : '');
         send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $intro . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
