@@ -691,10 +691,12 @@ if ($handling === 'link') {
 // fanget, uanset om personen nogensinde slår en varsel til – det er selve login-mekanikken, der er "betalingsmuren".
 // Thomas (15. dec., KLAR – stramning): da enhver e-mail nu udløser en rigtig kode-mail (før blev ukendte stille
 // ignoreret), er der lagt tre ekstra spærringer på, så funktionen ikke kan bruges til at chikanere andres indbakke:
-// honeypot (samme trick som tilmeldingsformularen), IP-grænsen sænket fra 6 til 3/time, og en NY grænse på højst
-// 3 kode-mails pr. e-mail pr. time – uafhængigt af IP, så man ikke kan omgå den ved at skifte netværk/VPN.
+// honeypot (samme trick som tilmeldingsformularen), IP-grænsen, og en grænse pr. e-mail – uafhængigt af IP, så man
+// ikke kan omgå den ved at skifte netværk/VPN. Begge hævet fra 3 til 6/time 26. dec. (Thomas, under egen
+// gentestning): 3 var for stramt til legitim brug (fejltastet mail, udløbet kode, flere test-mails), og 6 giver
+// reel albuerum uden at åbne meget mere op for at spamme en andens indbakke.
 if ($handling === 'kode') {
-    if (!rate_ok($DIR, 3, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!rate_ok($DIR, 6, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
     if (!empty($in['website'])) svar(200, ['ok' => true]);   // honeypot – samme svar som normalt, afslører intet
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
@@ -704,7 +706,7 @@ if ($handling === 'kode') {
         if ($t === null) { $t = bin2hex(random_bytes(16)); $d[$t] = ['email' => $email, 'omr' => [], 'oprettet' => date('c'), 'sendt' => []]; }
         $nu = time();
         $d[$t]['kode_sendt'] = array_values(array_filter($d[$t]['kode_sendt'] ?? [], fn($x) => $nu - $x < 3600));
-        if (count($d[$t]['kode_sendt']) >= 3) return ['fejl' => 'for mange'];
+        if (count($d[$t]['kode_sendt']) >= 6) return ['fejl' => 'for mange'];
         $kode = (string)random_int(1000, 9999);
         $d[$t]['kode_sendt'][] = $nu;
         $d[$t]['login_kode'] = password_hash($kode, PASSWORD_DEFAULT);
