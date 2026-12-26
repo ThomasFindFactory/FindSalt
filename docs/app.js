@@ -228,7 +228,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="small">${"Vejdata fra " + KOMMUNER_MED_DATA + " kommuner og samtlige statsveje i Danmark."}</p>
       <div class="ut-opts one">${typeChoices([])}</div>
       <button type="button" class="ut-skip" id="utAll">Jeg kører på flere måder – vis det hele</button>
-      <p class="small">Du kan altid ændre det på Min side.</p></div>`;
+      <!-- 26. dec.: nævner "Mine områder" og push/mail allerede her, i det allerførste møde med appen, så det ikke
+           først opdages langt nede på forsiden (audit-fund #6, Thomas, 26. dec.). -->
+      <p class="small">Bagefter: vælg dine områder, og slå automatisk besked til på push eller mail. Du kan altid ændre det på Min side.</p></div>`;
     document.body.appendChild(d);
     const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); if (map && !DESK) locate(true); };
     // Ét tryk: et valg lukker spørgsmålet med det samme
@@ -703,10 +705,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const eff = foere(a);
     const sub = eff ? [klasser(eff) && "På " + klasser(eff), eff.tidspunkt && "Meldt " + when(eff.tidspunkt), shortStatus(a) + (shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + shortSub(a).toLowerCase() : "")].filter(Boolean).join(" · ") : shortSub(a);
     const label = a.name === STATSVEJE ? "Statsveje (motorveje m.m.)" : a.name;
-    return `<a class="card ${eff ? "st-glat" : "st-" + a.status}${!eff && a.status === "nodata" ? " nodata" : ""}" href="#/omraade/${slug(a.name)}">
-      <span class="bar"></span>
-      <span><div class="name">${esc(label)}</div><div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
-      <span class="chev" aria-hidden="true">›</span></a>`;
+    // 26. dec.: "Få besked" fandtes kun på kortets statuskort (ét område ad gangen), ikke her på listen over
+    // Mine områder – der var ingen genvej til at slå varsler til direkte fra et kommune-kort (audit-fund #7,
+    // Thomas, 26. dec.). Forsvinder selv, når man allerede har push eller mail slået til (samme regel som alertBtn).
+    const alert = alertOff() ? `<a class="card-alert" href="#/pro/${slug(a.name)}" data-pro="kort-liste" aria-label="Få besked om ${esc(label)}">🔔</a>` : "";
+    return `<div class="card ${eff ? "st-glat" : "st-" + a.status}${!eff && a.status === "nodata" ? " nodata" : ""}">
+      <a class="card-link" href="#/omraade/${slug(a.name)}">
+        <span class="bar"></span>
+        <span><div class="name">${esc(label)}</div><div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}${sub ? `<div class="when">${esc(sub)}</div>` : ""}</span>
+        <span class="chev" aria-hidden="true">›</span></a>${alert}</div>`;
   }
 
   function viewHome() {
@@ -739,8 +746,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <h2>Mine områder</h2>
       <div class="cards">${items.map(card).join("")}</div>
       <div class="row"><a class="btn" href="#/vaelg">Rediger områder</a><a class="btn" href="#/kort">Kort</a></div>
-      ${seasonSection(items)}
       ${proTeaser()}
+      ${seasonSection(items)}
       ${shareInstall()}
       ${adSlot("home")}
       ${legendStatus()}`;
