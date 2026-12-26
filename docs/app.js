@@ -1782,7 +1782,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function pushBox(pre) {
     const ps = store("fs.push");
     const head = `<section class="push-box" id="pushBox"><h2>🔔 Besked direkte på telefonen</h2>`;
-    if (!pushSupported()) {
+    // 26. dec. (fejl fra 00 Overblik, Thomas' iPhone): sw/PushManager/Notification findes i Safari's DOM på
+    // iPhone/iPad, også når siden IKKE er lagt på hjemmeskærmen – men Apple tillader først selve push-tilmeldingen,
+    // når den kører som en hjemmeskærms-webapp (standalone). Uden det gate viste vi "Slå push til"-knappen, den så
+    // ud til at virke, og fejlede først inde i selve tilmeldingen med en uforklaret "Det lykkedes ikke."
+    if (!pushSupported() || (isIOS() && !isStandalone())) {
       return head + (isIOS() && !isStandalone()
         ? `<p>Få push-beskeder om saltning og glatføre direkte på din mobil – både på iPhone og Android. Læg FindSalt.dk på hjemmeskærmen, åbn den derfra, og slå push til.</p><a class="btn block" href="#/installer">Se her hvordan</a>`
         : `<p>Din browser kan ikke modtage push. Brug mail herunder i stedet – det virker på alle telefoner.</p>`) + `</section>`;
