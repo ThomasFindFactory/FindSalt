@@ -1735,6 +1735,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
       <div class="how-pick" aria-label="Vælg hvordan du vil have besked"><button type="button" data-go="push"><b>🔔 Push</b><span>Direkte på telefonen</span></button><button type="button" data-go="mail"><b>✉️ Mail</b><span>Virker på alle telefoner</span></button><button type="button" data-go="begge"><b>Begge dele</b><span>Mest sikkert</span></button></div>
       <p class="small how-note">Tryk på det, du vil have – eller begge. Du kan altid ændre det senere.</p>
+      <!-- 26. dec.: siden her linkede ingen steder til FAQ'ens gode svar om varsler (fx push, der ikke virker på
+           pc, og om vi sælger data) – man skulle selv finde dem under "Om data" (audit-fund #8, Thomas, 26. dec.). -->
+      <p class="small">Spørgsmål undervejs? Se <a href="#/faq">Spørgsmål og svar om varsler, push og privatliv</a>.</p>
       ${pushBox(pre)}
       <section class="mail-sec" id="mailSec"><h2>✉️ Besked på mail</h2>
       <p class="small">Virker på alle telefoner og computere, også uden at installere noget. Mail er også dit sikkerhedsnet, hvis push bliver slået fra.</p>
@@ -1765,7 +1768,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "✉️ Send mig varsler på mail"}</button>
         <p class="small" id="proMsg" role="status"></p>
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
-        <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt.</p>
+        <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Læs mere under <a href="#/faq">Spørgsmål og svar</a>.</p>
       </form></section>
       <h2>FindSalt.dk Pro – du har det gratis i beta</h2>
       ${proBetaList()}`;
