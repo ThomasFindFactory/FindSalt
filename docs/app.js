@@ -717,7 +717,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       return `<h1>Tjek vejen, før du kører</h1>
         <p class="lead">Saltning og glatføre i dit område, samlet ét sted.</p>
         ${hereSection()}
-        <h2>Dine områder</h2>
+        <h2>Mine områder</h2>
         <a class="btn ${HERE && HERE.kommune ? "" : "primary "}block" href="#/vaelg">Vælg de kommuner, du kører i</a>
         <ul class="why">
           <li><b>Seneste saltning</b> for din kommune og statsvejene</li>
@@ -839,8 +839,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }).join("");
     // Overblik øverst: de valgte områder med ✕, så man kan fjerne dem uden at lede i listen.
     const chosen = myAreas().map((n) => `<button type="button" class="sel-chip" data-rm="${esc(n)}" aria-label="Fjern ${esc(n)}">${esc(n === STATSVEJE ? "Statsveje" : n)} <span aria-hidden="true">✕</span></button>`).join("");
-    return `<h1>${sel.size ? "Rediger mine områder" : "Vælg områder"}</h1>
-      ${sel.size ? `<h2 class="sel-h">Dine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
+    return `<h1>${sel.size ? "Rediger områder" : "Vælg områder"}</h1>
+      ${sel.size ? `<h2 class="sel-h">Mine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
       <h2 class="sel-h">Tilføj flere</h2>` : `<p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>`}
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
       <p class="small" id="noMatch" hidden>Ingen kommune matcher. Prøv kommunens navn.</p>
@@ -2166,7 +2166,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ${typeBox()}
       ${betaProCard()}
       <form class="pro-form msec" id="mineForm" novalidate>
-        <h2>Dine områder</h2>
+        <h2>Mine områder</h2>
         <p class="small follow">Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.${p0 ? " Vælg mail og/eller push pr. område." : ""}</p>
         ${list.length > FREE_AREAS ? proAreaNote() : ""}
         ${list.length ? `<div class="chks area-chks">${areaRows}</div>` : `<p class="small">Du har ikke valgt nogen områder endnu. <a href="#/vaelg">Vælg områder</a></p>`}

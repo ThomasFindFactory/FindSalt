@@ -553,6 +553,13 @@ details.more > summary::-webkit-details-marker { display: none; }
 .m-fresh { display: flex; flex-direction: column; align-items: flex-end; gap: 0; text-align: right; font-size: 12px; line-height: 1.2; white-space: nowrap; }
 .m-fresh .fr-label, .m-fresh .fr-val, .m-fresh small { font-weight: 600; color: var(--ink); font-size: 12px; }
 .m-fresh .sep { display: none; }
+/* 26. dec.: på smalle skærme (320-360px) var "Opdateret: FindSalt xx.xx / Vejdirektoratet xx.xx" for bred til at stå
+   ved siden af logoet og blev klippet af i kanten af kortet. Stabler logo og Opdateret-tekst i stedet oven på
+   hinanden under ~380px, så teksten får hele kortets bredde (audit-fund #3, Thomas, 26. dec.). */
+@media (max-width: 379.98px) {
+  .m-lock { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .m-fresh { align-items: flex-start; text-align: left; }
+}
 .ut-brand .lockup small { color: var(--muted); }
 @media (max-width: 599px) { .brand .slogan { font-size: 12px; } }
 
