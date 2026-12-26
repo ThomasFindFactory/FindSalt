@@ -25,6 +25,12 @@ const PAAMIND_TRIN = [6, 24, 48];    // send påmindelse ved disse alderstrin (t
 const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
 const MATOMO_URL  = 'https://findstel.dk/stats/matomo.php';   // samme Matomo som docs/config.json (cookiefri, offentlig)
 const MATOMO_SITE = '1';                                      // FindSalt i Matomo (FindCykel er site 2)
+// 26. dec. 2026 (Thomas, efter VAPID-nøgle-hændelsen): push-worker'en (Cloudflare) var i praksis helt nede uden at
+// nogen overvågning opdagede det – selvtest() tjekkede kun mail/vejdata, aldrig om push rent faktisk virkede.
+// PUSH_URL + push_tjek() lukker det specifikke hul: samme ?a=key-kald som appen selv bruger, kørt som del af
+// selvtest() hver gang ?a=tjek eller ?a=helbred kaldes (cron hvert 10. min. hhv. UptimeRobot) – ikke en ny,
+// selvstændig overvågningsmekanisme, men en udvidelse af den der allerede findes og allerede udløser alarm.
+const PUSH_URL = 'https://findsalt-push.thomas-ff0.workers.dev';
 
 // Brevo API-nøgle m.m. – ligger IKKE i git (se server/secrets.example.php), uploades direkte til webhotellet
 // som server/secrets.local.php. Uden den falder send() automatisk tilbage til PHP's mail() som i dag.
@@ -45,6 +51,19 @@ function flog_laes($sekunder) {
     foreach (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if (is_array($r) && !empty($r['t']) && time() - strtotime($r['t']) <= $sekunder) $ud[] = $r; }
     return $ud;
 }
+// Tjekker at push-worker'en (Cloudflare) rent faktisk kan udlevere en gyldig VAPID-nøgle – samme kald som appens
+// egen "Slå push til"-knap bruger. Et tomt eller manglende svar betyder, at push-tilmelding er i stykker for ALLE
+// brugere, på alle enheder (set 26. dec. 2026: PUSH_VAPID_PUBLIC_B64U manglede som secret på selve Worker'en).
+// Kort timeout (5 s) og "false ved netværksfejl" tæller også som fejl – en worker, der slet ikke svarer, er lige så
+// ude af drift som én, der svarer forkert.
+function push_tjek() {
+    $ctx = stream_context_create(['http' => ['timeout' => 5, 'ignore_errors' => true]]);
+    $raw = @file_get_contents(PUSH_URL . '?a=key', false, $ctx);
+    if ($raw === false) return 'push-worker svarer slet ikke (kunne ikke tjekke VAPID-nøgle)';
+    $j = json_decode($raw, true);
+    if (!is_array($j) || empty($j['key']) || strlen($j['key']) < 40) return 'push-worker mangler/fejler VAPID-nøgle (?a=key tomt eller ugyldigt)';
+    return null;
+}
 // Selvtest (lag 4): køres i hver tjek-kørsel (hvert 10. min.). Finder noget galt, får healthchecks.io '/fail' i stedet for 'jeg kører' → alarm.
 function selvtest() {
     global $DIR, $SUBS;
@@ -55,6 +74,7 @@ function selvtest() {
     $sidste = flog_laes(3600);
     $nm = count(array_filter($sidste, fn($r) => $r['type'] === 'mail')); if ($nm >= 1) $p[] = "$nm mail(s) kunne ikke sendes den seneste time";
     $np = count(array_filter($sidste, fn($r) => $r['type'] === 'push')); if ($np >= 5) $p[] = "$np push fejlede den seneste time";
+    $pf = push_tjek(); if ($pf) $p[] = $pf;
     if ($p) { $GLOBALS['selvtest_fejl'] = true; if ((int)date('i') < 10) flog('selvtest', implode('; ', $p)); }
     return $p;
 }
