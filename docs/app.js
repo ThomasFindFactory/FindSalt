@@ -722,6 +722,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <ul class="why">
           <li><b>Seneste saltning</b> for din kommune og statsvejene</li>
           <li><b>Glatføre</b> meldt af kommunerne – så du kan se, om der er varslet is eller sne</li>
+          <li><b>🔔 Automatisk besked</b> på push eller mail, når der sker noget i dine områder</li>
           <li><b>Målt salt på vejen</b> fra Vejdirektoratets målestationer</li>
           <li><b>Gratis</b> – ingen login, ingen app-butik</li>
         </ul>
@@ -1173,9 +1174,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!name) {
       if (LOCATING) return `<div class="m-top">📍 Finder din placering …</div><div class="skel"></div>`;
       const outside = HERE && !HERE.kommune;
+      // 26. dec.: "Vælg områder" her var en dublet af "Mine områder"-arkets egen knap lige nedenunder – to knapper
+      // for samme handling på selve førsteskærmen, med hver sin ordlyd. Fjerner dublet-knappen herfra, og nævner nu
+      // i stedet push/mail, som ellers ikke blev nævnt noget sted på forsiden (Thomas, 26. dec.).
       return `<div class="m-big"><b>Tjek vejen, før du kører</b></div>
-        <div class="m-sub">${outside ? "Vi kunne ikke finde en dansk kommune for din placering." : "Saltning og glatføre der, hvor du er – eller vælg de kommuner, du kører i."}</div>
-        <div class="m-acts">${outside ? "" : `<button class="btn primary" data-act="loc">Brug min placering</button>`}<a class="btn" href="#/vaelg">Vælg områder</a></div>${times}`;
+        <div class="m-sub">${outside ? "Vi kunne ikke finde en dansk kommune for din placering. Vælg dine områder herunder." : "Saltning og glatføre der, hvor du er. Vælg dine områder herunder, og få automatisk besked på push eller mail."}</div>
+        ${outside ? "" : `<div class="m-acts"><button class="btn primary" data-act="loc">Brug min placering</button></div>`}${times}`;
     }
     const a = areaInfo(name);
     const here = HERE && HERE.kommune === name && !(FOCUS && FOCUS.manual);
@@ -1218,7 +1222,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const areas = myAreas();
     let out = `<div class="m-handle" data-act="sheet" aria-hidden="true"></div>
       <div class="m-sh-head"><button class="m-sh-title" data-act="sheet" aria-expanded="${$("#msheet").classList.contains("open")}">Mine områder</button>${areas.length ? `<a href="#/vaelg">Rediger</a>` : ""}</div>`;
-    if (!areas.length) return out + `<a class="btn primary block" href="#/vaelg">Vælg de kommuner, du kører i</a>`;
+    // 26. dec.: nævner push/mail lige under knappen – det stod ellers slet ikke på forsiden, selvom det er appens
+    // "sæt det op og glem det"-funktion (Thomas, 26. dec.).
+    if (!areas.length) return out + `<a class="btn primary block" href="#/vaelg">Vælg de kommuner, du kører i</a>
+      <p class="small" style="text-align:center;margin-top:8px">🔔 Få automatisk besked, når der saltes, eller der meldes glat føre.</p>`;
     const items = areas.map(areaInfo).filter(Boolean);
     out += `<div class="m-chips">${items.map((a) => `<button class="m-chip st-${a.status}${focusName() === a.name ? " on" : ""}" data-area="${esc(a.name)}"><i></i>${esc(a.name)}${foere(a) ? ' <b class="chip-ice" title="Glat føre">⚠</b>' : ""}</button>`).join("")}</div>`;
     return out + `<div class="m-full"><div class="cards">${items.map(card).join("")}</div>
