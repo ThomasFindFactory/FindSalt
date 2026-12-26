@@ -1758,6 +1758,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label class="chk"><input type="checkbox" id="proOk"${v ? " checked" : ""}> <span>Ja, send mig varsler fra FindSalt. Hver mail har et link til at afmelde.</span></label>
         <label class="chk"><input type="checkbox" id="proNyt"${v && v.nyt ? " checked" : ""}> <span>Skriv også til mig, når sæsonen starter, og når der kommer nyt i FindSalt.dk. Frivilligt – kun få gange om året, og du kan altid afmelde.</span></label>
         <label class="chk"><input type="checkbox" id="proLod"> <span>🎁 Vær også med i lodtrækningen om et års gratis Pro (hver måned til og med april). Frivilligt – vi bruger kun din e-mail til lodtrækningen.</span></label>
+        <!-- 26. dec.: at mailen kræver et klik på et bekræftelseslink stod før kun i teksten EFTER man havde
+             trykket send – man opdagede det altså først, når man allerede ventede på en mail, der ikke virkede
+             endnu (audit-fund #5, Thomas, 26. dec.). Sat ind her, så det er forventet, inden man trykker. -->
+        <p class="small follow">Du får et bekræftelseslink på mail – varslerne starter først, når du klikker på det.</p>
         <button class="btn primary block" type="submit">${v ? "Gem ændringer" : "✉️ Send mig varsler på mail"}</button>
         <p class="small" id="proMsg" role="status"></p>
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
@@ -1818,11 +1822,17 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? ' <span class="pro-tag">Pro – gratis i beta</span>' : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
         <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
-        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
+        <!-- 26. dec.: "Dine egne tidspunkter" og "Dagens status" er Pro-ekstrafunktioner, der stod åbent mellem
+             de almindelige valg og selve "Slå push til"-knappen, så opsætningen virkede længere end nødvendig
+             for de fleste (audit-fund #4, Thomas, 26. dec.). Lagt i en lukket <details>, der folder sig ud af
+             sig selv, hvis man allerede bruger push (og dermed måske allerede har sat dem op). -->
+        <details class="more"${ps ? " open" : ""}><summary>Flere indstillinger <span class="pro-tag">Pro – gratis i beta</span></summary>
+        <label>Dine egne tidspunkter</label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(tider[i])}</select>`).join("")}</div>
-        <div class="chks">${chk("pDaglig", !!(ps && ps.opt && ps.opt.daglig), '<b>Dagens status</b> – du får besked hver dag, også uden nyt at melde <span class="pro-tag">Pro – gratis i beta</span>')}</div>
+        <div class="chks">${chk("pDaglig", !!(ps && ps.opt && ps.opt.daglig), "<b>Dagens status</b> – du får besked hver dag, også uden nyt at melde")}</div>
         <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag – med status, selv uden glatføre eller saltning (“Intet nyt”).</p>
+        </details>
         <div class="row">${ps ? `<button class="btn primary" id="pushSave" type="button">Gem</button><button class="btn" id="pushTest" type="button">Send en test</button><button class="btn" id="pushOff" type="button">Slå push fra</button>` : `<button class="btn primary block" id="pushOn" type="button">Slå push til</button>`}</div>
         <p class="small" id="pushMsg" role="status"></p>
         ${ps && !store("fs.varsel") && !vtok() ? `<div class="add-mail"><b>✉️ Få beskederne på mail også</b><span>Push virker kun på denne telefon. Mail er en ekstra kanal, der bliver ved med at virke, selv hvis push stopper, og vi kan skrive til dig, når sæsonen starter.</span><a class="btn primary block" href="#/pro" id="addMail">Tilføj mail-varsler</a></div>` : ""}
