@@ -19,6 +19,8 @@ const STALE_H   = 3;      // data ældre end dette: send intet
 const SALT_PAUSE_H = 12;  // højst ét "der saltes nu" pr. område pr. abonnent pr. 12 t
 const MAX_MAILS = 300;    // pr. kørsel
 const MAX_PAAMINDELSER = 50;         // "husk at bekræfte"-mails pr. tjek-kørsel
+const OPSAET_FRIST = 24;             // timer efter oprettelse, før "vælg dine områder"-mail sendes (Thomas, 26. dec.)
+const MAX_OPSAET = 50;               // "vælg dine områder"-mails pr. tjek-kørsel
 const PAAMIND_TRIN = [6, 24, 48];    // send påmindelse ved disse alderstrin (timer siden tilmelding), én gang pr. trin
 const HC_VARSLER = 'https://hc-ping.com/9f06484c-4774-426e-a282-df798a250c23';   // overvågning (healthchecks.io): "jeg kører" efter hver tjek-kørsel
 
@@ -164,6 +166,42 @@ function send_bekraeft_paamindelser($SUBS) {
         return $ud;
     });
     foreach ($kandidater as [$t, $email, $omr, $saltes, $glat, $dage]) send_bekraeft_mail($email, $t, $omr, $saltes, $glat, $dage, false);
+    return count($kandidater);
+}
+// "Vælg dine områder"-mail: sendes én gang til konti oprettet via login-kode (Min side), der efter OPSAET_FRIST
+// timer stadig ikke har valgt områder/varsler (tomt 'omr' og ingen af saltes/glat/dage) – Thomas, 26. dec., KLAR.
+function send_opsaet_mail($email, $tok) {
+    $pk = [
+        ['Få besked med det samme der saltes i dit område', 'salt'],
+        ['Få besked når kommunen melder glatføre', 'glat'],
+        ['Giv feedback og vær med i lodtrækningen om et års gratis Pro', 'info'],
+    ];
+    return send($email, 'Få det fulde udbytte af FindSalt.dk',
+        "Hej\n\nTak for din interesse for FindSalt.dk! Vi kan se du har oprettet en konto, men du mangler lige at vælge dine områder og varsler – så du får desværre ikke nogen beskeder fra os endnu.\n\n" .
+        "Vælg dine områder her:\n" . minside($tok) . "\n\nDet tager 30 sekunder. Varslerne er gratis i testperioden til 1. april 2027.\n" .
+        "Vi hører også meget gerne om din oplevelse med FindSalt.dk via feedback-formularen.\n\nHar du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
+        mail_html('Få det fulde udbytte af FindSalt.dk',
+            'Tak for din interesse for FindSalt.dk! Vi kan se du har oprettet en konto, men du mangler lige at vælge dine områder og varsler – så du får desværre ikke nogen beskeder fra os endnu.',
+            $pk, ['Vælg mine områder', minside($tok)],
+            ['Det tager 30 sekunder. Varslerne er gratis i testperioden til 1. april 2027.', 'Vi hører også meget gerne om din oplevelse med FindSalt.dk via feedback-formularen.', 'Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.']));
+}
+// Finder konti oprettet via login-kode uden valgte områder/varsler, ældre end OPSAET_FRIST timer, og sender
+// "vælg dine områder"-mailen – højst én gang pr. konto (talt i $s['opsaet_sendt']).
+function send_opsaet_paamindelser($SUBS) {
+    $kandidater = laes_med_laas($SUBS, function (&$d) {
+        $ud = [];
+        foreach ($d as $t => &$s) {
+            if (!empty($s['opsaet_sendt']) || count($ud) >= MAX_OPSAET) continue;
+            if (!empty($s['omr']) || !empty($s['saltes']) || !empty($s['glat']) || !empty($s['dage'])) continue;
+            $alder = (time() - strtotime($s['oprettet'] ?? 'now')) / 3600;
+            if ($alder < OPSAET_FRIST) continue;
+            $s['opsaet_sendt'] = date('c');
+            $ud[] = [$t, $s['email']];
+        }
+        unset($s);
+        return $ud;
+    });
+    foreach ($kandidater as [$t, $email]) send_opsaet_mail($email, $t);
     return count($kandidater);
 }
 // Rapport-mail til Thomas: overskuelig tabel-layout (nøgletal, kilder, abonnenter, feedback, kommuner)
@@ -390,9 +428,10 @@ if ($method === 'GET' && $a === 'tjek') {
     });
     if ($log) { $fp = fopen(__DIR__ . '/data/varsler-log.csv', 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
     $paamindet = send_bekraeft_paamindelser($SUBS);
+    $opsaet = send_opsaet_paamindelser($SUBS);
     jsave($STATE, $st);
     hc();
-    echo json_encode(['ok' => true, 'sendt' => $sendt, 'paamindet' => $paamindet]);
+    echo json_encode(['ok' => true, 'sendt' => $sendt, 'paamindet' => $paamindet, 'opsaet' => $opsaet]);
     exit;
 }
 
