@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-27T00:50:23.307667+00:00",
+  "genereret": "2026-12-27T00:57:21.660804+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -127,7 +127,7 @@
       "navn": "Bispeeng Buen",
       "lat": 55.69499,
       "lon": 12.534574,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 7.5,
       "vejbane": [
@@ -136,15 +136,15 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 7.1,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1011",
       "navn": "Borrevejle",
       "lat": 55.648342,
       "lon": 11.927539,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 7.0,
       "vejbane": [
@@ -153,8 +153,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.8,
       "frysepunkt_c": -0.3,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.3 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1012",
@@ -1202,7 +1202,7 @@
       "navn": "Slangerupvej",
       "lat": 55.822193,
       "lon": 12.36339,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 6.1,
       "vejbane": [
@@ -1213,8 +1213,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.7,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1300",
@@ -2256,7 +2256,7 @@
       "navn": "Hundige Centervej",
       "lat": 55.600136,
       "lon": 12.308925,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 7.0,
       "vejbane": [
@@ -2265,8 +2265,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.8,
       "frysepunkt_c": -0.3,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.3 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1741",
@@ -2892,7 +2892,7 @@
       "navn": "Rønnede",
       "lat": 55.22724,
       "lon": 11.980722,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 6.7,
       "vejbane": [
@@ -2901,8 +2901,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.3,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2015",
@@ -2961,7 +2961,7 @@
       "navn": "Farøbroen",
       "lat": 54.968803,
       "lon": 12.002234,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 7.0,
       "vejbane": [
@@ -2971,8 +2971,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.8,
       "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2019",
@@ -5689,7 +5689,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 7.0,
       "vejbane": [
@@ -5698,8 +5698,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 7.5,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
@@ -6769,7 +6769,7 @@
       "navn": "Skanderborg Sø",
       "lat": 56.016365,
       "lon": 9.882677,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.4,
       "vejtemperatur_c": 7.2,
       "vejbane": [
@@ -6779,8 +6779,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 7.2,
       "frysepunkt_c": -0.4,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.4 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "4020",
@@ -8758,7 +8758,7 @@
       "navn": "Søby",
       "lat": 56.059807,
       "lon": 8.998297,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 7.1,
       "vejbane": [
@@ -8769,8 +8769,8 @@
       "maalt": "2026-12-26T23:51:00+00:00",
       "dugpunkt_c": 6.6,
       "frysepunkt_c": -0.2,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.2 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5027",
