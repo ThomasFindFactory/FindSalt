@@ -354,6 +354,18 @@ dl.facts dd { margin: 0; }
   body:not(.mapmode) .fresh .fr-val { font-weight: 600; color: var(--ink); }
   body:not(.mapmode) .fresh .sep { display: none; }
   body:not(.mapmode) .fresh .fr small { font-size: 12px; font-weight: 600; color: var(--ink); }
+  /* 27. dec.: langt de fleste Android-telefoner (ikke kun smalle – fx en Samsung S26 Ultra) rapporterer en
+     CSS-bredde på 360-399px til browseren, uanset den fysiske skærms størrelse. Header-teksten (logo+navn+
+     slogan til venstre, "Opdateret: ..." til højre) var tilpasset en bredere visning og endte med at stable
+     under hinanden her, selvom der reelt er plads nok til at stå side om side, bare lidt strammere (Thomas,
+     27. dec., S26 Ultra/Brave og Samsung Internet). Strammer i stedet størrelserne lidt i dette bånd. */
+  @media (max-width: 399.98px) {
+    body:not(.mapmode) .top { gap: 6px; }
+    body:not(.mapmode) .brand { font-size: 26px; gap: 8px; }
+    body:not(.mapmode) .brand img { width: 40px; height: 40px; }
+    body:not(.mapmode) .brand .slogan { font-size: 12px; }
+    body:not(.mapmode) .fresh, body:not(.mapmode) .fresh .fr small { font-size: 11px; }
+  }
   body.mapmode .desk { display: block; position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); background: #ebe9e2; }
   .desk .dm-layers, .desk .dm-legend, .desk .dm-locate { display: none; }
   body.mapmode .leaflet-bottom { bottom: 112px; }
@@ -569,12 +581,17 @@ details.more > summary::-webkit-details-marker { display: none; }
 .m-fresh .sep { display: none; }
 /* 26. dec.: på smalle skærme (320-360px) var "Opdateret: FindSalt xx.xx / Vejdirektoratet xx.xx" for bred til at stå
    ved siden af logoet og blev klippet af i kanten af kortet. Stabler logo og Opdateret-tekst i stedet oven på
-   hinanden under ~380px, så teksten får hele kortets bredde (audit-fund #3, Thomas, 26. dec.). */
+   hinanden under ~380px, så teksten får hele kortets bredde (audit-fund #3, Thomas, 26. dec.).
+   27. dec.: 380px ramte langt de fleste Android-telefoner (de fleste rapporterer 360-399px, uanset fysisk
+   skærmstørrelse), ikke kun reelt smalle skærme – det gav den uønskede stabling på bl.a. en Samsung S26 Ultra.
+   Den normale side-header fik i stedet strammere størrelser op til 399.98px (se ovenfor), så den nu kan stå
+   side om side helt ned til ca. 320px. Denne stabling er nu kun en sidste udvej for reelt ekstreme smalle
+   skærme (< 330px – ældre, små telefoner). */
 @media (max-width: 379.98px) {
   .m-lock { flex-direction: column; align-items: flex-start; gap: 4px; }
   .m-fresh { align-items: flex-start; text-align: left; }
-  /* Samme problem fandtes i den almindelige side-header (brugt på "Mine områder", "Min side", "Om data") –
-     "Opdateret: ..." blev klippet der også, da den stod side om side med logoet. Stabler på samme måde. */
+}
+@media (max-width: 329.98px) {
   body:not(.mapmode) .top { flex-direction: column; align-items: flex-start; gap: 4px; }
   body:not(.mapmode) .fresh { align-items: flex-start; text-align: left; justify-content: flex-start; }
   body:not(.mapmode) .fresh .fr { align-items: flex-start; }

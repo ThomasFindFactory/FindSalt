@@ -2,20 +2,6 @@
 (function () {
   "use strict";
 
-  // MIDLERTIDIG 27. dec. kl. 22.55 (Thomas' S26 Ultra-fejl): viser den bredde, browseren rapporterer,
-  // så vi kan se om den er under 380px (udløser header-stabling) uden at lede i telefonens indstillinger.
-  // FJERNES igen, når vi har fået bekræftet tallet.
-  (function debugViewportBadge() {
-    function show() {
-      const b = document.createElement("div");
-      b.textContent = window.innerWidth + "×" + window.innerHeight + "px";
-      b.style.cssText = "position:fixed;top:2px;left:2px;z-index:999999;font:11px monospace;background:#e8463c;color:#fff;padding:2px 5px;border-radius:4px;pointer-events:none;";
-      document.body.appendChild(b);
-      window.addEventListener("resize", () => { b.textContent = window.innerWidth + "×" + window.innerHeight + "px"; });
-    }
-    if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
-  })();
-
   const DATA = "data/";
   const FEED_STALE_H = 3;        // vores egen datafil (robotten) er for gammel
   const SOURCE_STALE_H = 6;
