@@ -587,7 +587,15 @@ details.more > summary::-webkit-details-marker { display: none; }
    Den normale side-header fik i stedet strammere størrelser op til 399.98px (se ovenfor), så den nu kan stå
    side om side helt ned til ca. 320px. Denne stabling er nu kun en sidste udvej for reelt ekstreme smalle
    skærme (< 330px – ældre, små telefoner). */
-@media (max-width: 379.98px) {
+@media (max-width: 399.98px) {
+  .m-lock { gap: 6px; }
+  .m-lock .lockup { gap: 6px; }
+  .m-lock .lockup img { width: 40px; height: 40px; }
+  .m-lock .lockup .lk-name { font-size: 26px; }
+  .m-lock .lockup small { font-size: 12px; }
+  .m-fresh, .m-fresh .fr-label, .m-fresh .fr-val, .m-fresh small { font-size: 11px; }
+}
+@media (max-width: 329.98px) {
   .m-lock { flex-direction: column; align-items: flex-start; gap: 4px; }
   .m-fresh { align-items: flex-start; text-align: left; }
 }
