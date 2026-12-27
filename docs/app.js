@@ -1081,7 +1081,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     map.on("zoomend", () => { const sm = map.getZoom() < ROAD_MIN_ZOOM; if (sm !== wasSmall) { wasSmall = sm; drawStations(); } });
     let iceWide = map.getZoom() >= 10;
     map.on("zoomend", () => { const w = map.getZoom() >= 10; if (w !== iceWide) { iceWide = w; drawIce(); } });
-    if (!DESK) map.on("zoomend", () => { const st = $("#mstatus"); if (st) st.classList.toggle("mini", map.getZoom() >= 13); });
+    if (!DESK) map.on("zoomend", updateStatusMini);
     drawStations();
     drawRoads();
     const last = store("fs.pos");
@@ -1246,6 +1246,35 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const st = $("#mstatus"), sh = $("#msheet");
     if (st) st.innerHTML = mapStatusHTML();
     if (sh) sh.innerHTML = mapSheetHTML();
+    updateStatusMini();
+  }
+  // 27. dec.: statuskortet øverst (#mstatus) brugte kun kortets zoomniveau til at skifte til sin smalle
+  // "mini"-visning. På en telefon med stor skærm/skrifttype (fx Thomas' S26 Ultra) kan selve kortet blive
+  // for højt af andre grunde (2+ områder, større skrifttype-indstilling på telefonen) uden at zoomniveauet
+  // ændrer sig – og så var der intet, der reagerede, og den synlige kortstribe mellem statuskortet og
+  // "Mine områder"-arket i bunden blev for smal. Mini-visningen findes allerede og fylder meget mindre –
+  // den skal bare også slå til, når der reelt er for lidt plads, ikke kun ved indzoomning.
+  function fitsStatus() {
+    const st = $("#mstatus"), sh = $("#msheet");
+    if (!st || !sh || DESK) return true;
+    const wasMini = st.classList.contains("mini");
+    if (wasMini) st.classList.remove("mini");   // mål i fuld størrelse, så vi kan skifte tilbage, når der igen er plads
+    // Mål den faktiske afstand direkte mellem de to kort (ikke genudregnet fra window.innerHeight) – så
+    // virker det uanset safe-area-indhak, bundlinjens højde osv., uden at vi selv skal kende til dem her.
+    const avail = sh.getBoundingClientRect().top - st.getBoundingClientRect().bottom;
+    if (wasMini) st.classList.add("mini");
+    return avail >= 110;   // mindste synlige kortstribe, vi vil acceptere
+  }
+  function updateStatusMini() {
+    if (DESK || !isMapRoute(route())) return;
+    const st = $("#mstatus");
+    if (!st) return;
+    const zoomedIn = !!(map && map.getZoom() >= 13);
+    st.classList.toggle("mini", zoomedIn || !fitsStatus());
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("resize", updateStatusMini);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", updateStatusMini);
   }
   function ensureMobileMap() {
     if (typeof L === "undefined") { mapNote("Kortet kunne ikke indlæses."); return; }
