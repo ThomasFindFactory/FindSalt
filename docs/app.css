@@ -49,6 +49,18 @@ button { font: inherit; color: inherit; }
 .iab-banner span { flex: 1; }
 .iab-banner button { background: none; border: 0; font-size: 15px; line-height: 1; padding: 4px 6px; cursor: pointer; color: #5c4300; }
 
+/* Banner: vist én gang, første gang appen åbnes fra hjemmeskærmen uden push/mail sat op (Thomas, 28. dec. 2026) */
+.snudge-banner {
+  position: sticky; top: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background: #e4f3e6; color: #184d26; font-size: 13px; line-height: 1.35;
+  border-bottom: 1px solid #a9d9b2;
+}
+.snudge-banner span { flex: 1; }
+.snudge-banner a { font-weight: 700; text-decoration: underline; }
+.snudge-banner button { background: none; border: 0; font-size: 15px; line-height: 1; padding: 4px 6px; cursor: pointer; color: #184d26; }
+
 .top {
   position: sticky; top: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

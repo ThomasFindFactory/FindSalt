@@ -1057,6 +1057,21 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     b.querySelector("button").addEventListener("click", () => b.remove());
     document.body.prepend(b);
   }
+  // Mange lægger appen på hjemmeskærmen, men glemmer det sidste skridt: at slå push/mail-besked til (Thomas,
+  // 28. dec. 2026, "STORT ønske før soft lancering" – gør det nemmere at slå push til). Vis ÉN gang, første
+  // gang appen åbnes som installeret hjemmeskærms-app, en kort opfordring til at få besked med det samme –
+  // kun hvis der ikke allerede er sat push/mail/varsel op.
+  function showStandaloneNudge() {
+    if (!isStandalone() || !alertOff() || store("fs.snudgeSeen")) return;
+    try { store("fs.snudgeSeen", true); } catch (e) {}
+    const b = document.createElement("div");
+    b.className = "snudge-banner";
+    b.innerHTML = `<span>🎉 FindSalt.dk er nu på din hjemmeskærm! <a href="#/pro" data-pro="hjemmeskaerm-nudge">Slå besked til</a> nu, så du ikke selv skal huske at tjekke.</span><button type="button" aria-label="Luk">✕</button>`;
+    b.querySelector("button").addEventListener("click", () => { b.remove(); track("Push", "hjemmeskaerm-nudge", "lukket"); });
+    b.querySelector("a").addEventListener("click", () => { b.remove(); track("Push", "hjemmeskaerm-nudge", "klik"); });
+    document.body.prepend(b);
+    track("Push", "hjemmeskaerm-nudge", "vist");
+  }
   // Baggrundskort: OpenFreeMap (gratis, kommerciel brug ok, ingen nøgle) via MapLibre.
   // Reserve: OpenStreetMaps egne fliser, hvis MapLibre/WebGL ikke virker på telefonen. Skift kilde her ét sted.
   const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -2516,6 +2531,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
 
   showInAppBanner();
+  showStandaloneNudge();
   const _loginReset = tvungenLogUdEnGangSync();
   render();
   initDesk();
