@@ -1066,7 +1066,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function initMap(el) {
     if (map) { map.remove(); map = null; meMarker = null; }
-    map = L.map(el, { zoomControl: DESK, attributionControl: true }).setView([56.1, 10.4], 7);
+    // Fund 24 (crashtest 13. dec.): ingen nedre zoom-grænse betød man kunne zoome helt ud til hele Europa,
+    // hvor Danmark bliver en klump af overlappende prikker/snefnug. minZoom 6 er lige under den zoom (7),
+    // appen selv bruger til "vis hele Danmark" (se flyTo nedenfor), så brugeren aldrig kommer længere ud end det.
+    map = L.map(el, { zoomControl: DESK, attributionControl: true, minZoom: 6 }).setView([56.1, 10.4], 7);
     map.attributionControl.setPrefix(false);   // ingen "Leaflet"-link – kun de påkrævede kilder
     if (DESK) map.zoomControl.setPosition("topright");
     // Mobil: statuskortet (#mstatus) ligger ovenpå kortet øverst og kan ellers skjule en nyåbnet boks (fund 5). Zoom/pan automatisk, så boksen altid åbner under det.
