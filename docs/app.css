@@ -409,7 +409,9 @@ dl.facts dd { margin: 0; }
   .m-min-btn:active { background: rgba(22,24,27,.08); }
   .m-min-chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-1px, -1px); transition: transform .15s; }
   #mStatusMin[aria-expanded="false"] .m-min-chev { transform: rotate(-135deg) translate(-1px, -1px); }
-  .m-status .m-card { padding-right: 34px; }
+  /* Kun topperåkken (navn + ›) skal holde afstand til minimer-knappen – resten af kortet (bl.a. "Opdateret"-blokken)
+     skal stadig gå helt ud til kortets egen højre kant (Thomas, 28. dec., UX-polish #1). */
+  .m-status .m-top { padding-right: 34px; }
 
   .m-ctl { display: flex; flex-direction: column; gap: 8px; position: absolute; z-index: 600; right: 12px; bottom: 140px; }
   .m-ctl button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 2px 10px rgba(22,24,27,.16);
