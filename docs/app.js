@@ -776,21 +776,36 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     });
   }
   function viewInstall() {
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const iosSteps = `<h2>iPhone og iPad (Safari)</h2><ol class="steps">
+    const ua = navigator.userAgent || "";
+    const ios = /iphone|ipad|ipod/i.test(ua);
+    // 28. dec. (brugerfeedback, Anders Kjeldgaard – "instruktion til Chrome og andre browsere" manglede):
+    // på iPhone sidder Del-knappen NEDERST i Safari, men ØVERST TIL HØJRE i Chrome/Firefox/Edge – det er
+    // præcis den forskel, folk farer vild i. Kend browseren og vis dens egne trin FØRST, i stedet for kun
+    // Safari-trinene (som før blev vist uanset browser, fordi iPhone-browsere alle melder sig som "iPhone").
+    const iosBrowser = !ios ? null : /CriOS/i.test(ua) ? "Chrome" : /FxiOS/i.test(ua) ? "Firefox" : /EdgiOS/i.test(ua) ? "Edge" : "Safari";
+    const iosOther = ios && iosBrowser !== "Safari";
+    const safariSteps = `<h2>iPhone og iPad – Safari</h2><ol class="steps">
         <li>Åbn <b>findsalt.dk</b> i Safari.</li>
-        <li>Tryk på <b>Del-knappen</b> (firkanten med pilen op) nederst.</li>
+        <li>Tryk på <b>Del-knappen</b> (firkanten med pilen op) <b>nederst</b> på skærmen.</li>
         <li>Rul ned og vælg <b>Føj til hjemmeskærm</b>.</li>
         <li>Tryk <b>Tilføj</b>. FindSalt.dk ligger nu som en app.</li></ol>`;
-    const andSteps = `<h2>Android (Chrome)</h2><ol class="steps">
-        <li>Åbn <b>findsalt.dk</b> i Chrome.</li>
+    const otherIosSteps = `<h2>iPhone og iPad – Chrome, Firefox eller Edge</h2><ol class="steps">
+        <li>Åbn <b>findsalt.dk</b> i din browser.</li>
+        <li>Tryk på <b>Del-knappen</b> – her sidder den <b>øverst til højre</b>, ikke nederst som i Safari.</li>
+        <li>Rul ned og vælg <b>Føj til hjemmeskærm</b> (kan også hedde "Tilføj til hjemmeskærm").</li>
+        <li>Tryk <b>Tilføj</b> eller <b>Gem</b>. FindSalt.dk ligger nu som en app – og push virker på samme måde som fra Safari.</li></ol>`;
+    const andSteps = `<h2>Android – Chrome og de fleste andre browsere</h2><ol class="steps">
+        <li>Åbn <b>findsalt.dk</b> i Chrome (eller din browser).</li>
         <li>Tryk på <b>de tre prikker</b> øverst til højre.</li>
         <li>Vælg <b>Føj til startskærm</b> eller <b>Installer app</b>.</li>
         <li>Tryk <b>Installer</b>.</li></ol>`;
-    track("Installer", "vist", ios ? "ios" : "andet");
+    track("Installer", "vist", ios ? (iosOther ? "ios-" + iosBrowser.toLowerCase() : "ios-safari") : "andet");
+    const hint = iosOther ? `<p class="small">Vi kan se, du bruger <b>${esc(iosBrowser)}</b> på iPhone/iPad – trinene for den står øverst.</p>` : "";
+    const order = ios ? (iosOther ? [otherIosSteps, safariSteps, andSteps] : [safariSteps, otherIosSteps, andSteps]) : [andSteps, safariSteps, otherIosSteps];
     return `<h1>Læg FindSalt.dk på hjemmeskærmen</h1>
-      <p class="lead">Så åbner FindSalt.dk som en app med ét tryk – uden App Store og uden login.</p>
-      ${ios ? iosSteps + andSteps : andSteps + iosSteps}
+      <p class="lead">Så åbner FindSalt.dk som en app med ét tryk – uden App Store og uden login. Det skal også til, før push-beskeder kan virke på iPhone.</p>
+      ${hint}
+      ${order.join("")}
       <a class="btn" href="#/">Tilbage</a>`;
   }
 
