@@ -3,7 +3,10 @@
 // ikke selve koden. Web Push med VAPID, uden payload – nøjagtig samme model som før.
 //
 //   GET  ?a=key          offentlig VAPID-nøgle
-//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], email, glat, saltes, morgen, tider[], daglig}
+//   POST ?a=abonner      {sub:{endpoint,keys}, omr[], email, glat, saltes, morgen, tider[], daglig} – trigger
+//                        også (i baggrunden, fejler stille) et server-til-server-kald til varsler.php, der
+//                        tilbyder brugeren mail-dobbelt-opt-in med samme områder (se VARSLER_URL/syncTilMail,
+//                        kræver PUSH_TILMELD_SECRET som wrangler secret – 28. dec. 2026)
 //   POST ?a=stop         {endpoint}
 //   GET  ?a=besked&ep=   seneste besked til denne telefon
 //   POST ?a=test         {endpoint} – send et test-push (højst 3 pr. time pr. telefon)
@@ -17,6 +20,10 @@
 // tilmelde sig igen (se migrate/README.md).
 
 const APP_URL = "https://findsalt.dk/";
+// 28. dec. 2026 ("00 Overblik"): ?a=abonner skrev kun til D1 – e-mailen blev aldrig en rigtig mail-abonnent
+// på one.com (kun vist i admin). Efter en push-tilmelding kaldes varsler.php server-til-server herfra, så
+// brugeren også får tilbudt mail-dobbelt-opt-in med sine allerede valgte områder forudfyldt (se syncTilMail).
+const VARSLER_URL = "https://findstel.dk/findsalt/varsler.php";
 const DATA_URLS = ["https://findsalt.dk/data/kommuner.json", "https://thomasfindfactory.github.io/FindSalt/data/kommuner.json"];
 const CONTACT = "mailto:info@findfactory.dk";
 const STALE_H = 3;
@@ -78,6 +85,19 @@ async function sendPush(endpoint, env, urgency = "normal") {
     if (!r.ok && r.status !== 404 && r.status !== 410) console.error(`push HTTP ${r.status} ${u.host}`);
     return r.status;
   } catch (e) { console.error(`push fejl ${u.host}: ${e.message}`); return 0; }
+}
+// Kaldes i baggrunden (ctx.waitUntil) lige efter en push-tilmelding – må aldrig forsinke eller vælte selve
+// push-svaret til brugeren. Fejler stille (fx varsler.php nede, manglende secret): push-tilmeldingen virker
+// uanset, og de 10-min.-kørsler vil stadig vise brugeren korrekt i D1 – kun mail-tilbuddet udebliver den gang.
+async function syncTilMail(env, email, omr, glat, saltes) {
+  if (!env.PUSH_TILMELD_SECRET) { console.error("syncTilMail: PUSH_TILMELD_SECRET mangler"); return; }
+  try {
+    const r = await fetch(VARSLER_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ handling: "push_sync", n: env.PUSH_TILMELD_SECRET, email, omraader: omr, glat: !!glat, saltes: !!saltes }),
+    });
+    if (!r.ok) console.error(`syncTilMail HTTP ${r.status}`);
+  } catch (e) { console.error(`syncTilMail fejl: ${e.message}`); }
 }
 
 // ---------- tjek: kommuner.json → beskeder → afsendelse (svarer til push_tjek() i push.php) ----------
@@ -253,7 +273,7 @@ TEST_SW += '  );\n});';
 
 // ---------- HTTP ----------
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const a = url.searchParams.get("a") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) });
@@ -296,6 +316,7 @@ export default {
         ON CONFLICT(id) DO UPDATE SET endpoint=?2, omr=?3, email=?4, glat=?5, saltes=?6, morgen=?7, daglig=?8, tider=?9, opdateret=?13`)
         .bind(id, ep, JSON.stringify(omr), email, b.glat ? 1 : 0, b.saltes ? 1 : 0, b.morgen ? 1 : 0, b.daglig ? 1 : 0, JSON.stringify(tider),
           old ? old.tider_sendt : "{}", old ? old.morgen_sendt : "", old ? old.sendt : "{}", now).run();
+      ctx.waitUntil(syncTilMail(env, email, omr, b.glat, b.saltes));
       return svar(req, 200, { ok: true, id });
     }
 

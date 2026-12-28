@@ -37,6 +37,7 @@ const PUSH_URL = 'https://findsalt-push.thomas-ff0.workers.dev';
 @include __DIR__ . '/secrets.local.php';
 if (!defined('BREVO_API_KEY')) define('BREVO_API_KEY', '');
 if (!defined('PUSH_ADMIN_SECRET')) define('PUSH_ADMIN_SECRET', '');
+if (!defined('PUSH_TILMELD_SECRET')) define('PUSH_TILMELD_SECRET', '');
 
 $DIR = __DIR__ . '/data';
 if (!is_dir($DIR)) mkdir($DIR, 0750, true);
@@ -643,6 +644,38 @@ if ($handling === 'feedback') {
     send(ADMIN, 'FindSalt.dk feedback: ' . $v($f['samlet']) . ($f['kilde'] ? ' · ' . $f['kilde'] : ''), $txt,
         mail_html('Ny feedback', (implode(', ', $f['typer']) ?: 'Ingen type') . ' · ' . ($f['kilde'] ?: 'appen'), $pk, null, $kontakt));
     svar(200, ['ok' => true]);
+}
+
+// ---------- Server-til-server: kobl en push-tilmelding til mail-dobbelt-opt-in ----------
+// Thomas, 28. dec. 2026 ("00 Overblik"): push-motoren (workers/push-motor, ?a=abonner) skrev kun til Cloudflare
+// D1 – e-mailen blev aldrig oprettet som en rigtig mail-abonnent her, kun vist i admin. Bekræftet: 6 af 13
+// push-tilmeldte manglede helt en abonnent-post. Denne rute kaldes server-til-server fra push-motoren, lige
+// efter en push-tilmelding, og sender PRÆCIS den samme bekræftelsesmail som den almindelige tilmelding
+// (dobbelt opt-in – intet bliver en rigtig, aktiv mail-tilmelding, før brugeren selv klikker linket), med
+// brugerens allerede valgte områder forudfyldt. Egen hemmelighed (ikke den offentlige tilmeldings IP-grænse,
+// som giver mening for en formular, men ikke for Cloudflares skiftende IP'er) – samme mønster som
+// PUSH_ADMIN_SECRET. Sender kun mail ved en helt NY e-mail her (findes den allerede, mail eller ej, rører vi
+// intet og sender ikke igen – ellers ville hver eneste opdatering af push-indstillinger sende en ny mail).
+if ($handling === 'push_sync') {
+    if (!PUSH_TILMELD_SECRET || !hash_equals(PUSH_TILMELD_SECRET, (string)($in['n'] ?? ''))) svar(403, ['ok' => false]);
+    $email = strtolower(trim((string)($in['email'] ?? '')));
+    if (strlen($email) > 200 || !filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
+    $omr = [];
+    foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
+    if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
+    $saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
+    // Push understøtter også rene tidspunkt-/morgenvarsler uden hverken "saltes nu" eller glatføre valgt – mail-
+    // flowet har intet tilsvarende at tilbyde her, så vi springer stille over i stedet for at tvinge et valg ned
+    // over brugeren, der ikke findes på mail-siden.
+    if (!$saltes && !$glat) svar(200, ['ok' => true, 'sprunget' => 'intet at tilbyde på mail']);
+    [$ny, $tok2] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat) {
+        foreach ($d as $s) if ($s['email'] === $email) return [false, null];
+        $t = bin2hex(random_bytes(16));
+        $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => 0, 'oprettet' => date('c'), 'sendt' => [], 'kilde' => 'push'];
+        return [true, $t];
+    });
+    if ($ny) send_bekraeft_mail($email, $tok2, $omr, $saltes, $glat, 0, false);
+    svar(200, ['ok' => true, 'ny' => $ny]);
 }
 
 // ---------- Min side: gem / slet (nøglen fra mailen er beviset) ----------

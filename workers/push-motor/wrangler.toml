@@ -31,3 +31,7 @@ logs = { invocation_logs = true }
 #                             admin-sidens "Push-tilmeldinger"-tabel kalder for at vise de rigtige,
 #                             aktuelle abonnenter fra D1 (samme værdi som PUSH_ADMIN_SECRET i
 #                             server/secrets.local.php på one.com).
+#   PUSH_TILMELD_SECRET     – tilføjet 28. dec. 2026: sendes som "n" i kaldet, workeren selv laver til
+#                             varsler.php (handling=push_sync) lige efter en push-tilmelding, så brugeren
+#                             også bliver tilbudt mail-dobbelt-opt-in (samme værdi som PUSH_TILMELD_SECRET
+#                             i server/secrets.local.php på one.com).
