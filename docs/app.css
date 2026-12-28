@@ -61,6 +61,22 @@ button { font: inherit; color: inherit; }
 .snudge-banner a { font-weight: 700; text-decoration: underline; }
 .snudge-banner button { background: none; border: 0; font-size: 15px; line-height: 1; padding: 4px 6px; cursor: pointer; color: #184d26; }
 
+/* Push-nudge-snackbar: vises ved "værdi-øjeblikke" (saltes nu/glatføre) uden push/mail sat op (Thomas, 28. dec. 2026) */
+.pnudge-snack {
+  position: fixed; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 2500;
+  background: var(--surface, #fff); color: var(--ink, #16181b); border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(22,24,27,.22); border: 1px solid var(--line, #e2e0da);
+  font-size: 14px; line-height: 1.4;
+}
+.pnudge-row { display: flex; align-items: flex-start; gap: 10px; }
+.pnudge-ico { font-size: 20px; line-height: 1; }
+.pnudge-txt { flex: 1; }
+.pnudge-txt span { color: var(--muted, #5d636b); font-size: 13px; }
+.pnudge-x { background: none; border: 0; font-size: 15px; color: var(--muted, #5d636b); cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+.pnudge-acts { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.pnudge-acts .btn { flex: 1; white-space: nowrap; }
+.pnudge-no { background: none; border: 0; color: var(--muted, #5d636b); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 10px 2px; white-space: nowrap; }
+
 .top {
   position: sticky; top: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

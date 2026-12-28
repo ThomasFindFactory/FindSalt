@@ -109,7 +109,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     let v = null; try { v = JSON.parse(localStorage.getItem("fs.visits")); } catch (e) { /* */ }
     v = v && typeof v.n === "number" ? v : { n: 0, last: 0 };
     const now = Date.now();
-    if (now - v.last < 3600e3) return v.n;
+    // "first" (28. dec.): tidspunkt for allerførste besøg – bruges af push-nudge'ens tidsbaserede sikkerhedsnet
+    // (se maybeSafetyNudge). Gemmes også for eksisterende besøgende, selvom resten af linjen springes over nedenfor.
+    let firstAdded = false;
+    if (!v.first) { v.first = now; firstAdded = true; }
+    if (now - v.last < 3600e3) { if (firstAdded) try { localStorage.setItem("fs.visits", JSON.stringify(v)); } catch (e) {} return v.n; }
     v.n += 1; v.last = now;
     try { localStorage.setItem("fs.visits", JSON.stringify(v)); } catch (e) { return 0; }
     const n = v.n;
@@ -1072,6 +1076,76 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     document.body.prepend(b);
     track("Push", "hjemmeskaerm-nudge", "vist");
   }
+  // ---------- Push-nudge: skub til at slå besked til, gentaget ved reelle "værdi-øjeblikke" ----------
+  // Thomas, 28. dec. 2026: "jo flere brugere på push jo gladere brugere" – hellere lidt for meget end lidt for
+  // lidt. Tre lag: 1) en blid snackbar, hver gang der faktisk ER noget at få besked om (saltes nu/glatføre),
+  // højst 1x/dag; 2) en kraftigere "sidste indtryk"-modal, hvis snackbar'en er vist 4+ gange uden at virke;
+  // 3) et tidsbaseret sikkerhedsnet for en mild vinter uden værdi-øjeblikke. "Nej tak" er permanent og respekteres altid.
+  function isValueMoment() {
+    const name = focusName(); if (!name) return false;
+    const a = areaInfo(name); if (!a) return false;
+    if (a.status === "salter_nu") return true;
+    const glat = mcOnly() ? null : foere(a);
+    const cykelOnly = userTypes().length === 1 && userTypes()[0] === "cykel";
+    const glatSti = cykelOnly ? foere(a, "cykelstier") : null;
+    return !!(glatSti || glat);
+  }
+  function pushNudgeOptOut(id) {
+    const st = store("fs.pushNudge") || { n: 0, last: "", modal: false };
+    st.out = true; store("fs.pushNudge", st);
+    const el = $("#" + id); if (el) el.remove();
+    track("Push", "nudge", "nej-tak");
+  }
+  function renderPushSnackbar() {
+    const b = document.createElement("div");
+    b.id = "pushNudge"; b.className = "pnudge-snack";
+    b.innerHTML = `<div class="pnudge-row"><span class="pnudge-ico">🧂</span><div class="pnudge-txt"><b>Du ser det lige nu</b> — der er noget at vide om vejen.<br><span>Vil du have besked automatisk, næste gang det sker?</span></div><button type="button" class="pnudge-x" aria-label="Luk">✕</button></div>
+      <div class="pnudge-acts"><a class="btn primary" href="#/pro" data-pro="push-nudge-snack">🔔 Ja tak, slå besked til</a><button type="button" class="pnudge-no">Nej, spørg ikke igen</button></div>`;
+    document.body.appendChild(b);
+    b.querySelector(".pnudge-x").addEventListener("click", () => { b.remove(); track("Push", "nudge-snackbar", "lukket"); });
+    b.querySelector(".pnudge-no").addEventListener("click", () => pushNudgeOptOut("pushNudge"));
+    b.querySelector("a").addEventListener("click", () => b.remove());
+  }
+  function renderPushModal() {
+    const b = document.createElement("div");
+    b.id = "pushNudge"; b.className = "ut-back";
+    b.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="ut-brand">${lockup("md")}</div>
+      <h2>🧂 Du går glip af det her</h2>
+      <p>Du har set flere "saltes nu"/glatføre-meldinger, uden at få besked automatisk. Det tager 10 sekunder at slå til.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <a class="btn primary" href="#/pro" data-pro="push-nudge-modal">🔔 Slå besked til nu</a>
+        <button type="button" class="ut-skip">Nej tak</button>
+      </div></div>`;
+    document.body.appendChild(b);
+    b.querySelector(".ut-skip").addEventListener("click", () => pushNudgeOptOut("pushNudge"));
+    b.querySelector("a").addEventListener("click", () => b.remove());
+    setTimeout(() => { b.querySelector(".ut-sheet").focus(); }, 50);
+  }
+  function maybeNudgePush(reason) {
+    if (DESK || !alertOff()) return;
+    const st = store("fs.pushNudge") || { n: 0, last: "", modal: false };
+    if (st.out) return;
+    if (document.querySelector(".ut-back, #pushNudge, #fbAsk")) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (st.last === today) return;
+    if (reason === "safety" && st.n > 0) return;   // allerede fået mindst ét værdi-øjeblik – ingen grund til generisk påmindelse
+    const useModal = st.n >= 4 && !st.modal;
+    st.n += 1; st.last = today; if (useModal) st.modal = true;
+    store("fs.pushNudge", st);
+    if (useModal) renderPushModal(); else renderPushSnackbar();
+    track("Push", "nudge-vist", (useModal ? "modal" : "snackbar") + "-" + reason);
+  }
+  // Mild vinter uden saltning/glatføre = aldrig et værdi-øjeblik. Sikkerhedsnet: har man besøgt 3+ gange over
+  // mindst 5 dage uden push/mail og uden at have set et værdi-øjeblik, så spørg alligevel én gang generelt.
+  function maybeSafetyNudge() {
+    try {
+      const v = JSON.parse(localStorage.getItem("fs.visits") || "{}");
+      if (!v.first || !v.n || v.n < 3) return;
+      if ((Date.now() - v.first) / 86400e3 < 5) return;
+      maybeNudgePush("safety");
+    } catch (e) { /* privat tilstand */ }
+  }
   // Baggrundskort: OpenFreeMap (gratis, kommerciel brug ok, ingen nøgle) via MapLibre.
   // Reserve: OpenStreetMaps egne fliser, hvis MapLibre/WebGL ikke virker på telefonen. Skift kilde her ét sted.
   const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -1281,6 +1355,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (sh) sh.innerHTML = mapSheetHTML();
     updateStatusMini();
     applyStatusMin();
+    if (isValueMoment()) maybeNudgePush("value");
   }
   // 28. dec. (Kristian/VD-bruger, høj prioritet før fuld lancering): statuskortet øverst kunne dække for meget af
   // kortet i brugerens eget område. Løsning: en knap, brugeren selv vælger at trykke på – IKKE minimeret som
@@ -2542,6 +2617,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   if (_loginReset) tvungenLogUdPushAfmeld();
   load().then(() => { render(); autoLocate(); if (map) { drawStations(); drawRoads(); } });
   askTypeFirstVisit();
+  maybeSafetyNudge();
   setInterval(() => load().then(refreshView), REFRESH_MS);
 
   if ("serviceWorker" in navigator) {
