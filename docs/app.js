@@ -1250,6 +1250,22 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (st) st.innerHTML = mapStatusHTML();
     if (sh) sh.innerHTML = mapSheetHTML();
     updateStatusMini();
+    applyStatusMin();
+  }
+  // 28. dec. (Kristian/VD-bruger, høj prioritet før fuld lancering): statuskortet øverst kunne dække for meget af
+  // kortet i brugerens eget område. Løsning: en knap, brugeren selv vælger at trykke på – IKKE minimeret som
+  // standard (Thomas, 28. dec., eksplicit: "ikke som standard"). Holdt adskilt fra den automatiske "mini"
+  // (zoom/plads, se fitsStatus/updateStatusMini ovenfor), så brugerens eget valg ikke bliver overskrevet af den.
+  // Valget huskes på tværs af besøg (localStorage), så man ikke skal minimere igen, hver gang man åbner appen.
+  let STATUS_MIN = store("fs.statusMin") === true;
+  function applyStatusMin() {
+    const st = $("#mstatus"), mb = $("#mStatusMin");
+    if (!st || !mb) return;
+    const hasCard = !!focusName();   // kun en "boks" at minimere, når der rent faktisk er et områdekort at vise
+    mb.hidden = !hasCard;
+    st.classList.toggle("user-min", hasCard && STATUS_MIN);
+    mb.setAttribute("aria-expanded", String(!STATUS_MIN));
+    mb.setAttribute("aria-label", STATUS_MIN ? "Vis boks" : "Minimer boks");
   }
   // 27. dec.: statuskortet øverst (#mstatus) brugte kun kortets zoomniveau til at skifte til sin smalle
   // "mini"-visning. På en telefon med stor skærm/skrifttype (fx Thomas' S26 Ultra) kan selve kortet blive
@@ -1291,6 +1307,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     $("#mLocate").addEventListener("click", () => { FOCUS = null; locate(); track("Kort", "find mig", "knap"); });
     const lg = $("#mLegBtn");
     if (lg) lg.addEventListener("click", () => { LEG_OPEN = !LEG_OPEN; renderLegend(); track("Kort", "forklaring", LEG_OPEN ? "vist" : "skjult"); });
+    const mb = $("#mStatusMin");
+    if (mb) mb.addEventListener("click", () => {
+      STATUS_MIN = !STATUS_MIN;
+      store("fs.statusMin", STATUS_MIN);
+      applyStatusMin();
+      track("Kort", "statusboks", STATUS_MIN ? "minimeret" : "vist");
+    });
     // Hjælpeboblen på kortet vises kort, én gang pr. tekst, og forsvinder så af sig selv
     const nt = $("#mnote");
     if (nt && window.MutationObserver) {
