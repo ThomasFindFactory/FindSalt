@@ -228,8 +228,19 @@ $logRows = [];
 if (file_exists("$DIR/varsler-log.csv")) { $lines = file("$DIR/varsler-log.csv"); $logRows = array_slice($lines, -15); }
 $proN = file_exists("$DIR/pro-tilmeldinger.csv") ? max(0, count(file("$DIR/pro-tilmeldinger.csv")) - 1) : 0;
 $st = jload($STATE);
-$push = jload("$DIR/push.json");
-uasort($push, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
+// 28. dec. 2026: push-abonnenter flyttede til Cloudflare D1 i fase 2 trin 2 (ca. 20. dec.) – den gamle
+// push.json på one.com er derfor forældet og ikke længere skrevet til. Hentes nu live fra Workeren
+// (?a=admin-liste, se workers/push-motor/src/index.js) i stedet, så tabellen viser de rigtige tal.
+$push = []; $pushFejl = null;
+if (PUSH_ADMIN_SECRET === '') {
+    $pushFejl = 'PUSH_ADMIN_SECRET mangler i server/secrets.local.php – kan ikke hente push-tilmeldinger fra Cloudflare.';
+} else {
+    $ctx = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true]]);
+    $raw = @file_get_contents(PUSH_URL . '?a=admin-liste&n=' . urlencode(PUSH_ADMIN_SECRET), false, $ctx);
+    $j = $raw !== false ? json_decode($raw, true) : null;
+    if (is_array($j) && !empty($j['ok']) && isset($j['abonnenter'])) $push = $j['abonnenter'];
+    else $pushFejl = 'Kunne ikke hente push-tilmeldinger fra Cloudflare lige nu (prøv at genindlæse siden).';
+}
 $pushRows = '';
 foreach ($push as $p) {
     $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . (!empty($p['glat']) ? 'glat ' : '') . (!empty($p['saltes']) ? 'saltes nu ' : '') . (!empty($p['morgen']) ? 'morgen ' : '') . (!empty($p['daglig']) ? 'daglig' : '') . '</td></tr>';
@@ -251,6 +262,6 @@ admin_side('Overblik', $nav('v') . "<h1>Varsler – overblik</h1>" . ($msg ? "<d
 <div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? date('H:i', $st['sidst']) : '–') . "</b>sidste tjek</div></div>
 <h2>Områder (bekræftede)</h2><p>$omrHtml</p>
 <h2>Abonnenter</h2><div class=tw><table class=subs><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table></div>
-<h2>Push-tilmeldinger</h2><div class=tw><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table></div>
+<h2>Push-tilmeldinger</h2>" . ($pushFejl ? "<div class=n>" . $h($pushFejl) . "</div>" : '') . "<div class=tw><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table></div>
 <h2>Seneste sendte varsler</h2>$logHtml
 <p><a href='?a=admin&ud=1'>Log ud</a></p>");

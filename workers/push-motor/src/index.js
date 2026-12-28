@@ -268,6 +268,17 @@ export default {
       return svar(req, 200, await pushTjek(env));
     }
 
+    // Tilføjet 28. dec. 2026: admin-sidens "Push-tilmeldinger"-tabel på one.com læste stadig den
+    // gamle push.json, som ikke er opdateret siden abonnenterne blev migreret hertil (fase 2 trin 2,
+    // ca. 20. dec.) – nye push-tilmeldinger var derfor usynlige i admin, selvom de rent faktisk
+    // fungerede. Denne rute lader admin-siden hente de rigtige, aktuelle abonnenter fra D1.
+    if (a === "admin-liste") {
+      if (!env.ADMIN_LIST_SECRET || url.searchParams.get("n") !== env.ADMIN_LIST_SECRET) return svar(req, 403, { ok: false });
+      const { results } = await env.DB.prepare("SELECT email, omr, glat, saltes, morgen, daglig, oprettet FROM subs ORDER BY oprettet DESC").all();
+      const liste = results.map((r) => ({ email: r.email, omr: j(r.omr, []), glat: !!r.glat, saltes: !!r.saltes, morgen: !!r.morgen, daglig: !!r.daglig, oprettet: r.oprettet }));
+      return svar(req, 200, { ok: true, abonnenter: liste });
+    }
+
     if (req.method === "POST" && a === "abonner") {
       const b = await req.json().catch(() => ({}));
       const ep = (b.sub && b.sub.endpoint) || "";

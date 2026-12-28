@@ -36,6 +36,7 @@ const PUSH_URL = 'https://findsalt-push.thomas-ff0.workers.dev';
 // som server/secrets.local.php. Uden den falder send() automatisk tilbage til PHP's mail() som i dag.
 @include __DIR__ . '/secrets.local.php';
 if (!defined('BREVO_API_KEY')) define('BREVO_API_KEY', '');
+if (!defined('PUSH_ADMIN_SECRET')) define('PUSH_ADMIN_SECRET', '');
 
 $DIR = __DIR__ . '/data';
 if (!is_dir($DIR)) mkdir($DIR, 0750, true);

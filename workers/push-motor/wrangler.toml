@@ -27,3 +27,7 @@ logs = { invocation_logs = true }
 #   PUSH_VAPID_PUBLIC_B64U  – den eksisterende offentlige VAPID-nøgle, base64url (samme som i dag, uændret)
 #   TJEK_SECRET             – tilføjet 22. dec. 2026: kræves som ?n=... på GET ?a=tjek (manuelt tjek), så
 #                             ruten ikke kan kaldes udefra uden hemmeligheden. Sat i dashboardet (ikke i git).
+#   ADMIN_LIST_SECRET       – tilføjet 28. dec. 2026: kræves som ?n=... på GET ?a=admin-liste, som
+#                             admin-sidens "Push-tilmeldinger"-tabel kalder for at vise de rigtige,
+#                             aktuelle abonnenter fra D1 (samme værdi som PUSH_ADMIN_SECRET i
+#                             server/secrets.local.php på one.com).
