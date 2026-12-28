@@ -389,7 +389,12 @@ dl.facts dd { margin: 0; }
      kan ligge side om side og kortet fylder mindre. De beholder deres egen margin-top, når de står alene uden
      for .m-acts (fx "Til min placering" alene andre steder), men mister den inde i rækken, hvor gap styrer afstanden. */
   .m-acts .m-alert, .m-acts .m-back { margin-top: 0; }
-  .m-status.mini, .m-status.user-min { right: 12px; left: 12px; width: max-content; max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 999px; }
+  .m-status.mini { right: 12px; left: 12px; width: max-content; max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 999px; }
+  /* 28. dec. (Thomas, UX-polish #2): den bruger-minimerede boks skal beholde sin oprindelige bredde (ligesom
+     kortet fuldt udfoldet) – IKKE krympe til tekstens bredde, sådan som den automatiske zoom-mini gør ovenfor. */
+  .m-status.user-min { padding: 9px 16px; border-radius: 999px; }
+  /* Fuld bredde betyder teksten nu løber helt ud til samme kant som minimer-knappen – skal holdes fri af den. */
+  .m-status.user-min .m-big { padding-right: 34px; }
   .m-status.mini .m-top, .m-status.mini .m-sub, .m-status.mini .m-times, .m-status.mini .m-acts,
   .m-status.user-min .m-top, .m-status.user-min .m-sub, .m-status.user-min .m-times, .m-status.user-min .m-acts { display: none; }
   .m-nm { display: none; }
