@@ -299,13 +299,20 @@ function rapport_html($type, $titel, $d) {
 <td><div style='font-size:20px;line-height:1.1'>Find<b>Salt</b><span style='color:#8a8f96;font-weight:500'>.dk</span></div><div style='font-size:13px;color:#5d636b;margin-top:2px'>" . $e($titel) . "</div></td></tr></table></td></tr>$o
 <tr><td style='padding:18px 22px 20px;border-top:0;font-size:12px;color:#8a8f96'>FindSalt.dk drives af FindFactory</td></tr></table></td></tr></table></body></html>";
 }
-function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk') {
+// $link/$linktekst: primær knap (defaulter til forsiden). $link2/$link2tekst: valgfrit sekundært, mindre
+// fremtrædende link ved siden af – fx når $link peger på en undermappe (Min side) i stedet for forsiden, så
+// brugeren altid også har en tydelig vej "tilbage til FindSalt.dk" (Anders Kjeldgaard, feedback 28. dec. 2026:
+// bekræftelsessiden manglede et link tilbage til forsiden, når den primære knap gik til Min side i stedet).
+function side($titel, $tekst, $link = APP_URL, $linktekst = 'Til FindSalt.dk', $link2 = null, $link2tekst = 'Til FindSalt.dk') {
     header('Content-Type: text/html; charset=utf-8');
     $t = htmlspecialchars($titel); $x = $tekst; $l = htmlspecialchars($link); $lt = htmlspecialchars($linktekst);
+    $sek = '';
+    if ($link2 !== null) { $l2 = htmlspecialchars($link2); $l2t = htmlspecialchars($link2tekst); $sek = " <a class=b2 href='$l2'>$l2t</a>"; }
     echo "<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>$t · FindSalt.dk</title>
 <style>body{font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f3ef;color:#16181b;margin:0;padding:40px 20px}main{max-width:520px;margin:auto}
-a.b{display:inline-block;margin-top:16px;background:#16181b;color:#f4f3ef;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}</style>
-<main><p style='display:flex;align-items:center;gap:10px;margin:0 0 8px'><img src='" . APP_URL . "icon-192.png' width=40 height=40 alt='' style='border-radius:9px'><span style='line-height:1.1'><span style='font-size:20px'>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span></span><br><span style='font-size:13px;color:#5d636b'>Tjek vejen, før du kører</span></span></p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a><p style='margin-top:32px;font-size:13px;color:#5d636b'>FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</p></main></html>";
+a.b{display:inline-block;margin-top:16px;background:#16181b;color:#f4f3ef;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}
+a.b2{display:inline-block;margin-top:16px;margin-left:10px;color:#16181b;padding:12px 6px;text-decoration:underline;font-weight:600}</style>
+<main><p style='display:flex;align-items:center;gap:10px;margin:0 0 8px'><img src='" . APP_URL . "icon-192.png' width=40 height=40 alt='' style='border-radius:9px'><span style='line-height:1.1'><span style='font-size:20px'>Find<b>Salt</b><span style='color:#8a8f96'>.dk</span></span><br><span style='font-size:13px;color:#5d636b'>Tjek vejen, før du kører</span></span></p><h1>$t</h1><p>$x</p><a class=b href='$l'>$lt</a>$sek<p style='margin-top:32px;font-size:13px;color:#5d636b'>FindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk</p></main></html>";
     exit;
 }
 function minside($tok) { return APP_URL . '#/min-side/' . $tok; }
@@ -370,7 +377,7 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
         $intro = $u['email'] . ' har tilmeldt sig varsler for ' . implode(', ', $u['omr']) . '.' . (!$vl ? ' Ingen af områderne salter eller melder glat lige nu.' : '');
         send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $intro . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
             mail_html('Ny bekræftet tilmelding', $intro, $vl, null, ['Kun til dig som admin.'])); }
-    side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler');
+    side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler', APP_URL, 'Til FindSalt.dk');
 }
 
 // ---------- tjek og send ----------
