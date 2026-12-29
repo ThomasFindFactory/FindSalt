@@ -592,6 +592,8 @@ details.more > summary::-webkit-details-marker { display: none; }
    at FindSalt også tjekker/dækker denne information (21. dec., Thomas bad om den gamle isblå farve tilbage –
    erstatter den diskrete grå tekst-variant fra 19. dec.). */
 .card .foere.foere-nodata, .big .foere.foere-nodata, .m-foere.foere-nodata { background: #eef6fd; color: #134e7c; font-weight: 500; }
+/* 29. dec. (Mimiq-test): forklarende linje under "Ingen oplysninger om glatføre" på statuskortet, se foereNote() i app.js. */
+.m-card .foere-note { margin: 6px 0 0; }
 /* Rediger mine områder: valgte områder øverst med ✕ */
 .sel-h { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5d636b; margin: 18px 0 8px; }
 .sel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
