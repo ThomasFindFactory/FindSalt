@@ -2424,7 +2424,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!t) {
       const netop = logUdNetop; logUdNetop = false;   // vis kun ét render uden den, lige efter "Log ud"
       const regMail = netop ? "" : ((store("fs.push") || {}).email) || ((store("fs.varsel") || {}).email) || "";
+      // 29. dec. (UX Polish – Thomas, "vi skal se godt ud"): "2. Log ind"/"2. Skriv koden..." manglede en
+      // wrapper, så den globale, dæmpede store-bogstaver-h2-stil (brugt til sektion-labels som "MINE OMRÅDER")
+      // blev brugt her i stedet for den markante step-stil som "1. Ny her?" har (.new-here). De to trin i samme
+      // flow fremstod derfor visuelt ulige. Genbruger .new-here, så trin 1 og 2 ser ens og sammenhørende ud.
       const indtast = mineKodeTil ? `
+        <section class="new-here">
         <h2>2. Skriv koden fra mailen</h2>
         <p class="small">Vi har sendt en 4-cifret kode til <b>${esc(mineKodeTil)}</b>. Den virker i 10 minutter. Når du har skrevet den rigtigt, husker denne enhed dig i ${VTOK_DAGE} dage.</p>
         <form class="pro-form" id="mineKode" novalidate>
@@ -2433,7 +2438,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <button class="btn primary block" type="submit">Log ind</button>
           <p class="small" id="mineMsg" role="status"></p>
           <p class="small"><button class="btn" id="mineKodeFortryd" type="button">Forkert e-mail? Start forfra</button></p>
-        </form>` : `
+        </form></section>` : `
+        <section class="new-here">
         <h2>2. Log ind</h2>
         <p class="small">Skriv din e-mail, så sender vi en 4-cifret kode, du kan logge ind med – ingen adgangskode at huske. Har du ikke en konto her endnu, opretter vi en til dig med det samme – uden at slå nogen varsler til. Det vælger du bagefter på Min side.</p>
         <form class="pro-form" id="mineLogin" novalidate>
@@ -2442,7 +2448,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <input type="text" id="mineHp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn primary block" type="submit">Send mig en kode</button>
           <p class="small" id="mineMsg" role="status"></p>
-        </form>`;
+        </form></section>`;
       return `<div class="prose"><h1>Min side</h1>${regMail && !mineKodeTil ? `<p class="lead">Registreret på denne enhed med <b>${esc(regMail)}</b>${store("fs.push") ? " · push er slået til" : ""} · <button class="btn-mini" id="mineOutLocal" type="button">Log ud på denne enhed</button></p><p class="small">Slår push fra og fjerner din e-mail fra denne enhed. Din tilmelding i mailen er ikke berørt – det klarer du med linket i mailen, eller nedenfor under "Log ind".</p>` : ""}</div>
         <section class="new-here"><h2>1. Ny her? Tilmeld dig først</h2>
           <p>Få besked som push eller mail (eller begge), når der saltes, eller når kommunen melder glatføre i dine områder. Gratis til ${BETA_END}.</p>
