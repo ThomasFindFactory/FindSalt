@@ -59,8 +59,20 @@ if (empty($_SESSION['ok'])) {
 
 // 3) handlinger
 if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['slet'] ?? ''))) {
-    laes_med_laas($SUBS, function (&$d) use ($t) { unset($d[$t]); });
+    $slettetEmail = null;
+    laes_med_laas($SUBS, function (&$d) use ($t, &$slettetEmail) { if (isset($d[$t])) $slettetEmail = $d[$t]['email'] ?? null; unset($d[$t]); });
     $msg = 'Abonnenten er slettet.';
+    // 29. dec. 2026 (Top 10 #8, POP): "Slet" ramte før kun mail-abonnenten (varsler.json) – en evt. push-tilmelding
+    // for samme e-mail (Cloudflare D1) stod tilbage uden nogen vej til at fjerne den igen herfra. Rydder nu begge
+    // dele i samme klik. Fejler helt stille, hvis Cloudflare ikke kan nås – mail-sletningen er allerede gennemført
+    // og skal ikke fortrydes/afbrydes af det; Thomas kan altid se i "Push-tilmeldinger" nedenfor, om den stadig er der.
+    if ($slettetEmail && PUSH_ADMIN_SECRET !== '') {
+        $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n",
+            'content' => json_encode(['email' => $slettetEmail]), 'timeout' => 8, 'ignore_errors' => true]]);
+        $raw = @file_get_contents(PUSH_URL . '?a=admin-slet&n=' . urlencode(PUSH_ADMIN_SECRET), false, $ctx);
+        $j = $raw !== false ? json_decode($raw, true) : null;
+        if (is_array($j) && !empty($j['ok']) && !empty($j['antal'])) $msg .= ' Fjernet fra ' . (int)$j['antal'] . ' push-tilmelding(er) samme sted.';
+    }
 }
 // Gensend bekræftelse: kun relevant for en ubekræftet abonnent – bruger samme mail som ved tilmelding.
 if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['gensend'] ?? ''))) {
