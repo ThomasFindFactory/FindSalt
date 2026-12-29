@@ -1949,7 +1949,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvorfor kan jeg kun vælge mine egne områder til varsler?", "Varslerne følger Mine områder, så du har ét sted at rette. Fjerner du et område, stopper beskederne derfra også. Tilføjer du et, spørger vi, om du også vil have besked om det."],
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi telefonens push-adresse, din e-mail og dine valg – e-mailen bruges kun til at kontakte dig, hvis push stopper med at virke. Tilmelder du dig mail, gemmer vi din e-mail og dine områder. Du kan slette alt med ét klik."],
       ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
-      ["Hvad får jeg med Pro?", `I testperioden har du alle Pro-funktioner gratis (Beta-Pro). Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, dagens status også uden nyt at melde og ingen annoncer. Kort og status forbliver gratis for alle.`],
+      ["Hvad får jeg med Pro?", `Lige nu har du alle Pro-funktioner gratis til 1. april 2027. Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, dagens status også uden nyt at melde og ingen annoncer. Kort og status forbliver gratis for alle.`],
       ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
@@ -1965,9 +1965,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const SIGNUP_URL_DEFAULT = "https://findstel.dk/findsalt/tilmeld.php";
   const ALERT_URL_DEFAULT = "https://findstel.dk/findsalt/varsler.php";
   const BETA_END = "1. april 2027";
-  const PRO_TAG = ' <span class="pro-tag">Pro – gratis i beta</span>';
-  // Forklaring: flere end FREE_AREAS områder hører fremover til Pro, men er gratis i beta
-  const proAreaNote = () => `<p class="small pro-note">ℹ️ Fremover får gratis-versionen ${FREE_AREAS} områder. Flere end ${FREE_AREAS} hører til Pro – men <b>alle områder er gratis i beta til ${BETA_END}</b>.</p>`;
+  // 29. dec. (UX Polish – Thomas): ét fast, kort PRO-mærke overalt ("PRO", ingen variation) i stedet for de
+  // mange tidligere formuleringer ("Beta-Pro", "Pro – gratis i beta", "gratis beta" m.fl.). "Gratis til DATO"
+  // fortælles kun i den omkringliggende sætning, aldrig i selve mærket – det er dét, der tidligere knækkede om
+  // på smalle rækker (se AREA_PRO_TAG længere nede). Ordet "beta" bruges ikke længere nogen steder i brugerflade.
+  const PRO_TAG = ' <span class="pro-tag">PRO</span>';
+  const proAreaNote = () => `<p class="small pro-note">ℹ️ Gratis-versionen omfatter ${FREE_AREAS} områder. Flere end ${FREE_AREAS} hører til Pro – men <b>alle områder er gratis for alle til ${BETA_END}</b>.</p>`;
   const timeOpts = (sel) => `<option value="">–</option>` + Array.from({ length: 36 }, (_, i) => { const m = 4 * 60 + i * 30; const t = String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + (m % 60 ? "30" : "00"); return `<option value="${t}"${t === sel ? " selected" : ""}>${t.replace(":", ".")}</option>`; }).join("");
   const proBetaList = () => `<div class="cmp" role="table" aria-label="Gratis eller Pro">
         <div class="cmp-h" role="row"><span></span><b>Gratis</b><b class="pro">⭐ Pro</b></div>
@@ -1976,13 +1979,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="cmp-r" role="row"><span class="k">Dagens status</span><span>–</span><span class="pro">Også uden nyt at melde</span></div>
         <div class="cmp-r" role="row"><span class="k">Annoncer</span><span>Kan forekomme</span><span class="pro">Ingen <i class="soon">kommer</i></span></div>
       </div>`;
-  const betaProCard = () => `<details class="more beta-card"><summary><span class="pro-tag">Beta-Pro</span> Du har alle Pro-funktioner gratis til ${BETA_END}</summary><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</details>`;
+  const betaProCard = () => `<details class="more beta-card"><summary><span class="pro-tag">PRO</span> Du har alle Pro-funktioner gratis til ${BETA_END}</summary><p class="small">Bagefter kan du vælge den gratis version eller Pro for 49 kr. om året. Kort og status er gratis for alle.</p>${proBetaList()}</details>`;
   function proTeaser() {
     const v = store("fs.varsel");
-    if (vtok()) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
-    if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis beta</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
+    if (vtok()) return `<a class="pro-card" href="#/min-side"><span class="pro-tag">Varsler · gratis til ${BETA_END}</span><b>🔔 Dine varsler er slået til</b><span>${esc(((v && v.omr) || []).join(", "))} · Tryk for at se og ændre.</span></a>`;
+    if (v) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Varsler · gratis til ${BETA_END}</span><b>🔔 Du får varsler på ${esc(v.email)}</b><span>${esc((v.omr || []).join(", "))} · Tryk for at ændre.</span></a>`;
     const ps = store("fs.push");
-    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis beta</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Få beskederne på mail også</u> – virker selv hvis push stopper.</span></a>`;
+    if (ps) return `<a class="pro-card" href="#/pro"><span class="pro-tag">Push · gratis til ${BETA_END}</span><b>🔔 Push er slået til</b><span>${esc((ps.omr || []).join(", "))} · <u>Få beskederne på mail også</u> – virker selv hvis push stopper.</span></a>`;
     return `<a class="pro-card" href="#/pro" data-pro="forside"><span class="pro-tag">Nyt · gratis til ${BETA_END}</span>
       <b>🔔 Få besked om saltning og glatføre</b><span>Slip for at tjekke appen. Få besked som push eller mail (eller begge), når der saltes, når kommunen melder glatføre, og kl. 05.30, hvis vejen kræver ekstra opmærksomhed.</span></a>`;
   }
@@ -1994,7 +1997,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const list = [...new Set([...(v ? v.omr : []), ...myAreas(), ...(pre ? [pre] : []), ...(HERE && HERE.kommune ? [HERE.kommune] : [])])];
     const opts = list.map((n, i) => `<label class="chk"><input type="checkbox" name="omr" value="${esc(n)}"${chosen.has(n) ? " checked" : ""}> <span>${esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n)}${i >= FREE_AREAS ? PRO_TAG : ""}</span></label>`).join("");
     const dage = v ? v.dage : 7;
-    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
+    return `<div class="prose"><span class="pro-tag">Gratis til ${BETA_END}</span><h1>Få besked om saltning og glatføre</h1>
       <p class="lead">Vi holder øje med vejene for dig og giver besked, når der saltes, og når kommunen melder glatføre i dine områder.</p></div>
       <div class="how-pick" aria-label="Vælg hvordan du vil have besked"><button type="button" data-go="push"><b>🔔 Push</b><span>Direkte på telefonen</span></button><button type="button" data-go="mail"><b>✉️ Mail</b><span>Virker på alle telefoner</span></button><button type="button" data-go="begge"><b>Begge dele</b><span>Mest sikkert</span></button></div>
       <p class="small how-note">Tryk på det, du vil have – eller begge. Du kan altid ændre det senere.</p>
@@ -2033,7 +2036,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <p class="small">Allerede tilmeldt? <a href="#/min-side">Gå til Min side</a>.</p>
         <p class="small">Vi gemmer kun din e-mail og dine valg på vores egen server for at sende varslerne, og vi deler dem ikke. "Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Læs mere under <a href="#/faq">Spørgsmål og svar</a>.</p>
       </form></section>
-      <h2>FindSalt.dk Pro – du har det gratis i beta</h2>
+      <h2>FindSalt.dk Pro – gratis til ${BETA_END}</h2>
       ${proBetaList()}`;
   }
   // ---------- Push på telefonen (egen server, ingen tredjepart) ----------
@@ -2089,14 +2092,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label>${ps ? "Hvilke af dine områder får du <b>push</b> om?" : "Områder du vil have push for"}</label>
         <p class="small follow">${ps ? `Listen følger <a href="#/vaelg">Mine områder</a> – ret den dér.` : "Områderne bliver også føjet til Mine områder."}</p>
         ${all.length > FREE_AREAS ? proAreaNote() : ""}
-        ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? ' <span class="pro-tag">Pro – gratis i beta</span>' : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
+        ${all.length ? `<div class="chks">${all.map((n) => chk("po_" + slug(n), omr.includes(n), esc(n === STATSVEJE ? "Statsveje (motorveje m.m.)" : n) + (all.indexOf(n) >= FREE_AREAS ? PRO_TAG : "")).replace('type="checkbox"', `type="checkbox" name="pomr" value="${esc(n)}"`)).join("")}</div>` : `<p class="small">Vælg først dine områder. <a href="#/vaelg">Vælg områder</a></p>`}
         <label>Hvad vil du have besked om?</label>
         <div class="chks">${chk("pGlat", o.glat, "<b>Glatføre</b> – når kommunen melder is eller sne")}${chk("pSalt", o.saltes, "<b>Der saltes nu</b>")}${chk("pMorgen", o.morgen, "<b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat")}</div>
         <!-- 26. dec.: "Dine egne tidspunkter" og "Dagens status" er Pro-ekstrafunktioner, der stod åbent mellem
              de almindelige valg og selve "Slå push til"-knappen, så opsætningen virkede længere end nødvendig
              for de fleste (audit-fund #4, Thomas, 26. dec.). Lagt i en lukket <details>, der folder sig ud af
              sig selv, hvis man allerede bruger push (og dermed måske allerede har sat dem op). -->
-        <details class="more"${ps ? " open" : ""}><summary>Flere indstillinger <span class="pro-tag">Pro – gratis i beta</span></summary>
+        <details class="more"${ps ? " open" : ""}><summary>Flere indstillinger <span class="pro-tag">PRO</span></summary>
         <label>Dine egne tidspunkter</label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(tider[i])}</select>`).join("")}</div>
@@ -2459,13 +2462,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Thomas (15. dec.): den lange "Pro – gratis i beta"-pille kunne ikke være på området med Mail/Push-kolonnerne
     // ved siden af og knækkede om i to linjer. Her, hvor "alle områder er gratis i beta" allerede er forklaret lige
     // ovenfor (proAreaNote), er et kort "PRO"-mærke nok - det fylder ikke og knækker ikke, uanset kolonnebredde.
-    const AREA_PRO_TAG = ' <span class="pro-tag">Pro</span>';
+    const AREA_PRO_TAG = ' <span class="pro-tag">PRO</span>';
     const areaRows = list.map((n, i) => `
         <div class="area-row"><span class="area-name">${esc(areaLabel(n))}${i >= FREE_AREAS ? AREA_PRO_TAG : ""}</span>
           <label class="chk mini"><input type="checkbox" name="omr" value="${esc(n)}"${MINE.omr.includes(n) ? " checked" : ""}> <span>Mail</span></label>
           ${p0 ? `<label class="chk mini"><input type="checkbox" name="pomr2" value="${esc(n)}"${p0.omr.includes(n) ? " checked" : ""}> <span>Push</span></label>` : ""}
         </div>`).join("");
-    return `<div class="prose"><span class="pro-tag">Gratis beta til ${BETA_END}</span><h1>Min side</h1>
+    return `<div class="prose"><span class="pro-tag">Gratis til ${BETA_END}</span><h1>Min side</h1>
       <p class="lead">Logget ind som <b>${esc(MINE.email)}</b> · <button class="btn-mini" id="mineOut2" type="button">Log ud</button></p></div>
       ${typeBox()}
       ${betaProCard()}
@@ -2486,10 +2489,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <label class="chk"><input type="checkbox" id="mpGlat"${p0.glat ? " checked" : ""}> <span><b>Glatføre</b> – når kommunen melder is eller sne</span></label>
         <label class="chk"><input type="checkbox" id="mpSalt"${p0.saltes ? " checked" : ""}> <span><b>Der saltes nu</b></span></label>
         <label class="chk"><input type="checkbox" id="mpMorgen"${p0.morgen ? " checked" : ""}> <span><b>Morgenvarsel kl. 05.30</b> – kun hvis der er glatføre eller saltet i nat</span></label>
-        <label>Dine egne tidspunkter <span class="pro-tag">Pro – gratis i beta</span></label>
+        <label>Dine egne tidspunkter <span class="pro-tag">PRO</span></label>
         <p class="small follow">Vælg op til ${PRO_TIMES} tidspunkter. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
         <div class="row">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="mptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(p0.tider[i])}</select>`).join("")}</div>
-        <label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Dagens status</b> – du får besked hver dag, også uden nyt at melde <span class="pro-tag">Pro – gratis i beta</span></span></label>
+        <label class="chk"><input type="checkbox" id="mpDaglig"${p0.daglig ? " checked" : ""}> <span><b>Dagens status</b> – du får besked hver dag, også uden nyt at melde <span class="pro-tag">PRO</span></span></label>
         <p class="small follow">Du får en kort besked på dit morgenvarsel eller dine egne tidspunkter hver dag – med status, selv uden glatføre eller saltning (“Intet nyt”).</p>` : ""}
         <button class="btn primary block" type="submit">Gem</button>
         <p class="small" id="mineMsg" role="status"></p>
