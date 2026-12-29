@@ -14,6 +14,12 @@
 //                        kræver hemmeligheden i TJEK_SECRET (wrangler secret put), ellers 403. Tilføjet
 //                        22. dec. 2026 efter teknisk audit: uden dette kunne hvem som helst udefra kalde
 //                        ruten (dog uden effekt oftere end hvert 110. sekund pga. køletiden i pushTjek).
+//   POST ?a=admin-slet&n=... {email} – sletter ALLE push-abonnementer for en e-mail (en person kan i
+//                        princippet have flere enheder/endpoints under samme e-mail). Kaldes server-til-
+//                        server fra varsler-admin.inc.php's "Slet"-knap (29. dec. 2026, Top 10 #8 – admin
+//                        "Slet" slettede før kun mail-abonnenten i varsler.json og lod evt. push-tilmelding
+//                        for samme e-mail stå tilbage, uden nogen vej til at fjerne den igen fra admin).
+//                        Samme hemmelighed som admin-liste (ADMIN_LIST_SECRET).
 //
 // VIGTIGT ved migrering: VAPID-nøglerne skal være DE SAMME som på one.com (PUSH_VAPID_PRIVATE_JWK/
 // PUSH_VAPID_PUBLIC_B64U, sat som secrets) – ellers mister alle eksisterende abonnenter deres push og skal
@@ -297,6 +303,17 @@ export default {
       const { results } = await env.DB.prepare("SELECT email, omr, glat, saltes, morgen, daglig, oprettet FROM subs ORDER BY oprettet DESC").all();
       const liste = results.map((r) => ({ email: r.email, omr: j(r.omr, []), glat: !!r.glat, saltes: !!r.saltes, morgen: !!r.morgen, daglig: !!r.daglig, oprettet: r.oprettet }));
       return svar(req, 200, { ok: true, abonnenter: liste });
+    }
+
+    // 29. dec. 2026 (Top 10 #8): se kommentaren øverst i filen ved "admin-slet". Sletter på e-mail, ikke id/endpoint,
+    // så det matcher det admin rent faktisk kender (abonnentens e-mail) og rammer alle den persons enheder.
+    if (req.method === "POST" && a === "admin-slet") {
+      if (!env.ADMIN_LIST_SECRET || url.searchParams.get("n") !== env.ADMIN_LIST_SECRET) return svar(req, 403, { ok: false });
+      const b = await req.json().catch(() => ({}));
+      const email = String(b.email || "").trim();
+      if (!emailOk(email)) return svar(req, 400, { ok: false, fejl: "ugyldig e-mail" });
+      const r = await env.DB.prepare("DELETE FROM subs WHERE email=?1").bind(email).run();
+      return svar(req, 200, { ok: true, antal: (r.meta && r.meta.changes) || 0 });
     }
 
     if (req.method === "POST" && a === "abonner") {
