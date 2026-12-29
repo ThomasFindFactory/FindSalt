@@ -70,6 +70,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         sessionStorage.setItem("fs.opened", "1");
         const dev = /iphone|ipad|ipod/i.test(navigator.userAgent) ? "iPhone" : /android/i.test(navigator.userAgent) ? "Android" : "Pc/andet";
         track("App", isStandalone() ? "Åbnet fra hjemmeskærm" : "Åbnet i browser", dev);
+        // 29. dec. (tragt før lanceringen lørdag): "1 Forside" = trin 1 i tragten landede på forsiden/åbnede appen.
+        // Fyres én gang pr. besøg (samme fs.opened-spærre som linjen ovenfor), så det matcher et unikt besøg i Matomo.
+        track("Tragt", "1 Forside", dev);
       }
     } catch (e) { /* privat tilstand */ }
   }
@@ -265,6 +268,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function setAreas(a) {
     const old = myAreas(); store("fs.areas", a); trackAreasWeekly();
     const removed = old.filter((n) => !a.includes(n)), added = a.filter((n) => !old.includes(n));
+    // 29. dec. (tragt før lanceringen lørdag): "2 Omraade valgt" = trin 2 i tragten, fyret én gang pr. besøg,
+    // første gang man tilføjer et område (uanset søgning/browse/placering - setAreas() er fælles for alle veje).
+    if (added.length) { try { if (!sessionStorage.getItem("fs.funnel2")) { sessionStorage.setItem("fs.funnel2", "1"); track("Tragt", "2 Omraade valgt", added[0]); } } catch (e) { /* privat tilstand */ } }
     if (removed.length) syncAlerts([], removed);
     if (added.length && (store("fs.push") || vtok())) askAlert(added);
     if (vtok()) gemMineOmr(a);   // logget ind: Mine områder følger kontoen på tværs af enheder
@@ -2204,6 +2210,9 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function bindPro() {
     track("Pro", "vist", route().arg || "side");
+    // 29. dec. (tragt før lanceringen lørdag): "3 Formular aabnet" = trin 3 i tragten, fyret én gang pr. besøg,
+    // første gang tilmeldingssiden (#/pro, push og/eller mail) åbnes.
+    try { if (!sessionStorage.getItem("fs.funnel3")) { sessionStorage.setItem("fs.funnel3", "1"); track("Tragt", "3 Formular aabnet", route().arg || "side"); } } catch (e) { /* privat tilstand */ }
     bindPush();
     document.querySelectorAll(".how-pick button").forEach((b) => b.addEventListener("click", () => {
       const go = b.dataset.go, tgt = go === "mail" ? $("#mailSec") : $("#pushBox");
