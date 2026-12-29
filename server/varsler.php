@@ -349,12 +349,17 @@ function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling 
     }
     $ipKey = hash('sha256', $ip . '|' . $spand . '|' . $hour);
     $globKey = hash('sha256', 'ALLE|' . $spand . '|' . $hour);
-    $rl = array_filter(jload($rlFile), fn($v) => ($v['h'] ?? '') === $hour);
-    $cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
-    $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob]; jsave($rlFile, $rl);
-    $ok = $cnt <= $max && $glob <= $max * 20;
-    if (!$ok && $cnt == $max + 1) flog('grænse', $spand);   // logges første gang pr. bruger pr. time
-    return $ok;
+    // 29. dec. (Top 10 #6): læs og skriv samlet under én fillås (laes_med_laas) i stedet for separate
+    // jload()/jsave() – to samtidige requests kunne før begge læse den samme gamle tæller og overskrive
+    // hinandens increment (lav risiko, men en reel race condition mod rate-limitet).
+    return laes_med_laas($rlFile, function (&$rl) use ($hour, $ipKey, $globKey, $max, $spand) {
+        $rl = array_filter($rl, fn($v) => ($v['h'] ?? '') === $hour);
+        $cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
+        $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob];
+        $ok = $cnt <= $max && $glob <= $max * 20;
+        if (!$ok && $cnt == $max + 1) flog('grænse', $spand);   // logges første gang pr. bruger pr. time
+        return $ok;
+    });
 }
 
 // ---------- bekræft / afmeld ----------
