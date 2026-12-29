@@ -226,6 +226,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const d = document.createElement("div");
     d.className = "ut-back";
     d.innerHTML = `<div class="ut-sheet" role="dialog" aria-modal="true" aria-labelledby="utH" tabindex="-1">
+      <button type="button" class="ut-close" id="utClose" aria-label="Luk">✕</button>
       <div class="ut-brand">${lockup("md")}</div>
       <h2 id="utH">Hvordan kommer du rundt?</h2>
       <p>Tryk på det, der passer bedst – så viser vi det, der betyder noget for dig.</p>
@@ -236,7 +237,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
            først opdages langt nede på forsiden (audit-fund #6, Thomas, 26. dec.). -->
       <p class="small">Bagefter: vælg dine områder, og slå automatisk besked til på push eller mail. Du kan altid ændre det på Min side.</p></div>`;
     document.body.appendChild(d);
-    const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", "sprunget over", ""); d.remove(); render(); if (isMapRoute(route())) renderMapUI(); if (map && !DESK) locate(true); };
+    const close = (list, how) => { store("fs.typeAsked", true); if (list) saveTypes(list, true); else track("Brugertype", how || "sprunget over", ""); d.remove(); document.removeEventListener("keydown", onKey); render(); if (isMapRoute(route())) renderMapUI(); if (map && !DESK) locate(true); };
+    // 29. dec. (Mimiq-test, syntetisk bruger kunne ikke lukke dialogen uden at vælge et transportmiddel): tilføjet
+    // et egentligt luk-kryds samt Escape som en reel "spring over"-vej, ud over "vis det hele"-knappen.
+    const onKey = (e) => { if (e.key === "Escape") close(null, "luk (esc)"); };
+    document.addEventListener("keydown", onKey);
+    $("#utClose").addEventListener("click", () => close(null, "luk (kryds)"));
     // Ét tryk: et valg lukker spørgsmålet med det samme
     d.querySelectorAll(".ut-opt").forEach((b) => b.addEventListener("click", () => close([b.dataset.ut])));
     $("#utAll").addEventListener("click", () => close(["mc", "bil", "cykel"]));
@@ -906,6 +912,20 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p class="small">"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i flere dage. "Ingen glatføre meldt" betyder, at kommunen ikke har meldt glat – ikke at vejen er sikker.</p>`;
   }
 
+  // 29. dec. (Mimiq-test + Thomas' egen manuelle test): "Mine områder"-overblikket (antal + ✕-chips øverst)
+  // blev kun tegnet, da siden blev åbnet, og opdaterede sig ALDRIG, når man krydsede af – hverken i browse eller
+  // søgning. I browse mærkede man det ikke, fordi man stadig kunne se sine afkrydsede kommuner i den lange liste
+  // man scroller i; men filtrerer søgningen ned til ét enkelt resultat, er der intet andet på skærmen, der
+  // bekræfter valget, og "Gem og vis status" i bunden blev dermed den eneste måde at "se" det virkede – som om
+  // man var tvunget til at gemme, før man kunne søge videre. Overblikket (pickTop) gentegnes nu live ved hvert
+  // afkrydsning, uanset søgning eller browse, uden at forstyrre selve søgefeltet eller listens filtrering.
+  function pickTopHTML() {
+    const sel = new Set(myAreas());
+    const chosen = myAreas().map((n) => `<button type="button" class="sel-chip" data-rm="${esc(n)}" aria-label="Fjern ${esc(n)}">${esc(n === STATSVEJE ? "Statsveje" : n)} <span aria-hidden="true">✕</span></button>`).join("");
+    return `<h1>${sel.size ? "Rediger områder" : "Vælg områder"}</h1>
+      ${sel.size ? `<h2 class="sel-h">Mine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
+      <h2 class="sel-h">Tilføj flere</h2>` : `<p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>`}`;
+  }
   function viewPick() {
     if (!K) return `<div class="skel"></div>`;
     const sel = new Set(myAreas());
@@ -915,14 +935,10 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const tag = n === STATSVEJE ? "motorveje m.m." : "";
       return `<li data-n="${esc(n.toLowerCase())}"><label><input type="checkbox" value="${esc(n)}"${sel.has(n) ? " checked" : ""}><span class="nm">${esc(n)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</label></li>`;
     }).join("");
-    // Overblik øverst: de valgte områder med ✕, så man kan fjerne dem uden at lede i listen.
-    const chosen = myAreas().map((n) => `<button type="button" class="sel-chip" data-rm="${esc(n)}" aria-label="Fjern ${esc(n)}">${esc(n === STATSVEJE ? "Statsveje" : n)} <span aria-hidden="true">✕</span></button>`).join("");
-    return `<h1>${sel.size ? "Rediger områder" : "Vælg områder"}</h1>
-      ${sel.size ? `<h2 class="sel-h">Mine områder (${sel.size})</h2><div class="sel-chips">${chosen}</div>
-      <h2 class="sel-h">Tilføj flere</h2>` : `<p class="lead">Vælg de kommuner, du kører i. Statsvejene er motorveje og større landeveje, som Vejdirektoratet selv salter.</p>`}
+    return `<div id="pickTop">${pickTopHTML()}</div>
       <input class="search" id="q" type="search" placeholder="Søg kommune" autocomplete="off" aria-label="Søg kommune">
       <p class="small" id="noMatch" hidden>Ingen kommune matcher. Prøv kommunens navn.</p>
-      ${sel.size > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}
+      <div id="pickReset">${sel.size > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel.size} valgte</button></div>` : ""}</div>
       <ul class="list" id="pick">${li}</ul>
       <div class="sticky-foot"><a class="btn primary block" id="pickGo" href="#/">Gem og vis status</a></div>`;
   }
@@ -938,11 +954,22 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const target = real.filter((n) => !PICK_OLD.has(n)).pop() || real[0] || as[0];
       if (target) { FOCUS = { name: target, manual: true }; GO_FLY = target; track("Område", "gem og vis", target); }
     });
-    const rs = $("#resetAreas");
-    document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
-      setAreas(myAreas().filter((n) => n !== b.dataset.rm)); track("Område", "fjernet", b.dataset.rm); render();
+    const bindRm = () => document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
+      const n = b.dataset.rm;
+      setAreas(myAreas().filter((x) => x !== n)); track("Område", "fjernet", n);
+      list.querySelectorAll("input:checked").forEach((i) => { if (i.value === n) i.checked = false; });
+      refreshPickTop();
     }));
-    if (rs) rs.addEventListener("click", () => { setAreas([]); track("Område", "nulstillet", String(list.querySelectorAll("input:checked").length)); render(); });
+    bindRm();
+    const bindReset = () => { const rs = $("#resetAreas"); if (rs) rs.addEventListener("click", () => { setAreas([]); track("Område", "nulstillet", String(list.querySelectorAll("input:checked").length)); list.querySelectorAll("input:checked").forEach((i) => { i.checked = false; }); refreshPickTop(); }); };
+    bindReset();
+    // Gentegner kun overbliks- og nulstil-blokkene (ikke søgefeltet eller listens filtrering) og binder deres knapper igen.
+    function refreshPickTop() {
+      const top = $("#pickTop"); if (top) top.innerHTML = pickTopHTML();
+      const resetWrap = $("#pickReset"); const sel2 = myAreas().length;
+      if (resetWrap) resetWrap.innerHTML = sel2 > 1 ? `<div class="row" style="margin-top:10px"><button class="btn" id="resetAreas" type="button">Nulstil – fjern alle ${sel2} valgte</button></div>` : "";
+      bindRm(); bindReset();
+    }
     const nm = $("#noMatch");
     q.addEventListener("input", () => {
       const v = q.value.trim().toLowerCase();
@@ -957,6 +984,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const added = vals.filter((n) => !old.includes(n));
       added.forEach((n) => track("Område", "valgt", n));
       setAreas(old.concat(added));
+      refreshPickTop();
     });
   }
 
@@ -2346,6 +2374,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
 
   // ---------- Min side (login via link i mail – ingen adgangskode) ----------
   let MINE = null; // {email, omr, saltes, dage} hentet fra serveren
+  // 29. dec. (Mimiq-test): "Log ud" (mineOut2/logUd) afslutter kun login-sessionen – push skal fortsætte med at
+  // virke, så fs.push/fs.varsel (og den e-mail de husker) rydes bevidst IKKE af et almindeligt log ud (det kræver
+  // i stedet "Log ud på denne enhed"). Men det betød, at e-mailen straks dukkede op igen lige efter log ud, som
+  // "Registreret på denne enhed med …" – forvirrende, da man lige har logget ud. Flaget skjuler den linje i det
+  // ene render, der følger umiddelbart efter et log ud; dukker man siden op på Min side igen (ny indlæsning,
+  // naturlig navigation), vises den korrekt igen, da push jo stadig er aktivt.
+  let logUdNetop = false;
   // Crashtest 24. dec. (pkt. 5): skift fra desktop- til mobilbredde midt i login genindlæser siden (DESK_MQ-skiftet,
   // se ovenfor) og ryddede tidligere "venter på kode"-trinnet, selvom e-mailen allerede havde fået tilsendt en kode.
   // Gemmes nu i sessionStorage (ikke localStorage – koden er alligevel kun gyldig 10 min.), så et resize/genindlæsning
@@ -2363,7 +2398,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (arg && /^[a-f0-9]{32}$/.test(arg)) { setVtok(arg); MINE = null; setTimeout(() => history.replaceState(null, "", "#/min-side"), 0); }
     const t = vtok();
     if (!t) {
-      const regMail = ((store("fs.push") || {}).email) || ((store("fs.varsel") || {}).email) || "";
+      const netop = logUdNetop; logUdNetop = false;   // vis kun ét render uden den, lige efter "Log ud"
+      const regMail = netop ? "" : ((store("fs.push") || {}).email) || ((store("fs.varsel") || {}).email) || "";
       const indtast = mineKodeTil ? `
         <h2>2. Skriv koden fra mailen</h2>
         <p class="small">Vi har sendt en 4-cifret kode til <b>${esc(mineKodeTil)}</b>. Den virker i 10 minutter. Når du har skrevet den rigtigt, husker denne enhed dig i ${VTOK_DAGE} dage.</p>
@@ -2544,7 +2580,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         msg.textContent = "Gemt ✓";
       } catch (err) { fejl("fejl", "Min side gem"); msg.textContent = "Det lykkedes ikke at gemme. Prøv igen om lidt."; }
     });
-    const logUd = () => { clearVtok(); MINE = null; render(); };
+    const logUd = () => { clearVtok(); MINE = null; logUdNetop = true; render(); };
     const lu2 = $("#mineOut2"); if (lu2) lu2.addEventListener("click", logUd);
     $("#mineDel").addEventListener("click", async () => {
       const b = $("#mineDel");
