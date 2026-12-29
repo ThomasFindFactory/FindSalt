@@ -1872,7 +1872,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <ul><li>"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. Salt kan ligge på vejen i dagevis.</li>
       <li>Hvis Vejdirektoratets seneste fil er over ${SOURCE_STALE_H} timer gammel, eller vi selv ikke har kunnet hente data i over ${FEED_STALE_H} timer, viser vi status som ukendt.</li>
       <li>"Ingen glatføre meldt" betyder, at kommunen ikke har meldt glat – ikke at vejen er sikker. Kør efter forholdene.</li>
-      <li>FindSalt.dk er vejledende – tjek altid selv vejen. FindSalt.dk er en testversion. Kør efter forholdene – ikke efter appen.</li></ul>
+      <li>FindSalt.dk er vejledende – tjek altid selv vejen. Kør efter forholdene – ikke efter appen.</li></ul>
 
       <p>Vi måler anonymt og uden cookies, hvordan FindSalt.dk bruges: fx hvilke sider der besøges, hvor længe, og hvilke kommuner der er valgt i Mine områder. Det sker uden ID og uden din præcise placering, så det ikke kan føres tilbage til dig.</p>
       <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="noTrack" style="width:20px;height:20px;flex:none"${store("fs.notrack") ? " checked" : ""}> <span><b>Tæl ikke denne enhed</b> i statistikken</span></label>
@@ -1880,7 +1880,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p>Bruger du din placering, spørger appen OpenStreetMap, hvilken kommune du er i. Vi sender kun en afrundet position (ca. 1 km), og vi gemmer den ikke på vores server.</p>
       <h2>Hvem står bag?</h2>
       <p>FindSalt.dk drives af <b>FindFactory</b> v/ Thomas Bruun Haurum, CVR 46911741. Kontakt: <a href="mailto:thomas@findfactory.dk?subject=FindSalt.dk">thomas@findfactory.dk</a></p>
-      <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis i testperioden til ${BETA_END}.</p>
+      <p>Tilmelder du dig varsler, gemmer vi din e-mail, dine områder og dine valg på vores egen server (webhotel i EU), kun for at sende varslerne. Linket "Afmeld" i hver mail sletter dig, og på <a href="#/min-side">Min side</a> kan du ændre eller slette dine varsler. Varslerne er gratis til ${BETA_END}.</p>
       <p>Vil du annoncere på FindSalt.dk? <a href="mailto:thomas@findfactory.dk?subject=Annonce%20p%C3%A5%20FindSalt">Skriv til os</a>.</p>
       </details>
       ${K ? `<p class="small">Data fra Vejdirektoratet ${esc(when(K.data_sidst_opdateret))}. App opdateret ${esc(when(K.genereret))} (FindSalts egen seneste beregning – se "Hvornår er data opdateret?" ovenfor).</p>` : ""}
@@ -1910,7 +1910,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <li><b>Eget webhotel i EU</b> (mail-abonnenter, reserve for e-mail-afsendelse, feedback og statistik).</li></ul>
       <p>Alle tre er underlagt GDPR og har egne standard-databehandleraftaler, som er en del af deres almindelige vilkår.</p>
       <h2>Hvor længe gemmer vi det?</h2>
-      <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til testperioden er slut, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
+      <p>Push- og mailtilmeldinger gemmes, til du selv sletter dem. Feedback-svar gemmes til 1. april 2027, eller til du beder om sletning. Besøgsstatistikken er anonym og kan ikke føres tilbage til dig.</p>
       <h2>Deler vi dine data?</h2>
       <p>Vi sælger aldrig dine oplysninger og bruger ingen cookies til reklame eller sporing. Leverandørerne nævnt ovenfor behandler udelukkende data på vores vegne for at drive tjenesten – de er databehandlere, ikke selvstændige modtagere. Derudover bruger vi nogle få eksterne tjenester for at siden virker: kortfliser (OpenFreeMap/OpenStreetMap), kortbiblioteker (unpkg.com), og – hvis du slår push til – Apples eller Googles push-tjeneste, som leverer beskeden til din telefon. De kan se din IP-adresse, når din enhed kontakter dem.</p>
       <p>Hvorfor beder vi om e-mail, når du slår push til? Så vi kan nå dig, hvis push holder op med at virke på din telefon.</p>
@@ -1927,7 +1927,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvad er FindSalt.dk?", "FindSalt.dk holder øje med vejene, så du ikke behøver. Vi fortæller dig, hvor der saltes, og hvor der er glat – før du sætter dig på motorcyklen, cyklen eller bag rattet. Vejdata fra 85 kommuner og samtlige statsveje i Danmark."],
       ["Kan jeg stole på FindSalt.dk?", "FindSalt.dk er vejledende – tjek altid selv vejen. Appen viser det, vi har fået fra Vejdirektoratet og kommunerne. Det er et øjebliksbillede – hverken en prognose eller en garanti. Kør efter forholdene."],
       ["Hvorfor spørger appen, om jeg er motorcyklist, bilist eller cyklist?", "Så viser vi det, der betyder noget for dig. Motorcyklister ser saltningen øverst, bilister og cyklister ser glatføre øverst. Du kan vælge flere – og ændre det når som helst på Min side."],
-      ["Koster det noget?", "Nej. Kort og status er altid gratis – uden login. Push-beskeder og mail-varsler er gratis i testperioden til 1. april 2027. Derefter kommer FindSalt.dk Pro til 49 kr. om året."],
+      ["Koster det noget?", "Nej. Kort og status er altid gratis – uden login. Push-beskeder og mail-varsler er gratis til 1. april 2027. Derefter kommer FindSalt.dk Pro til 49 kr. om året."],
       ["Hvem står bag?", "FindSalt.dk drives af FindFactory (CVR 46911741), en lille dansk virksomhed. Kontakt: thomas@findfactory.dk."],
     ]],
     ["Data", [
@@ -1950,7 +1950,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Sælger I mine data?", "Nej. Der er ingen login, ingen cookies til reklame og kun anonym, cookiefri statistik. Din placering bruges kun til at finde din kommune. Slår du push til, gemmer vi telefonens push-adresse, din e-mail og dine valg – e-mailen bruges kun til at kontakte dig, hvis push stopper med at virke. Tilmelder du dig mail, gemmer vi din e-mail og dine områder. Du kan slette alt med ét klik."],
       ["Hvorfor får jeg ikke push-beskeder på min pc?", "Din browser eller computer blokerer sandsynligvis beskeder – det gælder mange. Tryk på låsen ved adressen i browseren og sæt Beskeder til Tillad. På Mac skal du også tillade din browser under Systemindstillinger → Notifikationer, og Fokus / Forstyr ikke må ikke være slået til. Vil du slet ikke have push, kan du få besked på mail i stedet: det virker uden tilladelser og er ofte mest praktisk på pc."],
       ["Hvad får jeg med Pro?", `Lige nu har du alle Pro-funktioner gratis til 1. april 2027. Bagefter får gratis-versionen ${FREE_AREAS} områder og ét fast morgenvarsel kl. 5.30. Pro (49 kr. om året) giver så mange områder du vil, op til ${PRO_TIMES} selvvalgte tidspunkter, dagens status også uden nyt at melde og ingen annoncer. Kort og status forbliver gratis for alle.`],
-      ["Hvorfor er det ikke en rigtig app?", "I testperioden kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
+      ["Hvorfor er det ikke en rigtig app?", "Lige nu kører FindSalt.dk som webapp: du åbner findsalt.dk i browseren og kan lægge den på hjemmeskærmen, så den åbner som en app og hedder FindSalt.dk – uden App Store og uden at fylde. Push-beskeder virker også sådan. Samtidig udvikler vi en rigtig app, som kommer senere på året."],
       ["Hvem skal jeg kontakte ved fejl eller idéer?", "Brug \"Giv feedback\" på Min side – eller skriv til thomas@findfactory.dk."],
     ]],
   ];
@@ -2083,7 +2083,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // Kender vi allerede e-mailen (logget ind), spørger vi ikke om den igen – kun den anonyme push-først-vej beder om den.
     const vMail = (vtok() && MINE) ? MINE.email : "";
     const pushEmail = vMail || (ps && ps.email) || (store("fs.varsel") && store("fs.varsel").email) || "";
-    return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : "Gratis i testperioden. Virker på Android, pc og iPhone (fra hjemmeskærmen)."}</p>
+    return head + `<p class="small">${ps ? "Push er slået til på denne enhed." : `Gratis til ${BETA_END}. Virker på Android, pc og iPhone (fra hjemmeskærmen).`}</p>
       <div class="pro-form">
         ${vMail ? `<input type="hidden" id="pushEmail" value="${esc(vMail)}">` : `
         <label for="pushEmail">Din e-mail</label>
@@ -2295,8 +2295,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const opg = T.opg.map((x, i) => `<fieldset class="tst-opg"><legend><b>Opgave ${i + 1}.</b> ${esc(x)}</legend>
         <div class="chks">${["ja", "delvist", "nej"].map((v, n) => `<label class="chk"><input type="radio" name="opg${i}" value="${v}"> <span>${lbl(n)}</span></label>`).join("")}</div>
         <input class="search" id="opgK${i}" type="text" maxlength="500" placeholder="Kort kommentar (frivillig)" aria-label="Kommentar til opgave ${i + 1}"></fieldset>`).join("");
-    return `<div class="prose"><span class="pro-tag">Brugertest</span><h1>Tak fordi du tester FindSalt.dk</h1>
-      <p class="lead">Du har fået fem små opgaver som ${esc(T.navn)}. Prøv dem på siden, og svar her bagefter. Det tager ca. 5 minutter. Der er ingen forkerte svar – det er siden, der testes, ikke dig.</p></div>
+    return `<div class="prose"><span class="pro-tag">Feedback</span><h1>Tak fordi du prøver FindSalt.dk</h1>
+      <p class="lead">Du har fået fem små opgaver som ${esc(T.navn)}. Prøv dem på siden, og svar her bagefter. Det tager ca. 5 minutter. Der er ingen forkerte svar.</p></div>
       <form class="pro-form fb-form" id="fbForm" novalidate>
         <input type="hidden" id="fbTest" value="${esc(kilde)}">
         ${opg}
@@ -2326,7 +2326,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     }
     if (TESTOPG[kilde]) return viewTestFeedback(kilde);
     const t = store("fs.type") || [];
-    return `<div class="prose"><span class="pro-tag">Testperiode</span><h1>Hjælp os med at gøre FindSalt.dk bedre</h1>
+    return `<div class="prose"><span class="pro-tag">Feedback</span><h1>Hjælp os med at gøre FindSalt.dk bedre</h1>
       <p class="lead">Det tager 1–2 minutter. Alle spørgsmål er frivillige – og du kan være med i lodtrækningen om et års gratis FindSalt.dk Pro.</p></div>
       <form class="pro-form fb-form" id="fbForm" novalidate>
         <label>1. Er du motorcyklist, bilist eller cyklist?</label><p class="small follow">Sæt gerne flere kryds.</p>
