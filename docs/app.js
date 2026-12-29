@@ -812,6 +812,58 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ${order.join("")}
       <a class="btn" href="#/">Tilbage</a>`;
   }
+  // 29. dec. (brugerfeedback, Anders Kjeldgaard – "lokationsfejl skal guide brugeren, ikke bare vise en kort
+  // fejlbesked"): hvis "Brug min placering" bliver afvist, vidste brugeren ikke HVORDAN man slår det til igen.
+  // Egen side, platform-/browserafhængig, samme mønster som #/installer – linket til herfra fra en banner i
+  // locate()'s fejl-håndtering, kun ved en reel afvisning (geolocation-fejlkode 1 = PERMISSION_DENIED).
+  function viewLocationHelp() {
+    const ua = navigator.userAgent || "";
+    const ios = /iphone|ipad|ipod/i.test(ua);
+    const android = /android/i.test(ua);
+    const iosBrowser = !ios ? null : /CriOS/i.test(ua) ? "Chrome" : /FxiOS/i.test(ua) ? "Firefox" : /EdgiOS/i.test(ua) ? "Edge" : "Safari";
+    let steps;
+    if (ios && iosBrowser === "Safari") {
+      steps = `<h2>iPhone og iPad – Safari</h2><ol class="steps">
+        <li>Åbn <b>Indstillinger</b> på telefonen.</li>
+        <li>Rul ned til <b>Safari</b> og tryk ind.</li>
+        <li>Tryk <b>Placering</b> og vælg <b>Tillad</b> (eller <b>Spørg næste gang</b>).</li>
+        <li>Gå tilbage til FindSalt.dk og prøv "Brug min placering" igen.</li></ol>`;
+    } else if (ios) {
+      steps = `<h2>iPhone og iPad – ${esc(iosBrowser)}</h2><ol class="steps">
+        <li>Åbn <b>Indstillinger</b> på telefonen.</li>
+        <li>Find <b>${esc(iosBrowser)}</b> i listen over apps og tryk ind.</li>
+        <li>Tryk <b>Placering</b> og vælg <b>Tillad</b> (eller <b>Spørg næste gang</b>).</li>
+        <li>Gå tilbage til FindSalt.dk og prøv "Brug min placering" igen.</li></ol>`;
+    } else if (android) {
+      steps = `<h2>Android</h2><ol class="steps">
+        <li>Tryk på <b>hængelås- eller info-ikonet</b> i adressefeltet, lige til venstre for findsalt.dk.</li>
+        <li>Tryk <b>Tilladelser</b> (eller <b>Placering</b>) og vælg <b>Tillad</b>.</li>
+        <li>Genindlæs siden og prøv "Brug min placering" igen.</li></ol>
+      <p class="small">Virker det ikke: tjek også, at <b>placering er slået til for hele telefonen</b> under telefonens egne Indstillinger → Placering.</p>`;
+    } else {
+      steps = `<h2>Computer (Chrome, Edge, Firefox m.fl.)</h2><ol class="steps">
+        <li>Tryk på <b>hængelås- eller info-ikonet</b> til venstre for findsalt.dk i adressefeltet.</li>
+        <li>Find <b>Placering</b> i listen og vælg <b>Tillad</b>.</li>
+        <li>Genindlæs siden og prøv "Brug min placering" igen.</li></ol>`;
+    }
+    track("Lokation-hjælp", "vist", ios ? "ios-" + iosBrowser.toLowerCase() : android ? "android" : "desktop");
+    return `<h1>Slå lokation til igen</h1>
+      <p class="lead">FindSalt.dk har tidligere ikke fået lov til at bruge din placering. Sådan slår du det til igen:</p>
+      ${steps}
+      <p class="small">Du kan altid vælge dit område manuelt i stedet, under <a href="#/vaelg">Mine områder</a>.</p>
+      <a class="btn" href="#/">Tilbage</a>`;
+  }
+  // Vist som en banner, når "Brug min placering" bliver afvist – kun ved en reel afvisning, ikke ved
+  // almindelig timeout/utilgængelighed (se locate()). Kun én gang pr. session.
+  function showLocationDeniedBanner() {
+    if ($(".loc-banner") || sessionStorage.getItem("fs.locDeniedSeen")) return;
+    try { sessionStorage.setItem("fs.locDeniedSeen", "1"); } catch (e) {}
+    const b = document.createElement("div");
+    b.className = "iab-banner loc-banner";
+    b.innerHTML = `<span>📍 FindSalt.dk har ikke lov til at bruge din placering. <a href="#/lokation-hjaelp">Se hvordan du slår det til</a>.</span><button type="button" aria-label="Luk">✕</button>`;
+    b.querySelector("button").addEventListener("click", () => b.remove());
+    document.body.prepend(b);
+  }
 
   // ---------- sæson-tæller: dage uden saltning ----------
   // Bygger kun på registrerede saltninger. Vi lover aldrig saltfri vej.
@@ -1704,9 +1756,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       drawStations();
       if (!auto) mapNote("");
       if (!DESK) { LOCATING = false; hereFrom(ll[0], ll[1]); }
-    }, () => {
+    }, (err) => {
       if (done) return; done = true; clearTimeout(watchdog);
-      if (!auto) mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); if (!DESK) noPos();
+      // Anders Kjeldgaard-feedback, 28. dec.: en kort fejlbesked ("zoom selv ind") gav ingen vej videre ved en
+      // reel AFVISNING (fejlkode 1 = PERMISSION_DENIED) – brugeren vidste ikke hvordan man slår det til igen.
+      // Kun ved netop denne fejlkode vises i stedet en banner med link til konkret, platformsafhængig vejledning;
+      // ved almindelig timeout/utilgængelighed (kode 2/3) er "zoom selv ind"-beskeden stadig det rigtige.
+      if (!auto) { if (err && err.code === 1) showLocationDeniedBanner(); else mapNote("Vi fik ikke lov til at bruge din position. Zoom selv ind på kortet."); }
+      if (!DESK) noPos();
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
@@ -2512,6 +2569,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const TITLES = {
     vaelg: "Vælg områder", om: "Om data", faq: "Spørgsmål og svar", privatliv: "Privatliv",
     feedback: "Feedback", pro: "Få besked om saltning og glatføre", installer: "Læg på hjemmeskærmen",
+    "lokation-hjaelp": "Slå lokation til igen",
     annoncer: "Annoncér", "min-side": "Min side", "ikke-mig": "Denne enhed tælles ikke",
   };
   function pageTitle(r) {
@@ -2561,6 +2619,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     else if (r.name === "feedback") { html = viewFeedback(r.arg); bind = bindFeedback; tab = "min-side"; }
     else if (r.name === "pro") { html = viewPro(r.arg || null); bind = bindPro; }
     else if (r.name === "installer") { html = viewInstall(); }
+    else if (r.name === "lokation-hjaelp") { html = viewLocationHelp(); }
     else if (r.name === "annoncer") { html = viewAdvertise(); }
     else if (r.name === "min-side") { html = viewMine(r.arg); bind = () => { bindMine(); bindPush(); bindTypeBox(); bindReset(); }; tab = "min-side"; }
     else if (r.name === "ikke-mig") { store("fs.notrack", true); html = `<h1>Denne enhed tælles ikke</h1><p class="lead">Dine besøg fra denne browser kommer ikke med i FindSalts statistik.</p><a class="btn" href="#/">Til forsiden</a>`; }
@@ -2602,7 +2661,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const r = route();
     if (map) { drawStations(); RSTAT_AT = 0; drawRoads(); }
     if (isMapRoute(r)) renderMapUI();
-    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "faq", "feedback"].includes(r.name)) render();
+    else if (r.name !== "kort" && !["vaelg", "pro", "min-side", "annoncer", "installer", "lokation-hjaelp", "faq", "feedback"].includes(r.name)) render();
   }
 
   showInAppBanner();

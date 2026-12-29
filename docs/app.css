@@ -48,6 +48,7 @@ button { font: inherit; color: inherit; }
 }
 .iab-banner span { flex: 1; }
 .iab-banner button { background: none; border: 0; font-size: 15px; line-height: 1; padding: 4px 6px; cursor: pointer; color: #5c4300; }
+.iab-banner a { font-weight: 700; text-decoration: underline; }
 
 /* Banner: vist én gang, første gang appen åbnes fra hjemmeskærmen uden push/mail sat op (Thomas, 28. dec. 2026) */
 .snudge-banner {
