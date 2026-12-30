@@ -203,6 +203,28 @@ function kapacitet_tjek() {
     }
     return array_column($al, 0);
 }
+// ---------- beskedens tekst (Thomas, 30. dec. 2026) – samme regler og ord som statusBesked() i workers/push-motor ----------
+function og_liste($l) { $l = array_values($l); $s = array_pop($l); return $l ? implode(', ', $l) . ' og ' . $s : (string)$s; }
+function i_omr($l) {   // "i Assens og Ballerup", "på statsvejene", "i Assens og på statsvejene"
+    $a = array_filter($l, fn($o) => $o !== 'Statsveje'); $d = [];
+    if ($a) $d[] = 'i ' . og_liste($a);
+    if (count($l) > count($a)) $d[] = 'på statsvejene';
+    return implode(' og ', $d);
+}
+function fra_omr($l, $ord) { return "$ord fra " . (count($l) > 5 ? 'dine ' . count($l) . ' andre områder' : og_liste(array_map(fn($o) => $o === 'Statsveje' ? 'statsvejene' : $o, $l))); }
+// $info: [[o, glat, salterNu, saltet, data], ...]. Returnerer [antal grupper, titel, [[tekst, farve], ...]]. "Ingen meldinger" og ikke
+// "intet nyt" om de øvrige områder: vi ved kun, at der ikke er meldt noget – ikke at vejen er fin.
+function status_besked($info, $nat) {
+    $navne = fn($f) => array_values(array_map(fn($x) => $x[0], array_filter($info, $f)));
+    $gr = array_values(array_filter([['Glatføre', $navne(fn($x) => $x[1]), 'glat'], ['Der saltes nu', $navne(fn($x) => $x[2]), 'salt'], ["Saltet $nat", $navne(fn($x) => $x[3]), 'salt']], fn($g) => $g[1]));
+    $ingen = $navne(fn($x) => $x[4] && !$x[1] && !$x[2] && !$x[3]); $uden = $navne(fn($x) => !$x[4] && !$x[1] && !$x[2] && !$x[3]);
+    $rest = $uden ? [[fra_omr($uden, 'Ingen data'), 'info']] : [];
+    if (!$gr) return $ingen ? [0, 'Dagens status: intet nyt', array_merge([['Intet nyt – ingen glatføre meldt og ingen saltning registreret ' . i_omr($ingen), 'info']], $rest)] : [0, 'Dagens status: ingen data lige nu', $rest];
+    [$ord, $omr] = $gr[0]; $l = [];
+    foreach ($gr as $n => $g) if ($n > 0 || count($omr) > 2) $l[] = [$g[0] . ' ' . i_omr($g[1]), $g[2]];
+    if ($ingen) $l[] = [fra_omr($ingen, 'Ingen meldinger'), 'info'];
+    return [count($gr), "$ord " . (count($omr) > 2 ? 'i ' . count($omr) . ' områder' : i_omr($omr)), array_merge($l, $rest)];
+}
 function varsel_mail($m) {   // [emne, tekst, html] ud fra en post i køen
     $body = "Hej\n\n" . implode("\n", $m['linjer']) . "\n\nSe status: " . APP_URL . "\n\n" .
         "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. \"Ingen glatføre meldt\" betyder ikke, at vejen er sikker.\n" .
@@ -557,13 +579,13 @@ if ($method === 'GET' && $a === 'tjek') {
             $linjer = []; $emne = []; $pkt = []; $glatNu = [];
             foreach ($s['omr'] as $o) {
                 if (!isset($nu[$o]) && !isset($fk[$o])) continue;
-                $m = $nu[$o] ?? ['status' => '', 'kommune' => $o]; $label = $o === 'Statsveje' ? 'statsvejene' : $o;
+                $m = $nu[$o] ?? ['status' => '', 'kommune' => $o]; $iO = i_omr([$o]);
                 // 1) der saltes nu – kun ved skift til mindst én rute salter_nu
                 if (!empty($s['saltes']) && !empty($m['fordeling']['salter_nu']) && empty($forrige_salt[$o])) {
                     $k = "$o|salt";
                     if (time() - ($s['sendt'][$k] ?? 0) > SALT_PAUSE_H * 3600) {
-                        $linjer[] = "• Der saltes nu i $label."; $pkt[] = ["Der saltes nu i $label", 'salt'];
-                        $emne[] = "Der saltes nu i $label";
+                        $linjer[] = "• Der saltes nu $iO."; $pkt[] = ["Der saltes nu $iO", 'salt'];
+                        $emne[] = "Der saltes nu $iO";
                         $s['sendt'][$k] = time();
                     }
                 }
@@ -575,9 +597,9 @@ if ($method === 'GET' && $a === 'tjek') {
                         if (($x['status'] ?? '') !== 'glat') continue;
                         $k = "$o|glat|" . ($x['tidspunkt'] ?? '');
                         if (!empty($s['sendt'][$k])) break;
-                        $linjer[] = "• Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
-                        $pkt[] = ["Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : ''), 'glat'];
-                        $emne[] = "Glatføre i $label"; $glatNu[$o] = true;
+                        $linjer[] = "• Glatføre $iO: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
+                        $pkt[] = ["Glatføre $iO: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : ''), 'glat'];
+                        $emne[] = "Glatføre $iO"; $glatNu[$o] = true;
                         $s['sendt'][$k] = time();
                         break;
                     }
@@ -588,38 +610,39 @@ if ($method === 'GET' && $a === 'tjek') {
                     $t = (time() - strtotime($m['seneste_saltning'])) / 3600;
                     $k = "$o|dage|" . $m['seneste_saltning'];
                     if ($t >= $dage * 24 && $t < ($dage + 2) * 24 && empty($s['sendt'][$k])) {
-                        $linjer[] = "• Ikke saltet i $dage dage i $label (ingen registreret saltning)."; $pkt[] = ["Ikke saltet i $dage dage i $label", 'info'];
-                        $emne[] = "Ikke saltet i $dage dage i $label";
+                        $linjer[] = "• Ikke saltet i $dage dage $iO (ingen registreret saltning)."; $pkt[] = ["Ikke saltet i $dage dage $iO", 'info'];
+                        $emne[] = "Ikke saltet i $dage dage $iO";
                         $s['sendt'][$k] = time();
                     }
                 }
             }
             // 3) morgenvarsel, egne tidspunkter og dagens status – vindue 90 min. pr. tidspunkt (samme regler som push-motoren)
-            $rubrik = null; $aabne = [];
+            $rubrik = null; $pri = null; $aabne = [];
             foreach (array_unique(array_merge(!empty($s['morgen']) ? [MORGEN] : [], $s['tider'] ?? [])) as $tt) {
                 $tm = (int)substr($tt, 0, 2) * 60 + (int)substr($tt, 3, 2);
                 if ($nuMin >= $tm && $nuMin < $tm + 90 && ($s['tider_sendt'][$tt] ?? '') !== $idag) $aabne[] = $tt;
             }
             if ($aabne) {
                 $time = (int)substr(max($aabne), 0, 2);
-                $hils = $time < 10 ? 'God morgen' : ($time < 17 ? 'Hej' : 'God aften'); $nat = $time < 10 ? 'i nat' : 'i dag';
-                $tL = [];
+                $nyt = false; $info = [];   // $nyt: er der noget, brugeren ikke lige har fået besked om?
                 foreach ($s['omr'] as $o) {
-                    $label = $o === 'Statsveje' ? 'statsvejene' : $o; $m = $nu[$o] ?? []; $f = $m['foere'] ?? ($fk[$o] ?? null);
-                    if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { if (empty($glatNu[$o])) $tL[] = ["Glatføre i $label", 'glat']; continue; }
-                    $sal = $m['seneste_saltning'] ?? null;
-                    if ($sal && time() - strtotime($sal) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $tL[] = ["Saltet $nat i $label", 'salt'];
+                    $m = $nu[$o] ?? []; $f = $m['foere'] ?? ($fk[$o] ?? null); $st = [$f['veje']['status'] ?? '', $f['cykelstier']['status'] ?? ''];
+                    $glat = in_array('glat', $st, true); $salterNu = !empty($m['fordeling']['salter_nu']); $sal = $m['seneste_saltning'] ?? null;
+                    $saltet = !$salterNu && $sal && time() - strtotime($sal) < 12 * 3600;
+                    if ($glat && empty($glatNu[$o])) $nyt = true;
+                    if (($salterNu || $saltet) && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $nyt = true;
+                    $info[] = [$o, $glat, $salterNu, $saltet, $sal || array_diff($st, ['', 'ukendt'])];
                 }
-                if ($tL) {
-                    foreach ($tL as $x) { $linjer[] = '• ' . $x[0] . '.'; $pkt[] = $x; $emne[] = $x[0]; }
-                    $rubrik = "$hils – tjek vejen, før du kører";
-                } elseif (!$linjer && !empty($s['daglig']) && ($s['daglig_sendt'] ?? '') !== $idag) {   // højst én gang om dagen
-                    $navne = array_map(fn($o) => $o === 'Statsveje' ? 'statsvejene' : $o, $s['omr']); $sidste = array_pop($navne);
-                    $x = 'Intet nyt – ingen glatføre meldt og ingen saltning registreret i ' . ($navne ? implode(', ', $navne) . ' og ' : '') . $sidste;
-                    $linjer[] = "• $x."; $pkt[] = [$x, 'info']; $emne[] = 'Dagens status: intet nyt';
+                if ($nyt || $linjer || (!empty($s['daglig']) && ($s['daglig_sendt'] ?? '') !== $idag)) {   // dagens status: højst én gang om dagen
+                    [$gr, $titel, $sl] = status_besked($info, $time < 10 ? 'i nat' : 'i dag');
+                    if ($gr || !$linjer) {   // ellers er der kun "Ikke saltet i X dage", som står fint alene
+                        $pkt = array_values(array_merge(array_filter($pkt, fn($x) => $x[1] !== 'salt'), $sl));
+                        $linjer = array_merge(["$titel."], array_map(fn($x) => '• ' . $x[0] . '.', $pkt)); $emne = [$titel]; $rubrik = $titel;
+                        $pri = strpos($titel, 'Glatføre') === 0 ? 0 : ($gr ? 1 : 2);
+                    }
                 }
+                foreach ($aabne as $tt) $s['tider_sendt'][$tt] = $idag;   // også uden nyt, ligesom push
                 if ($linjer) {
-                    foreach ($aabne as $tt) $s['tider_sendt'][$tt] = $idag;
                     $s['daglig_sendt'] = $idag;   // en besked med nyt tæller også som dagens status
                 }
             }
@@ -628,7 +651,7 @@ if ($method === 'GET' && $a === 'tjek') {
             $s['sendt'] = array_filter($s['sendt'] ?? [], fn($v) => time() - $v < 30 * 86400);
             $subj = count($emne) === 1 ? $emne[0] : $emne[0] . ' m.fl.';
             $farver = array_column($pkt, 1);
-            $koe[] = ['tok' => (string)$tok, 'tid' => time(), 'n' => 0, 'pri' => in_array('glat', $farver, true) ? 0 : (in_array('salt', $farver, true) ? 1 : 2), 'subj' => $subj, 'rubrik' => $rubrik ?? $subj, 'linjer' => $linjer, 'pkt' => $pkt];
+            $koe[] = ['tok' => (string)$tok, 'tid' => time(), 'n' => 0, 'pri' => $pri ?? (in_array('glat', $farver, true) ? 0 : (in_array('salt', $farver, true) ? 1 : 2)), 'subj' => $subj, 'rubrik' => $rubrik ?? $subj, 'linjer' => $linjer, 'pkt' => $pkt];
         }
         unset($s);
         return $koe;

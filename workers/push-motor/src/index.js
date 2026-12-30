@@ -131,6 +131,34 @@ function foereFor(K, omrNavn) {
   }
   return null;
 }
+// ---------- beskedens tekst (Thomas, 30. dec. 2026) – samme regler og ord som status_besked() i server/varsler.php ----------
+function ogListe(l) { return l.length > 1 ? l.slice(0, -1).join(", ") + " og " + l[l.length - 1] : l[0] || ""; }
+function iOmr(l) {   // "i Assens og Ballerup", "på statsvejene", "i Assens og på statsvejene"
+  const a = l.filter((o) => o !== "Statsveje"), d = [];
+  if (a.length) d.push("i " + ogListe(a));
+  if (l.length > a.length) d.push("på statsvejene");
+  return d.join(" og ");
+}
+function fraOmr(l, ord) {   // højst 5 navne, ellers et antal
+  return `${ord} fra ${l.length > 5 ? `dine ${l.length} andre områder` : ogListe(l.map((o) => (o === "Statsveje" ? "statsvejene" : o)))}`;
+}
+// info: [{o, glat, salterNu, saltet, data}]. Første gruppe med indhold bliver titlen. Vi skriver "Ingen meldinger" og ikke
+// "intet nyt" om de øvrige områder: vi ved kun, at der ikke er meldt noget – ikke at vejen er fin.
+function statusBesked(info, nat) {
+  const navne = (f) => info.filter(f).map((x) => x.o);
+  const gr = [["Glatføre", navne((x) => x.glat)], ["Der saltes nu", navne((x) => x.salterNu)], [`Saltet ${nat}`, navne((x) => x.saltet)]].filter((g) => g[1].length);
+  const ingen = navne((x) => x.data && !x.glat && !x.salterNu && !x.saltet), uden = navne((x) => !x.data && !x.glat && !x.salterNu && !x.saltet);
+  const rest = uden.length ? [fraOmr(uden, "Ingen data")] : [];
+  if (!gr.length) {
+    if (!ingen.length) return { grupper: 0, titel: "Dagens status: ingen data lige nu", linjer: rest };
+    return { grupper: 0, titel: "Dagens status: intet nyt", linjer: [`Intet nyt – ingen glatføre meldt og ingen saltning registreret ${iOmr(ingen)}`, ...rest] };
+  }
+  const [ord, omr] = gr[0], linjer = gr.slice(1).map((g) => `${g[0]} ${iOmr(g[1])}`);
+  if (omr.length > 2) linjer.unshift(`${ord} ${iOmr(omr)}`);
+  if (ingen.length) linjer.push(fraOmr(ingen, "Ingen meldinger"));
+  linjer.push(...rest);
+  return { grupper: gr.length, titel: (ord === "Glatføre" ? "⚠ " : "") + `${ord} ${omr.length > 2 ? `i ${omr.length} områder` : iOmr(omr)}`, linjer };
+}
 async function getState(db) {
   const row = await db.prepare("SELECT value FROM kv_state WHERE key = 'push'").first();
   return row ? j(row.value, {}) : {};
@@ -187,10 +215,11 @@ async function pushTjek(env, { force } = {}) {
   for (const row of subs) {
     const s = { ...row, omr: j(row.omr, []), tider: j(row.tider, []), tider_sendt: j(row.tider_sendt, {}), sendtMap: j(row.sendt, {}) };
     let linjer = [], titel = null, haster = false;
+    const saltLinjer = new Set();
     const glatNu = new Set();   // områder med ny glatføre-melding i netop denne kørsel – gentages ikke i morgenvarslet
 
     for (const o of s.omr) {
-      const label = o === "Statsveje" ? "statsvejene" : o;
+      const iO = iOmr([o]);
       const m = nu[o] || null;
       // 1) glat – ny melding fra kommunen
       if (s.glat) {
@@ -200,8 +229,8 @@ async function pushTjek(env, { force } = {}) {
           const key = `${o}|glat|${x.tidspunkt || ""}`;
           if (s.sendtMap[key]) continue;
           s.sendtMap[key] = Date.now() / 1000;
-          linjer.push(`Glatføre i ${label}: ${x.tekst || "vinterføre"}`); glatNu.add(o);
-          titel = titel || `⚠ Glatføre i ${label}`; haster = true;
+          linjer.push(`Glatføre ${iO}: ${x.tekst || "vinterføre"}`); glatNu.add(o);
+          titel = titel || `⚠ Glatføre ${iO}`; haster = true;
           break;
         }
       }
@@ -210,8 +239,8 @@ async function pushTjek(env, { force } = {}) {
         const key = `${o}|salt`;
         if (Date.now() / 1000 - (s.sendtMap[key] || 0) > SALT_PAUSE_H * 3600) {
           s.sendtMap[key] = Date.now() / 1000;
-          linjer.push(`Der saltes nu i ${label}.`);
-          titel = titel || `Der saltes nu i ${label}`;
+          saltLinjer.add(linjer.push(`Der saltes nu ${iO}.`) - 1);
+          titel = titel || `Der saltes nu ${iO}`;
         }
       }
       // 2b) ikke saltet i X dage – én gang pr. saltning (samme regel som mail)
@@ -220,8 +249,8 @@ async function pushTjek(env, { force } = {}) {
         const key = `${o}|dage|${m.seneste_saltning}`;
         if (timer >= s.dage * 24 && timer < (s.dage + 2) * 24 && !s.sendtMap[key]) {
           s.sendtMap[key] = Date.now() / 1000;
-          linjer.push(`Ikke saltet i ${s.dage} dage i ${label} (ingen registreret saltning)`);
-          titel = titel || `Ikke saltet i ${s.dage} dage i ${label}`;
+          linjer.push(`Ikke saltet i ${s.dage} dage ${iO} (ingen registreret saltning)`);
+          titel = titel || `Ikke saltet i ${s.dage} dage ${iO}`;
         }
       }
     }
@@ -237,24 +266,24 @@ async function pushTjek(env, { force } = {}) {
     const aktuel = aabne.length ? aabne[aabne.length - 1] : null;
     if (aktuel !== null) {
       const timeA = parseInt(aktuel.slice(0, 2), 10);
-      const hils = timeA < 10 ? "God morgen" : timeA < 17 ? "Hej" : "God aften";
-      const nat = timeA < 10 ? "i nat" : "i dag";
-      const mL = [];
-      for (const o of s.omr) {
-        const label = o === "Statsveje" ? "statsvejene" : o;
-        const f = o === "Statsveje" ? (nu[o] && nu[o].foere) || null : foereFor(K, o);
-        if ((f && f.veje && f.veje.status) === "glat" || (f && f.cykelstier && f.cykelstier.status) === "glat") { if (!glatNu.has(o)) mL.push(`Glatføre i ${label}`); continue; }
-        const t = nu[o] && nu[o].seneste_saltning;
-        if (t && Date.now() - new Date(t).getTime() < 12 * 3600000 && Date.now() / 1000 - (s.sendtMap[`${o}|salt`] || 0) > 3 * 3600) mL.push(`Saltet ${nat} i ${label}`);
-      }
+      let nyt = false;   // er der noget, brugeren ikke lige har fået besked om?
+      const info = s.omr.map((o) => {
+        const m = nu[o] || null, f = o === "Statsveje" ? (m && m.foere) || null : foereFor(K, o);
+        const st1 = f && f.veje && f.veje.status, st2 = f && f.cykelstier && f.cykelstier.status;
+        const glat = st1 === "glat" || st2 === "glat", salterNu = !!(m && m.fordeling && m.fordeling.salter_nu);
+        const t = m && m.seneste_saltning, saltet = !salterNu && !!t && nuMs - new Date(t).getTime() < 12 * 3600000;
+        if (glat && !glatNu.has(o)) nyt = true;
+        if ((salterNu || saltet) && nuMs / 1000 - (s.sendtMap[`${o}|salt`] || 0) > 3 * 3600) nyt = true;
+        return { o, glat, salterNu, saltet, data: !!t || [st1, st2].some((x) => x && x !== "ukendt") };
+      });
       // Alle åbne tidspunkter markeres, så to tidspunkter tæt på hinanden ikke giver samme besked to gange.
       for (const tt of aabne) { s.tider_sendt[tt] = idagStr; if (tt === MORGEN) s.morgen_sendt = idagStr; }
-      if (mL.length) { linjer.unshift(mL.join(" · ")); titel = `${hils} – tjek vejen, før du kører`; }
-      else if (!linjer.length && s.daglig && s.daglig_sendt !== idagStr && s.omr.length) {   // højst én gang om dagen
-        const navne = s.omr.map((o) => (o === "Statsveje" ? "statsvejene" : o));
-        const sidste = navne.pop();
-        linjer.unshift(`Intet nyt – ingen glatføre meldt og ingen saltning registreret i ${navne.length ? navne.join(", ") + " og " + sidste : sidste}`);
-        titel = "Dagens status: intet nyt";
+      if (nyt || linjer.length || (s.daglig && s.daglig_sendt !== idagStr && s.omr.length)) {   // dagens status: højst én gang om dagen
+        const b = statusBesked(info, timeA < 10 ? "i nat" : "i dag");
+        if (b.grupper || !linjer.length) {   // ellers er der kun "Ikke saltet i X dage", som står fint alene
+          linjer = [...linjer.filter((_, i) => !saltLinjer.has(i)), ...b.linjer]; titel = b.titel;
+          if (!linjer.length) linjer.push("Tjek vejen, før du kører.");
+        }
       }
       if (linjer.length) s.daglig_sendt = idagStr;   // en besked med nyt tæller også som dagens status
     }
