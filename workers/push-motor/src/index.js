@@ -110,12 +110,12 @@ async function sendPush(endpoint, env, urgency = "normal", jwtCache = new Map())
 // Kaldes i baggrunden (ctx.waitUntil) lige efter en push-tilmelding – må aldrig forsinke eller vælte selve
 // push-svaret til brugeren. Fejler stille (fx varsler.php nede, manglende secret): push-tilmeldingen virker
 // uanset, og de 10-min.-kørsler vil stadig vise brugeren korrekt i D1 – kun mail-tilbuddet udebliver den gang.
-async function syncTilMail(env, email, omr, glat, saltes) {
+async function syncTilMail(env, email, omr, v) {   // v: alle valg, så mail og push starter ens
   if (!env.PUSH_TILMELD_SECRET) { console.error("syncTilMail: PUSH_TILMELD_SECRET mangler"); return; }
   try {
     const r = await fetch(VARSLER_URL, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ handling: "push_sync", n: env.PUSH_TILMELD_SECRET, email, omraader: omr, glat: !!glat, saltes: !!saltes }),
+      body: JSON.stringify({ handling: "push_sync", n: env.PUSH_TILMELD_SECRET, email, omraader: omr, glat: !!v.glat, saltes: !!v.saltes, morgen: !!v.morgen, daglig: !!v.daglig, nyt: !!v.nyt, dage: v.dage, tider: v.tider }),
     });
     if (!r.ok) console.error(`syncTilMail HTTP ${r.status}`);
   } catch (e) { console.error(`syncTilMail fejl: ${e.message}`); }
@@ -446,7 +446,7 @@ export default {
         ON CONFLICT(id) DO UPDATE SET endpoint=?2, omr=?3, email=?4, glat=?5, saltes=?6, morgen=?7, daglig=?8, tider=?9, opdateret=?13, dage=?14, nyt=?15`)
         .bind(id, ep, JSON.stringify(omr), email, v.glat, v.saltes, v.morgen, v.daglig, JSON.stringify(v.tider),
           old ? old.tider_sendt : "{}", old ? old.morgen_sendt : "", old ? old.sendt : "{}", now, v.dage, v.nyt).run();
-      ctx.waitUntil(syncTilMail(env, email, omr, v.glat, v.saltes));
+      ctx.waitUntil(syncTilMail(env, email, omr, v));
       return svar(req, 200, { ok: true, id });
     }
 

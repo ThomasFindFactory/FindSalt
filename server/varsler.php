@@ -861,18 +861,16 @@ if ($handling === 'push_sync') {
     $omr = [];
     foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
     if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
-    $saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
-    // Push understøtter også rene tidspunkt-/morgenvarsler uden hverken "saltes nu" eller glatføre valgt – mail-
-    // flowet har intet tilsvarende at tilbyde her, så vi springer stille over i stedet for at tvinge et valg ned
-    // over brugeren, der ikke findes på mail-siden.
-    if (!$saltes && !$glat) svar(200, ['ok' => true, 'sprunget' => 'intet at tilbyde på mail']);
-    [$ny, $tok2] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat) {
+    $v = varsel_fra($in);   // alle valg fra push (30. dec. 2026), så mail og push starter ens
+    if (!varsel_valgt($v)) svar(200, ['ok' => true, 'sprunget' => 'intet at tilbyde på mail']);
+    $nyt = !empty($in['nyt']);
+    [$ny, $tok2] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $v, $nyt) {
         foreach ($d as $s) if ($s['email'] === $email) return [false, null];
         $t = bin2hex(random_bytes(16));
-        $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => 0, 'oprettet' => date('c'), 'sendt' => [], 'kilde' => 'push'];
+        $d[$t] = ['email' => $email, 'omr' => $omr] + $v + ['oprettet' => date('c'), 'sendt' => [], 'kilde' => 'push'] + ($nyt ? ['nyt' => true] : []);
         return [true, $t];
     });
-    if ($ny) send_bekraeft_mail($email, $tok2, $omr, ['saltes' => $saltes, 'glat' => $glat], false);
+    if ($ny) send_bekraeft_mail($email, $tok2, $omr, $v, false);
     svar(200, ['ok' => true, 'ny' => $ny]);
 }
 
