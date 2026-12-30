@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-30T00:50:25.356287+00:00",
+  "genereret": "2026-12-30T01:00:41.990206+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -127,7 +127,7 @@
       "navn": "Bispeeng Buen",
       "lat": 55.69499,
       "lon": 12.534574,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.4,
       "vejbane": [
@@ -136,8 +136,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 5.4,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "1011",
@@ -2963,7 +2963,7 @@
       "navn": "Rønnede",
       "lat": 55.22724,
       "lon": 11.980722,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.2,
       "vejbane": [
@@ -2972,8 +2972,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 4.9,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2015",
@@ -3033,7 +3033,7 @@
       "navn": "Farøbroen",
       "lat": 54.968803,
       "lon": 12.002234,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.1,
       "vejtemperatur_c": 5.7,
       "vejbane": [
@@ -3043,8 +3043,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 5.5,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2019",
@@ -5907,7 +5907,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.8,
       "vejbane": [
@@ -5916,8 +5916,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 6.7,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
@@ -8919,7 +8919,7 @@
       "navn": "Hejnsvig",
       "lat": 55.706554,
       "lon": 8.978513,
-      "status": "maaler_ikke_salt",
+      "status": "ukendt",
       "salt_g_m2": null,
       "vejtemperatur_c": 5.81807,
       "vejbane": [
@@ -8928,8 +8928,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 6.73453,
       "frysepunkt_c": null,
-      "risiko": "lav",
-      "risiko_grund": ""
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5022",
@@ -8987,7 +8987,7 @@
       "navn": "Ikast Golf 2",
       "lat": 56.12676,
       "lon": 9.20555,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 3.6,
       "vejbane": [
@@ -8997,15 +8997,15 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 3.6,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5026",
       "navn": null,
       "lat": null,
       "lon": null,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 4.4,
       "vejbane": [
@@ -9016,8 +9016,8 @@
       "maalt": "2026-12-29T23:51:00+00:00",
       "dugpunkt_c": 3.6,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "5027",
