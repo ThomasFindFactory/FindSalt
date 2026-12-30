@@ -786,3 +786,9 @@ i.dia.no { background: #c4c8cd; }
   .area-row .area-name { font-size: 14px; overflow-wrap: anywhere; }
   .area-row .chk.mini { gap: 4px; font-size: 13px; }
 }
+.varsel-valg .kopi { justify-self: start; min-height: 44px; font-size: 14px; }
+.varsel-valg .kopi-msg { margin: -6px 0 0; }
+.varsel-valg .kopi-msg:empty { display: none; }
+.varsel-valg .valgt { display: block; margin-top: 3px; padding-left: 16px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.kvit { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.nb { white-space: nowrap; }
