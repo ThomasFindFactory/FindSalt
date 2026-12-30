@@ -57,6 +57,17 @@ async function subId(endpoint) { return (await sha256Hex(String(endpoint))).slic
 function navn(k) { return String(k ?? "").replace(/\s+Kommune$/u, "").trim(); }
 function epOk(ep) { return typeof ep === "string" && ep.length < 1000 && /^https:\/\/[a-z0-9.\-]+(:\d+)?\//i.test(ep); }
 function emailOk(e) { return typeof e === "string" && e.length < 190 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+const TID_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+// De valg, en bruger kan træffe – samme liste som varsel_fra() i server/varsler.php. Felter, der ikke er sendt med
+// (ældre app-udgaver, eller når kun områderne ændres), beholder deres gamle værdi.
+function valgFra(b, old) {
+  const flag = (k) => (k in b ? (b[k] ? 1 : 0) : old ? old[k] || 0 : 0);
+  const dage = "dage" in b ? parseInt(b.dage, 10) || 0 : old ? old.dage || 0 : 0;
+  const tider = "tider" in b ? (Array.isArray(b.tider) ? b.tider : []) : old ? j(old.tider, []) : [];
+  return { glat: flag("glat"), saltes: flag("saltes"), morgen: flag("morgen"), daglig: flag("daglig"), nyt: flag("nyt"),
+    dage: [3, 7, 14].includes(dage) ? dage : 0, tider: [...new Set(tider.filter((t) => TID_RE.test(String(t))))].sort().slice(0, 3) };
+}
+function omrFra(b) { return [...new Set((Array.isArray(b.omr) ? b.omr : []).map((o) => String(o).replace(/[^\p{L}\p{N} \-.]/gu, "").slice(0, 40)).filter(Boolean))].slice(0, 30); }
 function j(v, fallback) { try { return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
 
 function corsHeaders(req) {
@@ -173,6 +184,7 @@ async function pushTjek(env, { force } = {}) {
     if (sendt >= MAX_PR_KOERSEL) break;
     const s = { ...row, omr: j(row.omr, []), tider: j(row.tider, []), tider_sendt: j(row.tider_sendt, {}), sendtMap: j(row.sendt, {}) };
     let linjer = [], titel = null, haster = false;
+    const glatNu = new Set();   // områder med ny glatføre-melding i netop denne kørsel – gentages ikke i morgenvarslet
 
     for (const o of s.omr) {
       const label = o === "Statsveje" ? "statsvejene" : o;
@@ -185,7 +197,7 @@ async function pushTjek(env, { force } = {}) {
           const key = `${o}|glat|${x.tidspunkt || ""}`;
           if (s.sendtMap[key]) continue;
           s.sendtMap[key] = Date.now() / 1000;
-          linjer.push(`Glatføre i ${label}: ${x.tekst || "vinterføre"}`);
+          linjer.push(`Glatføre i ${label}: ${x.tekst || "vinterføre"}`); glatNu.add(o);
           titel = titel || `⚠ Glatføre i ${label}`; haster = true;
           break;
         }
@@ -199,16 +211,27 @@ async function pushTjek(env, { force } = {}) {
           titel = titel || `Der saltes nu i ${label}`;
         }
       }
+      // 2b) ikke saltet i X dage – én gang pr. saltning (samme regel som mail)
+      if (s.dage > 0 && m && m.status !== "salter_nu" && m.seneste_saltning) {
+        const timer = (Date.now() - new Date(m.seneste_saltning).getTime()) / 3600000;
+        const key = `${o}|dage|${m.seneste_saltning}`;
+        if (timer >= s.dage * 24 && timer < (s.dage + 2) * 24 && !s.sendtMap[key]) {
+          s.sendtMap[key] = Date.now() / 1000;
+          linjer.push(`Ikke saltet i ${s.dage} dage i ${label} (ingen registreret saltning)`);
+          titel = titel || `Ikke saltet i ${s.dage} dage i ${label}`;
+        }
+      }
     }
     // 3) morgenvarsel/egne tidspunkter – vindue 90 min pr. tidspunkt
     let tider = s.morgen ? [MORGEN] : [];
     for (const tt of s.tider) if (/^([01]\d|2[0-3]):[0-5]\d$/.test(tt) && !tider.includes(tt)) tider.push(tt);
     tider = tider.slice(0, 4);
-    let aktuel = null;
+    const aabne = [];   // tidspunkter, hvis vindue er åbent nu, og som ikke er sendt i dag
     for (const tt of tider) {
       const tm = parseInt(tt.slice(0, 2), 10) * 60 + parseInt(tt.slice(3, 5), 10);
-      if (nuMin >= tm && nuMin < tm + 90 && (s.tider_sendt[tt] || "") !== idagStr && !(tt === MORGEN && s.morgen_sendt === idagStr)) { aktuel = tt; break; }
+      if (nuMin >= tm && nuMin < tm + 90 && (s.tider_sendt[tt] || "") !== idagStr && !(tt === MORGEN && s.morgen_sendt === idagStr)) aabne.push(tt);
     }
+    const aktuel = aabne.length ? aabne[aabne.length - 1] : null;
     if (aktuel !== null) {
       const timeA = parseInt(aktuel.slice(0, 2), 10);
       const hils = timeA < 10 ? "God morgen" : timeA < 17 ? "Hej" : "God aften";
@@ -217,18 +240,20 @@ async function pushTjek(env, { force } = {}) {
       for (const o of s.omr) {
         const label = o === "Statsveje" ? "statsvejene" : o;
         const f = o === "Statsveje" ? (nu[o] && nu[o].foere) || null : foereFor(K, o);
-        if ((f && f.veje && f.veje.status) === "glat" || (f && f.cykelstier && f.cykelstier.status) === "glat") { mL.push(`Glatføre i ${label}`); continue; }
+        if ((f && f.veje && f.veje.status) === "glat" || (f && f.cykelstier && f.cykelstier.status) === "glat") { if (!glatNu.has(o)) mL.push(`Glatføre i ${label}`); continue; }
         const t = nu[o] && nu[o].seneste_saltning;
         if (t && Date.now() - new Date(t).getTime() < 12 * 3600000 && Date.now() / 1000 - (s.sendtMap[`${o}|salt`] || 0) > 3 * 3600) mL.push(`Saltet ${nat} i ${label}`);
       }
-      s.tider_sendt[aktuel] = idagStr; if (aktuel === MORGEN) s.morgen_sendt = idagStr;
+      // Alle åbne tidspunkter markeres, så to tidspunkter tæt på hinanden ikke giver samme besked to gange.
+      for (const tt of aabne) { s.tider_sendt[tt] = idagStr; if (tt === MORGEN) s.morgen_sendt = idagStr; }
       if (mL.length) { linjer.unshift(mL.join(" · ")); titel = `${hils} – tjek vejen, før du kører`; }
-      else if (!linjer.length && s.daglig && s.omr.length) {
+      else if (!linjer.length && s.daglig && s.daglig_sendt !== idagStr && s.omr.length) {   // højst én gang om dagen
         const navne = s.omr.map((o) => (o === "Statsveje" ? "statsvejene" : o));
         const sidste = navne.pop();
-        linjer.unshift(`Intet nyt – ingen glatføre og ingen saltning i ${navne.length ? navne.join(", ") + " og " + sidste : sidste}`);
-        titel = `${hils} – tjek vejen, før du kører`;
+        linjer.unshift(`Intet nyt – ingen glatføre meldt og ingen saltning registreret i ${navne.length ? navne.join(", ") + " og " + sidste : sidste}`);
+        titel = "Dagens status: intet nyt";
       }
+      if (linjer.length) s.daglig_sendt = idagStr;   // en besked med nyt tæller også som dagens status
     }
     if (!linjer.length) continue;
     s.sendtMap = Object.fromEntries(Object.entries(s.sendtMap).filter(([, v]) => Date.now() / 1000 - v < 30 * 86400));
@@ -236,12 +261,12 @@ async function pushTjek(env, { force } = {}) {
     const code = await sendPush(s.endpoint, env, haster ? "high" : "normal");
     if (code === 404 || code === 410) { sletninger.push(s.id); fjernet++; continue; }
     if (code >= 200 && code < 300) sendt++;
-    opdateringer.push({ id: s.id, tider_sendt: s.tider_sendt, morgen_sendt: s.morgen_sendt, sendt: s.sendtMap, besked });
+    opdateringer.push({ id: s.id, tider_sendt: s.tider_sendt, morgen_sendt: s.morgen_sendt, sendt: s.sendtMap, besked, daglig_sendt: s.daglig_sendt });
   }
 
   const stmts = [];
-  for (const o of opdateringer) stmts.push(db.prepare("UPDATE subs SET tider_sendt=?1, morgen_sendt=?2, sendt=?3, besked=?4, opdateret=?5 WHERE id=?6")
-    .bind(JSON.stringify(o.tider_sendt), o.morgen_sendt, JSON.stringify(o.sendt), JSON.stringify(o.besked), new Date().toISOString(), o.id));
+  for (const o of opdateringer) stmts.push(db.prepare("UPDATE subs SET tider_sendt=?1, morgen_sendt=?2, sendt=?3, besked=?4, opdateret=?5, daglig_sendt=?7 WHERE id=?6")
+    .bind(JSON.stringify(o.tider_sendt), o.morgen_sendt, JSON.stringify(o.sendt), JSON.stringify(o.besked), new Date().toISOString(), o.id, o.daglig_sendt || ""));
   for (const id of sletninger) stmts.push(db.prepare("DELETE FROM subs WHERE id=?1").bind(id));
   if (stmts.length) await db.batch(stmts);
   await saveState(db, st);
@@ -300,8 +325,8 @@ export default {
     // fungerede. Denne rute lader admin-siden hente de rigtige, aktuelle abonnenter fra D1.
     if (a === "admin-liste") {
       if (!env.ADMIN_LIST_SECRET || url.searchParams.get("n") !== env.ADMIN_LIST_SECRET) return svar(req, 403, { ok: false });
-      const { results } = await env.DB.prepare("SELECT email, omr, glat, saltes, morgen, daglig, oprettet FROM subs ORDER BY oprettet DESC").all();
-      const liste = results.map((r) => ({ email: r.email, omr: j(r.omr, []), glat: !!r.glat, saltes: !!r.saltes, morgen: !!r.morgen, daglig: !!r.daglig, oprettet: r.oprettet }));
+      const { results } = await env.DB.prepare("SELECT email, omr, glat, saltes, morgen, daglig, tider, dage, nyt, oprettet FROM subs ORDER BY oprettet DESC").all();
+      const liste = results.map((r) => ({ email: r.email, omr: j(r.omr, []), glat: !!r.glat, saltes: !!r.saltes, morgen: !!r.morgen, daglig: !!r.daglig, tider: j(r.tider, []), dage: r.dage || 0, nyt: !!r.nyt, oprettet: r.oprettet }));
       return svar(req, 200, { ok: true, abonnenter: liste });
     }
 
@@ -312,28 +337,50 @@ export default {
       const b = await req.json().catch(() => ({}));
       const email = String(b.email || "").trim();
       if (!emailOk(email)) return svar(req, 400, { ok: false, fejl: "ugyldig e-mail" });
-      const r = await env.DB.prepare("DELETE FROM subs WHERE email=?1").bind(email).run();
+      const r = await env.DB.prepare("DELETE FROM subs WHERE lower(email)=lower(?1)").bind(email).run();
       return svar(req, 200, { ok: true, antal: (r.meta && r.meta.changes) || 0 });
+    }
+
+    // 30. dec. 2026: Min side hentede og gemte push-valg i den gamle push.json på one.com, som ikke er brugt siden
+    // flytningen hertil – ændringer havde derfor ingen virkning. varsler.php kalder nu disse to ruter i stedet
+    // (server-til-server; brugerens login er allerede tjekket dér). Samme hemmelighed som admin-liste.
+    if (req.method === "POST" && (a === "mine-push" || a === "mine-push-gem")) {
+      if (!env.ADMIN_LIST_SECRET || url.searchParams.get("n") !== env.ADMIN_LIST_SECRET) return svar(req, 403, { ok: false });
+      const b = await req.json().catch(() => ({}));
+      const email = String(b.email || "").trim();
+      if (!emailOk(email)) return svar(req, 400, { ok: false, fejl: "ugyldig e-mail" });
+      const { results } = await env.DB.prepare("SELECT * FROM subs WHERE lower(email)=lower(?1) ORDER BY opdateret DESC").bind(email).all();
+      if (a === "mine-push") {
+        return svar(req, 200, { ok: true, push: results.map((r) => { const v = valgFra({}, r); return { omr: j(r.omr, []), glat: !!v.glat, saltes: !!v.saltes, dage: v.dage, morgen: !!v.morgen, daglig: !!v.daglig, tider: v.tider, nyt: !!v.nyt }; }) });
+      }
+      const omr = omrFra(b);
+      if (!omr.length) return svar(req, 400, { ok: false, fejl: "omraader" });
+      if (!results.length) return svar(req, 404, { ok: false, fejl: "ukendt" });
+      const now = new Date().toISOString();
+      await env.DB.batch(results.map((r) => { const v = valgFra(b, r);
+        return env.DB.prepare("UPDATE subs SET omr=?1, glat=?2, saltes=?3, morgen=?4, daglig=?5, tider=?6, dage=?7, nyt=?8, opdateret=?9 WHERE id=?10")
+          .bind(JSON.stringify(omr), v.glat, v.saltes, v.morgen, v.daglig, JSON.stringify(v.tider), v.dage, v.nyt, now, r.id); }));
+      return svar(req, 200, { ok: true, opdateret: results.length });
     }
 
     if (req.method === "POST" && a === "abonner") {
       const b = await req.json().catch(() => ({}));
       const ep = (b.sub && b.sub.endpoint) || "";
       if (!epOk(ep)) return svar(req, 400, { ok: false, fejl: "ugyldigt abonnement" });
-      const email = String(b.email || "").trim();
+      const email = String(b.email || "").trim().toLowerCase();
       if (!emailOk(email)) return svar(req, 400, { ok: false, fejl: "ugyldig e-mail" });
-      const omr = [...new Set((b.omr || []).map((o) => String(o).replace(/[^\p{L}\p{N} \-.]/gu, "").slice(0, 40)).filter(Boolean))].slice(0, 30);
+      const omr = omrFra(b);
       if (!omr.length) return svar(req, 400, { ok: false, fejl: "vælg mindst ét område" });
       const id = await subId(ep);
-      const old = await env.DB.prepare("SELECT tider_sendt, sendt, oprettet, morgen_sendt FROM subs WHERE id=?1").bind(id).first();
-      const tider = [...new Set((b.tider || []).filter((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t))))].slice(0, 3);
+      const old = await env.DB.prepare("SELECT * FROM subs WHERE id=?1").bind(id).first();
+      const v = valgFra(b, old);
       const now = new Date().toISOString();
-      await env.DB.prepare(`INSERT INTO subs (id, endpoint, omr, email, glat, saltes, morgen, daglig, tider, tider_sendt, morgen_sendt, sendt, oprettet, opdateret)
-        VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?13)
-        ON CONFLICT(id) DO UPDATE SET endpoint=?2, omr=?3, email=?4, glat=?5, saltes=?6, morgen=?7, daglig=?8, tider=?9, opdateret=?13`)
-        .bind(id, ep, JSON.stringify(omr), email, b.glat ? 1 : 0, b.saltes ? 1 : 0, b.morgen ? 1 : 0, b.daglig ? 1 : 0, JSON.stringify(tider),
-          old ? old.tider_sendt : "{}", old ? old.morgen_sendt : "", old ? old.sendt : "{}", now).run();
-      ctx.waitUntil(syncTilMail(env, email, omr, b.glat, b.saltes));
+      await env.DB.prepare(`INSERT INTO subs (id, endpoint, omr, email, glat, saltes, morgen, daglig, tider, tider_sendt, morgen_sendt, sendt, oprettet, opdateret, dage, nyt)
+        VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?13,?14,?15)
+        ON CONFLICT(id) DO UPDATE SET endpoint=?2, omr=?3, email=?4, glat=?5, saltes=?6, morgen=?7, daglig=?8, tider=?9, opdateret=?13, dage=?14, nyt=?15`)
+        .bind(id, ep, JSON.stringify(omr), email, v.glat, v.saltes, v.morgen, v.daglig, JSON.stringify(v.tider),
+          old ? old.tider_sendt : "{}", old ? old.morgen_sendt : "", old ? old.sendt : "{}", now, v.dage, v.nyt).run();
+      ctx.waitUntil(syncTilMail(env, email, omr, v.glat, v.saltes));
       return svar(req, 200, { ok: true, id });
     }
 

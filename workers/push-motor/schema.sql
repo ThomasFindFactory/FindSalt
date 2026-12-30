@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS subs (
   sendt        TEXT NOT NULL DEFAULT '{}',   -- JSON-objekt {nøgle: unix-tid} – dedup af allerede sendte varsler
   besked       TEXT,                         -- JSON {titel, tekst, tid, url} – seneste besked, hentes af service workeren
   test_sendt   TEXT NOT NULL DEFAULT '[]',   -- JSON-array af unix-tider, højst 3 pr. time (a=test)
+  -- kolonnerne dage, nyt og daglig_sendt kommer fra migrations/0001 (køres automatisk ved udgivelse)
   oprettet     TEXT NOT NULL,
   opdateret    TEXT NOT NULL
 );
