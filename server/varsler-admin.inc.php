@@ -78,7 +78,7 @@ if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['slet'] ?? ''))) {
 if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['gensend'] ?? ''))) {
     $d = jload($SUBS);
     if (isset($d[$t]) && empty($d[$t]['bekraeftet'])) {
-        send_bekraeft_mail($d[$t]['email'], $t, $d[$t]['omr'] ?? [], !empty($d[$t]['saltes']), !empty($d[$t]['glat']), (int)($d[$t]['dage'] ?? 0), false);
+        send_bekraeft_mail($d[$t]['email'], $t, $d[$t]['omr'] ?? [], varsel_fra($d[$t]), false);
         laes_med_laas($SUBS, function (&$dd) use ($t) { if (isset($dd[$t])) $dd[$t]['gensendt'] = date('c'); });
         $msg = 'Bekræftelsesmailen er sendt igen til ' . $d[$t]['email'] . '.';
     } else $msg = 'Kunne ikke gensende – abonnenten findes ikke eller er allerede bekræftet.';
@@ -88,8 +88,7 @@ if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['testvarsel'] ?? ''))) 
     $d = jload($SUBS);
     if (isset($d[$t])) {
         $s = $d[$t];
-        $valg = []; if (!empty($s['glat'])) $valg[] = 'når kommunen melder glatføre'; if (!empty($s['saltes'])) $valg[] = 'når der saltes'; if (!empty($s['dage'])) $valg[] = 'når der ikke er saltet i ' . (int)$s['dage'] . ' dage';
-        $pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
+        $pk = varsel_liste($s); $valg = array_column($pk, 0);
         $omrTxt = implode(', ', $s['omr'] ?? []);
         send($s['email'], 'Test: sådan ser dine FindSalt.dk-varsler ud',
             "Hej\n\nDette er en testbesked fra FindSalt.dk-admin (ikke en rigtig saltnings- eller glatføremelding) – sendt for at tjekke, at din opsætning virker.\n\n" .
@@ -253,9 +252,11 @@ if (PUSH_ADMIN_SECRET === '') {
     if (is_array($j) && !empty($j['ok']) && isset($j['abonnenter'])) $push = $j['abonnenter'];
     else $pushFejl = 'Kunne ikke hente push-tilmeldinger fra Cloudflare lige nu (prøv at genindlæse siden).';
 }
+// Samme navne som i appen, for både mail og push
+$varselTxt = fn($s) => $h(implode(' · ', array_merge(array_column(varsel_liste($s), 0), !empty($s['nyt']) ? ['Sæsonstart og nyt'] : [])));
 $pushRows = '';
 foreach ($push as $p) {
-    $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . (!empty($p['glat']) ? 'glat ' : '') . (!empty($p['saltes']) ? 'saltes nu ' : '') . (!empty($p['morgen']) ? 'morgen ' : '') . (!empty($p['daglig']) ? 'daglig' : '') . '</td></tr>';
+    $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . $varselTxt($p) . '</td></tr>';
 }
 
 $rows = '';
@@ -264,7 +265,7 @@ foreach ($subs as $t => $s) {
     $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h(str_replace('T', ' ', substr($s['bekraeftet'], 0, 16))) : '<i>nej</i>';
     $gensendtTxt = !empty($s['gensendt']) ? '<div class=gi>Sidst gensendt: ' . $h(str_replace('T', ' ', substr($s['gensendt'], 0, 16))) . '</div>' : '';
     $gensendBtn = empty($s['bekraeftet']) ? "<div><form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form>$gensendtTxt</div>" : '';
-    $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . (!empty($s['glat']) ? 'glat ' : '') . (!empty($s['saltes']) ? 'saltes nu' : '') . (!empty($s['dage']) ? ($s['saltes'] ? ' + ' : '') . $h($s['dage']) . ' dage' : '') . (!empty($s['nyt']) ? ' · sæsonnyt' : '')
+    $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . $varselTxt($s)
         . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
         . "<td><div class=acts>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></div></td></tr>";
 }

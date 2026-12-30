@@ -2,7 +2,7 @@
 // FindSalt – e-mail-varsler (gratis beta).
 // Ligger på webhotellet: findstel.dk/findsalt/varsler.php. Data i ./data (lukket med .htaccess).
 //
-//   POST (JSON)        tilmeld: {email, omraader[], saltes, glat, dage, samtykke, website}
+//   POST (JSON)        tilmeld: {email, omraader[], glat, saltes, dage, morgen, tider[], daglig, nyt, samtykke, website}
 //   GET ?a=bekraeft&t=  bekræft tilmelding (link i mail)
 //   GET ?a=stop&t=      afmeld og slet (link i hver mail)
 //   GET ?a=tjek         kaldes af cron-job.org hvert 10. min.: sammenlign data og send varsler
@@ -172,12 +172,42 @@ function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
     ($fd ? implode(' · ', $fd) . "<br>" : "") . "FindSalt.dk drives af FindFactory · CVR 4691&#8203;1741 · <a href='mailto:thomas@findfactory.dk' style='color:#8a8f96'>thomas@findfactory.dk</a></td></tr></table>
 </td></tr></table></body></html>";
 }
+// ---------- brugerens varselsvalg: samme liste, navne og rækkefølge for mail og push (Thomas, 30. dec. 2026) ----------
+// Bruges af tilmelding, Min side, bekræftelsesmail og admin. Tilsvarer valgFra() i workers/push-motor/src/index.js.
+// Felter, der ikke er sendt med (ældre app-udgaver, eller når kun områderne ændres), beholder deres gamle værdi.
+const MORGEN = '05:30';
+function varsel_fra($in, $old = []) {
+    $x = fn($k) => array_key_exists($k, $in) ? $in[$k] : ($old[$k] ?? null);
+    $dage = (int)$x('dage'); if (!in_array($dage, [3, 7, 14], true)) $dage = 0;
+    $tider = array_values(array_unique(array_filter((array)($x('tider') ?? []), fn($t) => is_string($t) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $t))));
+    sort($tider);
+    return ['glat' => !empty($x('glat')), 'saltes' => !empty($x('saltes')), 'dage' => $dage, 'morgen' => !empty($x('morgen')), 'daglig' => !empty($x('daglig')), 'tider' => array_slice($tider, 0, 3)];
+}
+function varsel_valgt($v) { return !empty($v['glat']) || !empty($v['saltes']) || !empty($v['dage']) || !empty($v['morgen']) || !empty($v['tider']); }
+function varsel_liste($v) {   // [[tekst, farve], ...]
+    $l = [];
+    if (!empty($v['glat'])) $l[] = ['Glatføre', 'glat'];
+    if (!empty($v['saltes'])) $l[] = ['Der saltes nu', 'salt'];
+    if (!empty($v['dage'])) $l[] = ['Ikke saltet i ' . (int)$v['dage'] . ' dage', 'info'];
+    if (!empty($v['morgen'])) $l[] = ['Morgenvarsel kl. 05.30', 'info'];
+    if (!empty($v['tider'])) $l[] = ['Dine egne tidspunkter: kl. ' . str_replace(':', '.', implode(', ', $v['tider'])), 'info'];
+    if (!empty($v['daglig'])) $l[] = ['Dagens status', 'info'];
+    return $l;
+}
+// Kald til push-motoren (Cloudflare) på brugerens vegne. Returnerer svaret eller null ved fejl.
+function push_motor($rute, $data) {
+    if (PUSH_ADMIN_SECRET === '') return null;
+    $base = getenv('FS_PUSH_URL') ?: PUSH_URL;   // FS_PUSH_URL kun til lokal test
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 8, 'ignore_errors' => true, 'header' => "Content-Type: application/json\r\n", 'content' => json_encode($data, JSON_UNESCAPED_UNICODE)]]);
+    $raw = @file_get_contents($base . '?a=' . $rute . '&n=' . urlencode(PUSH_ADMIN_SECRET), false, $ctx);
+    $j = $raw !== false ? json_decode($raw, true) : null;
+    return is_array($j) ? $j : null;
+}
 // Send (eller gensend) bekræftelsesmail til en abonnent – bruges ved tilmelding, ved ændring og af admin ("Gensend").
-function send_bekraeft_mail($email, $tok, $omr, $saltes, $glat, $dage, $bekraeftet) {
-    $valg = []; if ($glat) $valg[] = 'når kommunen melder glatføre'; if ($saltes) $valg[] = 'når der saltes'; if ($dage) $valg[] = "når der ikke er saltet i $dage dage";
-    $pk = array_map(fn($v) => [ucfirst($v), strpos($v, 'glat') !== false ? 'glat' : (strpos($v, 'ikke er saltet') !== false ? 'info' : 'salt')], $valg);
+function send_bekraeft_mail($email, $tok, $omr, $v, $bekraeftet) {
+    $pk = varsel_liste($v);
     return send($email, $bekraeftet ? 'Bekræft ændring af dine FindSalt.dk-varsler' : 'Bekræft dine FindSalt.dk-varsler',
-        "Hej\n\nKlik her for at få besked " . implode(' og ', $valg) . " i " . implode(', ', $omr) . ":\n\n" .
+        "Hej\n\nKlik her for at slå dine varsler til i " . implode(', ', $omr) . " (" . implode(', ', array_column($pk, 0)) . "):\n\n" .
         SELF_URL . "?a=bekraeft&t=$tok\n\nVarslerne er gratis i testperioden til 1. april 2027.\n" .
         "Har du ikke bedt om dette, så gør ingenting – så sker der ikke mere.\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n",
         mail_html($bekraeftet ? 'Bekræft ændringen af dine varsler' : 'Bekræft dine varsler', 'Du får besked i ' . implode(', ', $omr) . ':', $pk,
@@ -193,18 +223,18 @@ function send_bekraeft_paamindelser($SUBS) {
     $kandidater = laes_med_laas($SUBS, function (&$d) use ($trin) {
         $ud = [];
         foreach ($d as $t => &$s) {
-            if (!empty($s['bekraeftet']) || count($ud) >= MAX_PAAMINDELSER) continue;
+            if (!empty($s['bekraeftet']) || empty($s['omr']) || count($ud) >= MAX_PAAMINDELSER) continue;   // uden områder er der intet at bekræfte (kun login)
             $sendte = (int)($s['paamindet'] ?? 0);
             if ($sendte >= count($trin)) continue;
             $alder = (time() - strtotime($s['oprettet'] ?? 'now')) / 3600;
             if ($alder < $trin[$sendte]) continue;   // næste trin endnu ikke nået
             $s['paamindet'] = $sendte + 1;
-            $ud[] = [$t, $s['email'], $s['omr'], !empty($s['saltes']), !empty($s['glat']), (int)($s['dage'] ?? 0)];
+            $ud[] = [$t, $s['email'], $s['omr'], varsel_fra($s)];
         }
         unset($s);
         return $ud;
     });
-    foreach ($kandidater as [$t, $email, $omr, $saltes, $glat, $dage]) send_bekraeft_mail($email, $t, $omr, $saltes, $glat, $dage, false);
+    foreach ($kandidater as [$t, $email, $omr, $v]) send_bekraeft_mail($email, $t, $omr, $v, false);
     return count($kandidater);
 }
 // "Vælg dine områder"-mail: sendes én gang til konti oprettet via login-kode (Min side), der efter OPSAET_FRIST
@@ -231,7 +261,7 @@ function send_opsaet_paamindelser($SUBS) {
         $ud = [];
         foreach ($d as $t => &$s) {
             if (!empty($s['opsaet_sendt']) || count($ud) >= MAX_OPSAET) continue;
-            if (!empty($s['omr']) || !empty($s['saltes']) || !empty($s['glat']) || !empty($s['dage'])) continue;
+            if (!empty($s['omr']) || varsel_valgt($s)) continue;
             $alder = (time() - strtotime($s['oprettet'] ?? 'now')) / 3600;
             if ($alder < OPSAET_FRIST) continue;
             $s['opsaet_sendt'] = date('c');
@@ -378,9 +408,9 @@ if ($method === 'GET' && ($a === 'bekraeft' || $a === 'stop')) {
     if ($r[0] === 'stop') side('Du er afmeldt', 'Vi har slettet din e-mail og dine områder. Du får ikke flere varsler.');
     if ($r[2]) { $u = $r[1]; $vl = [];
         matomo_track('Varsel', 'tilmeldt', implode(', ', $u['omr']));
-        if ($u['saltes']) $vl[] = ['🧂 Der saltes i området lige nu', 'salt']; if (!empty($u['glat'])) $vl[] = ['❄ Kommunen melder glatføre', 'glat']; if ($u['dage']) $vl[] = ['🕐 ' . $u['dage'] . ' dage siden sidste saltning', 'info'];
-        $intro = $u['email'] . ' har tilmeldt sig varsler for ' . implode(', ', $u['omr']) . '.' . (!$vl ? ' Ingen af områderne salter eller melder glat lige nu.' : '');
-        send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $intro . "\nDer saltes nu: " . ($u['saltes'] ? 'ja' : 'nej') . "\nGlatføre: " . (!empty($u['glat']) ? 'ja' : 'nej') . "\nDage uden saltning: " . ($u['dage'] ?: 'fra') . "\n",
+        $vl = varsel_liste($u);
+        $intro = $u['email'] . ' har tilmeldt sig varsler for ' . implode(', ', $u['omr']) . '.';
+        send(ADMIN, 'FindSalt.dk varsler: ny bekræftet tilmelding', $intro . "\nVarsler: " . implode(', ', array_column($vl, 0)) . "\n",
             mail_html('Ny bekræftet tilmelding', $intro, $vl, null, ['Kun til dig som admin.'])); }
     side('Du er tilmeldt', 'Du får nu en mail, når der sker noget i ' . htmlspecialchars(implode(', ', $r[1]['omr'])) . '. Varslerne er gratis i testperioden til 1. april 2027. Hver mail har et link til at afmelde.', minside($t), 'Se og ret dine varsler', APP_URL, 'Til FindSalt.dk');
 }
@@ -418,12 +448,19 @@ if ($method === 'GET' && $a === 'tjek') {
     $st['salter_nu_ruter'] = array_map(fn($m) => !empty($m['fordeling']['salter_nu']), $nu);
     if ($forrige === null) { jsave($STATE, $st); hc(); echo json_encode(['ok' => true, 'init' => true]); exit; }  // første kørsel: send intet
 
-    $sendt = 0; $log = [];
+    $log = [];
+    $lokal = new DateTime('now', new DateTimeZone('Europe/Copenhagen'));
+    if (getenv('FS_NU')) $lokal = new DateTime(getenv('FS_NU'), new DateTimeZone('Europe/Copenhagen'));   // kun til lokal test
+    $idag = $lokal->format('Y-m-d'); $nuMin = (int)$lokal->format('G') * 60 + (int)$lokal->format('i');
     $fk = []; foreach (($K['foere_kommuner'] ?? []) as $k => $f) $fk[navn($k)] = $f;   // kommuner, der kun melder glat
-    laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige, $forrige_salt, &$sendt, &$log) {
+    // To trin (30. dec. 2026): find og markér beskederne, mens abonnentfilen er låst – og send dem bagefter. Morgenvarslet
+    // rammer alle kl. 05.30, og før lå selve afsendelsen inde i låsen: en afbrudt kørsel ville miste markeringerne og
+    // sende de samme mails igen 10 minutter senere, og login/tilmelding ville vente imens.
+    $koe = laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige_salt, $idag, $nuMin) {
+        $koe = [];
         foreach ($d as $tok => &$s) {
-            if (empty($s['bekraeftet']) || $sendt >= MAX_MAILS) continue;
-            $linjer = []; $emne = []; $pkt = [];
+            if (empty($s['bekraeftet']) || empty($s['omr']) || count($koe) >= MAX_MAILS) continue;
+            $linjer = []; $emne = []; $pkt = []; $glatNu = [];
             foreach ($s['omr'] as $o) {
                 if (!isset($nu[$o]) && !isset($fk[$o])) continue;
                 $m = $nu[$o] ?? ['status' => '', 'kommune' => $o]; $label = $o === 'Statsveje' ? 'statsvejene' : $o;
@@ -444,9 +481,9 @@ if ($method === 'GET' && $a === 'tjek') {
                         if (($x['status'] ?? '') !== 'glat') continue;
                         $k = "$o|glat|" . ($x['tidspunkt'] ?? '');
                         if (!empty($s['sendt'][$k])) break;
-                        $linjer[] = "• Kommunen melder glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
+                        $linjer[] = "• Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : '') . '.';
                         $pkt[] = ["Glatføre i $label: " . ($x['tekst'] ?? 'vinterføre') . ($del === 'cykelstier' ? ' (cykelstier)' : ''), 'glat'];
-                        $emne[] = "Glatføre i $label";
+                        $emne[] = "Glatføre i $label"; $glatNu[$o] = true;
                         $s['sendt'][$k] = time();
                         break;
                     }
@@ -457,10 +494,39 @@ if ($method === 'GET' && $a === 'tjek') {
                     $t = (time() - strtotime($m['seneste_saltning'])) / 3600;
                     $k = "$o|dage|" . $m['seneste_saltning'];
                     if ($t >= $dage * 24 && $t < ($dage + 2) * 24 && empty($s['sendt'][$k])) {
-                        $linjer[] = "• Der er ikke registreret saltning i $label i $dage dage."; $pkt[] = ["$dage dage uden registreret saltning i $label", 'info'];
-                        $emne[] = "$dage dage uden saltning i $label";
+                        $linjer[] = "• Ikke saltet i $dage dage i $label (ingen registreret saltning)."; $pkt[] = ["Ikke saltet i $dage dage i $label", 'info'];
+                        $emne[] = "Ikke saltet i $dage dage i $label";
                         $s['sendt'][$k] = time();
                     }
+                }
+            }
+            // 3) morgenvarsel, egne tidspunkter og dagens status – vindue 90 min. pr. tidspunkt (samme regler som push-motoren)
+            $rubrik = null; $aabne = [];
+            foreach (array_unique(array_merge(!empty($s['morgen']) ? [MORGEN] : [], $s['tider'] ?? [])) as $tt) {
+                $tm = (int)substr($tt, 0, 2) * 60 + (int)substr($tt, 3, 2);
+                if ($nuMin >= $tm && $nuMin < $tm + 90 && ($s['tider_sendt'][$tt] ?? '') !== $idag) $aabne[] = $tt;
+            }
+            if ($aabne) {
+                $time = (int)substr(max($aabne), 0, 2);
+                $hils = $time < 10 ? 'God morgen' : ($time < 17 ? 'Hej' : 'God aften'); $nat = $time < 10 ? 'i nat' : 'i dag';
+                $tL = [];
+                foreach ($s['omr'] as $o) {
+                    $label = $o === 'Statsveje' ? 'statsvejene' : $o; $m = $nu[$o] ?? []; $f = $m['foere'] ?? ($fk[$o] ?? null);
+                    if (($f['veje']['status'] ?? '') === 'glat' || ($f['cykelstier']['status'] ?? '') === 'glat') { if (empty($glatNu[$o])) $tL[] = ["Glatføre i $label", 'glat']; continue; }
+                    $sal = $m['seneste_saltning'] ?? null;
+                    if ($sal && time() - strtotime($sal) < 12 * 3600 && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $tL[] = ["Saltet $nat i $label", 'salt'];
+                }
+                if ($tL) {
+                    foreach ($tL as $x) { $linjer[] = '• ' . $x[0] . '.'; $pkt[] = $x; $emne[] = $x[0]; }
+                    $rubrik = "$hils – tjek vejen, før du kører";
+                } elseif (!$linjer && !empty($s['daglig']) && ($s['daglig_sendt'] ?? '') !== $idag) {   // højst én gang om dagen
+                    $navne = array_map(fn($o) => $o === 'Statsveje' ? 'statsvejene' : $o, $s['omr']); $sidste = array_pop($navne);
+                    $x = 'Intet nyt – ingen glatføre meldt og ingen saltning registreret i ' . ($navne ? implode(', ', $navne) . ' og ' : '') . $sidste;
+                    $linjer[] = "• $x."; $pkt[] = [$x, 'info']; $emne[] = 'Dagens status: intet nyt';
+                }
+                if ($linjer) {
+                    foreach ($aabne as $tt) $s['tider_sendt'][$tt] = $idag;
+                    $s['daglig_sendt'] = $idag;   // en besked med nyt tæller også som dagens status
                 }
             }
             if (!$linjer) continue;
@@ -471,14 +537,23 @@ if ($method === 'GET' && $a === 'tjek') {
                 "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. \"Ingen glatføre meldt\" betyder ikke, at vejen er sikker.\n" .
                 "Vejledende – tjek altid selv vejen. Data: Vejdirektoratet (www.vd.dk). Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
                 "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
-            $html = mail_html($subj, '', $pkt, ['Se status på kortet', APP_URL],
+            $html = mail_html($rubrik ?? $subj, '', $pkt, ['Se status på kortet', APP_URL],
                 ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. "Ingen glatføre meldt" betyder ikke, at vejen er sikker. Kør efter forholdene. Vejledende – tjek altid selv vejen.',
                  'Vejdata fra 85 kommuner og samtlige statsveje i Danmark – kilde: Vejdirektoratet (www.vd.dk). Gratis i testperioden til 1. april 2027.'],
                 [['Ret dine varsler', minside($tok)], ['Afmeld', SELF_URL . "?a=stop&t=$tok"]]);
-            if (send($s['email'], $subj, $body, $html) || getenv('FS_DATA_URL')) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $s['email']), 0, 10), $subj]; }
+            $koe[] = [$s['email'], $subj, $body, $html];
         }
         unset($s);
+        return $koe;
     });
+    jsave($STATE, $st);   // gemmes før afsendelsen, så en afbrudt kørsel ikke starter forfra
+    ignore_user_abort(true); @set_time_limit(600);   // cron-job.org lægger på efter 30 sek.
+    $sendt = 0;
+    foreach ($koe as [$til, $subj, $body, $html]) {
+        if (getenv('FS_DATA_URL')) { file_put_contents(__DIR__ . '/data/test-mails.jsonl', json_encode([$til, $subj, $body], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND); $ok = true; }   // lokal test: send intet
+        else $ok = send($til, $subj, $body, $html);
+        if ($ok) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $til), 0, 10), $subj]; }
+    }
     if ($log) { $fp = fopen(__DIR__ . '/data/varsler-log.csv', 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
     $paamindet = send_bekraeft_paamindelser($SUBS);
     $opsaet = send_opsaet_paamindelser($SUBS);
@@ -514,11 +589,10 @@ if ($method === 'GET' && $a === 'hent') {
     $d = jload($SUBS);
     if (!$t || !isset($d[$t])) svar(404, ['ok' => false, 'fejl' => 'ukendt']);
     $s = $d[$t];
-    $push = [];
-    foreach (jload(__DIR__ . '/data/push.json') as $p) {
-        if (($p['email'] ?? '') === $s['email']) $push[] = ['omr' => $p['omr'] ?? [], 'glat' => !empty($p['glat']), 'saltes' => !empty($p['saltes']), 'morgen' => !empty($p['morgen']), 'daglig' => !empty($p['daglig']), 'tider' => array_values($p['tider'] ?? [])];
-    }
-    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => array_values($s['omr'] ?? []), 'mine_omr' => array_values($s['mine_omr'] ?? []), 'saltes' => !empty($s['saltes']), 'glat' => !empty($s['glat']), 'dage' => (int)($s['dage'] ?? 0), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push]);
+    // 30. dec. 2026: hentes fra push-motoren (Cloudflare), hvor de bruges – ikke længere fra den gamle push.json.
+    $pm = push_motor('mine-push', ['email' => $s['email']]);
+    $push = !empty($pm['ok']) && is_array($pm['push'] ?? null) ? $pm['push'] : [];
+    svar(200, ['ok' => true, 'email' => $s['email'], 'omr' => array_values($s['omr'] ?? []), 'mine_omr' => array_values($s['mine_omr'] ?? []), 'nyt' => !empty($s['nyt']), 'bekraeftet' => !empty($s['bekraeftet']), 'push' => $push, 'push_fejl' => empty($pm['ok'])] + varsel_fra($s));
 }
 if ($method !== 'POST') svar(405, ['ok' => false]);
 
@@ -686,7 +760,7 @@ if ($handling === 'push_sync') {
         $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => 0, 'oprettet' => date('c'), 'sendt' => [], 'kilde' => 'push'];
         return [true, $t];
     });
-    if ($ny) send_bekraeft_mail($email, $tok2, $omr, $saltes, $glat, 0, false);
+    if ($ny) send_bekraeft_mail($email, $tok2, $omr, ['saltes' => $saltes, 'glat' => $glat], false);
     svar(200, ['ok' => true, 'ny' => $ny]);
 }
 
@@ -696,19 +770,23 @@ if ($handling === 'gem' || $handling === 'slet') {
     if (!$t) svar(400, ['ok' => false, 'fejl' => 'noegle']);
     $omr = [];
     foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
-    $saltes = !empty($in['saltes']); $glat = !empty($in['glat']);
-    $dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
-    if ($handling === 'gem' && (!$omr || (!$saltes && !$dage && !$glat))) svar(400, ['ok' => false, 'fejl' => 'valg']);
+    // 'uden_mail': brugeren har kun push og vælger bevidst ingen mail-varsler (ellers kræves mindst ét område og ét valg)
+    $uden = !empty($in['uden_mail']);
+    if ($handling === 'gem' && !$omr && !$uden) svar(400, ['ok' => false, 'fejl' => 'valg']);
     $nytSat = array_key_exists('nyt', $in); $nyt = !empty($in['nyt']);
-    $r = laes_med_laas($SUBS, function (&$d) use ($t, $handling, $omr, $saltes, $glat, $dage, $nytSat, $nyt) {
+    $r = laes_med_laas($SUBS, function (&$d) use ($t, $handling, $omr, $uden, $in, $nytSat, $nyt) {
         if (!isset($d[$t])) return false;
         if ($handling === 'slet') { unset($d[$t]); return true; }
-        $d[$t]['omr'] = $omr; $d[$t]['saltes'] = $saltes; $d[$t]['glat'] = $glat; $d[$t]['dage'] = $dage; $d[$t]['opdateret'] = date('c');
+        $v = varsel_fra($in, $d[$t]);
+        if (!$uden && !varsel_valgt($v) && !$nyt) return null;
+        $d[$t] = array_merge($d[$t], $v); $d[$t]['omr'] = $omr; $d[$t]['opdateret'] = date('c');
+        if ($uden) $d[$t]['opsaet_sendt'] = $d[$t]['opsaet_sendt'] ?? date('c');   // et bevidst fravalg – send ikke "vælg dine områder"
         if ($nytSat) { if ($nyt) $d[$t]['nyt'] = true; else unset($d[$t]['nyt']); }
         $d[$t]['bekraeftet'] = $d[$t]['bekraeftet'] ?? date('c');   // klik på link i mail = bekræftet
         unset($d[$t]['ny']);
         return true;
     });
+    if ($r === null) svar(400, ['ok' => false, 'fejl' => 'valg']);
     svar($r ? 200 : 404, ['ok' => $r]);
 }
 
@@ -737,21 +815,12 @@ if ($handling === 'gem_push') {
     $email = $md[$t]['email'];
     $omr = [];
     foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
-    $glat = !empty($in['glat']); $saltes = !empty($in['saltes']); $morgen = !empty($in['morgen']); $daglig = !empty($in['daglig']);
-    $tider = array_slice(array_values(array_unique(array_filter((array)($in['tider'] ?? []), fn($x) => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$x)))), 0, 3);
     if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
-    if (!$glat && !$saltes && !$morgen && !$tider) svar(400, ['ok' => false, 'fejl' => 'valg']);
-    $n = laes_med_laas(__DIR__ . '/data/push.json', function (&$d) use ($email, $omr, $glat, $saltes, $morgen, $daglig, $tider) {
-        $n = 0;
-        foreach ($d as $id => &$s) {
-            if (($s['email'] ?? '') !== $email) continue;
-            $s['omr'] = $omr; $s['glat'] = $glat; $s['saltes'] = $saltes; $s['morgen'] = $morgen; $s['daglig'] = $daglig; $s['tider'] = $tider; $s['opdateret'] = date('c');
-            $n++;
-        }
-        unset($s);
-        return $n;
-    });
-    svar($n > 0 ? 200 : 404, ['ok' => $n > 0, 'opdateret' => $n]);
+    $data = ['email' => $email, 'omr' => $omr];
+    foreach (['glat', 'saltes', 'dage', 'morgen', 'daglig', 'tider', 'nyt'] as $k) if (array_key_exists($k, $in)) $data[$k] = $in[$k];
+    $pm = push_motor('mine-push-gem', $data);   // gemmes i push-motoren (Cloudflare), hvor beskederne sendes fra
+    if (empty($pm['ok'])) { flog('push', 'min side gem'); svar(502, ['ok' => false, 'fejl' => 'push']); }
+    svar(200, ['ok' => true, 'opdateret' => (int)($pm['opdateret'] ?? 0)]);
 }
 
 // ---------- Min side: send login-link ----------
@@ -833,24 +902,23 @@ if (empty($in['samtykke'])) svar(400, ['ok' => false, 'fejl' => 'samtykke']);
 $omr = [];
 foreach (array_slice((array)($in['omraader'] ?? []), 0, 20) as $o) { $o = rens($o); if ($o !== '' && !in_array($o, $omr, true)) $omr[] = $o; }
 if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
-$saltes = !empty($in['saltes']); $glat = !empty($in['glat']); $lod = !empty($in['lod']); $nyt = !empty($in['nyt']);
-$dage = (int)($in['dage'] ?? 0); if (!in_array($dage, [0, 3, 7, 14], true)) $dage = 0;
-if (!$saltes && !$dage && !$glat) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
+$v = varsel_fra($in); $lod = !empty($in['lod']); $nyt = !empty($in['nyt']);
+if (!varsel_valgt($v) && !$nyt) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
 if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 10 pr. IP pr. time
 
-[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $saltes, $glat, $dage, $lod, $nyt) {
+[$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $v, $lod, $nyt) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail
         if ($lod) $s['lod'] = true;
         if ($nyt) $s['nyt'] = true;
-        if (empty($s['bekraeftet'])) { $s['omr'] = $omr; $s['saltes'] = $saltes; $s['glat'] = $glat; $s['dage'] = $dage; }
-        else $s['ny'] = ['omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage];
+        if (empty($s['bekraeftet'])) $s = array_merge($s, $v, ['omr' => $omr]);
+        else $s['ny'] = ['omr' => $omr] + $v;
         return [$t, !empty($s['bekraeftet'])];
     }
     $t = bin2hex(random_bytes(16));
-    $d[$t] = ['email' => $email, 'omr' => $omr, 'saltes' => $saltes, 'glat' => $glat, 'dage' => $dage, 'oprettet' => date('c'), 'sendt' => []] + ($lod ? ['lod' => true] : []) + ($nyt ? ['nyt' => true] : []);
+    $d[$t] = ['email' => $email, 'omr' => $omr] + $v + ['oprettet' => date('c'), 'sendt' => []] + ($lod ? ['lod' => true] : []) + ($nyt ? ['nyt' => true] : []);
     return [$t, false];
 });
 
-send_bekraeft_mail($email, $tok, $omr, $saltes, $glat, $dage, $bekraeftet);
+send_bekraeft_mail($email, $tok, $omr, $v, $bekraeftet);
 svar(200, ['ok' => true, 'bekraeft' => true]);
