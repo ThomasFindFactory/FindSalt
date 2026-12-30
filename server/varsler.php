@@ -17,7 +17,12 @@ const ADMIN     = 'thomas@findfactory.dk';
 const BETA_SLUT = '2027-04-01';
 const STALE_H   = 3;      // data ældre end dette: send intet
 const SALT_PAUSE_H = 12;  // højst ét "der saltes nu" pr. område pr. abonnent pr. 12 t
-const MAX_MAILS = 300;    // pr. kørsel
+const MAX_MAILS = 1000;   // varselsmails pr. kørsel – resten bliver i køen (data/mail-koe.json) til næste kørsel
+const SEND_SEK  = 200;    // højst så længe sendes der pr. kørsel (webhotellet stopper et kald efter 300 sek.)
+const KOE_MAX_H = 3;      // et varsel, der har ventet længere end dette, er ikke længere aktuelt og sendes ikke
+// Fælles lofter pr. time for ALLE brugere tilsammen (misbrugsværn; loftet pr. person står ved hvert rate_ok-kald).
+// Hævet 30. dec. 2026: de gamle (120 login, 200 tilmeldinger) kunne rammes af ét stort Facebook-opslag.
+const ALLE_KODE = 1000; const ALLE_BEKRAEFT = 3000; const ALLE_TILMELD = 1000;
 const MAX_PAAMINDELSER = 50;         // "husk at bekræfte"-mails pr. tjek-kørsel
 const OPSAET_FRIST = 24;             // timer efter oprettelse, før "vælg dine områder"-mail sendes (Thomas, 26. dec.)
 const MAX_OPSAET = 50;               // "vælg dine områder"-mails pr. tjek-kørsel
@@ -130,13 +135,14 @@ function send_brevo($to, $subj, $body, $html = null) {
         CURLOPT_POSTFIELDS => json_encode($data, JSON_UNESCAPED_UNICODE),
     ]);
     $res = curl_exec($ch); $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $GLOBALS['brevo_kode'] = $res === false ? 0 : $kode;
     return $res !== false && $kode >= 200 && $kode < 300;
 }
 function send($to, $subj, $body, $html = null) {
     $dom = substr(strrchr((string)$to, '@') ?: '@?', 1);   // kun domænet logges, aldrig hele adressen
     if (BREVO_API_KEY !== '') {
-        if (send_brevo($to, $subj, $body, $html)) return true;
-        flog('mail_brevo', $dom);   // Brevo-kaldet fejlede – prøv PHP's mail() som sikkerhedsnet herunder
+        if (send_brevo($to, $subj, $body, $html)) { mail_taeller(1); return true; }
+        flog('mail_brevo', 'HTTP ' . ($GLOBALS['brevo_kode'] ?? 0) . ' ' . $dom);   // Brevo-kaldet fejlede – prøv PHP's mail() som sikkerhedsnet herunder
     }
     $h = "From: " . FROM . "\r\nReply-To: " . ADMIN . "\r\nMIME-Version: 1.0\r\n";
     if ($html === null) { $ok = @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, $h . "Content-Type: text/plain; charset=utf-8\r\n"); if (!$ok) flog('mail', $dom); return $ok; }
@@ -147,6 +153,92 @@ function send($to, $subj, $body, $html = null) {
     $ok = @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $msg, $h . "Content-Type: multipart/alternative; boundary=\"$b\"\r\n");
     if (!$ok) flog('mail', $dom);
     return $ok;
+}
+// ---------- kapacitet: tæl mails, hold øje med lofterne, giv alarm i god tid (Thomas, 30. dec. 2026) ----------
+// Planen vælges i admin og SKAL følge abonnementet hos Brevo. Månedsplaner måles over de seneste 30 dage.
+const BREVO_PLANER = ['dag300' => 'Gratis – 300 om dagen', '5000' => 'Starter – 5.000 om måneden', '10000' => 'Starter – 10.000 om måneden', '20000' => 'Starter – 20.000 om måneden', '40000' => 'Starter – 40.000 om måneden'];
+function dk_dato($t = 'now') { return (new DateTime($t, new DateTimeZone('Europe/Copenhagen')))->format('Y-m-d'); }
+function mail_taeller($n = 0) {   // mails sendt via Brevo pr. dag; returnerer [i dag, seneste 30 dage]
+    global $DIR; $f = "$DIR/mail-taeller.json";
+    $d = $n ? laes_med_laas($f, function (&$d) use ($n) { $i = dk_dato(); $d[$i] = ($d[$i] ?? 0) + $n; ksort($d); $d = array_slice($d, -62, null, true); return $d; }) : jload($f);
+    $fra = dk_dato('-29 days');
+    return [$d[dk_dato()] ?? 0, array_sum(array_filter($d, fn($k) => $k >= $fra, ARRAY_FILTER_USE_KEY))];
+}
+function kapacitet() {
+    global $DIR; $c = jload("$DIR/kapacitet.json"); $plan = isset(BREVO_PLANER[$c['plan'] ?? '']) ? (string)$c['plan'] : 'dag300';
+    [$dag, $md] = mail_taeller(); $gratis = $plan === 'dag300'; $brugt = $gratis ? $dag : $md; $loft = $gratis ? 300 : (int)$plan;
+    return ['plan' => $plan, 'brugt' => $brugt, 'loft' => $loft, 'pct' => (int)floor($brugt * 100 / $loft), 'periode' => $gratis ? 'i dag' : 'seneste 30 dage', 'dag' => $dag, 'md' => $md, 'koe' => count(jload("$DIR/mail-koe.json"))];
+}
+function php_mail($to, $subj, $body) { return @mail($to, mb_encode_mimeheader($subj, 'UTF-8'), $body, "From: " . FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n"); }
+// Køres i hver tjek-kørsel. Højst én mail pr. alarm pr. dag. Kritiske alarmer sendes også uden om Brevo, for er Brevo
+// fyldt op, ville alarmen ellers selv ligge i køen dér.
+function kapacitet_tjek() {
+    global $DIR; $k = kapacitet(); $al = [];   // [nøgle, kritisk, tekst]
+    $brug = "{$k['brugt']} af {$k['loft']} mails brugt ({$k['periode']}, {$k['pct']} %)";
+    if ($k['pct'] >= 90) $al[] = ['brevo90', true, "Brevo er næsten brugt op: $brug. Opgrader nu under My plan i Brevo, og ret planen i FindSalt-admin."];
+    elseif ($k['pct'] >= 70) $al[] = ['brevo70', false, "Brevo nærmer sig loftet: $brug."];
+    $f = flog_laes(3600); $antal = fn($t) => count(array_filter($f, fn($r) => $r['type'] === $t));
+    $n = $antal('mail_brevo');   // én afvist adresse er normalt; adgang/betaling/loft (401-403, 429) er altid alvorligt
+    if ($n >= 3 || array_filter($f, fn($r) => $r['type'] === 'mail_brevo' && preg_match('/^HTTP (401|402|403|429)/', $r['d']))) $al[] = ['brevofejl', true, "Brevo afviste $n mail(s) den seneste time. De er i stedet forsøgt sendt som almindelig PHP-mail."];
+    foreach ($f as $r) if ($r['type'] === 'fælles grænse') $al[] = ['graense-' . $r['d'], true, "Vores eget fælles timeloft er ramt ({$r['d']}). Nye brugere bliver afvist resten af timen."];
+    if ($k['koe'] > 0) $al[] = ['mailkoe', false, "{$k['koe']} mail-varsler venter til næste kørsel (loftet er " . MAX_MAILS . " pr. kørsel). De sendes, men forsinket."];
+    if (PUSH_ADMIN_SECRET !== '') {
+        $p = push_motor('status', []);
+        if (empty($p['ok'])) $al[] = ['pushstatus', true, 'Push-motoren hos Cloudflare svarer ikke på statuskald.'];
+        else {
+            if (!empty($p['sidst']) && time() - $p['sidst'] > 1800) $al[] = ['pushstop', true, 'Push-motoren har ikke kørt i ' . round((time() - $p['sidst']) / 60) . ' minutter.'];
+            if (($p['koe'] ?? 0) > 0) $al[] = ['pushkoe', false, "{$p['koe']} push-beskeder venter til næste kørsel. De sendes, men forsinket."];
+        }
+    }
+    $i = dk_dato();
+    $nye = $al ? laes_med_laas("$DIR/kapacitet.json", function (&$c) use ($al, $i) {
+        $c['sendt'] = array_filter($c['sendt'] ?? [], fn($d) => $d === $i); $ud = [];
+        foreach ($al as $x) if (!isset($c['sendt'][$x[0]])) { $c['sendt'][$x[0]] = $i; $ud[] = $x; }
+        return $ud;
+    }) : [];
+    foreach ($nye as [$key, $kritisk, $tekst]) {
+        $emne = ($kritisk ? 'ALARM' : 'Advarsel') . ' FindSalt.dk: kapacitet'; $txt = $tekst . "\n\nSe tallene i admin: " . SELF_URL . "?a=admin\n";
+        if (getenv('FS_DATA_URL')) { file_put_contents("$DIR/test-alarm.txt", "$key\n", FILE_APPEND); continue; }
+        send(ADMIN, $emne, $txt); if ($kritisk) php_mail(ADMIN, $emne . ' (reserve)', $txt);
+    }
+    return array_column($al, 0);
+}
+function varsel_mail($m) {   // [emne, tekst, html] ud fra en post i køen
+    $body = "Hej\n\n" . implode("\n", $m['linjer']) . "\n\nSe status: " . APP_URL . "\n\n" .
+        "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. \"Ingen glatføre meldt\" betyder ikke, at vejen er sikker.\n" .
+        "Vejledende – tjek altid selv vejen. Data: Vejdirektoratet (www.vd.dk). Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
+        "Ret dine varsler: " . minside($m['tok']) . "\nAfmeld: " . SELF_URL . "?a=stop&t={$m['tok']}\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
+    $html = mail_html($m['rubrik'], '', $m['pkt'], ['Se status på kortet', APP_URL],
+        ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. "Ingen glatføre meldt" betyder ikke, at vejen er sikker. Kør efter forholdene. Vejledende – tjek altid selv vejen.',
+         'Vejdata fra 85 kommuner og samtlige statsveje i Danmark – kilde: Vejdirektoratet (www.vd.dk). Gratis i testperioden til 1. april 2027.'],
+        [['Ret dine varsler', minside($m['tok'])], ['Afmeld', SELF_URL . "?a=stop&t={$m['tok']}"]]);
+    return [$m['subj'], $body, $html];
+}
+// Send fra køen: et lille hold tages ud ad gangen under lås, så to kørsler aldrig sender det samme, og en afbrudt kørsel
+// højst rammer ét hold. Glatføre først, så "Der saltes nu", så resten. Fejler en mail, prøves den igen op til 3 gange.
+function send_mail_koe() {
+    global $DIR, $SUBS; $f = "$DIR/mail-koe.json"; if (!jload($f)) return 0;
+    $test = (bool)getenv('FS_DATA_URL'); $start = time(); $sendt = $forsoeg = 0; $subs = jload($SUBS); $log = []; $igen = [];
+    while ($forsoeg < MAX_MAILS && time() - $start < SEND_SEK) {
+        [$hold, $udloebet] = laes_med_laas($f, function (&$d) {
+            $n = count($d); $d = array_values(array_filter($d, fn($m) => time() - $m['tid'] < KOE_MAX_H * 3600)); $ud = $n - count($d);
+            usort($d, fn($x, $y) => [$x['pri'], $x['tid']] <=> [$y['pri'], $y['tid']]);
+            return [array_splice($d, 0, 20), $ud];
+        });
+        if ($udloebet) flog('mail_koe', "$udloebet varsler nåede ikke frem i tide");
+        if (!$hold) break;
+        foreach ($hold as $m) {
+            $forsoeg++; $til = $subs[$m['tok']]['email'] ?? null; if (!$til) continue;   // afmeldt i mellemtiden
+            [$subj, $body, $html] = varsel_mail($m);
+            if ($test) $ok = (bool)file_put_contents("$DIR/test-mails.jsonl", json_encode([$til, $subj, $body], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+            else $ok = send($til, $subj, $body, $html);
+            if ($ok) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $til), 0, 10), $subj]; }
+            elseif (++$m['n'] < 3) $igen[] = $m;
+        }
+    }
+    if ($igen) laes_med_laas($f, function (&$d) use ($igen) { $d = array_merge($d, $igen); });
+    if ($log) { $fp = fopen("$DIR/varsler-log.csv", 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
+    return $sendt;
 }
 // Fælles mail-skabelon med logo + slogan (samme lås som i appen). $punkter: [[tekst, 'salt'|'glat'|'info'], ...]
 function mail_html($rubrik, $intro, $punkter, $knap, $smaa, $fod = []) {
@@ -299,7 +391,7 @@ function rapport_html($type, $titel, $d) {
         }
     }
     $o .= $h2('Abonnenter i alt') . "<tr><td style='padding:0 22px;font-size:15px'><b>" . (int)$d['tot_p'] . "</b> push &nbsp;·&nbsp; <b>" . (int)$d['tot_m'] . "</b> mail</td></tr>" .
-        "<tr><td style='padding:4px 22px 0;font-size:13px;color:#5d636b'><b>" . (int)($d['ubek'] ?? 0) . "</b> mail-konti ikke bekræftet &nbsp;·&nbsp; <b>" . (int)($d['mangler'] ?? 0) . "</b> mangler områder/varsler</td></tr>";
+        "<tr><td style='padding:4px 22px 0;font-size:13px;color:#5d636b'><b>" . (int)($d['ubek'] ?? 0) . "</b> mail-konti ikke bekræftet &nbsp;·&nbsp; <b>" . (int)($d['mangler'] ?? 0) . "</b> mangler områder/varsler" . (!empty($d['kapacitet']) ? '<br>' . $e($d['kapacitet']) : '') . "</td></tr>";
     $fbn = count($d['fb']);
     $o .= $h2('Nyt feedback') . "<tr><td style='padding:0 22px;font-size:15px'>" . ($fbn ? "<b>$fbn</b> nye" . ($d['snit'] !== null ? ' · gns. ' . $e($d['snit']) . '/5' : '') : "<span style='color:#5d636b'>Ingen nye</span>") . "</td></tr>";
     foreach (array_slice($d['fb'], 0, 3) as $f) {
@@ -369,7 +461,7 @@ if (in_array($origin, $allowed, true)) {
 if ($method === 'OPTIONS') { http_response_code(204); exit; }
 function svar($code, $data) { header('Content-Type: application/json; charset=utf-8'); http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 function tok($v) { $t = preg_replace('/[^a-f0-9]/', '', (string)$v); return strlen($t) === 32 ? $t : null; }
-function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling ($spand). Pr. bruger (IP) + en fælles øvre grænse mod misbrug
+function rate_ok($DIR, $max = 5, $spand = 'x', $alle = 0) { $alle = $alle ?: $max * 20;   // egen tæller pr. handling ($spand). Pr. bruger (IP) + en fælles øvre grænse mod misbrug
     $rlFile = "$DIR/rl.json"; $hour = date('YmdH');
     // Bag en proxy ser alle brugere ens ud i REMOTE_ADDR – brug da første adresse i X-Forwarded-For
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
@@ -382,11 +474,13 @@ function rate_ok($DIR, $max = 5, $spand = 'x') {   // egen tæller pr. handling 
     // 29. dec. (Top 10 #6): læs og skriv samlet under én fillås (laes_med_laas) i stedet for separate
     // jload()/jsave() – to samtidige requests kunne før begge læse den samme gamle tæller og overskrive
     // hinandens increment (lav risiko, men en reel race condition mod rate-limitet).
-    return laes_med_laas($rlFile, function (&$rl) use ($hour, $ipKey, $globKey, $max, $spand) {
+    return laes_med_laas($rlFile, function (&$rl) use ($hour, $ipKey, $globKey, $max, $spand, $alle) {
         $rl = array_filter($rl, fn($v) => ($v['h'] ?? '') === $hour);
         $cnt = ($rl[$ipKey]['n'] ?? 0) + 1; $glob = ($rl[$globKey]['n'] ?? 0) + 1;
         $rl[$ipKey] = ['h' => $hour, 'n' => $cnt]; $rl[$globKey] = ['h' => $hour, 'n' => $glob];
-        $ok = $cnt <= $max && $glob <= $max * 20;
+        $ok = $cnt <= $max && $glob <= $alle;
+        if ($glob == $alle + 1) flog('fælles grænse', $spand);   // udløser kapacitets-alarm
+        $GLOBALS['rate_fejl'] = $cnt > $max ? 'for mange' : 'travlt';   // 'travlt': brugeren har ikke selv gjort noget forkert
         if (!$ok && $cnt == $max + 1) flog('grænse', $spand);   // logges første gang pr. bruger pr. time
         return $ok;
     });
@@ -459,7 +553,7 @@ if ($method === 'GET' && $a === 'tjek') {
     $koe = laes_med_laas($SUBS, function (&$d) use ($nu, $fk, $forrige_salt, $idag, $nuMin) {
         $koe = [];
         foreach ($d as $tok => &$s) {
-            if (empty($s['bekraeftet']) || empty($s['omr']) || count($koe) >= MAX_MAILS) continue;
+            if (empty($s['bekraeftet']) || empty($s['omr'])) continue;   // intet loft her: alt lægges i kø
             $linjer = []; $emne = []; $pkt = []; $glatNu = [];
             foreach ($s['omr'] as $o) {
                 if (!isset($nu[$o]) && !isset($fk[$o])) continue;
@@ -533,33 +627,24 @@ if ($method === 'GET' && $a === 'tjek') {
             // ryd gamle markeringer (> 30 dage)
             $s['sendt'] = array_filter($s['sendt'] ?? [], fn($v) => time() - $v < 30 * 86400);
             $subj = count($emne) === 1 ? $emne[0] : $emne[0] . ' m.fl.';
-            $body = "Hej\n\n" . implode("\n", $linjer) . "\n\nSe status: " . APP_URL . "\n\n" .
-                "Husk: \"ingen saltning\" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. \"Ingen glatføre meldt\" betyder ikke, at vejen er sikker.\n" .
-                "Vejledende – tjek altid selv vejen. Data: Vejdirektoratet (www.vd.dk). Varslerne er gratis i testperioden til 1. april 2027.\n\n" .
-                "Ret dine varsler: " . minside($tok) . "\nAfmeld: " . SELF_URL . "?a=stop&t=$tok\n\nFindSalt.dk drives af FindFactory · CVR 46911741 · thomas@findfactory.dk\n";
-            $html = mail_html($rubrik ?? $subj, '', $pkt, ['Se status på kortet', APP_URL],
-                ['"Ingen saltning" betyder, at der ikke er registreret en saltning – ikke at vejen er fri for salt. "Ingen glatføre meldt" betyder ikke, at vejen er sikker. Kør efter forholdene. Vejledende – tjek altid selv vejen.',
-                 'Vejdata fra 85 kommuner og samtlige statsveje i Danmark – kilde: Vejdirektoratet (www.vd.dk). Gratis i testperioden til 1. april 2027.'],
-                [['Ret dine varsler', minside($tok)], ['Afmeld', SELF_URL . "?a=stop&t=$tok"]]);
-            $koe[] = [$s['email'], $subj, $body, $html];
+            $farver = array_column($pkt, 1);
+            $koe[] = ['tok' => (string)$tok, 'tid' => time(), 'n' => 0, 'pri' => in_array('glat', $farver, true) ? 0 : (in_array('salt', $farver, true) ? 1 : 2), 'subj' => $subj, 'rubrik' => $rubrik ?? $subj, 'linjer' => $linjer, 'pkt' => $pkt];
         }
         unset($s);
         return $koe;
     });
+    if ($koe) laes_med_laas("$DIR/mail-koe.json", function (&$d) use ($koe) { $d = array_merge($d, $koe); });
     jsave($STATE, $st);   // gemmes før afsendelsen, så en afbrudt kørsel ikke starter forfra
-    ignore_user_abort(true); @set_time_limit(600);   // cron-job.org lægger på efter 30 sek.
-    $sendt = 0;
-    foreach ($koe as [$til, $subj, $body, $html]) {
-        if (getenv('FS_DATA_URL')) { file_put_contents(__DIR__ . '/data/test-mails.jsonl', json_encode([$til, $subj, $body], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND); $ok = true; }   // lokal test: send intet
-        else $ok = send($til, $subj, $body, $html);
-        if ($ok) { $sendt++; $log[] = [date('c'), substr(hash('sha256', $til), 0, 10), $subj]; }
-    }
-    if ($log) { $fp = fopen(__DIR__ . '/data/varsler-log.csv', 'a'); foreach ($log as $r) fputcsv($fp, $r); fclose($fp); }
-    $paamindet = send_bekraeft_paamindelser($SUBS);
-    $opsaet = send_opsaet_paamindelser($SUBS);
-    jsave($STATE, $st);
+    // Svar til cron-job.org med det samme (det lægger på efter 30 sek.), og send bagefter.
+    ignore_user_abort(true); @set_time_limit(300);
+    $svar = json_encode(['ok' => true, 'nye' => count($koe), 'koe' => count(jload("$DIR/mail-koe.json"))]);
+    if (function_exists('fastcgi_finish_request')) { echo $svar; fastcgi_finish_request(); }
+    else { header('Content-Length: ' . strlen($svar)); header('Connection: close'); echo $svar; while (ob_get_level()) ob_end_flush(); flush(); }
+    send_mail_koe();
+    send_bekraeft_paamindelser($SUBS);
+    send_opsaet_paamindelser($SUBS);
+    try { kapacitet_tjek(); } catch (Throwable $e) { error_log('kapacitet: ' . $e->getMessage()); }
     hc();
-    echo json_encode(['ok' => true, 'sendt' => $sendt, 'paamindet' => $paamindet, 'opsaet' => $opsaet]);
     exit;
 }
 
@@ -612,7 +697,8 @@ if ($handling === 'rapport') {
     if (time() - ($rs['sidst_' . $type] ?? 0) < 3600) svar(429, ['ok' => false, 'fejl' => 'højst én pr. time']);
     if (empty($in['test']) && ($rs['sendt_' . $type] ?? '') === $nk) svar(200, ['ok' => true, 'sprunget' => 'allerede sendt']);
     $fra = time() - ($type === 'dag' ? 1 : 7) * 86400;
-    $ps = jload(__DIR__ . '/data/push.json'); $alleM = jload($SUBS); $ms = array_filter($alleM, fn($s) => !empty($s['bekraeftet']));
+    $pl = push_motor('admin-liste', []); $ps = is_array($pl['abonnenter'] ?? null) ? $pl['abonnenter'] : [];   // fra Cloudflare (push.json er forældet siden 22. dec.)
+    $alleM = jload($SUBS); $ms = array_filter($alleM, fn($s) => !empty($s['bekraeftet']));
     $ubek = count($alleM) - count($ms);
     $mangler = count(array_filter($alleM, fn($s) => empty($s['omr']) && empty($s['saltes']) && empty($s['glat']) && empty($s['dage'])));
     $nyP = count(array_filter($ps, fn($p) => strtotime($p['oprettet'] ?? '') >= $fra));
@@ -635,6 +721,8 @@ if ($handling === 'rapport') {
     }
     $pk[] = ["Push: $nyP nye (i alt " . count($ps) . ") · Mail: $nyM nye (i alt " . count($ms) . ")", 'info'];
     $pk[] = ["Mail-konti: $ubek ikke bekræftet · $mangler mangler områder/varsler", 'info'];
+    $kp = kapacitet(); $kpTxt = "Mails sendt via Brevo: {$kp['brugt']} af {$kp['loft']} ({$kp['periode']}, {$kp['pct']} %)";
+    $pk[] = [$kpTxt, $kp['pct'] >= 70 ? 'glat' : 'info'];
     $pk[] = ['Feedback: ' . count($fb) . ' nye' . ($snit !== null ? " (gns. $snit/5)" : ''), 'info'];
     if ($type === 'dag') {
         $t = []; foreach ($km as $k => $v) $t[] = "$k $v";
@@ -647,7 +735,7 @@ if ($handling === 'rapport') {
     $txt = $subj . "\n\n" . implode("\n", array_map(fn($x) => '• ' . $x[0], $pk)) . "\n\nAdmin: " . SELF_URL . "?a=admin\n";
     $dato = $type === 'dag' ? date('j/n', time() - 86400) : 'uge ' . date('W', time() - 86400);
     $html = rapport_html($type, ($type === 'dag' ? 'Dagsrapport · ' : 'Ugerapport · ') . $dato,
-        $m + ['nye_p' => $nyP, 'nye_m' => $nyM, 'tot_p' => count($ps), 'tot_m' => count($ms), 'ubek' => $ubek, 'mangler' => $mangler, 'fb' => $fb, 'snit' => $snit, 'km' => $km, 'kf' => $kf, 'abo' => $abo]);
+        $m + ['nye_p' => $nyP, 'nye_m' => $nyM, 'tot_p' => count($ps), 'tot_m' => count($ms), 'ubek' => $ubek, 'mangler' => $mangler, 'fb' => $fb, 'snit' => $snit, 'km' => $km, 'kf' => $kf, 'abo' => $abo, 'kapacitet' => $kpTxt]);
     send(ADMIN, $subj, $txt, $html);
     $rs['sidst_' . $type] = time(); if (empty($in['test'])) $rs['sendt_' . $type] = $nk; jsave($RS, $rs);
     svar(200, ['ok' => true, 'sendt' => $type]);
@@ -849,7 +937,7 @@ if ($handling === 'link') {
 // gentestning): 3 var for stramt til legitim brug (fejltastet mail, udløbet kode, flere test-mails), og 6 giver
 // reel albuerum uden at åbne meget mere op for at spamme en andens indbakke.
 if ($handling === 'kode') {
-    if (!rate_ok($DIR, 6, 'kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);
+    if (!rate_ok($DIR, 6, 'kode', ALLE_KODE)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);
     if (!empty($in['website'])) svar(200, ['ok' => true]);   // honeypot – samme svar som normalt, afslører intet
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
@@ -874,7 +962,7 @@ if ($handling === 'kode') {
     svar(200, ['ok' => true]);
 }
 if ($handling === 'bekraeft_kode') {
-    if (!rate_ok($DIR, 20, 'bekraeft_kode')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
+    if (!rate_ok($DIR, 20, 'bekraeft_kode', ALLE_BEKRAEFT)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
     $email = strtolower(trim((string)($in['email'] ?? '')));
     $kode = preg_replace('/\D/', '', (string)($in['kode'] ?? ''));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($kode) !== 4) svar(400, ['ok' => false, 'fejl' => 'kode']);
@@ -905,7 +993,7 @@ if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
 $v = varsel_fra($in); $lod = !empty($in['lod']); $nyt = !empty($in['nyt']);
 if (!varsel_valgt($v) && !$nyt) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
-if (!rate_ok($DIR, 10, 'tilmeld')) svar(429, ['ok' => false, 'fejl' => 'for mange']);   // højst 10 pr. IP pr. time
+if (!rate_ok($DIR, 10, 'tilmeld', ALLE_TILMELD)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);   // højst 10 pr. IP pr. time
 
 [$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $v, $lod, $nyt) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail

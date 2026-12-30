@@ -74,6 +74,11 @@ if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['slet'] ?? ''))) {
         if (is_array($j) && !empty($j['ok']) && !empty($j['antal'])) $msg .= ' Fjernet fra ' . (int)$j['antal'] . ' push-tilmelding(er) samme sted.';
     }
 }
+// Brevo-plan: styrer, hvornår kapacitets-alarmen går i gang
+if ($method === 'POST' && $csrf_ok() && isset(BREVO_PLANER[$_POST['brevoplan'] ?? ''])) {
+    $pl = $_POST['brevoplan']; laes_med_laas("$DIR/kapacitet.json", function (&$d) use ($pl) { $d['plan'] = $pl; unset($d['sendt']); });
+    $msg = 'Brevo-plan sat til: ' . BREVO_PLANER[$pl] . '.';
+}
 // Gensend bekræftelse: kun relevant for en ubekræftet abonnent – bruger samme mail som ved tilmelding.
 if ($method === 'POST' && $csrf_ok() && ($t = tok($_POST['gensend'] ?? ''))) {
     $d = jload($SUBS);
@@ -269,10 +274,15 @@ foreach ($subs as $t => $s) {
         . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
         . "<td><div class=acts>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></div></td></tr>";
 }
+$kp = kapacitet(); $pst = push_motor('status', []); $opt = '';
+foreach (BREVO_PLANER as $k => $navn) $opt .= "<option value='$k'" . ((string)$k === $kp['plan'] ? ' selected' : '') . '>' . $h($navn) . '</option>';
+$kapHtml = "<div class=k><div><b>{$kp['pct']} %</b>Brevo: {$kp['brugt']} af {$kp['loft']} {$kp['periode']}</div><div><b>{$kp['dag']}</b>mails i dag</div><div><b>{$kp['koe']}</b>mails i kø</div><div><b>" . (isset($pst['koe']) ? (int)$pst['koe'] : '–') . "</b>push i kø</div></div>"
+    . "<form method=post class=i><input type=hidden name=csrf value='$csrf'><p>Brevo-plan: <select name=brevoplan>$opt</select> <button class=i2>Gem plan</button></p></form><p>Alarm på mail ved 70 % og 90 %. Ret planen her, når du opgraderer hos Brevo. Tællingen startede 30. dec. 2026.</p>";
 $omrHtml = $omrCount ? implode(', ', array_map(fn($k, $v) => $h($k) . " ($v)", array_keys($omrCount), $omrCount)) : '–';
 $logHtml = $logRows ? '<pre style="white-space:pre-wrap;font-size:13px">' . $h(implode('', $logRows)) . '</pre>' : '<p>Ingen varsler sendt endnu.</p>';
 admin_side('Overblik', $nav('v') . "<h1>Varsler – overblik</h1>" . ($msg ? "<div class=n>{$h($msg)}</div>" : '') . "
 <div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? date('H:i', $st['sidst']) : '–') . "</b>sidste tjek</div></div>
+<h2>Kapacitet</h2>$kapHtml
 <h2>Områder (bekræftede)</h2><p>$omrHtml</p>
 <h2>Abonnenter</h2><div class=tw><table class=subs><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table></div>
 <h2>Push-tilmeldinger</h2>" . ($pushFejl ? "<div class=n>" . $h($pushFejl) . "</div>" : '') . "<div class=tw><table><tr><th>E-mail</th><th>Oprettet</th><th>Områder</th><th>Varsler</th></tr>$pushRows</table></div>

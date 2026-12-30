@@ -35,7 +35,10 @@ const CONTACT = "mailto:info@findfactory.dk";
 const STALE_H = 3;
 const SALT_PAUSE_H = 12;
 const MORGEN = "05:30";
-const MAX_PR_KOERSEL = 500; // ikke længere en hård grænse fra webhotellet, men holdt som fornuftigt loft pr. kørsel
+const MAX_PR_KOERSEL = 2000;  // forsøg pr. kørsel – resten venter i kolonnen "venter" til næste kørsel (10 min.), intet går tabt
+const SAMTIDIGE = 6;          // Cloudflare tillader 6 samtidige udgående kald pr. kørsel
+const VENTER_MAX_H = 3;       // en ventende besked, der er ældre end dette, er ikke længere aktuel
+const MAX_FORSOEG = 3;        // ved midlertidige fejl hos Apple/Google m.fl.
 const ALLOWED_ORIGINS = ["https://findsalt.dk", "https://www.findsalt.dk", "https://thomasfindfactory.github.io", "https://findsalt.pages.dev"];
 
 // ---------- hjælpefunktioner ----------
@@ -91,12 +94,13 @@ async function vapidJwt(aud, privateKey) {
   return `${h}.${c}.${b64u(sig)}`;
 }
 // Send et tomt push. Returnerer HTTP-status (201 = ok, 404/410 = abonnementet findes ikke mere).
-async function sendPush(endpoint, env, urgency = "normal") {
+// jwtCache (Map): samme signatur genbruges til alle modtagere hos samme push-tjeneste i én kørsel.
+async function sendPush(endpoint, env, urgency = "normal", jwtCache = new Map()) {
   let u; try { u = new URL(endpoint); } catch (e) { return 0; }
   if (u.protocol !== "https:") return 0;
   const aud = `${u.protocol}//${u.host}`;
-  const privateKey = await vapidPrivateKey(env);
-  const jwt = await vapidJwt(aud, privateKey);
+  if (!jwtCache.has(aud)) jwtCache.set(aud, vapidPrivateKey(env).then((k) => vapidJwt(aud, k)));
+  const jwt = await jwtCache.get(aud);
   try {
     const r = await fetch(endpoint, { method: "POST", headers: { TTL: "21600", Urgency: urgency, "Content-Length": "0", Authorization: `vapid t=${jwt}, k=${env.PUSH_VAPID_PUBLIC_B64U}` } });
     if (!r.ok && r.status !== 404 && r.status !== 410) console.error(`push HTTP ${r.status} ${u.host}`);
@@ -177,11 +181,10 @@ async function pushTjek(env, { force } = {}) {
   const nuMin = lokal.getHours() * 60 + lokal.getMinutes();
 
   const { results: subs } = await db.prepare("SELECT * FROM subs").all();
-  let sendt = 0, fjernet = 0;
-  const opdateringer = [], sletninger = [];
+  const opdateringer = [], koe = [];
+  const nuMs = Date.now(), frisk = (v) => v && nuMs - new Date(v.tid).getTime() < VENTER_MAX_H * 3600000;
 
   for (const row of subs) {
-    if (sendt >= MAX_PR_KOERSEL) break;
     const s = { ...row, omr: j(row.omr, []), tider: j(row.tider, []), tider_sendt: j(row.tider_sendt, {}), sendtMap: j(row.sendt, {}) };
     let linjer = [], titel = null, haster = false;
     const glatNu = new Set();   // områder med ny glatføre-melding i netop denne kørsel – gentages ikke i morgenvarslet
@@ -255,22 +258,48 @@ async function pushTjek(env, { force } = {}) {
       }
       if (linjer.length) s.daglig_sendt = idagStr;   // en besked med nyt tæller også som dagens status
     }
-    if (!linjer.length) continue;
-    s.sendtMap = Object.fromEntries(Object.entries(s.sendtMap).filter(([, v]) => Date.now() / 1000 - v < 30 * 86400));
-    const besked = { titel, tekst: linjer.join("\n"), tid: new Date().toISOString(), url: APP_URL };
-    const code = await sendPush(s.endpoint, env, haster ? "high" : "normal");
-    if (code === 404 || code === 410) { sletninger.push(s.id); fjernet++; continue; }
-    if (code >= 200 && code < 300) sendt++;
-    opdateringer.push({ id: s.id, tider_sendt: s.tider_sendt, morgen_sendt: s.morgen_sendt, sendt: s.sendtMap, besked, daglig_sendt: s.daglig_sendt });
+    const gl = j(row.venter, null);   // besked fra en tidligere kørsel, som endnu ikke er sendt
+    if (!linjer.length) {
+      if (frisk(gl)) koe.push({ id: s.id, endpoint: s.endpoint, venter: gl });
+      else if (gl) { console.error("push: ventende besked udløbet"); opdateringer.push(db.prepare("UPDATE subs SET venter=NULL WHERE id=?1").bind(s.id)); }
+      continue;
+    }
+    s.sendtMap = Object.fromEntries(Object.entries(s.sendtMap).filter(([, v]) => nuMs / 1000 - v < 30 * 86400));
+    const tid = new Date().toISOString();
+    let tekst = linjer.join("\n");
+    if (frisk(gl)) { const g = j(row.besked, null); if (g && g.tekst) tekst += "\n" + g.tekst; }   // den ventende tekst kommer med
+    const venter = { tid, haster: haster || !!(frisk(gl) && gl.haster), n: 0 };
+    opdateringer.push(db.prepare("UPDATE subs SET tider_sendt=?1, morgen_sendt=?2, sendt=?3, besked=?4, opdateret=?5, daglig_sendt=?7, venter=?8 WHERE id=?6")
+      .bind(JSON.stringify(s.tider_sendt), s.morgen_sendt, JSON.stringify(s.sendtMap), JSON.stringify({ titel, tekst, tid, url: APP_URL }), tid, s.id, s.daglig_sendt || "", JSON.stringify(venter)));
+    koe.push({ id: s.id, endpoint: s.endpoint, venter });
   }
 
-  const stmts = [];
-  for (const o of opdateringer) stmts.push(db.prepare("UPDATE subs SET tider_sendt=?1, morgen_sendt=?2, sendt=?3, besked=?4, opdateret=?5, daglig_sendt=?7 WHERE id=?6")
-    .bind(JSON.stringify(o.tider_sendt), o.morgen_sendt, JSON.stringify(o.sendt), JSON.stringify(o.besked), new Date().toISOString(), o.id, o.daglig_sendt || ""));
-  for (const id of sletninger) stmts.push(db.prepare("DELETE FROM subs WHERE id=?1").bind(id));
-  if (stmts.length) await db.batch(stmts);
+  // Alt gemmes FØR afsendelsen: telefonen henter selv teksten (?a=besked) i det øjeblik, den får sit push, så teksten
+  // skal ligge klar – og bliver kørslen afbrudt, ligger resten stadig i "venter".
+  const gem = async (l) => { for (let i = 0; i < l.length; i += 100) await db.batch(l.slice(i, i + 100)); };
+  await gem(opdateringer);
   await saveState(db, st);
-  return { sendt, fjernet };
+
+  // Glatføre først, derefter dem, der har ventet længst
+  koe.sort((x, y) => (y.venter.haster ? 1 : 0) - (x.venter.haster ? 1 : 0) || (x.venter.tid < y.venter.tid ? -1 : 1));
+  const nu_sendes = koe.slice(0, MAX_PR_KOERSEL), jwtCache = new Map();
+  let sendt = 0, fjernet = 0, faerdige = 0;
+  for (let i = 0; i < nu_sendes.length; i += 60) {   // i hold, så en afbrudt kørsel højst gentager ét hold
+    const hold = nu_sendes.slice(i, i + 60), stmts = []; let naeste = 0;
+    await Promise.all(Array.from({ length: SAMTIDIGE }, async () => {
+      while (naeste < hold.length) {
+        const k = hold[naeste++], code = await sendPush(k.endpoint, env, k.venter.haster ? "high" : "normal", jwtCache);
+        const ok = code >= 200 && code < 300, midlertidig = code === 0 || code === 429 || code >= 500, n = (k.venter.n || 0) + 1;
+        if (code === 404 || code === 410) { fjernet++; faerdige++; stmts.push(db.prepare("DELETE FROM subs WHERE id=?1").bind(k.id)); }
+        else if (!ok && midlertidig && n < MAX_FORSOEG) stmts.push(db.prepare("UPDATE subs SET venter=?1 WHERE id=?2").bind(JSON.stringify({ ...k.venter, n }), k.id));
+        else { if (ok) sendt++; faerdige++; stmts.push(db.prepare("UPDATE subs SET venter=NULL WHERE id=?1").bind(k.id)); }
+      }
+    }));
+    await gem(stmts);
+  }
+  st.koe = koe.length - faerdige; st.abonnenter = subs.length;
+  await saveState(db, st);
+  return { sendt, fjernet, koe: st.koe };
 }
 
 // ---------- Testside (isoleret – rører ikke rigtige abonnenter, bruger sit eget "Testområde") ----------
@@ -328,6 +357,13 @@ export default {
       const { results } = await env.DB.prepare("SELECT email, omr, glat, saltes, morgen, daglig, tider, dage, nyt, oprettet FROM subs ORDER BY oprettet DESC").all();
       const liste = results.map((r) => ({ email: r.email, omr: j(r.omr, []), glat: !!r.glat, saltes: !!r.saltes, morgen: !!r.morgen, daglig: !!r.daglig, tider: j(r.tider, []), dage: r.dage || 0, nyt: !!r.nyt, oprettet: r.oprettet }));
       return svar(req, 200, { ok: true, abonnenter: liste });
+    }
+
+    // 30. dec. 2026: tal til kapacitets-alarmen i varsler.php (kapacitet_tjek)
+    if (a === "status") {
+      if (!env.ADMIN_LIST_SECRET || url.searchParams.get("n") !== env.ADMIN_LIST_SECRET) return svar(req, 403, { ok: false });
+      const st = await getState(env.DB), ant = await env.DB.prepare("SELECT COUNT(*) AS n FROM subs").first();
+      return svar(req, 200, { ok: true, koe: st.koe || 0, abonnenter: ant ? ant.n : 0, sidst: st.sidst || 0 });
     }
 
     // 29. dec. 2026 (Top 10 #8): se kommentaren øverst i filen ved "admin-slet". Sletter på e-mail, ikke id/endpoint,
