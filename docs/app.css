@@ -770,3 +770,19 @@ i.dia.no { background: #c4c8cd; }
 
 /* v1.63: sloganet brydes pænt ("Tjek vejen," / "før du kører"), ikke med "kører" alene */
 .brand .slogan { text-wrap: balance; }
+
+/* 30. dec. 2026: fælles varselsvalg til mail og push (varselFelter() i app.js) */
+.varsel-valg { display: grid; gap: 12px; }
+.varsel-valg .chk { align-items: flex-start; }
+.varsel-valg .chk.dage { align-items: center; justify-content: space-between; padding-left: 36px; }
+.varsel-valg .chk.dage .sel { flex: none; min-height: 44px; }
+.varsel-valg details.more { margin: 0; }
+.varsel-valg details.more[open] { padding-bottom: 10px; }
+.varsel-valg .valg-h { margin: 12px 0 2px; }
+.varsel-valg .tider { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 14px; }
+.varsel-valg .tider .ptid { min-width: 0; width: 100%; padding: 0 8px; }
+@media (max-width: 350px) {
+  .area-row { column-gap: 8px; }
+  .area-row .area-name { font-size: 14px; overflow-wrap: anywhere; }
+  .area-row .chk.mini { gap: 4px; font-size: 13px; }
+}
