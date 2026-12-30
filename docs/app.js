@@ -1992,6 +1992,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const kl = (t) => t.replace(":", ".");
   // Vises i den sammenklappede boks, så man kan se, om der er valgt noget, uden at åbne den (Thomas faldt selv i den fælde 30. dec.)
   const tiderTekst = (o) => (o.tider.length ? "Kl. " + o.tider.map(kl).join(" · ") : "Ingen tidspunkter valgt") + " · Dagens\u00a0status\u00a0" + (o.daglig ? "til" : "fra");
+  // Dagens status har ikke sit eget tidspunkt: den kommer på det tidligste valgte (samme regel som i push-motoren og varsler.php)
+  const dagTekst = (o) => { const t = (o.morgen ? ["05:30"] : []).concat(o.tider).sort()[0]; return t ? `<b>Kommer kl.\u00a0${kl(t)}</b>, dit tidligste tidspunkt.` : "Vælg først et tidspunkt ovenfor."; };
   // Kvittering efter Gem: hvad får man i denne kanal?
   function valgTekst(o) {
     const l = [];
@@ -2020,7 +2022,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
           <p class="valg-h"><b>Dine egne tidspunkter</b></p>
           <p class="small">Vælg op til ${PRO_TIMES}. Du får besked på det tidspunkt, hvis der er glatføre eller saltet.</p>
           <div class="tider">${Array.from({ length: PRO_TIMES }, (_, i) => `<select class="ptid" aria-label="Tidspunkt ${i + 1}">${timeOpts(o.tider[i])}</select>`).join("")}</div>
-          ${chk("Daglig", o.daglig, "<b>Dagens status</b> – én besked om dagen, også uden nyt at melde. Den kommer på dit første tidspunkt.")}
+          ${chk("Daglig", o.daglig, "<b>Dagens status</b> – én besked om dagen, også uden nyt at melde. <span data-dagkl>" + dagTekst(o) + "</span>")}
         </details>
       </div>`;
   }
@@ -2029,7 +2031,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return { glat: on("Glat"), saltes: on("Salt"), dage: parseInt($("#" + p + "Dage").value, 10) || 0, morgen: on("Morgen"), daglig: on("Daglig"), nyt: on("Nyt"),
       tider: [...new Set([...el.querySelectorAll(".ptid")].map((i) => i.value).filter(Boolean))].sort().slice(0, PRO_TIMES) };
   }
-  function varselVis(p) { const el = document.querySelector(`[data-valg="${p}"] [data-valgt]`); if (el) el.textContent = tiderTekst(varselLaes(p)); }
+  function varselVis(p) { const el = document.querySelector(`[data-valg="${p}"] [data-valgt]`); if (el) el.textContent = tiderTekst(varselLaes(p));
+    const d = document.querySelector(`[data-valg="${p}"] [data-dagkl]`); if (d) d.innerHTML = dagTekst(varselLaes(p)); }
   // Ét sæt lyttere for alle varselsfelter, uanset hvilken side de vises på
   document.addEventListener("change", (e) => { const b = e.target.closest && e.target.closest("[data-valg]"); if (b) varselVis(b.dataset.valg);
     const f = e.target.closest && e.target.closest("#mineForm"), m = f && $("#mineMsg"); if (m) m.textContent = "";   // kvitteringen gælder ikke længere, når noget er ændret
