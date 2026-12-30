@@ -271,7 +271,8 @@ async function pushTjek(env, { force } = {}) {
         const m = nu[o] || null, f = o === "Statsveje" ? (m && m.foere) || null : foereFor(K, o);
         const st1 = f && f.veje && f.veje.status, st2 = f && f.cykelstier && f.cykelstier.status;
         const glat = st1 === "glat" || st2 === "glat", salterNu = !!(m && m.fordeling && m.fordeling.salter_nu);
-        const t = m && m.seneste_saltning, saltet = !salterNu && !!t && nuMs - new Date(t).getTime() < 12 * 3600000;
+        const t = [m && m.seneste_saltning, f && f.veje && f.veje.saltet].filter(Boolean).sort((x, y) => new Date(y) - new Date(x))[0];   // nogle kommuner har kun saltetid i føredata
+        const saltet = !salterNu && !!t && nuMs - new Date(t).getTime() < 12 * 3600000;
         if (glat && !glatNu.has(o)) nyt = true;
         if ((salterNu || saltet) && nuMs / 1000 - (s.sendtMap[`${o}|salt`] || 0) > 3 * 3600) nyt = true;
         return { o, glat, salterNu, saltet, data: !!t || [st1, st2].some((x) => x && x !== "ukendt") };

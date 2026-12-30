@@ -627,7 +627,8 @@ if ($method === 'GET' && $a === 'tjek') {
                 $nyt = false; $info = [];   // $nyt: er der noget, brugeren ikke lige har fået besked om?
                 foreach ($s['omr'] as $o) {
                     $m = $nu[$o] ?? []; $f = $m['foere'] ?? ($fk[$o] ?? null); $st = [$f['veje']['status'] ?? '', $f['cykelstier']['status'] ?? ''];
-                    $glat = in_array('glat', $st, true); $salterNu = !empty($m['fordeling']['salter_nu']); $sal = $m['seneste_saltning'] ?? null;
+                    $glat = in_array('glat', $st, true); $salterNu = !empty($m['fordeling']['salter_nu']);
+                    $sal = null; foreach ([$m['seneste_saltning'] ?? null, $f['veje']['saltet'] ?? null] as $x) if ($x && (!$sal || strtotime($x) > strtotime($sal))) $sal = $x;   // nogle kommuner har kun saltetid i føredata
                     $saltet = !$salterNu && $sal && time() - strtotime($sal) < 12 * 3600;
                     if ($glat && empty($glatNu[$o])) $nyt = true;
                     if (($salterNu || $saltet) && time() - ($s['sendt']["$o|salt"] ?? 0) > 3 * 3600) $nyt = true;
