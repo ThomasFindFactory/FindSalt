@@ -22,6 +22,9 @@ const SEND_SEK  = 200;    // højst så længe sendes der pr. kørsel (webhotell
 const KOE_MAX_H = 3;      // et varsel, der har ventet længere end dette, er ikke længere aktuelt og sendes ikke
 // Fælles lofter pr. time for ALLE brugere tilsammen (misbrugsværn; loftet pr. person står ved hvert rate_ok-kald).
 // Hævet 30. dec. 2026: de gamle (120 login, 200 tilmeldinger) kunne rammes af ét stort Facebook-opslag.
+// Pr. netværk (IP) pr. time. Hævet 30. dec. 2026: mobilselskaber lader mange kunder dele samme IP, så de gamle lofter
+// (10 tilmeldinger, 6 koder) kunne afvise rigtige brugere efter et stort opslag. Højst 6 koder pr. e-mail gælder stadig.
+const NET_TILMELD = 40; const NET_KODE = 30; const NET_BEKRAEFT = 100;
 const ALLE_KODE = 1000; const ALLE_BEKRAEFT = 3000; const ALLE_TILMELD = 1000;
 const MAX_PAAMINDELSER = 50;         // "husk at bekræfte"-mails pr. tjek-kørsel
 const OPSAET_FRIST = 24;             // timer efter oprettelse, før "vælg dine områder"-mail sendes (Thomas, 26. dec.)
@@ -959,7 +962,7 @@ if ($handling === 'link') {
 // gentestning): 3 var for stramt til legitim brug (fejltastet mail, udløbet kode, flere test-mails), og 6 giver
 // reel albuerum uden at åbne meget mere op for at spamme en andens indbakke.
 if ($handling === 'kode') {
-    if (!rate_ok($DIR, 6, 'kode', ALLE_KODE)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);
+    if (!rate_ok($DIR, NET_KODE, 'kode', ALLE_KODE)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);
     if (!empty($in['website'])) svar(200, ['ok' => true]);   // honeypot – samme svar som normalt, afslører intet
     $email = strtolower(trim((string)($in['email'] ?? '')));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) svar(400, ['ok' => false, 'fejl' => 'email']);
@@ -984,7 +987,7 @@ if ($handling === 'kode') {
     svar(200, ['ok' => true]);
 }
 if ($handling === 'bekraeft_kode') {
-    if (!rate_ok($DIR, 20, 'bekraeft_kode', ALLE_BEKRAEFT)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
+    if (!rate_ok($DIR, NET_BEKRAEFT, 'bekraeft_kode', ALLE_BEKRAEFT)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);   // bruttoforce-beskyttelse ud over de 5 fors. pr. kode
     $email = strtolower(trim((string)($in['email'] ?? '')));
     $kode = preg_replace('/\D/', '', (string)($in['kode'] ?? ''));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($kode) !== 4) svar(400, ['ok' => false, 'fejl' => 'kode']);
@@ -1015,7 +1018,7 @@ if (!$omr) svar(400, ['ok' => false, 'fejl' => 'omraader']);
 $v = varsel_fra($in); $lod = !empty($in['lod']); $nyt = !empty($in['nyt']);
 if (!varsel_valgt($v) && !$nyt) svar(400, ['ok' => false, 'fejl' => 'ingen varsler valgt']);
 
-if (!rate_ok($DIR, 10, 'tilmeld', ALLE_TILMELD)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);   // højst 10 pr. IP pr. time
+if (!rate_ok($DIR, NET_TILMELD, 'tilmeld', ALLE_TILMELD)) svar(429, ['ok' => false, 'fejl' => $GLOBALS['rate_fejl']]);
 
 [$tok, $bekraeftet] = laes_med_laas($SUBS, function (&$d) use ($email, $omr, $v, $lod, $nyt) {
     foreach ($d as $t => &$s) if ($s['email'] === $email) {          // findes: ændringer gælder først efter klik i mail

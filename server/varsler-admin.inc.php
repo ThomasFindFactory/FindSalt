@@ -13,6 +13,8 @@ header('Cache-Control: no-store');
 $ADM = "$DIR/admin.json";
 $adm = jload($ADM);
 $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES);
+// Dansk tid overalt i admin (filerne gemmer UTC)
+$dk = function ($iso, $f = 'd.m.Y H:i') { try { return $iso ? (new DateTime((string)$iso))->setTimezone(new DateTimeZone('Europe/Copenhagen'))->format($f) : ''; } catch (Throwable $e) { return (string)$iso; } };
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $csrf = $_SESSION['csrf'];
 $csrf_ok = fn() => hash_equals($csrf, (string)($_POST['csrf'] ?? ''));
@@ -111,13 +113,13 @@ if (($_GET['fane'] ?? '') === 'fejl') {
     $r7 = function_exists('flog_laes') ? flog_laes(7 * 86400) : [];
     $g = []; foreach ($r7 as $x) { $k = $x['type'] . ($x['d'] !== '' ? ': ' . $x['d'] : ''); $g[$k] = ($g[$k] ?? 0) + 1; } arsort($g);
     $rows = ''; foreach ($g as $k => $n) $rows .= '<tr><td>' . $h($k) . '</td><td>' . $n . '</td></tr>';
-    $sidste = ''; foreach (array_slice(array_reverse($r7), 0, 30) as $x) $sidste .= '<tr><td>' . $h(substr($x['t'], 0, 16)) . '</td><td>' . $h($x['type']) . '</td><td>' . $h($x['d']) . '</td></tr>';
+    $sidste = ''; foreach (array_slice(array_reverse($r7), 0, 30) as $x) $sidste .= '<tr><td>' . $h($dk($x['t'])) . '</td><td>' . $h($x['type']) . '</td><td>' . $h($x['d']) . '</td></tr>';
     $sp = function_exists('selvtest') ? selvtest() : [];
     // Drift-overblik (25. dec., opgave 13): robottens seneste kørsel + VD-data-alder, samme tal som ?a=helbred
     // bruger til UptimeRobot-alarmen – her vist læsbart til Thomas i stedet for som rå JSON.
     $st = function_exists('jload') && isset($STATE) ? jload($STATE) : [];
     date_default_timezone_set('Europe/Copenhagen');
-    $robotTxt = empty($st['sidst']) ? 'har aldrig kørt' : date('H:i', $st['sidst']) . ' (' . round((time() - $st['sidst']) / 60) . ' min. siden)';
+    $robotTxt = empty($st['sidst']) ? 'har aldrig kørt' : $dk('@' . (int)$st['sidst'], 'H:i') . ' (' . round((time() - $st['sidst']) / 60) . ' min. siden)';
     $robotFejl = empty($st['sidst']) || time() - $st['sidst'] > 20 * 60;
     $dataAlderTxt = empty($st['data_genereret']) ? 'ukendt' : round((time() - strtotime($st['data_genereret'])) / 3600, 1) . ' t';
     $dataFejl = !empty($st['data_genereret']) && (time() - strtotime($st['data_genereret'])) / 3600 > STALE_H;
@@ -127,7 +129,7 @@ if (($_GET['fane'] ?? '') === 'fejl') {
       . (($robotFejl || $dataFejl) ? "<div class=n>" . ($robotFejl ? 'Robotten har ikke kørt de seneste 20 minutter. ' : '') . ($dataFejl ? 'Vejdata er over ' . STALE_H . ' timer gamle.' : '') . "</div>" : '')
       . "<h2>Pr. type (7 dage)</h2>" . ($rows ? "<table><tr><th>Type</th><th>Antal</th></tr>$rows</table>" : '<p>Ingen fejl.</p>')
       . "<h2>Seneste 30</h2>" . ($sidste ? "<table><tr><th>Tid</th><th>Type</th><th>Detalje</th></tr>$sidste</table>" : '<p>Ingen fejl.</p>')
-      . "<p><small>Typer: mail = mail kunne ikke afleveres til serverens mailsystem · grænse = en bruger ramte hastighedsgrænsen · push = push-tjeneste svarede med fejl · selvtest = selvtesten fandt noget (healthchecks.io giver alarm).</small></p>");
+      . "<p><small><b>Typer</b> (tiderne er dansk tid)<br>grænse = ét netværk eller én person ramte sit timeloft. Det er værn mod misbrug, ikke et nedbrud<br>fælles grænse = loftet for alle brugere tilsammen blev ramt. Nye brugere afvises resten af timen<br>mail_brevo = Brevo afviste en mail, og den blev forsøgt sendt som almindelig mail<br>mail_koe = varsler ventede over 3 timer i køen og blev ikke sendt<br>mail = mailen kunne slet ikke sendes<br>push = push-motoren svarede med fejl<br>selvtest = selvtesten fandt noget (healthchecks.io giver alarm)</small></p>");
 }
 if (($_GET['fane'] ?? '') === 'feedback') {
     // slet ét feedback-svar (id = fingeraftryk af linjen i filen)
@@ -206,7 +208,7 @@ if (($_GET['fane'] ?? '') === 'feedback') {
     foreach (array_reverse($fb) as $r) {
         $tx = array_filter(['Mest tilfreds' => $r['bedst'] ?? '', 'Laves bedre' => $r['bedre'] ?? '', 'Tilføjes' => $r['tilfoej'] ?? '']);
         if (!$tx) continue;
-        $fri .= '<tr><td>' . $h(substr($r['tid'] ?? '', 0, 10)) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td>'
+        $fri .= '<tr><td>' . $h($dk($r['tid'] ?? '', 'd.m.Y')) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td>'
             . implode('<br>', array_map(fn($k, $v) => '<b>' . $h($k) . ':</b> ' . nl2br($h($v)), array_keys($tx), $tx)) . '</td></tr>';
     }
     $alle = '';
@@ -214,7 +216,7 @@ if (($_GET['fane'] ?? '') === 'feedback') {
     foreach (array_reverse(array_keys($fb)) as $i) {
         $r = $fb[$i];
         $tx = trim(implode(' | ', array_filter([$r['bedst'] ?? '', $r['bedre'] ?? '', $r['tilfoej'] ?? ''])));
-        $alle .= '<tr><td>' . $h(substr($r['tid'] ?? '', 0, 16)) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td><small>Samlet ' . $h($vis($r['samlet'] ?? null)) . ' · Varsler ' . $h($vis($r['varsler'] ?? null)) . ' · Tjek ' . $h($vis($r['fast_tjek'] ?? null)) . ' · Anbefale ' . $h($vis($r['anbefale'] ?? null)) . ' · Pro ' . $h($vis($r['betale'] ?? null)) . '</small>'
+        $alle .= '<tr><td>' . $h($dk($r['tid'] ?? '')) . '<br><small>' . $h((($r['kilde'] ?? '') ?: 'appen') . ' · ' . implode(', ', $r['typer'] ?? [])) . '</small></td><td><small>Samlet ' . $h($vis($r['samlet'] ?? null)) . ' · Varsler ' . $h($vis($r['varsler'] ?? null)) . ' · Tjek ' . $h($vis($r['fast_tjek'] ?? null)) . ' · Anbefale ' . $h($vis($r['anbefale'] ?? null)) . ' · Pro ' . $h($vis($r['betale'] ?? null)) . '</small>'
             . ($tx !== '' ? '<br>' . $h(mb_substr($tx, 0, 160)) : '') . (!empty($r['email']) ? '<br><small>' . $h($r['email']) . '</small>' : '') . '</td>'
             . "<td><form method=post class=i onsubmit=\"return confirm('Slet dette svar? Det kan ikke fortrydes.')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=fbslet value='{$fbid[$i]}'><button class=s>Slet</button></form></td></tr>";
     }
@@ -261,17 +263,17 @@ if (PUSH_ADMIN_SECRET === '') {
 $varselTxt = fn($s) => $h(implode(' · ', array_merge(array_column(varsel_liste($s), 0), !empty($s['nyt']) ? ['Sæsonstart og nyt'] : [])));
 $pushRows = '';
 foreach ($push as $p) {
-    $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h(substr($p['oprettet'] ?? '', 0, 10)) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . $varselTxt($p) . '</td></tr>';
+    $pushRows .= '<tr><td>' . $h($p['email'] ?? '<i>– (fra før e-mail blev påkrævet)</i>') . '</td><td>' . $h($dk($p['oprettet'] ?? '', 'd.m.Y')) . '</td><td>' . $h(implode(', ', (array)($p['omr'] ?? []))) . '</td><td>' . $varselTxt($p) . '</td></tr>';
 }
 
 $rows = '';
 uasort($subs, fn($a, $b) => strcmp($b['oprettet'] ?? '', $a['oprettet'] ?? ''));
 foreach ($subs as $t => $s) {
-    $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h(str_replace('T', ' ', substr($s['bekraeftet'], 0, 16))) : '<i>nej</i>';
-    $gensendtTxt = !empty($s['gensendt']) ? '<div class=gi>Sidst gensendt: ' . $h(str_replace('T', ' ', substr($s['gensendt'], 0, 16))) . '</div>' : '';
+    $bekHtml = !empty($s['bekraeftet']) ? 'ja · ' . $h($dk($s['bekraeftet'])) : '<i>nej</i>';
+    $gensendtTxt = !empty($s['gensendt']) ? '<div class=gi>Sidst gensendt: ' . $h($dk($s['gensendt'])) . '</div>' : '';
     $gensendBtn = empty($s['bekraeftet']) ? "<div><form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=gensend value='$t'><button class=i2>Gensend</button></form>$gensendtTxt</div>" : '';
     $rows .= '<tr><td>' . $h($s['email']) . '</td><td>' . $h(implode(', ', $s['omr'])) . '</td><td>' . $varselTxt($s)
-        . '</td><td>' . $bekHtml . '</td><td>' . $h(substr($s['oprettet'] ?? '', 0, 10)) . '</td>'
+        . '</td><td>' . $bekHtml . '</td><td>' . $h($dk($s['oprettet'] ?? '', 'd.m.Y')) . '</td>'
         . "<td><div class=acts>$gensendBtn<form method=post class=i><input type=hidden name=csrf value='$csrf'><input type=hidden name=testvarsel value='$t'><button class=i2>Testvarsel</button></form><form method=post class=i onsubmit=\"return confirm('Slet " . $h($s['email']) . "?')\"><input type=hidden name=csrf value='$csrf'><input type=hidden name=slet value='$t'><button class=s>Slet</button></form></div></td></tr>";
 }
 $kp = kapacitet(); $pst = push_motor('status', []); $opt = '';
@@ -281,7 +283,7 @@ $kapHtml = "<div class=k><div><b>{$kp['pct']} %</b>Brevo: {$kp['brugt']} af {$kp
 $omrHtml = $omrCount ? implode(', ', array_map(fn($k, $v) => $h($k) . " ($v)", array_keys($omrCount), $omrCount)) : '–';
 $logHtml = $logRows ? '<pre style="white-space:pre-wrap;font-size:13px">' . $h(implode('', $logRows)) . '</pre>' : '<p>Ingen varsler sendt endnu.</p>';
 admin_side('Overblik', $nav('v') . "<h1>Varsler – overblik</h1>" . ($msg ? "<div class=n>{$h($msg)}</div>" : '') . "
-<div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? date('H:i', $st['sidst']) : '–') . "</b>sidste tjek</div></div>
+<div class=k><div><b>" . count($bek) . "</b>bekræftede</div><div><b>" . (count($subs) - count($bek)) . "</b>ikke bekræftet</div><div><b>" . count($push) . "</b>push-tilmeldte</div><div><b>$proN</b>gamle Pro-tilmeldinger</div><div><b>" . ($st['sidst'] ?? 0 ? $dk('@' . (int)$st['sidst'], 'H:i') : '–') . "</b>sidste tjek</div></div>
 <h2>Kapacitet</h2>$kapHtml
 <h2>Områder (bekræftede)</h2><p>$omrHtml</p>
 <h2>Abonnenter</h2><div class=tw><table class=subs><tr><th>E-mail</th><th>Områder</th><th>Varsler</th><th>Bekræftet</th><th>Oprettet</th><th></th></tr>$rows</table></div>
