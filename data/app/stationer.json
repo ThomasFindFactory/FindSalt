@@ -1,5 +1,5 @@
 {
-  "genereret": "2026-12-31T00:50:22.598481+00:00",
+  "genereret": "2026-12-31T00:53:31.671965+00:00",
   "stationer": [
     {
       "station_id": "1001",
@@ -2958,7 +2958,7 @@
       "navn": "Rønnede",
       "lat": 55.22724,
       "lon": 11.980722,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 5.0,
       "vejbane": [
@@ -2967,8 +2967,8 @@
       "maalt": "2026-12-30T23:51:00+00:00",
       "dugpunkt_c": 4.6,
       "frysepunkt_c": -0.1,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt -0.1 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2015",
@@ -3114,7 +3114,7 @@
       "navn": "Arnakke-N",
       "lat": 55.668255,
       "lon": 11.7570915,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 2.6,
       "vejbane": [
@@ -3124,8 +3124,8 @@
       "maalt": "2026-12-30T23:51:00+00:00",
       "dugpunkt_c": null,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "2027",
@@ -5942,7 +5942,7 @@
       "navn": "Odinsbro Betonbro Vest",
       "lat": 55.42276,
       "lon": 10.375629,
-      "status": "intet_salt_maalt",
+      "status": "ukendt",
       "salt_g_m2": 0.0,
       "vejtemperatur_c": 2.8,
       "vejbane": [
@@ -5951,8 +5951,8 @@
       "maalt": "2026-12-30T23:51:00+00:00",
       "dugpunkt_c": 5.4,
       "frysepunkt_c": 0.0,
-      "risiko": "lav",
-      "risiko_grund": "salt holder vejen fri (frysepunkt 0.0 °C)"
+      "risiko": "ukendt",
+      "risiko_grund": "ingen frisk vejtemperatur"
     },
     {
       "station_id": "3351",
