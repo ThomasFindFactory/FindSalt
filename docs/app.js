@@ -395,9 +395,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   const LAENGE_DAGE = 14;
   const laenge = (iso) => !iso || hoursSince(iso) / 24 > LAENGE_DAGE;
   const laengeSiden = (iso) => iso
-    ? { msg: "Ingen saltning registreret i " + Math.floor(hoursSince(iso) / 24) + " døgn", msg2: "Sidst saltet " + when(iso),
-        note: "Den seneste registrerede saltning er fra " + dayTxt(iso) + ". Det kan skyldes mildt vejr, eller at kommunen ikke har sendt nye data. Se på vejen og skiltene." }
-    : { msg: LABEL.ingen_registrering, msg2: "", note: "Der er ikke registreret en saltning. Det betyder ikke, at vejen er fri for salt." };
+    ? { msg: "Ikke saltet i " + Math.floor(hoursSince(iso) / 24) + " døgn", msg2: "Sidst saltet " + when(iso) }
+    : { msg: LABEL.ingen_registrering, msg2: "" };
   function areaInfo(name) {
     if (!K) return null;
     const hit = Object.values(K.kommuner).find((m) => norm(m.kommune) === name);
@@ -1031,8 +1030,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const g = foere(a);
         return `<h1>${esc(title)}</h1>
           <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
-            <div class="status">${g ? "⚠ " + esc(g.tekst) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre")}</div>
-            <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : esc(shortStatus(a))}</div>${g ? "" : foereLine(a)}
+            ${shortSub(a) ? `<div class="when">${esc(shortSub(a))}</div>` : ""}</div></div>
           <dl class="facts quick">
             <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
             <dt>Glatføre, stier</dt><dd>${esc(glatTxt(fo.cykelstier))}</dd>
@@ -1073,7 +1072,6 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}
         ${topSub ? `<div class="when">${esc(topSub)}</div>` : ""}
       </div></div>
-      ${a.msg ? `<div class="notice">${esc(a.note)}</div>` : ""}
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
       <dl class="facts quick">
         <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
@@ -1753,7 +1751,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const latlngs = lines.map((f) => { const out = []; for (let i = 0; i < f.length; i += 2) out.push([f[i + 1], f[i]]); return out; });
       const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: map.getZoom() < 12 ? (code === "u" || code === "d" ? 2 : 3) : (code === "u" || code === "d" ? 3 : 4) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
       const when = t ? new Date(t * 60000).toISOString() : null;
-      pl.bindPopup(`<b>${esc(gammel ? "Ingen saltning registreret i over 14 døgn" : code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
+      pl.bindPopup(`<b>${esc(gammel ? "Ikke saltet i over 14 døgn" : code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
     // På gadeniveau ligner en vej, der slet ikke er med i vores data, en vej uden salt – det er den ikke nødvendigvis, så forklar det her (fund 26)
@@ -1945,7 +1943,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Hvad er de lilla ruder på kortet – og hvorfor står der salt målt, når vejen ikke er saltet for nylig?", "De lilla ruder på kortet er målestationer. De måler, om der ligger salt på selve vejen lige nu, og det er noget andet end, hvornår kommunen sidst har saltet (det viser de farvede veje). En fyldt rude betyder, at der er målt salt på stedet, en hul rude at der ikke er målt salt, og en grå rude at stationen ikke måler salt. Salt kan blive liggende efter en saltning. Tiderne for 'Sidst saltet' og 'Saltes nu' kommer fra kommunens og Vejdirektoratets indmeldinger og kan være forsinkede. Oplysningerne er vejledende, så tjek altid selv vejen."],
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
-      ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: ingen saltning registreret i over 14 døgn, eller kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
+      ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: ikke saltet i over 14 døgn, eller kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
       ["Hvad betyder \"Ingen glatføre meldt\" og \"Ingen oplysninger om glatføre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Ingen oplysninger om glatføre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
       ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
     ]],
