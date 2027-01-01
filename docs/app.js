@@ -389,6 +389,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const l = myAreas().filter(udenData); if (!l.length) return "";
     return `<p class="small pro-note">Vi får ingen data fra <b>${esc(ogListe(l))}</b> lige nu, så du får ingen varsler derfra, før kommunen deler dem.${myAreas().includes(STATSVEJE) ? "" : " Vælg også <b>Statsveje</b>, så er de store veje dækket."}</p>`;
   }
+  // Over 14 døgn siden sidste registrerede saltning: grå og samme tekst for alle kommuner, uanset hvordan de sender data
+  // (pr. rute eller pr. vejklasse). Vejene på kortet følger samme grænse. Vi siger kun, hvad der er registreret, ikke
+  // hvorfor – før stod der "Ingen pålidelige data", også når kilden var helt frisk (Thomas, 1. jan. 2027).
+  const LAENGE_DAGE = 14;
+  const laenge = (iso) => !iso || hoursSince(iso) / 24 > LAENGE_DAGE;
+  const laengeSiden = (iso) => iso
+    ? { msg: "Ingen saltning registreret i " + Math.floor(hoursSince(iso) / 24) + " døgn", msg2: "Sidst saltet " + when(iso),
+        note: "Den seneste registrerede saltning er fra " + dayTxt(iso) + ". Det kan skyldes mildt vejr, eller at kommunen ikke har sendt nye data. Se på vejen og skiltene." }
+    : { msg: LABEL.ingen_registrering, msg2: "", note: "Der er ikke registreret en saltning. Det betyder ikke, at vejen er fri for salt." };
   function areaInfo(name) {
     if (!K) return null;
     const hit = Object.values(K.kommuner).find((m) => norm(m.kommune) === name);
@@ -399,29 +408,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const st = fo && fo.veje && fo.veje.saltet;
       if (st) {
         const h = hoursSince(st);
+        if (!dataIsStale() && laenge(st)) return { name, status: "ukendt", vejklasse: true, foere: fo, data: { kommune: fk, seneste_saltning: st, vejklasse: true, foere: fo, ruter: 0 }, ...laengeSiden(st) };
         const status = dataIsStale() ? "ukendt" : h <= 12 ? "saltet_12t" : h <= 48 ? "saltet_48t" : "ikke_for_nylig";
         return { name, status, vejklasse: true, foere: fo, data: { kommune: fk, seneste_saltning: st, vejklasse: true, foere: fo, ruter: 0 } };
       }
       return { name, status: "nodata", data: null, foere: fo };
     }
     const status = dataIsStale() ? "ukendt" : hit.status;
-    // Gamle data må ikke ligne friske: alder regnes ud fra seneste saltning, ikke fra kildens metadata-felt
-    // (ellers falsk alarm, når kilden kun opdaterer sit metadata-felt sjældent, fx Egedal og Holstebro).
-    if (status === "ikke_for_nylig") {
-      const last = hit.seneste_saltning, ko = hit.kildedata_opdateret;
-      const oldDays = !last || hoursSince(last) / 24 > 14;
-      if (oldDays) {
-        if (last && ko && hoursSince(ko) / 24 > 14) {
-          return { name, status: "ukendt", data: hit, msg: "Kommunen har ikke sendt data siden " + dayTxt(last), msg2: "Vi kan ikke sige, om vejene er saltet",
-            note: "Kommunens system har ikke sendt nye saltninger siden " + dayTxt(last) + " – det kan være en fejl hos kommunen. Vi viser derfor ikke en saltningsstatus." };
-        }
-        // 25. dec.: brugte dayTxt (uden klokkeslæt) her, mens "Sidst saltet ..." alle andre steder i appen vises med
-        // klokkeslæt (when()) – så "Sidst saltet 2. mar." stak ud og så anderledes ud end fx "Sidst saltet 17. dec.
-        // kl. 22.15" på andre kort (Thomas, 25. dec.).
-        return { name, status: "ukendt", data: hit, msg: "Ingen pålidelige data", msg2: last ? "Sidst saltet " + when(last) : "Kommunen registrerer næsten ingen saltninger",
-          note: "Kommunen registrerer kun få saltninger i data" + (last ? " (den seneste er fra " + dayTxt(last) + ")" : "") + ". Vi viser derfor ikke en saltningsstatus. Se på vejen og skilte." };
-      }
-    }
+    if (status === "ikke_for_nylig" && laenge(hit.seneste_saltning)) return { name, status: "ukendt", data: hit, ...laengeSiden(hit.seneste_saltning) };
     return { name, status, data: hit };
   }
 
@@ -637,7 +631,6 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
     if (a.status === "ingen_registrering") return "Ingen saltning registreret";
-    if (a.status === "nodata" && a.foere) return "FindSalt.dk venter på saltningsdata";
     return LABEL[a.status];
   }
   // Nærmeste målestation som erstatning, når kommunen ikke deler saltningstider: "Målt salt i nærheden: Intet salt målt"
@@ -905,7 +898,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   // Bygger kun på registrerede saltninger. Vi lover aldrig saltfri vej.
   const SEASON_GOAL = 14; // dage – bjælken er fuld efter 14 dage uden saltning
   function daysWithout(a) {
-    if (!a || !a.data || a.status === "ukendt" || a.status === "nodata") return null;
+    if (!a || !a.data || (a.status === "ukendt" && !a.msg) || a.status === "nodata") return null;
     // Bygger kun på den faktiske seneste_saltning, ikke VD's status "Saltes nu" (der kan gælde op til 48 t) –
     // ellers kan tælleren vise "0 dage/saltet i dag", selvom statuskortet viser en saltning fra i går.
     if (!a.data.seneste_saltning) return null;
@@ -915,7 +908,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const all = items.map((a) => ({ a, d: daysWithout(a) }));
     const rows = all.filter((x) => x.d != null);
     // Områder, vi ikke kan tælle for, vises nederst med grunden – de må ikke bare forsvinde
-    const why = (a) => a.status === "nodata" ? "FindSalt.dk venter på saltningsdata" : a.status === "ukendt" ? "Ingen friske data lige nu" : "Ingen saltning registreret endnu";
+    const why = (a) => a.status === "nodata" ? LABEL.nodata : a.status === "ukendt" ? "Ingen friske data lige nu" : "Ingen saltning registreret endnu";
     const missing = all.filter((x) => x.d == null).map(({ a }) => `<a class="season-row nocount" href="#/omraade/${slug(a.name)}"><span class="nm">${esc(a.name === STATSVEJE ? "Statsveje" : a.name)}</span>
           <span class="why">${esc(why(a))}</span></a>`).join("");
     if (!rows.length && !missing) return "";
@@ -1080,7 +1073,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         <div class="status">${eff ? "⚠ " + esc(eff.tekst) : esc(shortStatus(a))}</div>${eff ? "" : foereLine(a)}
         ${topSub ? `<div class="when">${esc(topSub)}</div>` : ""}
       </div></div>
-      ${a.msg ? `<div class="notice bad">${esc(a.note)}</div>` : ""}
+      ${a.msg ? `<div class="notice">${esc(a.note)}</div>` : ""}
       ${stale ? `<div class="notice bad">Data er ikke opdateret i over ${FEED_STALE_H} timer, så vi kan ikke sige noget sikkert lige nu.</div>` : ""}
       <dl class="facts quick">
         <dt>Saltning</dt><dd>${esc(shortStatus(a))}${shortSub(a) && a.status !== "ikke_for_nylig" ? " · " + esc(shortSub(a).toLowerCase()) : ""}</dd>
@@ -1753,14 +1746,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       // Veje, hvor seneste saltning er over 14 dage gammel, vises grå: ellers ligner "ikke saltet" en frisk status (fx Hillerød, hvor kilden er stoppet)
       const gammel = st && st[0] === "c" && st[1] && Date.now() / 6e4 - st[1] > 14 * 1440;
       const code = stale || !st || gammel ? "u" : st[0];
-      items.push({ id, lines, code, t: st && st[1] });
+      items.push({ id, lines, code, gammel: gammel && !stale, t: st && st[1] });
     }));
     items.sort((p, q) => order[p.code] - order[q.code]);
-    items.forEach(({ id, lines, code, t }) => {
+    items.forEach(({ id, lines, code, gammel, t }) => {
       const latlngs = lines.map((f) => { const out = []; for (let i = 0; i < f.length; i += 2) out.push([f[i + 1], f[i]]); return out; });
       const pl = L.polyline(latlngs, { renderer: roadCanvas, color: ROAD_COLOR[code], weight: map.getZoom() < 12 ? (code === "u" || code === "d" ? 2 : 3) : (code === "u" || code === "d" ? 3 : 4) + (map.getZoom() >= 14 ? 2 : 0), opacity: code === "u" ? 0.6 : 0.9 });
       const when = t ? new Date(t * 60000).toISOString() : null;
-      pl.bindPopup(`<b>${esc(code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
+      pl.bindPopup(`<b>${esc(gammel ? "Ingen saltning registreret i over 14 døgn" : code === "u" ? "Ukendt" : ROAD_LABEL[code])}</b>${when ? `<br>Seneste saltning ${esc(when ? whenTxt(when) : "")}` : ""}<br><span style="color:#777">Rute ${esc(id)} · Vejdirektoratet</span>`);
       pl.addTo(roadLayer); n++;
     });
     // På gadeniveau ligner en vej, der slet ikke er med i vores data, en vej uden salt – det er den ikke nødvendigvis, så forklar det her (fund 26)
@@ -1945,14 +1938,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     ["Data", [
       ["Hvor kommer data fra?", "Fra den officielle vintertjeneste: kommunernes og Vejdirektoratets meldinger om saltning og føre og Vejdirektoratets målestationer (salt på vejen, vejtemperatur). FindSalt.dk samler det hele og giver dig ét svar for dit område."],
       ["Hvor friske er data?", "FindSalt.dk henter nye data hvert 10. minut. Øverst står to tidspunkter: hvornår vi sidst har hentet, og hvornår Vejdirektoratets data sidst blev opdateret. Kommuner, der bruger systemet Vinterman, opdateres én gang i timen, så en saltning kan være op til en time om at dukke op. Vejdirektoratet udgiver kun nye filer, når der sker noget, så der kan gå flere timer uden nyt – det er normalt. Er Vejdirektoratets seneste fil mere end 6 timer gammel, viser vi status som ukendt i stedet for at vise noget forkert."],
-      ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. De fleste kommuner deler deres saltningstider – enten pr. rute (vises som streger på kortet) eller pr. vejklasse, fx hovedveje og villaveje. Statsvejene i din kommune er med under alle omstændigheder. Mangler vi saltningstider fra din kommune, skriver vi \"FindSalt.dk venter på saltningsdata\" – så du ved, at vi ikke ved det."],
+      ["Er min kommune med?", "FindSalt.dk har vejdata fra 85 kommuner og samtlige statsveje i Danmark. De fleste kommuner deler deres saltningstider – enten pr. rute (vises som streger på kortet) eller pr. vejklasse, fx hovedveje og villaveje. Statsvejene i din kommune er med under alle omstændigheder. Mangler vi saltningstider fra din kommune, skriver vi \"Ingen saltdata fra kommunen\" – så du ved, at vi ikke ved det."],
       ["Viser FindSalt.dk min egen vej?", "Saltning vises pr. rute på kortet, når du zoomer ind. Føret (glat og sne) meldes pr. kommune og vejklasse, ikke pr. vej. Under \"Detaljer\" på kommunesiden kan du se, hvordan kommunen salter og rydder hver vejtype."],
     ]],
     ["Salt og glatføre", [
       ["Hvad er de lilla ruder på kortet – og hvorfor står der salt målt, når vejen ikke er saltet for nylig?", "De lilla ruder på kortet er målestationer. De måler, om der ligger salt på selve vejen lige nu, og det er noget andet end, hvornår kommunen sidst har saltet (det viser de farvede veje). En fyldt rude betyder, at der er målt salt på stedet, en hul rude at der ikke er målt salt, og en grå rude at stationen ikke måler salt. Salt kan blive liggende efter en saltning. Tiderne for 'Sidst saltet' og 'Saltes nu' kommer fra kommunens og Vejdirektoratets indmeldinger og kan være forsinkede. Oplysningerne er vejledende, så tjek altid selv vejen."],
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
-      ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
+      ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: ingen saltning registreret i over 14 døgn, eller kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
       ["Hvad betyder \"Ingen glatføre meldt\" og \"Ingen oplysninger om glatføre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Ingen oplysninger om glatføre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
       ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
     ]],
