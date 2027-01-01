@@ -1,0 +1,36 @@
+# Engangstjek 1. jan. 2027: henter føre (59 + 727) og gemmer alle meldinger i grenen foere-tjek. Rører ikke main eller appen.
+name: Foere-tjek
+on:
+  push:
+    branches: [foere-tjek]
+    paths: [".github/workflows/foere-tjek.yml"]
+permissions:
+  contents: write
+jobs:
+  tjek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent
+        env:
+          FINDSALT_CLIENT_SECRET: ${{ secrets.FINDSALT_CLIENT_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime
+          from findsalt import fetch, parse
+          os.makedirs("/tmp/raa", exist_ok=True); ud = {"hentet": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          for k in ("foere_vd", "foere_skyhost"):
+              fil = fetch.fetch(k, "/tmp/raa")["fil"]
+              ud[k] = parse.parse_road_conditions(fil)
+              os.system(f"cp {fil} {k}.raa.xml")
+          json.dump(ud, open("foere-raa.json", "w"), ensure_ascii=False, indent=0, default=str)
+          PY
+          ls -la *.raa.xml foere-raa.json
+      - name: Gem
+        run: |
+          git config user.name "findsalt-bot"; git config user.email "findsalt-bot@users.noreply.github.com"
+          git add foere-raa.json *.raa.xml; git commit -qm "Føre-rådata til tjek"; git push origin HEAD:foere-tjek
