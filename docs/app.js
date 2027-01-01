@@ -687,6 +687,15 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const f = src && src[kind || "veje"];
     return f && f.status === "glat" && !dataIsStale() ? f : null;
   }
+  // Ældre glatmelding (over 36 timer), som kommunen ikke har afmeldt – Trafikinfo viser den stadig. Vises svagt og med
+  // dato, og tæller aldrig som "glat": ingen overskrift, ingen ⚠, ingen varsler (Thomas, 1. jan. 2027).
+  function foereAeldre(a, kind) {
+    const src = (a && a.data && a.data.foere) || (a && a.foere);
+    const f = src && src[kind || "veje"];
+    return f && f.status !== "glat" && f.aeldre && !dataIsStale() ? f.aeldre : null;
+  }
+  const dag = (iso) => fmtDay.format(new Date(iso));   // "18. dec."
+  const aeldreDd = (f) => `${esc(f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}<br><small>Meldt ${esc(dag(f.tidspunkt))} og ikke opdateret siden</small>`;
   // Kommuner, der hverken har føre-data eller anden placering i data (midtpunkt, afrundet)
   const KPOS = { "Billund": [55.73, 9.11], "Ishøj": [55.62, 12.33] };
   // Alle 98 kommuners midtpunkt + zoom (Wikidata, dec. 2026). Erstatter opslag hos OpenStreetMap (Nominatim).
@@ -713,6 +722,8 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // ingen glatføre-data er, så ingen kommune springes nu over. Kun global dataIsStale() (FindSalts eget datasæt er
     // forsinket) skjuler stadig badgen helt.
     if (dataIsStale()) return "";
+    const gl = foereAeldre(a);
+    if (gl) return `<div class="${cls || "foere"} foere-aeldre"><span aria-hidden="true">❄</span> <span>${esc(gl.tekst)} · meldt ${esc(dag(gl.tidspunkt))}</span></div>`;
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     const st = src && src.veje && src.veje.status;
     // Test: risiko for glatføre fra målestationerne i nærheden (?risiko=1). Kommunens egen glat-melding går altid forud.
@@ -730,7 +741,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   // komme nogen besked for området. Ren forklarende tekst – samme betingelse som i foereLine ovenfor, der afgør
   // om badgen "Ingen oplysninger om glatføre" rent faktisk vises – ingen ændring af selve status-/varsel-logikken.
   function foereNote(a) {
-    if (foere(a)) return "";
+    if (foere(a) || foereAeldre(a)) return "";
     if (dataIsStale()) return "";
     const src = (a && a.data && a.data.foere) || (a && a.foere);
     if (RISK_TEST() && riskNear(a, src)) return "";
@@ -1038,11 +1049,11 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
         const g = foere(a);
         return `<h1>${esc(title)}</h1>
           <div class="big ${g ? "st-glat" : "st-nodata"}"><span class="sq"></span><div>
-            <div class="status">${g ? "⚠ " + esc(g.tekst) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre")}</div>
+            <div class="status">${g ? "⚠ " + esc(g.tekst) : foereAeldre(a) ? esc(foereAeldre(a).tekst) + " · meldt " + esc(dag(foereAeldre(a).tidspunkt)) : (fo.veje && fo.veje.status && fo.veje.status !== "ukendt" ? "Ingen glatføre meldt lige nu" : "Ingen oplysninger om glatføre")}</div>
             <div class="when">Kommunen melder glatføre, men deler ikke sine saltninger.</div></div></div>
           <dl class="facts quick">
-            <dt>Glatføre, veje</dt><dd>${esc(glatTxt(fo.veje))}</dd>
-            <dt>Glatføre, stier</dt><dd>${esc(glatTxt(fo.cykelstier))}</dd>
+            <dt>Glatføre, veje</dt><dd>${foereAeldre(a) ? aeldreDd(foereAeldre(a)) : esc(glatTxt(fo.veje))}</dd>
+            <dt>Glatføre, stier</dt><dd>${foereAeldre(a, "cykelstier") ? aeldreDd(foereAeldre(a, "cykelstier")) : esc(glatTxt(fo.cykelstier))}</dd>
             ${statsvejDd(fo.pos)}
             <dt>Saltning</dt><dd>Kommunen deler ikke saltninger. Statsvejene er dækket.</dd>
           </dl>
@@ -1068,7 +1079,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       const n = nearStations(fo.pos[0], fo.pos[1], 1)[0];
       if (n) maalt = `${esc(ST_LABEL[n.st])} på nærmeste station${n.s.salt_g_m2 != null && n.st !== "ukendt" ? " · " + String(n.s.salt_g_m2.toFixed(1)).replace(".", ",") + " g/m²" + (n.st === "intet_salt_maalt" ? " (under grænsen på 0,5)" : "") : ""}${n.s.vejtemperatur_c != null ? " · vejtemperatur " + n.s.vejtemperatur_c.toFixed(1).replace(".", ",") + " °C" : ""}`;
     }
-    const row = (lbl, f) => `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen oplysninger om glatføre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
+    const row = (lbl, f) => f.aeldre && f.status !== "glat" && !dataIsStale() ? `<dt>${lbl}</dt><dd>${aeldreDd(f.aeldre)}</dd>` : `<dt>${lbl}</dt><dd>${f.status === "glat" ? "⚠ " : ""}${esc(f.status === "ukendt" ? "Ingen oplysninger om glatføre" : f.tekst)}${klasser(f) ? ` (${esc(klasser(f))})` : ""}${f.tidspunkt ? `<br><small>Meldt ${esc(when(f.tidspunkt))}</small>` : ""}</dd>`;
     // 25. dec. (Thomas bad om tjek for konsistens): kortets bundkort skifter farve/overskrift til den isblå glatføre-advarsel,
     // når kommunen aktuelt melder glat – men denne side beholdt altid saltstatussens farve (fx grøn), selv med en aktiv
     // glatføre-advarsel inde i boksen. Samme regel som på kortet (mapStatusHTML): melder kommunen glat, er DET overskriften
@@ -1629,7 +1640,14 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const allPos = Object.values(K.kommuner).concat(fk).filter((m) => m.foere && m.foere.pos && m.kommune !== STATSVEJE).map((m) => m.foere.pos);
     Object.values(K.kommuner).concat(fk).forEach((m) => {
       const f = m.foere && m.foere.veje;
-      if (!f || f.status !== "glat" || !m.foere.pos || m.kommune === STATSVEJE) return;
+      if (!f || !m.foere.pos || m.kommune === STATSVEJE) return;
+      if (f.status !== "glat" && f.aeldre) {   // ældre melding: lille, grå og uden ring, under de friske
+        const g = f.aeldre, nm = norm(m.kommune), w = map.getZoom() >= 10;
+        L.marker(m.foere.pos, { icon: L.divIcon({ className: "ice-pin" + (w ? "" : " sm"), html: `<span class="ice-pin-pill aeldre${w ? "" : " sm"}">❄${w ? " " + esc(dag(g.tidspunkt)) : ""}</span>`, iconSize: w ? [84, 44] : [44, 44], iconAnchor: w ? [42, 22] : [22, 22] }), title: nm + ": " + g.tekst + ", meldt " + dag(g.tidspunkt), zIndexOffset: 200 })
+          .bindPopup(`<b>${esc(nm)}</b><br>${aeldreDd(g)}<br><a href="#/omraade/${slug(nm)}">Se ${esc(nm)}</a>`).addTo(iceLayer);
+        return;
+      }
+      if (f.status !== "glat") return;
       // Ringen må ikke nå ind i nabokommunen (ellers ser det ud, som om naboen også har glat): højst halvdelen af afstanden til nærmeste anden kommune
       let near = 20000; allPos.forEach((q) => { if (q === m.foere.pos) return; const d = map.distance(m.foere.pos, q); if (d > 500 && d < near) near = d; });
       const rad = Math.max(4500, Math.min(10000, near * 0.5));
@@ -1651,7 +1669,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     if (!map || !layerOn("lyrIce") || layerOn("lyrRoads") || layerOn("lyrSt")) return;
     const pos = [];
     if (K && !dataIsStale()) Object.values(K.kommuner).concat(Object.values(K.foere_kommuner || {}).map((f) => ({ foere: f }))).forEach((m) => {
-      const f = m.foere && m.foere.veje; if (f && f.status === "glat" && m.foere.pos && m.kommune !== STATSVEJE) pos.push(m.foere.pos); });
+      const f = m.foere && m.foere.veje; if (f && (f.status === "glat" || f.aeldre) && m.foere.pos && m.kommune !== STATSVEJE) pos.push(m.foere.pos); });
     if (pos.length) map.fitBounds(L.latLngBounds(pos), { maxZoom: 9, paddingTopLeft: [30, DESK ? 30 : 230], paddingBottomRight: [30, DESK ? 30 : 260] }); else map.flyTo([56.1, 10.4], 7, { duration: 0.6 });
   }
   // Skjult testvisning af "risiko for glatføre": åbn appen med ?risiko=1 (slå fra med ?risiko=0). Kun for os.
@@ -1865,6 +1883,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       <p>De lilla ruder er målestationer. De viser, om der er målt salt på selve vejen lige nu – ikke hvornår kommunen sidst har saltet. Fyldt rude = salt målt, hul rude = intet salt målt, grå = måler ikke. Vejene er de farvede streger. Læs mere under <a href="#/faq">Spørgsmål og svar</a>. Vejledende – tjek altid selv vejen.</p>
       <h2>Sådan læser du glatføre</h2>
       <ul><li><b>⚠ Glat …</b> (isblå) – kommunen eller Vejdirektoratet melder is, sne eller glat på udsatte steder.</li>
+      <li><b>❄ Glat … · meldt 18. dec.</b> (grå) – en ældre melding, som kommunen ikke har opdateret. Føret kan have ændret sig. Du får kun besked om nye meldinger.</li>
       <li><b>Ingen glatføre meldt</b> – kommunen sender meldinger om føret, og der er ikke meldt glat lige nu.</li>
       <li><b>Ingen oplysninger om glatføre</b> – kommunen sender ikke meldinger om føret, så vi kan ikke sige, om der er glat. Det betyder ikke, at vejen er fri for is.</li></ul>
       ${RISK_TEST() ? `<h2>Risiko for glatføre – sådan regner vi (test)</h2>
@@ -1953,6 +1972,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       ["Der er saltet for 3 dage siden – er vejen så saltfri?", "Ikke nødvendigvis. Salt kan ligge på vejen i lang tid, især uden regn. Brug \"målt salt\" fra den nærmeste målestation og dit eget skøn. FindSalt.dk er et hjælpemiddel, ikke en garanti."],
       ["Er grøn = sikkert at køre på motorcykel?", "Grøn betyder kun, at der ikke er registreret saltning i 48 timer. Der kan stadig ligge salt, grus eller være glat. Tjek vejen – og kør efter forholdene."],
       ["Hvad betyder farverne?", "Rød: der saltes nu. Orange: saltet inden for 12 timer. Gul: saltet inden for 48 timer. Grøn: ikke saltet i over 48 timer. Grå: kommunen registrerer ikke tidspunkt. Blå betyder altid glatføre."],
+      ["Hvorfor er nogle glatføre-meldinger grå med en dato?", "Det er meldinger, der er mere end 36 timer gamle, og som kommunen ikke har opdateret. Føret kan have ændret sig siden. Du får kun besked på mail og push om nye meldinger."],
       ["Hvad betyder \"Ingen glatføre meldt\" og \"Ingen oplysninger om glatføre\"?", "\"Ingen glatføre meldt\": kommunen sender meldinger om føret, og der er ikke meldt glat lige nu. \"Ingen oplysninger om glatføre\": kommunen sender ikke meldinger, så vi kan ikke sige, om der er glat – det betyder ikke, at vejen er fri for is. Ingen af delene betyder, at vejen er sikker – kør efter forholdene."],
       ["Hvorfor står der \"Glat på udsatte steder\"?", "Det er kommunens eller Vejdirektoratets egen melding om føret, fx på broer og i skygge. Kør forsigtigt, selv om der er saltet."],
     ]],

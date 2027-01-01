@@ -166,7 +166,21 @@ def _foere_group(items, now, max_h):
             "tidspunkt": max(i["time"] for i in glat).isoformat()}
 
 
-def summarize_conditions(items, now, max_h):
+def _foere_aeldre(items, now, max_h, max_d):
+    """Glatmelding ældre end max_h, som kilden stadig står ved. Kun den nyeste melding pr. vejklasse tæller (datasæt 59
+    og 727 kan have hver sin). Gemmes i sit eget felt og ALDRIG i "status": varslerne (server/varsler.php og
+    workers/push-motor) læser kun status == "glat", så en ældre melding kan ikke udløse mail eller push."""
+    nyeste = {}
+    for i in items:
+        if i["condition"] == "outdated" or not i["time"]:
+            continue
+        if i["road_class"] not in nyeste or i["time"] > nyeste[i["road_class"]]["time"]:
+            nyeste[i["road_class"]] = i
+    g = _foere_group([i for i in nyeste.values() if max_h < hours_between(now, i["time"]) <= max_d * 24], now, max_d * 24)
+    return {k: g[k] for k in ("tekst", "klasser", "tidspunkt")} if g["status"] == "glat" else None
+
+
+def summarize_conditions(items, now, max_h, aeldre_max_d=0):
     """Føre pr. kommune: veje og cykelstier hver for sig."""
     by_mun = {}
     for i in items:
@@ -176,6 +190,10 @@ def summarize_conditions(items, now, max_h):
         roads = [i for i in its if not i["road_class"].startswith("cyclepath")]
         cyc = [i for i in its if i["road_class"].startswith("cyclepath")]
         out[mun] = {"veje": _foere_group(roads, now, max_h), "cykelstier": _foere_group(cyc, now, max_h)}
+        for key, grp in (("veje", roads), ("cykelstier", cyc)):
+            g = _foere_aeldre(grp, now, max_h, aeldre_max_d) if out[mun][key]["status"] != "glat" else None
+            if g:
+                out[mun][key]["aeldre"] = g
         # Seneste saltning pr. vejklasse (fra samme datasæt). Bruges, når kommunen ikke har saltning pr. rute.
         for key, grp in (("veje", roads), ("cykelstier", cyc)):
             st = [i["salting_time"] for i in grp if i.get("salting_time") and i["salting_time"] <= now + timedelta(minutes=10)]

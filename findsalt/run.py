@@ -175,7 +175,7 @@ def main(argv=None):
     foere_only = {}       # kommuner, der melder føre, men ikke deler saltninger
     state_points = []
     if cond_items:
-        for mun, f in status.summarize_conditions(cond_items, now, config.FOERE_MAX_H).items():
+        for mun, f in status.summarize_conditions(cond_items, now, config.FOERE_MAX_H, config.FOERE_AELDRE_MAX_D).items():
             if mun in municipalities:
                 municipalities[mun]["foere"] = f
             else:

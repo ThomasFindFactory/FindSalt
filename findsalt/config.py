@@ -13,6 +13,9 @@ DATASETS = {
 
 # Føre: en melding gælder højst så længe (timer); "outdated" fra kilden tæller aldrig
 FOERE_MAX_H = 36
+# Ældre glatmeldinger, som kilden stadig står ved (ikke "outdated"), vises svagt med dato i appen (feltet "aeldre"),
+# ligesom på Trafikinfo – men udløser aldrig varsler. Efter så mange dage vises de slet ikke (1. jan. 2027).
+FOERE_AELDRE_MAX_D = 60
 
 # Download url fra popuppen "Service" på datasættets side (bekræftet 4. dec. 2026 for 859).
 URL_TEMPLATE = os.environ.get(
