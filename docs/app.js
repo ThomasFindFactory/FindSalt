@@ -414,6 +414,12 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       return { name, status: "nodata", data: null, foere: fo };
     }
     const status = dataIsStale() ? "ukendt" : hit.status;
+    // Robotten kræver, at mindst 10 % af ruterne har en status, før den gælder hele kommunen. Under grænsen må appen
+    // stadig aldrig skrive "Ikke saltet", når der saltes eller lige er saltet et sted: varslerne sender "Der saltes nu"
+    // ved én rute, og app og varsler skal sige det samme (1. jan. 2027, fx Viborg: 21 af 234 ruter).
+    if (status !== "ukendt" && status !== "salter_nu" && hit.fordeling && hit.fordeling.salter_nu) return { name, status: "salter_nu", delvis: true, data: hit };
+    if ((status === "ikke_for_nylig" || status === "ingen_registrering") && hit.seneste_saltning && hoursSince(hit.seneste_saltning) <= 48)
+      return { name, status: hoursSince(hit.seneste_saltning) <= 12 ? "saltet_12t" : "saltet_48t", delvis: true, data: hit };
     if (status === "ikke_for_nylig" && laenge(hit.seneste_saltning)) return { name, status: "ukendt", data: hit, ...laengeSiden(hit.seneste_saltning) };
     return { name, status, data: hit };
   }
@@ -626,6 +632,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   function shortStatus(a) {
     const d = a.data, t = d && d.seneste_saltning;
     if (a.msg) return a.msg;
+    if (a.delvis) return a.status === "salter_nu" ? "Saltes nu enkelte steder" : "Saltet enkelte steder " + when(a.data.seneste_saltning);
     if (a.status === "salter_nu") return "Saltes nu";   // følger VD's egen status i hele det 48-timers vindue, de selv sætter – ingen egen fortolkning oveni
     if ((a.status === "saltet_12t" || a.status === "saltet_48t") && t) return "Saltet " + when(t);
     if (a.status === "ikke_for_nylig") { const h = t ? hoursSince(t) : null; return h ? "Ikke saltet i " + Math.max(2, Math.floor(h / 24)) + " døgn" : "Ikke saltet i 2 døgn"; }
@@ -717,18 +724,6 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     // ikke grå/diskret, det kan se ud som om vi mangler noget (Thomas, 21. dec.).
     if (!st || st === "ukendt") return `<div class="${cls || "foere"} foere-nodata"><span aria-hidden="true">❄</span> Ingen oplysninger om glatføre</div>`;
     return `<div class="${cls || "foere"} foere-ok"><span aria-hidden="true">❄</span> Ingen glatføre meldt lige nu</div>`;
-  }
-  // 29. dec. (Mimiq-test): "Ingen oplysninger om glatføre" på statuskortet gav indtryk af, at der slet ikke ville
-  // komme nogen besked for området. Ren forklarende tekst – samme betingelse som i foereLine ovenfor, der afgør
-  // om badgen "Ingen oplysninger om glatføre" rent faktisk vises – ingen ændring af selve status-/varsel-logikken.
-  function foereNote(a) {
-    if (foere(a)) return "";
-    if (dataIsStale()) return "";
-    const src = (a && a.data && a.data.foere) || (a && a.foere);
-    if (RISK_TEST() && riskNear(a, src)) return "";
-    const st = src && src.veje && src.veje.status;
-    if (st && st !== "ukendt") return "";
-    return `<p class="small foere-note">Du får besked, så snart kommunen melder glatføre eller salter – lige nu er der ikke noget at melde.</p>`;
   }
   function card(a) {
     // 25. dec.: samme regel som kortet og kommune-siden – melder kommunen aktivt glat, er DET overskriften
@@ -1421,7 +1416,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
       return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       <div class="m-big st-nodata"><i></i><span class="m-nm">${esc(name)}</span><b>${esc(shortStatus(a))}</b></div>
-      ${foereLine(a, "foere m-foere")}${foereNote(a)}
+      ${foereLine(a, "foere m-foere")}
       ${sub2 ? `<div class="m-sub">${esc(sub2)}</div>` : ""}${times}</a>${acts}`;
     }
     const head = eff ? `<div class="m-big st-glat"><i></i><span class="m-nm">${esc(name === STATSVEJE ? "Statsveje" : name)}</span><b>⚠ ${glatSti ? "Cykelstier: " : ""}${esc(eff.tekst)}</b></div>`
@@ -1430,7 +1425,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     return `<a class="m-card" href="#/omraade/${slug(name)}">
       <div class="m-top">${here ? "📍 Her er du · " : ""}${esc(label)}<span class="chev" aria-hidden="true">›</span></div>
       ${head}
-      ${eff ? "" : foereLine(a, "foere m-foere") + foereNote(a)}
+      ${eff ? "" : foereLine(a, "foere m-foere")}
       ${sub ? `<div class="m-sub">${esc(sub)}</div>` : ""}${times}</a>${acts}`;
   }
   function mapSheetHTML() {
