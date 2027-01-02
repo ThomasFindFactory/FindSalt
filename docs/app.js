@@ -1502,7 +1502,7 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
   }
   function ensureMobileMap() {
     if (typeof L === "undefined") { mapNote("Kortet kunne ikke indlæses."); return; }
-    if (!map) initMap("dmap"); else setTimeout(() => map && map.invalidateSize(), 0);
+    if (!map) initMap("dmap"); else map.invalidateSize({ pan: false });   // straks, ikke i setTimeout: flyToArea() kaldes lige efter og regnede ellers med størrelse 0 (NaN, 2. jan. 2027)
   }
   function initMobile() {
     if (DESK) return;
