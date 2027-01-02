@@ -813,9 +813,13 @@ const PRO_TIMES = 3;    // Pro: op til så mange valgfrie varslingstidspunkter  
     const iosOther = ios && iosBrowser !== "Safari";
     const safariSteps = `<h2>iPhone og iPad – Safari</h2><ol class="steps">
         <li>Åbn <b>findsalt.dk</b> i Safari.</li>
-        <li>Tryk på <b>Del-knappen</b> (firkanten med pilen op) <b>nederst</b> på skærmen.</li>
-        <li>Rul ned og vælg <b>Føj til hjemmeskærm</b>.</li>
-        <li>Tryk <b>Tilføj</b>. FindSalt.dk ligger nu som en app.</li></ol>`;
+        <li>Tryk på <b>≡</b> til venstre for adressen i bunden.</li>
+        <li>Tryk <b>Del</b> (firkanten med pilen op).</li>
+        <li>Tryk <b>Vis mere</b> nederst til højre.</li>
+        <li>Tryk <b>Føj til hjemmeskærm</b>.</li>
+        <li>Lad <b>Åbn som webapp</b> stå slået til, og tryk <b>Tilføj</b>.</li>
+        <li>Åbn FindSalt.dk fra det nye ikon, og slå besked til.</li></ol>
+        <p class="small">Ældre iPhone: Del-knappen ligger direkte i bunden af skærmen. Tryk på den, rul ned, og vælg <b>Føj til hjemmeskærm</b>.</p>`;
     const otherIosSteps = `<h2>iPhone og iPad – Chrome, Firefox eller Edge</h2><ol class="steps">
         <li>Åbn <b>findsalt.dk</b> i din browser.</li>
         <li>Tryk på <b>Del-knappen</b> – her sidder den <b>øverst til højre</b>, ikke nederst som i Safari.</li>
